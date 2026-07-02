@@ -1,22 +1,78 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
+import { categoryColors } from "../config";
+
+const accent = categoryColors["Clarity & Communication"].accent;
 ---
 
 <BaseLayout title="Contact — Dawood Kamar" description="Get in touch with Dawood Kamar.">
 
-  <h1 class="text-3xl font-bold md:text-4xl">Contact</h1>
-  <p class="mt-4 text-gray-600 dark:text-gray-400">Have a question, idea, or just want to say hello? Send me a message or find me on social media.</p>
-  <p class="mt-2"><a href="mailto:hello@dawoodkamar.com" class="text-blue-600 hover:underline dark:text-blue-400">hello@dawoodkamar.com</a></p>
-
-  <ContactForm />
-
-  <div class="mt-12 border-t border-gray-200 pt-8 dark:border-gray-800">
-    <h2 class="text-xl font-semibold">Find Me Online</h2>
-    <div class="mt-4 flex gap-4">
-      <a href="https://youtube.com/@dawoodkamar" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-gray-200 px-4 py-3 text-sm hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800">YouTube</a>
-      <a href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-gray-200 px-4 py-3 text-sm hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800">LinkedIn</a>
+  <section slot="before-main" class="bg-white dark:bg-black">
+    <div class="px-6 pt-24 pb-10 md:pt-32 md:pb-14">
+      <p class="hero-tagline mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-white/40">
+        Contact — Say hello
+      </p>
+      <h1 class="text-[clamp(3rem,9vw,7rem)] font-bold leading-[0.95] tracking-tighter text-gray-900 dark:text-white">
+        <span class="hero-line hero-line-1 block overflow-hidden">
+          <span class="hero-line-inner block">Reach me.</span>
+        </span>
+      </h1>
     </div>
-  </div>
+  </section>
+
+  <section slot="before-main" class="relative overflow-hidden bg-white dark:bg-black">
+    <div class="hero-tagline relative z-10 px-6 pb-24 md:pb-32">
+      <p class="max-w-[46ch] text-[clamp(0.95rem,1.5vw,1.15rem)] leading-relaxed text-gray-500 dark:text-white/55">
+        Have a question, an idea, or just want to say hello? Send a message — I read everything.
+      </p>
+      <a
+        href="mailto:hello@dawoodkamar.com"
+        class="mt-5 inline-flex items-center gap-2 border-b border-current pb-1 text-base font-medium text-gray-900 transition-opacity hover:opacity-60 dark:text-white md:text-lg"
+      >
+        hello@dawoodkamar.com
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+
+      <ContactForm />
+
+      <div class="mt-20 max-w-2xl border-t border-gray-200 pt-10 dark:border-white/10">
+        <p class="mb-6 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-white/40">
+          Elsewhere
+        </p>
+        <div class="flex flex-wrap gap-8">
+          <a href="https://youtube.com/@dawoodkamar" target="_blank" rel="noopener noreferrer" class="arrow-link">
+            <span>YouTube</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener noreferrer" class="arrow-link">
+            <span>LinkedIn</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-glyph hero-tagline" aria-hidden="true" style={`color: ${accent};`}><span>@</span></div>
+  </section>
 
 </BaseLayout>
+
+<style>
+  .contact-glyph {
+    position: absolute;
+    right: 0.05em;
+    bottom: -0.02em;
+    z-index: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(10rem, 24vw, 21rem);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .contact-glyph span {
+    opacity: 0.12;
+  }
+</style>

@@ -6,6 +6,7 @@ dist/
 .claude/
 .planning/
 .vscode/
+.playwright-cli/
 public/bgvd.mp4
 public/bg-short.mp4
 *.pages

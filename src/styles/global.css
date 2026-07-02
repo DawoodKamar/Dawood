@@ -332,6 +332,104 @@
     scroll-pulse 2.5s ease-in-out 2.4s infinite;
 }
 
+/* ── Shared editorial controls ──
+   .arrow-link: the site's action idiom — uppercase tracked label,
+   hairline underline, trailing arrow, gap widens on hover.
+   .line-field: underline form fields — transparent, bottom border only,
+   micro-label above; label + border pick up --accent on focus. */
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: inherit;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+  transition: gap 0.3s ease, opacity 0.3s ease;
+}
+
+.arrow-link:hover {
+  gap: 0.85rem;
+  opacity: 0.7;
+}
+
+.line-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgb(156 163 175);
+  transition: color 0.3s ease;
+}
+
+.dark .line-field label {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.line-field:focus-within label {
+  color: var(--accent, #7ccfa0);
+}
+
+.line-field input,
+.line-field textarea {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid rgb(209 213 219);
+  border-radius: 0;
+  padding: 0.65rem 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.line-field ::placeholder {
+  color: rgb(156 163 175);
+}
+
+.dark .line-field input,
+.dark .line-field textarea {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.dark .line-field ::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.line-field input:focus,
+.line-field textarea:focus {
+  border-color: var(--accent, #7ccfa0);
+}
+
+.line-field input[aria-invalid="true"],
+.line-field textarea[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.line-field textarea {
+  resize: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-inner,
+  .hero-tagline,
+  .hero-scroll {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* ── Thoughts page cards ── */
 
 @keyframes card-rise {
