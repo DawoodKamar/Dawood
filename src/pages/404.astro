@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { categoryColors } from "../config";
+
+const digitAccents = [
+  categoryColors["AI & Work"].accent,
+  categoryColors["Focus & Discipline"].accent,
+  categoryColors["Culture & Place"].accent,
+];
+---
+
+<BaseLayout title="Page not found — Dawood Kamar" description="This page doesn't exist.">
+
+  <section slot="before-main" class="relative flex min-h-[calc(100svh-3.75rem)] items-end overflow-hidden bg-white dark:bg-black">
+
+    <div class="relative z-10 px-6 pb-16 md:px-10 md:pb-20">
+      <p class="hero-tagline mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-white/40">
+        404 — Page not found
+      </p>
+
+      <h1 class="text-[clamp(3rem,9vw,7rem)] font-bold leading-[0.95] tracking-tighter text-gray-900 dark:text-white">
+        <span class="hero-line hero-line-1 block overflow-hidden">
+          <span class="hero-line-inner block">Lost the</span>
+        </span>
+        <span class="hero-line hero-line-2 block overflow-hidden">
+          <span class="hero-line-inner block">thread.</span>
+        </span>
+      </h1>
+
+      <p class="hero-tagline mt-6 max-w-[42ch] text-[clamp(0.95rem,1.5vw,1.15rem)] leading-relaxed text-gray-500 dark:text-white/55">
+        There's nothing at this address. It may have moved, or the link was mistyped.
+      </p>
+
+      <div class="hero-tagline mt-10 flex flex-wrap items-center gap-8">
+        <a href="/" class="notfound-link">
+          <span>Back home</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="/thoughts/" class="notfound-link">
+          <span>Read thoughts</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="notfound-index hero-tagline" aria-hidden="true">
+      {digitAccents.map((accent, i) => (
+        <span style={`color: ${accent};`}>{"404"[i]}</span>
+      ))}
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+<style>
+  .notfound-index {
+    position: absolute;
+    right: -0.05em;
+    bottom: -0.12em;
+    z-index: 1;
+    font-family: var(--font-heading);
+    font-size: clamp(11rem, 36vw, 28rem);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .notfound-index span {
+    opacity: 0.14;
+  }
+
+  .notfound-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+    transition: gap 0.3s ease, opacity 0.3s ease;
+  }
+
+  .notfound-link:hover {
+    gap: 0.85rem;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.hero-line-inner),
+    :global(.hero-tagline) {
+      animation: none;
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>
