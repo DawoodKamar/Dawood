@@ -5,4 +5,8 @@ dist/
 .astro/
 .claude/
 .planning/
+.vscode/
+public/bgvd.mp4
+public/bg-short.mp4
+*.pages
 
