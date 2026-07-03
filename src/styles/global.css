@@ -227,10 +227,11 @@
 
 /* ── 4. Read link: clip-path wipe + underline grow ──
    Label wipes in from the left under a clip-path; underline draws from 0→100%.
-   Sits at the very end of the scroll window as the capstone. */
+   Ends slightly before the scroll window does so a flick-scroll still
+   shows the completed link. */
 .reveal-wipe {
-  --reveal-start: 0.88;
-  --reveal-end: 1;
+  --reveal-start: 0.8;
+  --reveal-end: 0.92;
   --local-p: clamp(
     0,
     (var(--reveal-p) - var(--reveal-start)) / (var(--reveal-end) - var(--reveal-start)),

@@ -30,7 +30,8 @@ const postsWithReadingTime = await Promise.all(
       loop
       muted
       playsinline
-      preload="auto"
+      preload="metadata"
+      poster="/poster.webp"
     >
       <source src="/bgvd-compressed.mp4" type="video/mp4" />
     </video>
@@ -129,7 +130,7 @@ const postsWithReadingTime = await Promise.all(
                   ))}
                 </p>
                 {/* Read link: clip-path wipe + underline grow */}
-                <a href={`/thoughts/${post.id}/`} class="stack-read-link reveal-wipe" style={`--accent: ${colors.accent}; --reveal-start: 0.88; --reveal-end: 1;`}>
+                <a href={`/thoughts/${post.id}/`} class="stack-read-link reveal-wipe" style={`--accent: ${colors.accent}; --reveal-start: 0.8; --reveal-end: 0.92;`}>
                   <span class="reveal-wipe-inner">Read</span>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
