@@ -53,8 +53,11 @@ const postsWithReadingTime = await Promise.all(
 
     <!-- Portrait image -->
     <img
-      src="/IMG_8957.PNG"
+      src="/portrait.webp"
       alt="Dawood Kamar"
+      width="1434"
+      height="1800"
+      decoding="async"
       class="absolute bottom-0 right-0 z-5 h-[70vh] w-auto object-contain"
     />
 
@@ -80,8 +83,16 @@ const postsWithReadingTime = await Promise.all(
           {(() => {
             const words = post.data.title.split(/\s+/);
             const wordCount = words.length;
-            const descChars = Array.from(post.data.description);
-            const descCharCount = descChars.length;
+            // Group description chars by word so lines can only wrap at word
+            // boundaries (inline-block char spans would otherwise break
+            // mid-word). Indices stay global so the sweep cadence is unchanged.
+            const descWords: { ch: string; i: number }[][] = [];
+            let charIndex = 0;
+            for (const w of post.data.description.split(/\s+/)) {
+              descWords.push(Array.from(w).map((ch) => ({ ch, i: charIndex++ })));
+              charIndex++; // account for the space that follows the word
+            }
+            const descCharCount = charIndex;
             return (
               <div class="stack-section-inner" style={`--word-count: ${wordCount}; --desc-char-count: ${descCharCount};`}>
                 {/* Meta: letter-spacing expands + fades in (typographic settle) */}
@@ -106,8 +117,15 @@ const postsWithReadingTime = await Promise.all(
                 </h2>
                 {/* Description: per-character fade sweep (left → right) */}
                 <p class="stack-description reveal-char-sweep" aria-label={post.data.description}>
-                  {descChars.map((ch, j) => (
-                    <span class="reveal-char" style={`--i: ${j};`} aria-hidden="true">{ch === " " ? " " : ch}</span>
+                  {descWords.map((word, wi) => (
+                    <>
+                      <span class="desc-word" aria-hidden="true">
+                        {word.map(({ ch, i }) => (
+                          <span class="reveal-char" style={`--i: ${i};`}>{ch}</span>
+                        ))}
+                      </span>
+                      {wi < descWords.length - 1 ? " " : ""}
+                    </>
                   ))}
                 </p>
                 {/* Read link: clip-path wipe + underline grow */}
@@ -142,6 +160,7 @@ const postsWithReadingTime = await Promise.all(
 
     let ticking = false;
     const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const lastProgress = new WeakMap<HTMLElement, string>();
 
     function update() {
       ticking = false;
@@ -152,8 +171,14 @@ const postsWithReadingTime = await Promise.all(
         // viewport — i.e. from when its top meets the viewport top, until
         // the wrapper has scrolled up by one viewport height.
         const scrolled = -rect.top;
-        const progress = clamp(scrolled / vh);
-        wrapper.style.setProperty("--reveal-p", progress.toFixed(4));
+        const progress = clamp(scrolled / vh).toFixed(4);
+        // Writing the custom property invalidates style for every reveal
+        // element inside the wrapper, so skip wrappers that haven't moved
+        // within their reveal window (settled at 0 or 1 most of the time).
+        if (lastProgress.get(wrapper) !== progress) {
+          lastProgress.set(wrapper, progress);
+          wrapper.style.setProperty("--reveal-p", progress);
+        }
       }
     }
 
@@ -178,5 +203,30 @@ const postsWithReadingTime = await Promise.all(
     );
   }
 
-  document.addEventListener("astro:page-load", initStackReveals);
+  // Pause the hero background video while it's scrolled out of view so it
+  // stops decoding frames behind the stacked sections.
+  function initHeroVideoPause() {
+    const video = document.querySelector<HTMLVideoElement>("video[autoplay]");
+    if (!video) return;
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+    visibility.observe(video);
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => visibility.disconnect(),
+      { once: true }
+    );
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    initStackReveals();
+    initHeroVideoPause();
+  });
 </script>

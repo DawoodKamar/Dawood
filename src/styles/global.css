@@ -207,6 +207,14 @@
   --sweep-span: calc(var(--reveal-end) - var(--reveal-start));
 }
 
+/* Note: no blur and no will-change here — a 2px blur is invisible at
+   character size, and promoting ~80 char spans to GPU layers at once when
+   a section scrolls in caused visible jank. A plain repaint of the small
+   paragraph region during the sweep is cheaper. */
+.desc-word {
+  display: inline-block;
+}
+
 .reveal-char {
   display: inline-block;
   white-space: pre;
@@ -215,8 +223,6 @@
   --char-p: clamp(0, (var(--reveal-p) - var(--char-start)) / var(--char-dur), 1);
   opacity: calc(0.08 + var(--char-p) * 0.92);
   transform: translateY(calc((1 - var(--char-p)) * 6px));
-  filter: blur(calc((1 - var(--char-p)) * 2px));
-  will-change: opacity, transform, filter;
 }
 
 /* ── 4. Read link: clip-path wipe + underline grow ──

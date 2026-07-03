@@ -295,6 +295,7 @@ const isBlogPost = Astro.url.pathname.startsWith("/thoughts/") && Astro.url.path
     let smoothMouse = { x: -9999, y: -9999 };
     let darkSmooth = document.documentElement.classList.contains("dark") ? 1.0 : 0.0;
     let animFrame = 0;
+    let running = false;
     const startTime = performance.now();
 
     function resize() {
@@ -332,9 +333,21 @@ const isBlogPost = Astro.url.pathname.startsWith("/thoughts/") && Astro.url.path
       gl!.uniform1f(uDark, darkSmooth);
 
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-      animFrame = requestAnimationFrame(frame);
+      if (running) animFrame = requestAnimationFrame(frame);
     }
-    frame();
+
+    // Only render while the footer is on screen — the noise shader is
+    // expensive and would otherwise compete with scrolling for the GPU.
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true;
+        animFrame = requestAnimationFrame(frame);
+      } else if (!entry.isIntersecting && running) {
+        running = false;
+        cancelAnimationFrame(animFrame);
+      }
+    });
+    visibility.observe(canvas);
 
     // ── Events ──
 
@@ -357,7 +370,9 @@ const isBlogPost = Astro.url.pathname.startsWith("/thoughts/") && Astro.url.path
     });
 
     document.addEventListener("astro:before-swap", () => {
+      running = false;
       cancelAnimationFrame(animFrame);
+      visibility.disconnect();
     }, { once: true });
   });
 </script>
