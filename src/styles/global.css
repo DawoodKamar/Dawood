@@ -382,15 +382,25 @@
 .line-field textarea {
   display: block;
   width: 100%;
-  background: transparent;
-  border-bottom: 1px solid rgb(209 213 219);
-  border-radius: 0;
-  padding: 0.65rem 0;
+  background: rgb(0 0 0 / 0.04);
+  border-bottom: 1px solid rgb(156 163 175);
+  border-radius: 0.375rem 0.375rem 0 0;
+  padding: 0.65rem 0.75rem;
   font-size: 1.05rem;
   line-height: 1.5;
   color: inherit;
   outline: none;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.line-field input:focus,
+.line-field textarea:focus {
+  background: rgb(0 0 0 / 0.06);
+}
+
+.dark .line-field input:focus,
+.dark .line-field textarea:focus {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .line-field ::placeholder {
@@ -399,7 +409,8 @@
 
 .dark .line-field input,
 .dark .line-field textarea {
-  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .dark .line-field ::placeholder {
