@@ -20,7 +20,7 @@ const postsWithMeta = await Promise.all(
 <BaseLayout title="Thoughts — Dawood Kamar" description="Writing on AI, focus, and building a meaningful career.">
 
   <section slot="before-main" class="bg-white dark:bg-black">
-    <div class="px-6 pt-24 pb-12 md:pt-32 md:pb-16">
+    <div class="px-6 pt-24 pb-8 md:pt-32 md:pb-10">
       <h1 class="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-tighter text-gray-900 dark:text-white">
         Thoughts
       </h1>
@@ -28,49 +28,49 @@ const postsWithMeta = await Promise.all(
   </section>
 
   <section slot="before-main" class="bg-white dark:bg-black">
-    <div class="px-6 py-12 md:py-16">
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+    <div class="px-6 pb-16 md:pb-24">
+      <ol class="thoughts-index">
         {postsWithMeta.map(({ post, minutesRead }, i) => {
           const colors = categoryColors[post.data.category] || { bg: "#0b1d33", accent: "#4a9eff" };
           return (
-            <a
-              href={`/thoughts/${post.id}/`}
-              class="thoughts-card lg:aspect-[4/5]"
-              style={`background-color: ${colors.bg}; animation-delay: ${i * 0.12}s;`}
-              transition:name={`post-image-${post.id}`}
-            >
-              <div class="thoughts-card-inner">
-                <div class="thoughts-card-meta">
-                  <span class="font-semibold" style={`color: ${colors.accent};`} transition:name={`post-category-${post.id}`}>
+            <li class="thoughts-row-wrap" style={`animation-delay: ${i * 0.08}s;`}>
+              <a
+                href={`/thoughts/${post.id}/`}
+                class="thoughts-row"
+                style={`--row-bg: ${colors.bg}; --row-accent: ${colors.accent};`}
+              >
+                <span class="thoughts-row-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class="thoughts-row-body">
+                  <span class="thoughts-row-title" transition:name={`post-title-${post.id}`}>
+                    {post.data.title}
+                  </span>
+                  <span class="thoughts-row-description">{post.data.description}</span>
+                </span>
+                <span class="thoughts-row-meta">
+                  <span class="thoughts-row-category" transition:name={`post-category-${post.id}`}>
                     {post.data.category}
                   </span>
-                  <span class="opacity-30">—</span>
                   <time datetime={post.data.date.toISOString()}>
                     {post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                   </time>
-                  <span class="opacity-30">&middot;</span>
                   <span>{minutesRead}</span>
-                </div>
-                <div class="thoughts-card-content">
-                  <h2 class="thoughts-card-title" transition:name={`post-title-${post.id}`}>{post.data.title}</h2>
-                  <p class="thoughts-card-description">{post.data.description}</p>
-                </div>
-              </div>
-              <div class="thoughts-card-index" style={`color: ${colors.accent}08;`}>
-                {String(i + 1).padStart(2, "0")}
-              </div>
-            </a>
+                </span>
+                <svg class="thoughts-row-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </div>
   </section>
 
   <script>
     document.addEventListener('astro:after-swap', () => {
-      document.querySelectorAll('.thoughts-card').forEach(card => {
-        (card as HTMLElement).style.animation = 'none';
-        (card as HTMLElement).style.opacity = '1';
+      document.querySelectorAll('.thoughts-row-wrap').forEach(row => {
+        (row as HTMLElement).style.animation = 'none';
+        (row as HTMLElement).style.opacity = '1';
       });
     });
   </script>
