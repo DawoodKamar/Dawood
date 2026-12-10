@@ -1,0 +1,2522 @@
+/* ==========================================================================
+   KILO STUDIO // CONCEPT 1: UNDER LOAD
+   Obsidian #090A0C · Gunmetal #121418 · Bone #F1EDE4 · Safety Orange #FF4518
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/lab/r2/kilo/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/lab/r2/kilo/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/lab/r2/kilo/fonts/JetBrainsMono-Variable-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/lab/r2/kilo/fonts/JetBrainsMono-Variable-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C4;
+}
+
+:root {
+  --k-void: #090a0c;
+  --k-plate: #111317;
+  --k-plate-hi: #171a20;
+  --k-bone: #f1ede4;
+  --k-bone-soft: #c9c4ba;
+  --k-steel: #8d949f;
+  --k-orange: #ff4518;
+  --k-orange-hi: #ff613b;
+  --k-rule: rgba(241, 237, 228, 0.13);
+  --k-rule-strong: rgba(241, 237, 228, 0.26);
+
+  --k-font-display: 'Clash Display', system-ui, -apple-system, sans-serif;
+  --k-font-body: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --k-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --k-gutter: clamp(1.15rem, 3.2vw, 3rem);
+  --k-max: 1480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--k-void);
+  color: var(--k-bone);
+  font-family: var(--k-font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--k-void);
+  color: var(--k-bone);
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+html.has-kilo-cursor,
+html.has-kilo-cursor a,
+html.has-kilo-cursor button {
+  cursor: none;
+}
+
+::selection {
+  background: var(--k-orange);
+  color: var(--k-void);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--k-orange);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kilo-skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  background: var(--k-orange);
+  color: var(--k-void);
+  font-family: var(--k-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1rem;
+  transition: top 0.2s ease;
+}
+
+.kilo-skip:focus {
+  top: 1rem;
+}
+
+/* Subtle procedural SVG film grain overlay for darkroom tactility */
+.kilo-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Fixed WebGL layers */
+#kilo-field-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#kilo-field-canvas.is-ready {
+  opacity: 1;
+}
+
+#kilo-gallery-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Hide DOM content cleanly during the 1s ignition while WebGL particles assemble */
+html.kilo-booting .kilo-main,
+html.kilo-booting .kilo-nav {
+  opacity: 0;
+}
+
+.kilo-main,
+.kilo-nav {
+  transition: opacity 0.45s ease;
+}
+
+/* ==========================================================================
+   CUSTOM CURSOR
+   ========================================================================== */
+#kilo-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#kilo-cursor.is-visible {
+  opacity: 1;
+}
+
+.kilo-cursor-dot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--k-orange);
+  will-change: transform;
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+
+.kilo-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  margin-top: -19px;
+  margin-left: -19px;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 237, 228, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.kilo-cursor-tag {
+  font-family: var(--k-font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-void);
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#kilo-cursor.is-active .kilo-cursor-ring {
+  width: 88px;
+  height: 34px;
+  margin-top: -17px;
+  margin-left: -44px;
+  background: var(--k-orange);
+  border-color: var(--k-orange);
+}
+
+#kilo-cursor.is-inspect .kilo-cursor-ring {
+  width: 102px;
+  height: 102px;
+  margin-top: -51px;
+  margin-left: -51px;
+  background: rgba(255, 69, 24, 0.92);
+  border-color: var(--k-orange);
+}
+
+#kilo-cursor.is-hold .kilo-cursor-ring {
+  width: 112px;
+  height: 38px;
+  margin-top: -19px;
+  margin-left: -56px;
+  background: var(--k-bone);
+  border-color: var(--k-bone);
+}
+
+#kilo-cursor.is-active .kilo-cursor-tag {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#kilo-cursor.is-active .kilo-cursor-dot {
+  opacity: 0;
+}
+
+#kilo-cursor.is-down .kilo-cursor-ring {
+  scale: 0.88;
+}
+
+/* ==========================================================================
+   PRELOADER & SHUTTER TRANSITION
+   ========================================================================== */
+#kilo-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(9, 10, 12, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: var(--k-gutter);
+  pointer-events: none;
+}
+
+.kilo-preloader-track {
+  width: min(440px, 78vw);
+  height: 2px;
+  background: rgba(241, 237, 228, 0.14);
+  overflow: hidden;
+}
+
+.kilo-preloader-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--k-orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.kilo-preloader-meta {
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-bone-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+#kilo-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--k-void);
+  border-top: 4px solid var(--k-orange);
+  border-bottom: 4px solid var(--k-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+#kilo-shutter.is-covering {
+  pointer-events: all;
+}
+
+.kilo-shutter-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+}
+
+.kilo-shutter-pip {
+  width: 9px;
+  height: 9px;
+  background: var(--k-orange);
+}
+
+/* ==========================================================================
+   PERSISTENT TOP CHROME
+   ========================================================================== */
+.kilo-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 0.9rem var(--k-gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(9, 10, 12, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(241, 237, 228, 0.08);
+  pointer-events: none;
+}
+
+.kilo-nav > * {
+  pointer-events: auto;
+}
+
+.kilo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  justify-self: start;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kilo-brand-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--k-orange);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kilo-nav-clock {
+  font-family: var(--k-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kilo-nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kilo-nav-link {
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-bone-soft);
+  padding: 0.48rem 0.72rem;
+  transition: color 0.2s ease;
+}
+
+.kilo-nav-link:hover {
+  color: var(--k-bone);
+}
+
+.kilo-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--k-steel);
+  padding: 0.48rem 0.75rem;
+  border: 1px solid var(--k-rule);
+  background: rgba(17, 19, 23, 0.78);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.kilo-sound-btn:hover,
+.kilo-sound-btn.is-on {
+  border-color: var(--k-orange);
+  color: var(--k-bone);
+}
+
+.kilo-sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.kilo-sound-bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+.kilo-sound-btn.is-on .kilo-sound-bars i {
+  background: var(--k-orange);
+  animation: kiloEq 0.75s ease-in-out infinite alternate;
+}
+
+.kilo-sound-btn.is-on .kilo-sound-bars i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.kilo-sound-btn.is-on .kilo-sound-bars i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes kiloEq {
+  from { height: 2px; }
+  to { height: 10px; }
+}
+
+.kilo-cv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 0.52rem 1rem;
+  background: var(--k-orange);
+  color: var(--k-void);
+  border: 1px solid var(--k-orange);
+  transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+.kilo-cv-pill:hover {
+  background: var(--k-bone);
+  border-color: var(--k-bone);
+  color: var(--k-void);
+}
+
+.kilo-nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(241, 237, 228, 0.08);
+  pointer-events: none;
+  z-index: 60;
+}
+
+.kilo-nav-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--k-orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   MAIN CONTENT WRAPPER
+   ========================================================================== */
+.kilo-main {
+  position: relative;
+}
+
+.kilo-wrap {
+  width: 100%;
+  max-width: var(--k-max);
+  margin: 0 auto;
+  padding-inline: var(--k-gutter);
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.kilo-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4.8rem var(--k-gutter) 1.55rem;
+  overflow: hidden;
+}
+
+/* Soft editorial readability vignette on left side so type stays crisp over particles */
+.kilo-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 22% 52%, rgba(9, 10, 12, 0.74) 0%, rgba(9, 10, 12, 0.32) 48%, transparent 78%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Stylised dark-graphite sculptural portrait (fused beneath WebGL particles & primary static visual) */
+.kilo-static-portrait {
+  position: absolute;
+  right: clamp(0.5rem, 4.5vw, 4.8rem);
+  bottom: 0;
+  width: min(44vw, 540px);
+  height: auto;
+  max-height: 86vh;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+  z-index: 1;
+  mask-image: radial-gradient(ellipse 76% 84% at 54% 48%, black 52%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 84% at 54% 48%, black 52%, transparent 96%);
+  opacity: 0.94;
+  transition: opacity 0.65s ease;
+}
+
+html.has-kilo-webgl .kilo-static-portrait {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.kilo-hero-body {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-block: 0.75rem 1.25rem;
+  max-width: 100%;
+}
+
+.kilo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-bone-soft);
+  margin: 0 0 1rem;
+}
+
+.kilo-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--k-orange);
+  border-radius: 999px;
+}
+
+.kilo-hero-title {
+  margin: 0;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-variation-settings: 'wght' 620;
+  font-size: clamp(2.85rem, 7.35vw, 7.1rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+  max-width: none;
+}
+
+.kilo-hero-title .kilo-line-accent {
+  color: var(--k-orange);
+}
+
+.kilo-split-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.kilo-split-line {
+  display: block;
+  will-change: transform;
+}
+
+.kilo-hero-subrow {
+  margin-top: clamp(1.3rem, 2.5vw, 2.2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 32rem) auto;
+  align-items: end;
+  gap: 1.2rem 2.2rem;
+  max-width: 56rem;
+}
+
+.kilo-hero-lead {
+  margin: 0;
+  font-size: clamp(1.06rem, 1.35vw, 1.28rem);
+  line-height: 1.48;
+  color: var(--k-bone-soft);
+  font-weight: 400;
+}
+
+.kilo-hero-lead strong {
+  color: var(--k-bone);
+  font-weight: 600;
+}
+
+.kilo-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.kilo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.92rem 1.4rem;
+  background: var(--k-bone);
+  color: var(--k-void);
+  border: 1px solid var(--k-bone);
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.kilo-btn-primary:hover {
+  background: var(--k-orange);
+  border-color: var(--k-orange);
+  color: var(--k-void);
+}
+
+.kilo-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.92rem 1.35rem;
+  background: rgba(17, 19, 23, 0.72);
+  color: var(--k-bone);
+  border: 1px solid var(--k-rule-strong);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+
+.kilo-btn-ghost:hover {
+  border-color: var(--k-orange);
+  color: var(--k-orange);
+}
+
+/* Bottom Telemetry Ledge */
+.kilo-hero-ledge {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--k-rule);
+}
+
+.kilo-ledge-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.kilo-ledge-key {
+  font-family: var(--k-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+.kilo-ledge-val {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--k-bone);
+  font-variant-numeric: tabular-nums;
+}
+
+.kilo-ledge-scroll {
+  color: var(--k-orange);
+  font-family: var(--k-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* ==========================================================================
+   SIGNATURE MOMENT: PINNED "UNDER LOAD" CHAMBER
+   ========================================================================== */
+.kilo-chamber {
+  position: relative;
+  height: 410vh;
+  border-top: 1px solid var(--k-rule);
+}
+
+.kilo-chamber-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.2rem var(--k-gutter) 2rem;
+}
+
+.kilo-chamber-sticky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 10, 12, 0.88) 0%, rgba(9, 10, 12, 0.72) 48%, rgba(9, 10, 12, 0.14) 76%, rgba(9, 10, 12, 0.28) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.kilo-chamber-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--k-rule);
+}
+
+.kilo-chamber-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+}
+
+.kilo-chamber-status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--k-orange);
+}
+
+.kilo-chamber-vel {
+  font-family: var(--k-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--k-steel);
+  font-variant-numeric: tabular-nums;
+}
+
+.kilo-chamber-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.kilo-beat-stack {
+  position: relative;
+  min-height: 460px;
+  display: grid;
+  align-items: center;
+}
+
+.kilo-beat {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kilo-beat.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.kilo-beat-kicker {
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin: 0 0 0.75rem;
+}
+
+.kilo-beat-title {
+  margin: 0 0 1.15rem;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(2.15rem, 4.4vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.018em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+}
+
+.kilo-beat-copy {
+  margin: 0 0 1.35rem;
+  max-width: 52ch;
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--k-bone-soft);
+}
+
+/* Beat 01: Load Compression Calipers */
+.kilo-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 39rem;
+}
+
+.kilo-metric-row {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--k-rule);
+}
+
+.kilo-metric-nums {
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-bone);
+  white-space: nowrap;
+}
+
+.kilo-metric-nums span {
+  color: var(--k-orange);
+}
+
+.kilo-metric-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.kilo-metric-label {
+  font-size: 0.85rem;
+  color: var(--k-bone-soft);
+}
+
+.kilo-metric-track {
+  height: 4px;
+  width: 100%;
+  background: rgba(241, 237, 228, 0.12);
+  overflow: hidden;
+}
+
+.kilo-metric-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--k-orange);
+  transform-origin: left center;
+  transform: scaleX(0.2);
+}
+
+/* Beat 02 & 03: Fact Chips / Spec Notes */
+.kilo-spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.4rem;
+  max-width: 38rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--k-rule);
+}
+
+.kilo-spec-item dt {
+  font-family: var(--k-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+  margin-bottom: 0.25rem;
+}
+
+.kilo-spec-item dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--k-bone);
+  line-height: 1.4;
+}
+
+/* Beat 04: Spec + Architecture & The 4 Gates */
+.kilo-method-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 1.2rem;
+  max-width: 41rem;
+  margin-bottom: 1.2rem;
+}
+
+.kilo-method-box {
+  background: rgba(17, 19, 23, 0.82);
+  border: 1px solid var(--k-rule);
+  padding: 0.95rem 1rem;
+}
+
+.kilo-method-box-title {
+  font-family: var(--k-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+  margin: 0 0 0.65rem;
+}
+
+.kilo-method-box.is-gates {
+  border-color: rgba(255, 69, 24, 0.45);
+}
+
+.kilo-method-box.is-gates .kilo-method-box-title {
+  color: var(--k-orange);
+}
+
+.kilo-step-ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.kilo-step-ol li {
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  line-height: 1.38;
+  color: var(--k-bone-soft);
+}
+
+.kilo-step-ol strong {
+  color: var(--k-bone);
+}
+
+.kilo-step-code {
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  color: var(--k-orange);
+  padding-top: 0.14rem;
+  flex-shrink: 0;
+}
+
+/* Interactive Hold-to-Apply Release Gate */
+.kilo-gate-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
+.kilo-hold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 1.25rem 0.55rem 0.65rem;
+  background: var(--k-plate-hi);
+  border: 1px solid var(--k-orange);
+  color: var(--k-bone);
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.kilo-hold-btn.is-holding {
+  transform: scale(0.985);
+  background: rgba(255, 69, 24, 0.16);
+}
+
+.kilo-hold-btn.is-applied {
+  background: var(--k-orange);
+  color: var(--k-void);
+}
+
+.kilo-hold-ring {
+  width: 42px;
+  height: 42px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.kilo-hold-track {
+  fill: none;
+  stroke: rgba(241, 237, 228, 0.18);
+  stroke-width: 3;
+}
+
+.kilo-hold-progress {
+  fill: none;
+  stroke: var(--k-orange);
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+}
+
+.kilo-hold-btn.is-applied .kilo-hold-progress {
+  stroke: var(--k-void);
+}
+
+.kilo-gate-status {
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+.kilo-gate-status.is-passed {
+  color: var(--k-orange);
+}
+
+/* Chamber Right Specimen Stage + Progress Rail */
+.kilo-chamber-visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  perspective: 1100px;
+}
+
+.kilo-specimen-stage {
+  position: relative;
+  width: min(41vw, 540px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.kilo-specimen-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--k-void);
+  border: 1px solid rgba(241, 237, 228, 0.14);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.kilo-specimen-stage.is-gate-locked .kilo-specimen-frame {
+  border-color: var(--k-orange);
+  box-shadow: 0 0 42px rgba(255, 69, 24, 0.34), 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.kilo-specimen-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 84% 80% at 50% 50%, transparent 56%, rgba(9, 10, 12, 0.76) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.kilo-specimen-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06) translate3d(0, 14px, 0);
+  clip-path: inset(8% 0% 0% 0%);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
+}
+
+.kilo-specimen-plate.is-active {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  clip-path: inset(0% 0% 0% 0%);
+  z-index: 2;
+}
+
+.kilo-specimen-stage.is-gate-locked .kilo-specimen-plate.is-active {
+  filter: saturate(1.28) brightness(1.08);
+}
+
+.kilo-specimen-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--k-orange);
+  border-style: solid;
+  border-width: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.kilo-specimen-corner.is-tl { top: 8px; left: 8px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.kilo-specimen-corner.is-tr { top: 8px; right: 8px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.kilo-specimen-corner.is-bl { bottom: 8px; left: 8px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.kilo-specimen-corner.is-br { bottom: 8px; right: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.kilo-specimen-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.65rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+.kilo-specimen-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--k-orange);
+  flex-shrink: 0;
+}
+
+.kilo-chamber-rail {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.kilo-rail-track {
+  width: 2px;
+  height: 120px;
+  background: var(--k-rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.kilo-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--k-orange);
+  transform-origin: top center;
+  transform: scaleY(0.05);
+}
+
+.kilo-beat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--k-rule);
+}
+
+.kilo-beat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.kilo-beat-pill {
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid var(--k-rule);
+  color: var(--k-steel);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.kilo-beat-pill:hover {
+  border-color: var(--k-bone);
+  color: var(--k-bone);
+}
+
+.kilo-beat-pill.is-active {
+  border-color: var(--k-orange);
+  background: rgba(255, 69, 24, 0.14);
+  color: var(--k-bone);
+}
+
+.kilo-chamber-hint {
+  font-family: var(--k-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+/* ==========================================================================
+   KINETIC VELOCITY TELEMETRY MARQUEE
+   ========================================================================== */
+.kilo-marquee {
+  position: relative;
+  z-index: 6;
+  overflow: hidden;
+  border-top: 1px solid var(--k-rule);
+  border-bottom: 1px solid var(--k-rule);
+  background: var(--k-plate);
+  padding: 0.95rem 0;
+}
+
+.kilo-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  width: max-content;
+  will-change: transform;
+  font-family: var(--k-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-bone-soft);
+  white-space: nowrap;
+}
+
+.kilo-marquee-track i {
+  font-style: normal;
+  color: var(--k-orange);
+  font-size: 0.64rem;
+}
+
+/* ==========================================================================
+   SHIPPED WORK: DOM-SYNCED WEBGL GALLERY & INDEPENDENT LEDGER
+   ========================================================================== */
+.kilo-work {
+  position: relative;
+  z-index: 6;
+  padding: clamp(4.2rem, 9vw, 8.2rem) 0 clamp(4rem, 7vw, 6.5rem);
+  background: linear-gradient(180deg, rgba(9, 10, 12, 0.88) 0%, rgba(9, 10, 12, 0.97) 12%, rgba(9, 10, 12, 0.97) 100%);
+}
+
+.kilo-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(3rem, 6vw, 5.2rem);
+}
+
+.kilo-section-kicker {
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  margin: 0 0 0.9rem;
+}
+
+.kilo-section-title {
+  margin: 0;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-variation-settings: 'wght' 640;
+  font-size: clamp(2.8rem, 8.8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+}
+
+.kilo-section-desc {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.56;
+  color: var(--k-bone-soft);
+}
+
+/* Editorial Asymmetric Project Plates */
+.kilo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.2rem, 4.5vw, 4.2rem) clamp(1.25rem, 2.5vw, 2.4rem);
+  margin-bottom: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.kilo-plate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.kilo-plate-card.is-hero {
+  grid-column: 1 / -1;
+}
+
+.kilo-plate-card.is-left-wide {
+  grid-column: 1 / 8;
+}
+
+.kilo-plate-card.is-right-offset {
+  grid-column: 8 / -1;
+  margin-top: clamp(0rem, 5vw, 4.5rem);
+}
+
+.kilo-plate-card.is-left-offset {
+  grid-column: 1 / 6;
+  margin-top: clamp(0rem, 3vw, 2.5rem);
+}
+
+.kilo-plate-card.is-right-wide {
+  grid-column: 6 / -1;
+}
+
+.kilo-gl-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--k-plate);
+  border: 1px solid var(--k-rule);
+}
+
+.kilo-plate-card.is-hero .kilo-gl-media {
+  aspect-ratio: 16 / 8.8;
+}
+
+.kilo-gl-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: grayscale(42%) contrast(1.04);
+  transition: opacity 0.4s ease, filter 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kilo-gl-media:hover img {
+  filter: grayscale(0%) contrast(1.02);
+  transform: scale(1.025);
+}
+
+.kilo-gl-media.is-webgl-synced img {
+  opacity: 0;
+}
+
+.kilo-plate-meta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.65rem 1.35rem;
+  padding-top: 0.25rem;
+}
+
+.kilo-plate-num {
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--k-orange);
+  padding-top: 0.3rem;
+}
+
+.kilo-plate-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  word-spacing: 0.06em;
+  color: var(--k-bone);
+}
+
+.kilo-plate-copy {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--k-bone-soft);
+  max-width: 60ch;
+}
+
+.kilo-plate-credit {
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+.kilo-plate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--k-rule-strong);
+  color: var(--k-bone);
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.kilo-plate-link:hover {
+  background: var(--k-orange);
+  border-color: var(--k-orange);
+  color: var(--k-void);
+}
+
+/* Independent Systems Ledger */
+.kilo-ledger-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--k-rule-strong);
+}
+
+.kilo-ledger-title {
+  margin: 0;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  letter-spacing: -0.018em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kilo-ledger-sub {
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+.kilo-ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kilo-ledger-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 1rem 1.8rem;
+  padding: 1.55rem 0.5rem;
+  border-bottom: 1px solid var(--k-rule);
+  transition: background 0.25s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kilo-ledger-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--k-orange);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kilo-ledger-row:hover {
+  background: rgba(241, 237, 228, 0.03);
+  padding-left: 1.2rem;
+}
+
+.kilo-ledger-row:hover::before {
+  transform: scaleY(1);
+}
+
+.kilo-ledger-idx {
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  color: var(--k-orange);
+  padding-top: 0.25rem;
+}
+
+.kilo-ledger-name {
+  margin: 0 0 0.25rem;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(1.18rem, 1.7vw, 1.52rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  word-spacing: 0.05em;
+  color: var(--k-bone);
+}
+
+.kilo-ledger-tag {
+  font-family: var(--k-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+.kilo-ledger-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.52;
+  color: var(--k-bone-soft);
+}
+
+.kilo-ledger-proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  text-align: right;
+}
+
+.kilo-ledger-stat {
+  font-family: var(--k-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--k-bone);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 60-cell honesty matrix for the French AI phone agent (52 passed, 8 missed) */
+.kilo-eval-matrix {
+  display: grid;
+  grid-template-columns: repeat(15, 6px);
+  gap: 3px;
+}
+
+.kilo-eval-cell {
+  width: 6px;
+  height: 6px;
+  background: var(--k-orange);
+}
+
+.kilo-eval-cell.is-miss {
+  background: rgba(241, 237, 228, 0.18);
+}
+
+/* ==========================================================================
+   MONUMENTAL FOOTER & CONTACT
+   ========================================================================== */
+.kilo-footer {
+  position: relative;
+  z-index: 6;
+  background: #07080a;
+  border-top: 3px solid var(--k-orange);
+  padding: clamp(4.5rem, 8vw, 7rem) 0 1.8rem;
+  overflow: hidden;
+}
+
+.kilo-surface-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
+}
+
+.kilo-footer .kilo-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.kilo-cv-surface-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+.kilo-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.kilo-footer-headline {
+  margin: 0 0 1.2rem;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4.1vw, 3.7rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kilo-footer-copy {
+  margin: 0 0 2rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--k-bone-soft);
+  max-width: 46ch;
+}
+
+.kilo-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Contact Form (Netlify contract + clear filled fields per Dawood's standing feedback) */
+.kilo-form {
+  background: var(--k-plate);
+  border: 1px solid var(--k-rule-strong);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.kilo-form-title {
+  margin: 0 0 1.3rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+}
+
+.kilo-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kilo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-bottom: 1rem;
+}
+
+.kilo-form-row .kilo-field {
+  margin-bottom: 0;
+}
+
+.kilo-field label {
+  font-family: var(--k-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-bone-soft);
+}
+
+.kilo-field input,
+.kilo-field textarea {
+  width: 100%;
+  font-family: var(--k-font-body);
+  font-size: 0.96rem;
+  color: var(--k-bone);
+  background: #191c22;
+  border: 1px solid rgba(241, 237, 228, 0.28);
+  padding: 0.82rem 0.92rem;
+  border-radius: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.kilo-field input:focus,
+.kilo-field textarea:focus {
+  outline: none;
+  border-color: var(--k-orange);
+  background: #1f232b;
+}
+
+.kilo-field input[aria-invalid='true'],
+.kilo-field textarea[aria-invalid='true'] {
+  border-color: #ff6b4a;
+}
+
+.kilo-field-error {
+  margin: 0.25rem 0 0;
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #ff7c5e;
+}
+
+.kilo-form-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.92rem 1.55rem;
+  background: var(--k-orange);
+  color: var(--k-void);
+  border: 1px solid var(--k-orange);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.kilo-form-submit:hover {
+  background: var(--k-bone);
+  border-color: var(--k-bone);
+}
+
+/* Edge-to-Edge Kinetic Monumental Signature */
+.kilo-signature-stage {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--k-rule);
+  overflow: hidden;
+}
+
+.kilo-signature {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-variation-settings: 'wght' 560;
+  font-size: clamp(1.95rem, 8.45vw, 8.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+  user-select: none;
+  padding: 1.35rem 0 0.95rem;
+}
+
+.kilo-sig-char {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  will-change: transform;
+}
+
+.kilo-sig-space {
+  display: inline-block;
+  width: 0.26em;
+}
+
+.kilo-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--k-rule);
+  font-family: var(--k-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-steel);
+}
+
+/* ==========================================================================
+   CV ROUTE & THANKS ROUTE
+   ========================================================================== */
+.kilo-cv-page {
+  padding: 7rem 0 4.5rem;
+}
+
+.kilo-cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2.2rem;
+  border-bottom: 2px solid var(--k-orange);
+  margin-bottom: 3rem;
+}
+
+.kilo-cv-name {
+  margin: 0 0 0.45rem;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 7.6vw, 6.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.kilo-cv-role {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: var(--k-bone-soft);
+}
+
+.kilo-cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.kilo-cv-meta-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 0 2.2rem;
+  border-bottom: 1px solid var(--k-rule);
+  margin-bottom: 3rem;
+}
+
+.kilo-cv-section {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2.8rem;
+  margin-bottom: 2.8rem;
+  border-bottom: 1px solid var(--k-rule);
+}
+
+.kilo-cv-section:last-of-type {
+  border-bottom: 0;
+}
+
+.kilo-cv-sec-label {
+  margin: 0;
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-orange);
+  padding-top: 0.3rem;
+}
+
+.kilo-cv-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.kilo-cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.2rem;
+  margin-bottom: 0.45rem;
+}
+
+.kilo-cv-entry-title {
+  margin: 0;
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--k-bone);
+}
+
+.kilo-cv-entry-dates {
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--k-steel);
+}
+
+.kilo-cv-entry-org {
+  margin: 0 0 0.65rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-bone-soft);
+}
+
+.kilo-cv-bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  color: var(--k-bone-soft);
+  font-size: 0.96rem;
+  line-height: 1.52;
+}
+
+.kilo-cv-bullets strong {
+  color: var(--k-bone);
+}
+
+.kilo-cv-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.2rem;
+}
+
+.kilo-cv-skills h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-bone);
+}
+
+.kilo-cv-skills p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--k-bone-soft);
+}
+
+.kilo-print-url {
+  display: none;
+}
+
+.kilo-thanks {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7rem 0 4rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE DESIGN (DESIGNED, NOT SHRUNK)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .kilo-nav-clock {
+    display: none;
+  }
+
+  .kilo-nav {
+    grid-template-columns: auto 1fr;
+  }
+
+  .kilo-section-head {
+    grid-template-columns: 1fr;
+  }
+
+  .kilo-plate-card.is-left-wide,
+  .kilo-plate-card.is-right-offset,
+  .kilo-plate-card.is-left-offset,
+  .kilo-plate-card.is-right-wide {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .kilo-ledger-row {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.65rem 1rem;
+  }
+
+  .kilo-ledger-desc,
+  .kilo-ledger-proof {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .kilo-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kilo-cv-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 899px) {
+  #kilo-cursor {
+    display: none !important;
+  }
+}
+
+@media (max-width: 780px) {
+  .kilo-nav {
+    padding: 0.8rem var(--k-gutter);
+  }
+
+  .kilo-brand {
+    font-size: 0.84rem;
+    gap: 0.5rem;
+  }
+
+  .kilo-nav-link {
+    display: none;
+  }
+
+  .kilo-sound-btn {
+    padding: 0.44rem 0.62rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .kilo-cv-pill {
+    padding: 0.46rem 0.82rem;
+    font-size: 0.68rem;
+  }
+
+  .kilo-hero {
+    padding-top: 4.2rem;
+    padding-bottom: 1.15rem;
+    justify-content: flex-end;
+  }
+
+  .kilo-hero::before {
+    background: linear-gradient(180deg, rgba(9, 10, 12, 0.12) 0%, rgba(9, 10, 12, 0.46) 36%, rgba(9, 10, 12, 0.92) 66%, rgba(9, 10, 12, 0.98) 100%);
+  }
+
+  .kilo-hero-body {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 9.2rem 0 1.05rem;
+  }
+
+  .kilo-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.65rem;
+  }
+
+  .kilo-hero-title {
+    font-size: clamp(2.2rem, 10.6vw, 3.15rem);
+    line-height: 0.94;
+    letter-spacing: -0.015em;
+    word-spacing: 0.08em;
+  }
+
+  .kilo-hero-subrow {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin-top: 0.85rem;
+  }
+
+  .kilo-hero-lead {
+    font-size: 0.92rem;
+    line-height: 1.44;
+  }
+
+  .kilo-btn-primary,
+  .kilo-btn-ghost {
+    padding: 0.72rem 1.05rem;
+    font-size: 0.68rem;
+  }
+
+  .kilo-hero-ledge {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+    padding-top: 0.8rem;
+  }
+
+  .kilo-ledge-key {
+    font-size: 0.58rem;
+  }
+
+  .kilo-ledge-val,
+  .kilo-ledge-scroll {
+    font-size: 0.76rem;
+  }
+
+  .kilo-chamber {
+    height: 360vh;
+  }
+
+  .kilo-chamber-sticky {
+    padding: 3.9rem var(--k-gutter) 1rem;
+  }
+
+  .kilo-chamber-topbar {
+    padding-bottom: 0.55rem;
+  }
+
+  .kilo-chamber-status,
+  .kilo-chamber-vel {
+    font-size: 0.62rem;
+  }
+
+  .kilo-chamber-sticky::before {
+    background: linear-gradient(180deg, rgba(9, 10, 12, 0.14) 0%, rgba(9, 10, 12, 0.72) 28%, rgba(9, 10, 12, 0.96) 54%, rgba(9, 10, 12, 0.99) 100%);
+  }
+
+  .kilo-chamber-stage {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    align-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.55rem;
+  }
+
+  .kilo-chamber-visual {
+    order: -1;
+    justify-content: stretch;
+    gap: 0;
+  }
+
+  .kilo-specimen-stage {
+    width: 100%;
+  }
+
+  .kilo-specimen-frame {
+    aspect-ratio: auto;
+    height: 146px;
+  }
+
+  .kilo-specimen-bar {
+    padding-top: 0.35rem;
+    font-size: 0.56rem;
+  }
+
+  .kilo-chamber-rail {
+    display: none;
+  }
+
+  .kilo-static-portrait {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: auto;
+    top: 3.4rem;
+    width: min(86vw, 330px);
+    max-height: 48vh;
+  }
+
+  html.has-kilo-webgl .kilo-static-portrait {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .kilo-beat-stack {
+    min-height: 0;
+    align-items: end;
+  }
+
+  .kilo-beat-kicker {
+    font-size: 0.62rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .kilo-beat-title {
+    font-size: clamp(1.5rem, 7.2vw, 2.15rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .kilo-beat-copy {
+    font-size: 0.84rem;
+    line-height: 1.42;
+    margin-bottom: 0.7rem;
+  }
+
+  .kilo-metrics {
+    gap: 0.45rem;
+  }
+
+  .kilo-metric-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding-bottom: 0.42rem;
+  }
+
+  .kilo-metric-nums {
+    font-size: 1.04rem;
+  }
+
+  .kilo-metric-label {
+    font-size: 0.76rem;
+  }
+
+  .kilo-spec-list {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+  }
+
+  .kilo-spec-item dd {
+    font-size: 0.82rem;
+  }
+
+  .kilo-method-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .kilo-method-box {
+    padding: 0.65rem 0.78rem;
+  }
+
+  .kilo-method-box-title {
+    font-size: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .kilo-step-ol {
+    gap: 0.3rem;
+  }
+
+  .kilo-step-ol li {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .kilo-gate-action {
+    gap: 0.55rem 0.85rem;
+  }
+
+  .kilo-hold-btn {
+    padding: 0.38rem 0.85rem 0.38rem 0.45rem;
+    font-size: 0.64rem;
+  }
+
+  .kilo-hold-ring {
+    width: 32px;
+    height: 32px;
+  }
+
+  .kilo-gate-status {
+    font-size: 0.6rem;
+  }
+
+  .kilo-beat-nav {
+    padding-top: 0.55rem;
+  }
+
+  .kilo-beat-pill {
+    font-size: 0.6rem;
+    padding: 0.32rem 0.55rem;
+  }
+
+  .kilo-chamber-hint {
+    display: none;
+  }
+
+  .kilo-plate-meta {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .kilo-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 1.25rem 0;
+  }
+
+  .kilo-ledger-desc,
+  .kilo-ledger-proof {
+    grid-column: 1;
+  }
+
+  .kilo-ledger-row:hover {
+    padding-left: 0.6rem;
+  }
+
+  .kilo-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kilo-signature {
+    font-size: clamp(1.75rem, 8.6vw, 2.8rem);
+  }
+
+  .kilo-cv-meta-bar,
+  .kilo-cv-skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION: COMPLETE DESIGNED STATIC EXPERIENCE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #kilo-preloader,
+  #kilo-cursor,
+  #kilo-field-canvas,
+  #kilo-gallery-canvas {
+    display: none !important;
+  }
+
+  .kilo-chamber {
+    height: auto;
+  }
+
+  .kilo-chamber-sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding-block: 4.5rem;
+  }
+
+  .kilo-chamber-stage {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .kilo-chamber-visual {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .kilo-specimen-stage {
+    width: min(100%, 540px);
+  }
+
+  .kilo-chamber-rail,
+  .kilo-beat-nav {
+    display: none;
+  }
+
+  .kilo-beat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    min-height: 0;
+  }
+
+  .kilo-beat {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--k-rule);
+  }
+
+  .kilo-beat:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLES FOR A4 CV
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+    line-height: 1.42;
+  }
+
+  .kilo-nav,
+  .kilo-grain,
+  #kilo-cursor,
+  #kilo-shutter,
+  #kilo-preloader,
+  .kilo-cv-actions,
+  .kilo-footer,
+  .kilo-cv-surface-bg {
+    display: none !important;
+  }
+
+  .kilo-cv-page {
+    padding: 0 !important;
+  }
+
+  .kilo-wrap {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .kilo-cv-head {
+    border-bottom: 2px solid #111111 !important;
+    padding-bottom: 10pt !important;
+    margin-bottom: 14pt !important;
+  }
+
+  .kilo-cv-name {
+    font-size: 24pt !important;
+    color: #111111 !important;
+  }
+
+  .kilo-cv-role,
+  .kilo-cv-entry-org,
+  .kilo-cv-entry-dates,
+  .kilo-cv-bullets,
+  .kilo-cv-skills p,
+  .kilo-ledge-key,
+  .kilo-ledge-val {
+    color: #222222 !important;
+  }
+
+  .kilo-cv-sec-label,
+  .kilo-cv-entry-title,
+  .kilo-cv-bullets strong,
+  .kilo-cv-skills h3 {
+    color: #000000 !important;
+  }
+
+  .kilo-cv-meta-bar {
+    grid-template-columns: repeat(4, 1fr) !important;
+    padding: 8pt 0 12pt !important;
+    margin-bottom: 14pt !important;
+    border-color: #cccccc !important;
+  }
+
+  .kilo-cv-section {
+    grid-template-columns: 98pt 1fr !important;
+    gap: 12pt !important;
+    padding-bottom: 12pt !important;
+    margin-bottom: 12pt !important;
+    border-color: #dddddd !important;
+    break-inside: avoid;
+  }
+
+  .kilo-cv-entry {
+    break-inside: avoid;
+  }
+
+  .kilo-print-url {
+    display: inline !important;
+    font-family: var(--k-font-mono);
+    font-size: 8.5pt;
+    color: #444444 !important;
+  }
+}

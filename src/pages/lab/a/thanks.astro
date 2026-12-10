@@ -1,0 +1,15 @@
+---
+import Layout from "../../../lab/a/Layout.astro";
+import HexIcon from "../../../lab/a/HexIcon.astro";
+import { BASE } from "../../../lab/a/site";
+---
+
+<Layout title="Message sent: Dawood Kamar" description="Your message to Dawood Kamar has been sent.">
+  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+  <section class="thanks wrap" aria-labelledby="thanks-h">
+    <HexIcon kind="nut" />
+    <h1 class="page-title" id="thanks-h">Message sent.</h1>
+    <p class="lede">It passed the only gate this form has, and it is on its way to me. Thank you for writing.</p>
+    <p><a class="btn btn--mark" href={`${BASE}/`}>Back to the home page</a></p>
+  </section>
+</Layout>

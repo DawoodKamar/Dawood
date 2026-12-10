@@ -1,0 +1,284 @@
+---
+import KiloLayout from '../../../../../lab/r2/kilo/components/KiloLayout.astro';
+---
+
+<KiloLayout
+  title="CV | Dawood Kamar"
+  description="Curriculum vitae for Dawood Kamar, Website & Product-Led Growth Lead at Squirro, living in Switzerland."
+  isHome={false}
+>
+  <main id="main-content" class="kilo-main kilo-cv-page">
+    <img
+      src="/lab/r2/kilo/gen/obsidian-surface.webp"
+      alt=""
+      aria-hidden="true"
+      class="kilo-cv-surface-bg"
+      width="1344"
+      height="756"
+      loading="eager"
+    />
+    <div class="kilo-wrap">
+      <header class="kilo-cv-head" data-cv-reveal>
+        <div>
+          <p class="kilo-section-kicker">CURRICULUM VITAE // RECORD</p>
+          <h1 class="kilo-cv-name">Dawood Kamar</h1>
+          <p class="kilo-cv-role">Website &amp; Product-Led Growth Lead at Squirro · Switzerland</p>
+        </div>
+
+        <div class="kilo-cv-actions">
+          <button
+            type="button"
+            class="kilo-btn-primary"
+            onclick="window.print()"
+            data-cursor="PRINT A4"
+            data-magnetic="0.18"
+          >
+            <span>Print A4 CV</span>
+            <span aria-hidden="true">⎙</span>
+          </button>
+          <a
+            href="/lab/r2/kilo/"
+            class="kilo-btn-ghost"
+            data-kilo-nav
+            data-kilo-nav-label="RETURNING TO OVERVIEW"
+            data-cursor="OVERVIEW"
+            data-magnetic="0.18"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Back to overview</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="kilo-cv-meta-bar" data-cv-reveal>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">Location</span>
+          <span class="kilo-ledge-val">Switzerland</span>
+        </div>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">Languages</span>
+          <span class="kilo-ledge-val">English (native), Arabic (native), French (working)</span>
+        </div>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">LinkedIn</span>
+          <a
+            href="https://linkedin.com/in/dawood-kamar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="kilo-ledge-val"
+            data-cursor="LINKEDIN ↗"
+          >
+            linkedin.com/in/dawood-kamar
+          </a>
+        </div>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">Live Proof</span>
+          <a
+            href="https://www.squirro.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="kilo-ledge-val"
+            data-cursor="SQUIRRO ↗"
+          >
+            squirro.com
+          </a>
+        </div>
+      </div>
+
+      <section class="kilo-cv-section" aria-labelledby="cv-summary" data-cv-reveal>
+        <h2 id="cv-summary" class="kilo-cv-sec-label">01 // Summary</h2>
+        <div class="kilo-cv-entries">
+          <p class="kilo-beat-copy" style="margin: 0; max-width: 66ch;">
+            I run squirro.com end to end (about 590 live pages), interactive product demos, the Demo Center, SEO, AI
+            search visibility and the design system. Before software, I earned a B.Sc. in Chemistry, worked in chemical
+            and environmental field response, and trained as a licensed truck mechanic. I direct AI agents like a team:
+            I write the spec and decide the architecture, then run every change through four release gates (tests, a CI
+            check that opens every page, evaluation sets, and human sign-off).
+          </p>
+        </div>
+      </section>
+
+      <section class="kilo-cv-section" aria-labelledby="cv-experience" data-cv-reveal>
+        <h2 id="cv-experience" class="kilo-cv-sec-label">02 // Experience</h2>
+        <div class="kilo-cv-entries">
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Website &amp; Product-Led Growth Lead</h3>
+              <span class="kilo-cv-entry-dates">May 2024 to Present</span>
+            </div>
+            <p class="kilo-cv-entry-org">
+              Squirro (Enterprise AI) · Joined as Creative Website Developer, then Website Manager and Developer (May 2024 to Nov 2026), current title since Nov 2026
+            </p>
+            <ul class="kilo-cv-bullets">
+              <li>
+                <strong>Conversion growth:</strong> Lifted page-view-to-submission rate from 0.6% to 2.4% in year one (Q2
+                2024 to Q1 2025, ~4x) and to 5.1% by Q3 2025 (~8x).
+              </li>
+              <li>
+                <strong>Squirro Neo launch:</strong> Wrote the web go-to-market strategy and rebuilt 33 pages in four
+                release blocks over five weeks (6 Nov to 9 Dec 2026) from a 38-page clickable prototype across 79 review
+                rounds, within 2px visual parity and 0 broken links. Shortened homepage from 13,080px to 8,309px.
+              </li>
+              <li>
+                <strong>Performance &amp; accessibility:</strong> Lightweight blog template system lifted mobile
+                performance from 58 to 92 (LCP 6.0s to 2.7s). Audit-and-fix loop cut critical accessibility errors from
+                16 to 0 (score 92 to 97).
+              </li>
+              <li>
+                <strong>Demo Center &amp; AI search:</strong> Built the Squirro Demo Center in React and TypeScript,
+                unifying 19 guided demos on one shared tour system. Shipped streaming AI chat, structured data across 31
+                templates, rewrote 14 agent pages, and raised AI answer-engine visibility from 8.2% to 10.8% in one
+                month.
+              </li>
+              <li>
+                <strong>AI-agent operations:</strong> Built an AI web practice (~20 reusable skills, MCP to HubSpot,
+                Figma and Jira) running weekly audits across ~220 pages with manual production deploys.
+              </li>
+            </ul>
+          </article>
+
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Technical Lead and Software Developer</h3>
+              <span class="kilo-cv-entry-dates">Sep 2018 to Jan 2024</span>
+            </div>
+            <p class="kilo-cv-entry-org">DK Services</p>
+            <ul class="kilo-cv-bullets">
+              <li>
+                Built a custom fleet-maintenance work-order web application replacing a JotForm setup using React,
+                Next.js, JavaScript, REST APIs, Prisma, MySQL, PlanetScale and role-based access control.
+              </li>
+              <li>Migrated all operational data from JotForm with zero downtime.</li>
+            </ul>
+          </article>
+
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Freelance Web Developer</h3>
+              <span class="kilo-cv-entry-dates">Jan 2023 to May 2024</span>
+            </div>
+            <p class="kilo-cv-entry-org">Toronto</p>
+            <ul class="kilo-cv-bullets">
+              <li>Built a business website for Sharp Truck and Trailer Repair (React, TypeScript, Tailwind, technical SEO).</li>
+              <li>Built and ran a Call of Duty community site, later migrated from WordPress to a static site (codscope.com).</li>
+            </ul>
+          </article>
+
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Licensed Truck Mechanic</h3>
+              <span class="kilo-cv-entry-dates">Trade credential</span>
+            </div>
+            <p class="kilo-cv-entry-org">Heavy fleet workshop</p>
+            <ul class="kilo-cv-bullets">
+              <li>Hands-on heavy truck maintenance, diagnostics, inspection checklists and workshop discipline.</li>
+            </ul>
+          </article>
+
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Chemical / Environmental Field Service Technician</h3>
+              <span class="kilo-cv-entry-dates">Sep 2016 to Sep 2018</span>
+            </div>
+            <p class="kilo-cv-entry-org">Aevitas Inc. · Ontario</p>
+            <ul class="kilo-cv-bullets">
+              <li>Packed, transported and documented hazardous waste for recycling across Ontario, including spill response and site safety inspections.</li>
+            </ul>
+          </article>
+
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Environmental Specialist Assistant</h3>
+              <span class="kilo-cv-entry-dates">Oct 2015 to Jan 2016</span>
+            </div>
+            <p class="kilo-cv-entry-org">Covanta Durham York Energy Centre</p>
+            <ul class="kilo-cv-bullets">
+              <li>Ash sampling, emissions-monitoring data review and spill response at an energy-from-waste facility.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="kilo-cv-section" aria-labelledby="cv-independent" data-cv-reveal>
+        <h2 id="cv-independent" class="kilo-cv-sec-label">03 // Independent Projects</h2>
+        <div class="kilo-cv-entries">
+          <ul class="kilo-cv-bullets">
+            <li>
+              <strong>Multi-tenant web platform:</strong> Next.js 16, Postgres, Vercel (EU Frankfurt). 217 PRs merged in
+              10 weeks through CI gates; passing tests grew 707 to 1,628 in four weeks. Passkeys and AI voice
+              receptionist.
+            </li>
+            <li>
+              <strong>Shipped 2026 websites:</strong> scggroupllc.com (outside designer; 11.6 MB to 0.8 MB first visit,
+              2 KB WebGL water shader), skygroupofcompanies.ca (outside designer; 7 sites merged into ~50 pages),
+              musubirestaurant.com (photos by others; bilingual FR/EN site live in 4 weeks).
+            </li>
+            <li>
+              <strong>Mobile truck mechanic marketplace:</strong> React Native (Expo), Supabase + PostGIS, Stripe Connect,
+              319 database security assertions. Code-complete, not launched.
+            </li>
+            <li>
+              <strong>French AI phone agent:</strong> 52 of 60 evaluation calls passed, 1.3s median turn, 10 live calls
+              in French, no customers.
+            </li>
+            <li>
+              <strong>Mac utilities &amp; marathon app:</strong> Push-to-talk dictation confirmed fully on-device (daily
+              use since July 2026, 74 tests), meeting transcriber (90 to 95% normal rooms, 64 to 90% glass-walled), and
+              an 8,100-line Python marathon planner (170 tests).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="kilo-cv-section" aria-labelledby="cv-education" data-cv-reveal>
+        <h2 id="cv-education" class="kilo-cv-sec-label">04 // Education</h2>
+        <div class="kilo-cv-entries">
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">Computer Science (Part-time study, in progress)</h3>
+              <span class="kilo-cv-entry-dates">Started Jan 2022</span>
+            </div>
+            <p class="kilo-cv-entry-org">IU International University of Applied Sciences</p>
+          </article>
+
+          <article class="kilo-cv-entry">
+            <div class="kilo-cv-entry-head">
+              <h3 class="kilo-cv-entry-title">B.Sc. in Chemistry</h3>
+              <span class="kilo-cv-entry-dates">2009 to 2014</span>
+            </div>
+            <p class="kilo-cv-entry-org">Toronto Metropolitan University</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="kilo-cv-section" aria-labelledby="cv-skills" data-cv-reveal>
+        <h2 id="cv-skills" class="kilo-cv-sec-label">05 // Skills</h2>
+        <div class="kilo-cv-skills">
+          <div>
+            <h3>Core</h3>
+            <p>
+              HubSpot CMS, JavaScript, TypeScript, HTML/CSS, React, Next.js, Astro, Postgres and SQL, multi-tenant
+              architecture, CI release gates, Claude Code (skills, hooks, subagents), multi-agent workflow design, LLM
+              evaluation sets, Claude and OpenAI APIs, Core Web Vitals and Lighthouse, structured data, answer-engine
+              optimisation, WCAG and axe-core, Playwright, interactive product demos, design systems, prototyping,
+              website go-to-market for a product launch, competitive benchmarking.
+            </p>
+          </div>
+          <div>
+            <h3>Also</h3>
+            <p>
+              Tailwind, React Native and Expo, Supabase, Stripe Connect, Twilio voice and SMS, Python and FastAPI,
+              Swift, Chrome extensions, MCP servers with OAuth 2.1, voice agents, local LLMs with Ollama, WebGL
+              shaders, Remotion, Linux and Tailscale.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    import { bootKiloSubpage } from '../../../../../lab/r2/kilo/scripts/motion';
+    bootKiloSubpage();
+  </script>
+</KiloLayout>

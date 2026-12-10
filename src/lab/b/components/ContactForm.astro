@@ -1,0 +1,128 @@
+---
+---
+
+<form
+  name="contact"
+  method="POST"
+  action="/lab/b/thanks/"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  class="space-y-5"
+  novalidate
+>
+  <input type="hidden" name="form-name" value="contact" />
+
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Do not fill this field:
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="b-field">
+      <label for="b-contact-name">Name</label>
+      <input
+        type="text"
+        id="b-contact-name"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder="Your name"
+      />
+    </div>
+
+    <div class="b-field">
+      <label for="b-contact-email">Email</label>
+      <input
+        type="email"
+        id="b-contact-email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+      />
+    </div>
+  </div>
+
+  <div class="b-field">
+    <label for="b-contact-message">Message</label>
+    <textarea
+      id="b-contact-message"
+      name="message"
+      rows="5"
+      required
+      placeholder="What are you working on, or what would you like to discuss?"
+    ></textarea>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+    <button type="submit" class="b-btn b-btn-primary">
+      <span>Send message</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </svg>
+    </button>
+    <p class="font-spec text-xs text-[var(--ink-muted)]">
+      Sent via Netlify Forms. No public email address.
+    </p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[name="contact"]');
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      form.querySelectorAll(".b-form-error").forEach((el) => el.remove());
+      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+
+      const nameInput = form.querySelector<HTMLInputElement>("#b-contact-name");
+      const emailInput = form.querySelector<HTMLInputElement>("#b-contact-email");
+      const messageInput = form.querySelector<HTMLTextAreaElement>("#b-contact-message");
+
+      let hasErrors = false;
+      let firstInvalid: HTMLElement | null = null;
+
+      const showError = (input: HTMLInputElement | HTMLTextAreaElement, text: string) => {
+        input.setAttribute("aria-invalid", "true");
+        if (!firstInvalid) firstInvalid = input;
+        const msg = document.createElement("p");
+        msg.className = "b-form-error mt-1.5 font-spec text-xs font-medium text-[#b8321a]";
+        msg.setAttribute("role", "alert");
+        msg.textContent = text;
+        input.insertAdjacentElement("afterend", msg);
+      };
+
+      if (nameInput && nameInput.value.trim().length === 0) {
+        showError(nameInput, "Please enter your name.");
+        hasErrors = true;
+      }
+
+      if (emailInput) {
+        const val = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (val.length === 0) {
+          showError(emailInput, "Please enter your email address.");
+          hasErrors = true;
+        } else if (!emailRegex.test(val)) {
+          showError(emailInput, "Please enter a valid email address.");
+          hasErrors = true;
+        }
+      }
+
+      if (messageInput && messageInput.value.trim().length === 0) {
+        showError(messageInput, "Please enter a message.");
+        hasErrors = true;
+      }
+
+      if (hasErrors) {
+        firstInvalid?.focus();
+      } else {
+        form.submit();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,67 @@
+---
+// Static SVG placard. Used as the preloader mark, and as the complete
+// fallback wherever the WebGL placard is not running (reduced motion, no WebGL, no JS).
+import type { Face } from './data';
+
+interface Props {
+  face: Face;
+  uid: string;
+  class?: string;
+}
+const { face, uid, class: cls } = Astro.props;
+const R = 100;
+const I = 91; // inner border
+const band = (I * 2) / 13;
+const stripes = Array.from({ length: 7 }, (_, i) => -I + i * 2 * band);
+
+const icons: Record<string, string> = {
+  flask: 'M-9 -30 h18 v4 h-4 v14 l17 30 a5 5 0 0 1 -4 8 h-36 a5 5 0 0 1 -4 -8 l17 -30 v-14 h-4 z',
+  lens: 'M-6 -28 a20 20 0 1 0 0.1 0 z M-6 -19 a11 11 0 1 1 -0.1 0 z M8 4 l8 -8 l18 18 a5.6 5.6 0 0 1 -8 8 z',
+  sheet: 'M-18 -30 h26 l12 12 v40 h-38 z M-10 -8 h22 v5 h-22 z M-10 2 h22 v5 h-22 z M-10 12 h14 v5 h-14 z',
+  drop: 'M0 -32 c10 15 20 26 20 38 a20 20 0 0 1 -40 0 c0 -12 10 -23 20 -38 z',
+  wrench: 'M10 -30 a15 15 0 0 0 -13 21 l-25 25 a6.5 6.5 0 0 0 9 9 l25 -25 a15 15 0 0 0 20 -17 l-9 9 l-9 -2 l-2 -9 l9 -9 a15 15 0 0 0 -5 -2 z',
+};
+const wordLen = (face.word ?? '').length;
+const wordSize = wordLen > 7 ? 25 : wordLen > 6 ? 30 : 36;
+const wordY = wordLen > 7 ? 33 : wordLen > 6 ? 36 : 39;
+---
+
+<svg class:list={['placard-svg', cls]} viewBox="-104 -104 208 208" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id={`${uid}-top`}><path d={`M${-I} 0 L0 ${-I} L${I} 0 Z`}></path></clipPath>
+  </defs>
+  <path d={`M0 ${-R} L${R} 0 L0 ${R} L${-R} 0 Z`} fill={face.bg} stroke="#000" stroke-width="2.5" stroke-linejoin="round"></path>
+  {
+    face.kind === 'class9' && (
+      <g clip-path={`url(#${uid}-top)`}>
+        {stripes.map((x) => <rect class="placard-stripe" x={x} y={-I} width={band} height={I} fill="#000" />)}
+      </g>
+    )
+  }
+  <path d={`M0 ${-I} L${I} 0 L0 ${I} L${-I} 0 Z`} fill="none" stroke={face.ink} stroke-width="1.8" stroke-linejoin="round"></path>
+  {
+    face.kind === 'class9' && (
+      <g class="placard-nine">
+        <text x="0" y="70" text-anchor="middle" font-size="50" fill="#000">9</text>
+        <rect x="-12" y="76" width="24" height="4.5" fill="#000" />
+      </g>
+    )
+  }
+  {
+    face.kind === 'verb' && (
+      <>
+        <path d={icons[face.icon ?? 'drop']} fill={face.ink} fill-rule="evenodd" transform="translate(0 -40) scale(1.08)" />
+        <text x="0" y={wordY} text-anchor="middle" font-size={wordSize} fill={face.ink}>{(face.word ?? '').toUpperCase()}</text>
+        <text x="0" y="76" text-anchor="middle" font-size="30" fill={face.ink}>{face.num}</text>
+      </>
+    )
+  }
+  {
+    face.kind === 'cv' && (
+      <>
+        <path d={icons.sheet} fill={face.ink} fill-rule="evenodd" transform="translate(0 -40) scale(1.08)" />
+        <text x="0" y="55" text-anchor="middle" font-size="58" fill={face.ink}>CV</text>
+      </>
+    )
+  }
+</svg>

@@ -1,0 +1,67 @@
+---
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'home' | 'work' | 'thoughts' | 'cv' | 'contact';
+  image?: string;
+  type?: 'website' | 'article';
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  current,
+  image = '/lab/c/img/og.jpg',
+  type = 'website',
+  bodyClass,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/lab/c/favicon.svg" />
+    <meta name="theme-color" content="#f3f5f6" />
+    <meta name="author" content="Dawood Kamar" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <link rel="preload" href="/lab/c/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/lab/c/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dawood Kamar. I run the web at Squirro. I used to fix trucks. Above a photo of Lake Zurich." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

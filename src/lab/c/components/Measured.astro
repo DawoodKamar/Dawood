@@ -1,0 +1,150 @@
+---
+import { measured } from '../data';
+---
+
+<ul class="measured" data-measured>
+  {
+    measured.map((m, i) => {
+      const max = Math.max(m.before, m.after);
+      const b = m.before / max;
+      const a = m.after / max;
+      return (
+        <li class="m-row" style={`--b:${b.toFixed(4)};--a:${a.toFixed(4)};--i:${i}`}>
+          <div class="m-label">
+            <h3 class="m-title">{m.label}</h3>
+            <p class="small muted">
+              {m.where}. {m.better === 'lower' ? 'Lower is better.' : 'Higher is better.'}
+              {m.note && ` ${m.note}`}
+            </p>
+          </div>
+          <div class="m-bars" aria-hidden="true">
+            <span class="m-bar m-bar--before" />
+            <span class="m-bar m-bar--after" />
+          </div>
+          <p class="m-values num">
+            <span class="m-before">
+              <span class="m-key">Before</span> {m.format(m.before)}
+            </span>
+            <span class="m-after">
+              <span class="m-key">After</span> <span class="m-big">{m.format(m.after)}</span>
+            </span>
+          </p>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .measured {
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  .m-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 22px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .m-title {
+    font-size: 1.1875rem;
+    font-stretch: 104%;
+    font-weight: 660;
+    letter-spacing: -0.005em;
+    margin-bottom: 4px;
+  }
+  .m-bars {
+    position: relative;
+    height: 30px;
+    align-self: center;
+  }
+  .m-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    border-radius: 0 3px 3px 0;
+    transform-origin: left center;
+  }
+  .m-bar--before {
+    top: 0;
+    transform: scaleX(var(--b));
+    background: repeating-linear-gradient(-45deg, #b7c3cf 0 2px, transparent 2px 6px), #dde4ea;
+    box-shadow: inset 0 0 0 1px #b7c3cf;
+  }
+  .m-bar--after {
+    top: 17px;
+    background: var(--cobalt);
+    transform: scaleX(max(var(--a), 0.004));
+    transition: transform 1.3s var(--ease-out);
+    transition-delay: calc(var(--i) * 70ms);
+  }
+  :global(.js) .m-row:not(.is-in) .m-bar--after {
+    transform: scaleX(var(--b));
+  }
+  .m-values {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .m-before {
+    font-size: 0.95rem;
+    color: var(--slate);
+    font-weight: 520;
+  }
+  .m-after {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--ink);
+  }
+  .m-key {
+    font-size: 0.8125rem;
+    font-weight: 560;
+    color: var(--slate);
+  }
+  .m-big {
+    font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
+    font-weight: 720;
+    font-stretch: 108%;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  @media (min-width: 900px) {
+    .m-row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+      gap: 40px;
+      align-items: center;
+      padding-block: 26px;
+    }
+    .m-values {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      text-align: right;
+    }
+  }
+</style>
+
+<script>
+  const rows = document.querySelectorAll<HTMLElement>('[data-measured] .m-row');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -18% 0px' },
+    );
+    rows.forEach((r) => io.observe(r));
+  } else {
+    rows.forEach((r) => r.classList.add('is-in'));
+  }
+</script>

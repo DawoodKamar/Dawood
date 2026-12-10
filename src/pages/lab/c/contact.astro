@@ -1,0 +1,82 @@
+---
+import Layout from '../../../lab/c/layouts/Layout.astro';
+import ContactForm from '../../../lab/c/components/ContactForm.astro';
+import { url, person } from '../../../lab/c/data';
+---
+
+<Layout
+  title="Get in touch, Dawood Kamar"
+  description="Send Dawood Kamar a message. He replies by email. Or find him on LinkedIn."
+  current="contact"
+>
+  <div class="wrap contact-page">
+    <div class="contact-page__intro">
+      <h1 class="display contact-page__title">Get in touch</h1>
+      <p class="lead">
+        I don&rsquo;t publish an email address. Write here and I&rsquo;ll reply by email.
+      </p>
+      <dl class="ways">
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a class="link" href={person.linkedin}>{person.linkedinLabel}</a></dd>
+        </div>
+        <div>
+          <dt>Based in</dt>
+          <dd>Zurich, Switzerland</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>English, Arabic, French</dd>
+        </div>
+        <div>
+          <dt>Hiring?</dt>
+          <dd><a class="link" href={url('cv/')}>Read the CV</a>. It prints to A4.</dd>
+        </div>
+      </dl>
+    </div>
+    <ContactForm idPrefix="contact" />
+  </div>
+</Layout>
+
+<style>
+  .contact-page {
+    display: grid;
+    gap: 40px;
+    padding-top: clamp(28px, 5vw, 72px);
+    padding-bottom: clamp(72px, 10vw, 144px);
+  }
+  @media (min-width: 960px) {
+    .contact-page {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 72px;
+      align-items: start;
+    }
+  }
+  .contact-page__intro {
+    display: grid;
+    gap: 22px;
+  }
+  .contact-page__title {
+    font-size: clamp(2.75rem, 1.4rem + 4.4vw, 5.5rem);
+  }
+  .ways {
+    margin: 12px 0 0;
+    border-top: 2px solid var(--ink);
+  }
+  .ways > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ways dt {
+    font-family: var(--sans);
+    font-weight: 650;
+    font-size: 0.95rem;
+    padding-top: 0.15em;
+  }
+  .ways dd {
+    margin: 0;
+  }
+</style>

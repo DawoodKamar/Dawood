@@ -1,0 +1,36 @@
+---
+import LabBLayout from "../../../../lab/b/layouts/LabBLayout.astro";
+---
+
+<LabBLayout
+  title="Message sent · Dawood Kamar"
+  description="Confirmation that your message to Dawood Kamar was received."
+>
+  <section class="py-20 md:py-28">
+    <div class="b-container max-w-2xl">
+      <div class="rounded-md border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-8 sm:p-10">
+        <div class="inline-flex items-center gap-2 font-spec text-xs text-[var(--pass)] uppercase">
+          <span class="inline-block h-2 w-2 rounded-full bg-[var(--pass)]" aria-hidden="true"></span>
+          <span>Message received</span>
+        </div>
+
+        <h1 class="font-editorial mt-4 text-3xl leading-[1.1] font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-4xl">
+          Thanks for writing.
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+          Your message has been submitted. I read everything that comes through and reply when I can.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/lab/b/" class="b-btn b-btn-primary !text-sm">
+            <span>Return home</span>
+          </a>
+          <a href="/lab/b/cv/" class="b-btn b-btn-secondary !text-sm">
+            <span>View CV</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</LabBLayout>

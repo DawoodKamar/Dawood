@@ -1,0 +1,218 @@
+---
+import Layout from '../../../../lab/r2/lima/Layout.astro';
+
+const img = (n: string) => `/lab/r2/lima/shots/${n}.webp`;
+
+// Every reaction below comes from lab/BRIEF.md. "in" goes in, "out" comes out,
+// "above" is the condition written over the arrow, "below" the catalyst.
+const rows = [
+  {
+    in: '38-page prototype', out: '33 live pages',
+    above: '79 review rounds', below: 'within 2px of the prototype, zero broken links',
+    meta: 'Squirro Neo launch, four release blocks in five weeks, 2026',
+    href: 'https://www.squirro.com/neo', link: 'squirro.com/neo', img: img('squirro-neo'),
+  },
+  {
+    in: '13,080 px', out: '8,309 px',
+    above: 'no claims lost', below: 'the new squirro.com homepage',
+    meta: 'A shorter homepage that still says everything',
+    href: 'https://www.squirro.com', link: 'squirro.com', img: img('squirro-home'),
+  },
+  {
+    in: '19 demos', out: '1 tour system',
+    above: 'one fix ships to every demo', below: 'React and TypeScript',
+    meta: 'The Squirro Demo Center, guided product demos on sample data',
+    href: 'https://www.squirro.com/demo-center', link: 'squirro.com/demo-center', img: img('squirro-demo'),
+  },
+  {
+    in: '58', out: '92',
+    above: 'a lighter template system', below: 'LCP from 6.0 s to 2.7 s',
+    meta: 'Mobile performance score of the Squirro blog',
+  },
+  {
+    in: '11.6 MB', out: '0.8 MB',
+    above: 'first visit to the homepage', below: 'a Figma water effect rebuilt as a 2 KB shader',
+    meta: 'scggroupllc.com, built from an outside designer’s Figma, live August 2026',
+    href: 'https://scggroupllc.com', link: 'scggroupllc.com', img: img('scg'),
+  },
+  {
+    in: '7 websites', out: '1 website',
+    above: 'about 50 pages', below: 'with an outside designer',
+    meta: 'skygroupofcompanies.ca, live October 2026',
+    href: 'https://skygroupofcompanies.ca', link: 'skygroupofcompanies.ca', img: img('sky'),
+  },
+  {
+    in: 'a brief', out: 'a bilingual site',
+    above: 'four weeks', below: 'French and English, reservation and catering forms',
+    meta: 'musubirestaurant.com for a two-location Montréal restaurant. Photos and illustrations by others',
+    href: 'https://musubirestaurant.com', link: 'musubirestaurant.com', img: img('musubi'),
+  },
+  {
+    in: 'JotForm', out: 'a work-order app',
+    above: 'zero downtime', below: 'React, Next.js, Prisma, MySQL',
+    meta: 'For a fleet maintenance company, 2018 to 2024. All its operational data moved across',
+  },
+  {
+    in: 'my voice', out: 'text',
+    above: 'on the Mac, push-to-talk', below: '74 tests',
+    meta: 'A dictation tool I have used every day since July 2026',
+  },
+  {
+    in: 'a call in French', out: 'a booking',
+    above: 'it says it is an AI first', below: '52 of 60 test calls passed, 1.3 s a turn',
+    meta: 'An AI phone agent for restaurant reservations, an independent project',
+  },
+];
+---
+<Layout
+  title="Dawood Kamar"
+  description="I run the web at Squirro as its Website & Product-Led Growth Lead. Before that: a chemistry degree, hazardous waste field work and a truck workshop."
+  page="home"
+>
+  <main id="main">
+    <!-- 1. The vessel. The name is drawn into the water by the shader; this text stays for readers and as the fallback. -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="burette burette--hero" aria-hidden="true">
+        <img class="bu-glass" src="/lab/r2/lima/gen/burette-glass-a.webp" alt="" width="264" height="570" decoding="async" />
+        <img class="bu-drop" src="/lab/r2/lima/gen/burette-drop-a.webp" alt="" width="120" height="182" decoding="async" />
+      </div>
+      <h1 class="hero-name" id="hero-name">
+        <span class="hn-line">Dawood</span>
+        <span class="hn-line hn-line--2">Kamar</span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-voice voice">I run the web at Squirro.<br />I used to fix trucks.</p>
+        <p class="hero-meta">
+          Website &amp; Product-Led Growth Lead at Squirro, an enterprise AI company. Before the web: a chemistry degree, hazardous waste, a truck workshop. I live in Switzerland.
+        </p>
+      </div>
+      <p class="hero-hint" aria-hidden="true">
+        <span class="hint-fine">Click the water to add a drop</span>
+        <span class="hint-coarse">Tap the water to add a drop</span>
+      </p>
+    </section>
+
+    <!-- 2. Conversions -->
+    <section id="conversions" class="rx-section" aria-labelledby="rx-title">
+      <header class="rx-head">
+        <h2 id="rx-title" class="rx-title"><span class="split">Things I turned into</span> <span class="split">other things</span></h2>
+        <p class="rx-note voice">
+          Chemists and marketers use the same word for it. I studied the first kind of conversion. Now I&rsquo;m measured on the second.
+        </p>
+        <p class="rx-key" aria-hidden="true">
+          <span class="key-in">goes in</span>
+          <span class="key-arrow"><i></i></span>
+          <span class="key-out">comes out</span>
+        </p>
+      </header>
+
+      <ol class="rx-list">
+        {rows.map((r) => (
+          <li class="rx" data-img={r.img} data-cap={r.link} data-cursor={r.img ? 'see' : undefined}>
+            <p class="rx-eq">
+              <span class="rx-in">{r.in}</span>
+              <span class="rx-arrow">
+                <span class="rx-cond">{r.above}</span>
+                <span class="rx-line" aria-hidden="true"><i class="rx-shaft"></i><i class="rx-head-l"></i></span>
+                <span class="sr"> became </span>
+                <span class="rx-cat">{r.below}</span>
+              </span>
+              <span class="rx-out">{r.out}</span>
+            </p>
+            <p class="rx-meta">
+              {r.meta}{r.href && <>. <a href={r.href} target="_blank" rel="noopener" data-cursor="link">{r.link}</a></>}
+            </p>
+            {r.img && (
+              <figure class="rx-fig">
+                <img src={r.img} alt={`Screenshot of ${r.link}`} loading="lazy" decoding="async" width="1100" height="565" />
+              </figure>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 3. The endpoint: the signature moment -->
+    <section id="endpoint" class="ep" aria-labelledby="ep-title">
+      <div class="ep-pin">
+        <div class="burette burette--ep" aria-hidden="true">
+          <img class="bu-glass" src="/lab/r2/lima/gen/burette-glass-a.webp" alt="" width="264" height="570" decoding="async" />
+          <img class="bu-drop" src="/lab/r2/lima/gen/burette-drop-a.webp" alt="" width="120" height="182" decoding="async" />
+        </div>
+
+        <div class="ep-top" data-flood-track>
+          <h2 id="ep-title" class="ep-title">Pink means<br />it worked.</h2>
+          <p class="ep-what">squirro.com, page views that became a form submission</p>
+        </div>
+
+        <p class="ep-num" data-flood-track aria-hidden="true"><span class="ep-val">0.6</span><span class="ep-pct">%</span></p>
+
+        <ol class="ep-readings" data-flood-track>
+          <li data-i="0"><span class="r-q">Q2 2024</span> <b>0.6%</b> <span class="r-note">the quarter I joined</span></li>
+          <li data-i="1"><span class="r-q">Q1 2025</span> <b>2.4%</b> <span class="r-note">after my first year</span></li>
+          <li data-i="2"><span class="r-q">Q3 2025</span> <b>5.1%</b> <span class="r-note">about eight times where it started</span></li>
+        </ol>
+
+        <p class="ep-note voice" data-flood-track>
+          In a titration each drop turns the flask pink for a moment, then the colour fades. You keep going until one drop and the pink stays.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Procedure: on the far side of the endpoint everything is pink -->
+    <section id="method" class="proc" aria-labelledby="proc-title">
+      <h2 id="proc-title" class="proc-title"><span class="split">I manage AI agents the way I would manage a team.</span></h2>
+      <div class="proc-body">
+        <div class="proc-col proc-col--me">
+          <h3 class="proc-h">Mine to decide</h3>
+          <ol class="proc-steps">
+            <li><span class="ps-n">1</span><span class="ps-t">I write the spec.</span></li>
+            <li><span class="ps-n">2</span><span class="ps-t">I decide the architecture.</span></li>
+          </ol>
+        </div>
+        <div class="proc-col proc-col--gates">
+          <h3 class="proc-h">Then four gates</h3>
+          <div class="gates">
+            <span class="gate-drop" aria-hidden="true"></span>
+            <ol class="proc-steps proc-steps--gates" start="3">
+              <li class="gate"><span class="ps-n">3</span><span class="ps-t">Tests.</span></li>
+              <li class="gate"><span class="ps-n">4</span><span class="ps-t">A CI check that opens every page before a release.</span></li>
+              <li class="gate"><span class="ps-n">5</span><span class="ps-t">Evaluation sets for anything a model decides.</span></li>
+              <li class="gate"><span class="ps-n">6</span><span class="ps-t">The AI proposes. A person applies.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="rx-eq rx-eq--proc">
+        <span class="rx-in">707 tests</span>
+        <span class="rx-arrow">
+          <span class="rx-cond">four weeks</span>
+          <span class="rx-line" aria-hidden="true"><i class="rx-shaft"></i><i class="rx-head-l"></i></span>
+          <span class="sr"> became </span>
+          <span class="rx-cat">217 pull requests in ten weeks, every one through the gate</span>
+        </span>
+        <span class="rx-out">1,628 passing</span>
+      </p>
+      <p class="proc-foot">A multi-tenant web platform I built and run as an independent project.</p>
+    </section>
+  </main>
+
+  <!-- 5. The precipitate: what is left at the bottom when the reaction is done -->
+  <footer class="ppt" aria-labelledby="ppt-title">
+    <div class="ppt-top">
+      <h2 id="ppt-title" class="ppt-lede voice">What settles at the bottom when the reaction is done: one page.</h2>
+      <div class="ppt-actions">
+        <a class="ppt-cv magnetic" href="/lab/r2/lima/cv/" data-cursor="link">
+          <span class="ppt-cv-t">Read the CV</span>
+        </a>
+        <a class="ppt-link" href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener" data-cursor="link">LinkedIn</a>
+        <button class="ppt-link ppt-clear" type="button" data-cursor="link" data-clear>Clear the water</button>
+      </div>
+    </div>
+    <p class="ppt-name" aria-hidden="true"><span class="ppt-w">Dawood</span> <span class="ppt-w">Kamar</span></p>
+    <p class="ppt-small">
+      <span>Website &amp; Product-Led Growth Lead at Squirro.</span>
+      <span>I live in Switzerland. English, Arabic, French.</span>
+    </p>
+  </footer>
+</Layout>

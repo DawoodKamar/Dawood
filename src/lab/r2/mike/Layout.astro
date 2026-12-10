@@ -1,0 +1,106 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Placard from './Placard.astro';
+import { BASE, FACES } from './data';
+import './styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+  page?: 'home' | 'cv';
+}
+const { title, description, page = 'home' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL('/og-default.png', Astro.site).toString();
+// the photographed enamel wear map is optional: it is only requested when the file is there
+const wearFile = 'lab/r2/mike/gen/enamel-wear.webp';
+const wear = existsSync(join(process.cwd(), 'public', wearFile)) ? `/${wearFile}` : undefined;
+---
+
+<!doctype html>
+<html lang="en" data-page={page} transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FF6A00" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preload" href={`${BASE}/fonts/big-shoulders-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${BASE}/fonts/switzer-variable.woff2`} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calm');
+    </script>
+    <noscript><style>.veil{display:none!important}</style></noscript>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <canvas class="glc" data-gl data-wear={wear} aria-hidden="true" transition:persist="gl"></canvas>
+
+    <header class="nav" data-nav>
+      <a class="nav-name" href={`${BASE}/`} data-cursor="Home">
+        <span class="nav-mark" aria-hidden="true"></span>
+        <span>Dawood Kamar</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        {
+          page === 'home' ? (
+            <>
+              <a href="#load" data-scrollto>The load</a>
+              <a href="#shipped" data-scrollto>Shipped</a>
+              <a href="#gates" data-scrollto>Gates</a>
+            </>
+          ) : (
+            <a href={`${BASE}/`}>Home</a>
+          )
+        }
+      </nav>
+      <div class="nav-tools">
+        <button class="nav-sound" type="button" data-sound aria-pressed="false">
+          <span class="nav-sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-sound-label>Sound off</span>
+        </button>
+        <a class="nav-cv" href={`${BASE}/cv/`} data-magnetic data-cursor="CV" aria-current={page === 'cv' ? 'page' : undefined}>CV</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <div class="peek" data-peek aria-hidden="true" transition:persist="peek"></div>
+
+    <div class="veil" data-veil transition:persist="veil">
+      <div class="veil-bg" data-veil-bg></div>
+      <div class="veil-mark" data-veil-mark>
+        <Placard face={FACES[0]} uid="veil" />
+      </div>
+      <p class="veil-text" data-veil-text role="status">
+        <span>Class 9.</span> <span>Miscellaneous.</span>
+      </p>
+    </div>
+
+    <div class="cursor" data-cursor-el aria-hidden="true" transition:persist="cursor">
+      <span class="cursor-shape"></span>
+      <span class="cursor-label" data-cursor-label></span>
+    </div>
+
+    <script>
+      import './scripts/app.ts';
+    </script>
+  </body>
+</html>

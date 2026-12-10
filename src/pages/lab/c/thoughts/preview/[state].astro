@@ -1,0 +1,14 @@
+---
+// Development only: shows the Thoughts page as production will see it with no
+// published posts. getStaticPaths returns nothing in a production build.
+import ThoughtsPage from '../../../../../lab/c/components/ThoughtsPage.astro';
+import { getPosts } from '../../../../../lab/c/posts';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { state: 'empty' } }] : [];
+}
+
+const { drafts } = await getPosts();
+---
+
+<ThoughtsPage posts={[]} drafts={drafts} />

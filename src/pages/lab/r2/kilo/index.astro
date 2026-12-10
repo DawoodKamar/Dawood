@@ -1,0 +1,852 @@
+---
+import KiloLayout from '../../../../lab/r2/kilo/components/KiloLayout.astro';
+
+const evalCells = Array.from({ length: 60 }, (_, i) => i < 52);
+---
+
+<KiloLayout
+  title="Dawood Kamar | Website & Product-Led Growth Lead"
+  description="Dawood Kamar runs squirro.com end to end from Switzerland. Chemistry degree, former licensed truck mechanic, now directing AI agents behind strict release gates."
+  isHome={true}
+>
+  <!-- Persistent WebGL layers (Particle Portrait / Morph Field + DOM-Synced Gallery Planes) -->
+  <canvas id="kilo-field-canvas" aria-hidden="true"></canvas>
+  <canvas id="kilo-gallery-canvas" aria-hidden="true"></canvas>
+
+  <!-- Snappy ignition overlay that magnetizes the particle portrait into the hero -->
+  <div id="kilo-preloader" aria-hidden="true">
+    <div class="kilo-preloader-meta" data-preloader-counter>000% // CALIBRATING</div>
+    <div class="kilo-preloader-track">
+      <div class="kilo-preloader-fill" data-preloader-bar></div>
+    </div>
+  </div>
+
+  <main id="main-content" class="kilo-main">
+    <!-- ================================================================
+         ACT 01: HERO (PORTRAIT PARTICLE FIELD + COLOSSAL DISPLAY TYPE)
+         ================================================================ -->
+    <section class="kilo-hero" aria-label="Introduction">
+      <!-- Stylised darkroom graphite sculpture portrait (fused beneath WebGL particles & primary static visual) -->
+      <img
+        src="/lab/r2/kilo/gen/portrait-sculpture.webp"
+        alt="Stylised dark-graphite sculptural relief portrait of Dawood Kamar"
+        class="kilo-static-portrait"
+        width="864"
+        height="1152"
+        loading="eager"
+      />
+
+      <div class="kilo-hero-body">
+        <p class="kilo-eyebrow" data-hero-reveal>
+          <span class="kilo-eyebrow-dot" aria-hidden="true"></span>
+          <span>Website &amp; Product-Led Growth Lead · Squirro · Switzerland</span>
+        </p>
+
+        <h1 class="kilo-hero-title">
+          I run the web<br />
+          at Squirro.<br />
+          <span class="kilo-line-accent">I used to fix trucks.</span>
+        </h1>
+
+        <div class="kilo-hero-subrow" data-hero-reveal>
+          <p class="kilo-hero-lead">
+            I am <strong>Dawood Kamar</strong>. I own <strong>squirro.com</strong> and the parts where buyers find,
+            explore and try Squirro's products on their own before they talk to sales. I direct AI agents like a team,
+            and every release passes four gates.
+          </p>
+
+          <div class="kilo-hero-ctas">
+            <a
+              href="/lab/r2/kilo/cv/"
+              class="kilo-btn-primary"
+              data-kilo-nav
+              data-kilo-nav-label="OPENING RECORD // CV"
+              data-cursor="OPEN CV"
+              data-magnetic="0.2"
+            >
+              <span>Read the CV</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="#shipped-work"
+              class="kilo-btn-ghost"
+              data-cursor="WORK"
+              data-magnetic="0.18"
+            >
+              <span>Shipped proof</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kilo-hero-ledge" data-hero-reveal>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">01 // Conversion</span>
+          <span class="kilo-ledge-val">0.6% to 5.1% (~8x)</span>
+        </div>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">02 // Live Scope</span>
+          <span class="kilo-ledge-val">~590 pages on squirro.com</span>
+        </div>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">03 // Languages</span>
+          <span class="kilo-ledge-val">English, Arabic, French</span>
+        </div>
+        <div class="kilo-ledge-cell">
+          <span class="kilo-ledge-key">04 // Field Mode</span>
+          <span class="kilo-ledge-scroll">Scroll under load ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACT 02: SIGNATURE MOMENT — PINNED "UNDER LOAD" CHAMBER
+         WebGL particles morph: Portrait -> Chemistry -> Torque Nut -> 4 Gates
+         ================================================================ -->
+    <section id="load-chamber" class="kilo-chamber" aria-label="Measured results, background and method">
+      <div class="kilo-chamber-sticky">
+        <div class="kilo-chamber-topbar">
+          <div class="kilo-chamber-status">
+            <span class="kilo-chamber-status-dot" aria-hidden="true"></span>
+            <span data-morph-readout>01 // UNDER LOAD</span>
+          </div>
+          <div class="kilo-chamber-vel">
+            VEL <span data-velocity-readout>0.0 PX/F</span>
+          </div>
+        </div>
+
+        <div class="kilo-chamber-stage">
+          <div class="kilo-beat-stack">
+            <!-- BEAT 01: MEASURED NUMBERS -->
+            <article class="kilo-beat is-active" data-chamber-beat="0">
+              <p class="kilo-beat-kicker">01 / NUMBERS OVER ADJECTIVES</p>
+              <h2 class="kilo-beat-title">Tested under load.</h2>
+              <p class="kilo-beat-copy">
+                I work as a one-person web team, directing AI agents through measured tolerances. These are the
+                before-and-after readings from production.
+              </p>
+
+              <div class="kilo-metrics">
+                <div class="kilo-metric-row">
+                  <div class="kilo-metric-nums">0.6% <span>→ 5.1%</span></div>
+                  <div class="kilo-metric-detail">
+                    <span class="kilo-metric-label">squirro.com page-view-to-submission rate (Q2 2024 to Q3 2025)</span>
+                    <div class="kilo-metric-track">
+                      <div class="kilo-metric-fill" data-load-start="0.12" data-load-bar="1"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kilo-metric-row">
+                  <div class="kilo-metric-nums">11.6 MB <span>→ 0.8 MB</span></div>
+                  <div class="kilo-metric-detail">
+                    <span class="kilo-metric-label">scggroupllc.com first visit; Figma water rebuilt as a 2 KB WebGL shader</span>
+                    <div class="kilo-metric-track">
+                      <div class="kilo-metric-fill" data-load-start="1" data-load-bar="0.07"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kilo-metric-row">
+                  <div class="kilo-metric-nums">58 <span>→ 92</span></div>
+                  <div class="kilo-metric-detail">
+                    <span class="kilo-metric-label">Squirro blog mobile performance score; LCP from 6.0s to 2.7s</span>
+                    <div class="kilo-metric-track">
+                      <div class="kilo-metric-fill" data-load-start="0.58" data-load-bar="0.92"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kilo-metric-row">
+                  <div class="kilo-metric-nums">16 <span>→ 0</span></div>
+                  <div class="kilo-metric-detail">
+                    <span class="kilo-metric-label">Critical accessibility errors on Neo launch pages (score 92 to 97)</span>
+                    <div class="kilo-metric-track">
+                      <div class="kilo-metric-fill" data-load-start="0.88" data-load-bar="0.03"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kilo-metric-row">
+                  <div class="kilo-metric-nums">707 <span>→ 1,628</span></div>
+                  <div class="kilo-metric-detail">
+                    <span class="kilo-metric-label">Passing automated tests in four weeks across 217 merged PRs</span>
+                    <div class="kilo-metric-track">
+                      <div class="kilo-metric-fill" data-load-start="0.43" data-load-bar="1"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- BEAT 02: CHEMISTRY DEGREE & HAZARDOUS FIELD WORK -->
+            <article class="kilo-beat" data-chamber-beat="1" aria-hidden="true">
+              <p class="kilo-beat-kicker">02 / 2009 TO 2018 · LAB &amp; FIELD</p>
+              <h2 class="kilo-beat-title">Ash, emissions, spill response.</h2>
+              <p class="kilo-beat-copy">
+                Before the web, I earned a B.Sc. in Chemistry and worked as a chemical and environmental field
+                technician in Ontario. I sampled ash, reviewed emissions data, packed and transported hazardous waste,
+                and handled spill response. You check what is in the drum before you move it.
+              </p>
+
+              <dl class="kilo-spec-list">
+                <div class="kilo-spec-item">
+                  <dt>2009 to 2014</dt>
+                  <dd>B.Sc. in Chemistry, Toronto Metropolitan University</dd>
+                </div>
+                <div class="kilo-spec-item">
+                  <dt>2015 to 2016</dt>
+                  <dd>Environmental Specialist Assistant, Covanta Durham York Energy Centre</dd>
+                </div>
+                <div class="kilo-spec-item">
+                  <dt>2016 to 2018</dt>
+                  <dd>Chemical and Environmental Field Service Technician, Aevitas Inc.</dd>
+                </div>
+                <div class="kilo-spec-item">
+                  <dt>Habit kept</dt>
+                  <dd>Measure the room and document every batch before shipping</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- BEAT 03: LICENSED TRUCK MECHANIC & FLEET SOFTWARE -->
+            <article class="kilo-beat" data-chamber-beat="2" aria-hidden="true">
+              <p class="kilo-beat-kicker">03 / WORKSHOP FLOOR TO SOFTWARE</p>
+              <h2 class="kilo-beat-title">Mark the bolt after the check.</h2>
+              <p class="kilo-beat-copy">
+                I trained as a licensed truck mechanic. On a heavy truck, you paint a torque stripe across a fastener
+                after tightening so the next person sees the check was done. At DK Services I built a custom work-order
+                web app that replaced JotForm and migrated all operational data with zero downtime.
+              </p>
+
+              <dl class="kilo-spec-list">
+                <div class="kilo-spec-item">
+                  <dt>Trade</dt>
+                  <dd>Licensed truck mechanic, heavy fleet maintenance</dd>
+                </div>
+                <div class="kilo-spec-item">
+                  <dt>2018 to 2024</dt>
+                  <dd>Technical Lead and Software Developer, DK Services (React, Next.js, Prisma, MySQL, PlanetScale, RBAC)</dd>
+                </div>
+                <div class="kilo-spec-item">
+                  <dt>2023 to 2024</dt>
+                  <dd>Freelance web developer in Toronto (Sharp Truck and Trailer Repair, codscope.com)</dd>
+                </div>
+                <div class="kilo-spec-item">
+                  <dt>Habit kept</dt>
+                  <dd>After a 37-minute outage on an independent project, add the check that catches it</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- BEAT 04: HOW I WORK (SPEC & ARCHITECTURE, THEN FOUR GATES) -->
+            <article class="kilo-beat" data-chamber-beat="3" aria-hidden="true">
+              <p class="kilo-beat-kicker">04 / HOW I WORK WITH AI AGENTS</p>
+              <h2 class="kilo-beat-title">AI proposes. A person applies.</h2>
+              <p class="kilo-beat-copy">
+                I manage AI agents the way I would manage a team. First I write the spec and decide the architecture.
+                Then every piece of work passes four gates before it goes live.
+              </p>
+
+              <div class="kilo-method-grid">
+                <div class="kilo-method-box">
+                  <h3 class="kilo-method-box-title">Before the gates (my job)</h3>
+                  <ol class="kilo-step-ol">
+                    <li>
+                      <span class="kilo-step-code">01</span>
+                      <span><strong>Write the spec.</strong> Exact scope, tolerance and acceptance rules.</span>
+                    </li>
+                    <li>
+                      <span class="kilo-step-code">02</span>
+                      <span><strong>Decide the architecture.</strong> Data boundaries, stack and release shape.</span>
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="kilo-method-box is-gates">
+                  <h3 class="kilo-method-box-title">The four release gates</h3>
+                  <ol class="kilo-step-ol">
+                    <li>
+                      <span class="kilo-step-code">G1</span>
+                      <span><strong>Tests.</strong> 1,628 passing on the platform; 74 on dictation; 170 on marathon app.</span>
+                    </li>
+                    <li>
+                      <span class="kilo-step-code">G2</span>
+                      <span><strong>Every-page CI check.</strong> Opens every route before deploy; 0 broken links at Neo launch.</span>
+                    </li>
+                    <li>
+                      <span class="kilo-step-code">G3</span>
+                      <span><strong>Evaluation sets.</strong> For anything a model decides (52 of 60 calls on the French phone agent).</span>
+                    </li>
+                    <li>
+                      <span class="kilo-step-code">G4</span>
+                      <span><strong>Human sign-off.</strong> AI proposes the change; a person applies it to production.</span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="kilo-gate-action">
+                <button
+                  type="button"
+                  id="kilo-hold-gate"
+                  class="kilo-hold-btn"
+                  aria-pressed="false"
+                  data-cursor="HOLD GATE"
+                  data-cursor-mode="hold"
+                >
+                  <svg class="kilo-hold-ring" viewBox="0 0 60 60" aria-hidden="true">
+                    <circle class="kilo-hold-track" cx="30" cy="30" r="26"></circle>
+                    <circle class="kilo-hold-progress" cx="30" cy="30" r="26"></circle>
+                  </svg>
+                  <span data-hold-text>HOLD TO APPLY RELEASE</span>
+                </button>
+
+                <span id="kilo-gate-status" class="kilo-gate-status" aria-live="polite">
+                  PROPOSED BY AGENT // AWAITING HUMAN
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <div class="kilo-chamber-visual">
+            <div class="kilo-specimen-stage" data-cursor="SPECIMEN">
+              <div class="kilo-specimen-frame">
+                <img
+                  src="/lab/r2/kilo/gen/chamber-load.webp"
+                  alt="Macro studio study of dark steel calibration gauge blocks and caliper jaws with a safety-orange alignment mark"
+                  class="kilo-specimen-plate is-active"
+                  data-specimen-plate="0"
+                  width="1152"
+                  height="864"
+                  loading="eager"
+                />
+                <img
+                  src="/lab/r2/kilo/gen/chamber-chem.webp"
+                  alt="Macro studio study of a hexagonal borosilicate glass beaker, charcoal ash tube, and glowing amber-orange reagent vial"
+                  class="kilo-specimen-plate"
+                  data-specimen-plate="1"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                />
+                <img
+                  src="/lab/r2/kilo/gen/chamber-torque.webp"
+                  alt="Macro studio study of a heavy worn steel hex nut and bolt marked with a glossy international-orange torque witness stripe"
+                  class="kilo-specimen-plate"
+                  data-specimen-plate="2"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                />
+                <img
+                  src="/lab/r2/kilo/gen/chamber-gates.webp"
+                  alt="Macro studio study of four dark anodized aluminum optical aperture gates aligned by a glowing orange laser beam"
+                  class="kilo-specimen-plate"
+                  data-specimen-plate="3"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                />
+                <span class="kilo-specimen-corner is-tl" aria-hidden="true"></span>
+                <span class="kilo-specimen-corner is-tr" aria-hidden="true"></span>
+                <span class="kilo-specimen-corner is-bl" aria-hidden="true"></span>
+                <span class="kilo-specimen-corner is-br" aria-hidden="true"></span>
+              </div>
+              <div class="kilo-specimen-bar">
+                <span class="kilo-specimen-dot" aria-hidden="true"></span>
+                <span data-specimen-caption>SPECIMEN 01 // CALIBRATION GAUGE BLOCKS</span>
+              </div>
+            </div>
+
+            <div class="kilo-chamber-rail" aria-hidden="true">
+              <div class="kilo-rail-track">
+                <div class="kilo-rail-fill" data-chamber-progress></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kilo-beat-nav">
+          <div class="kilo-beat-pills" role="navigation" aria-label="Load chamber stages">
+            <button type="button" class="kilo-beat-pill is-active" data-beat-jump="0" data-cursor="01 LOAD">01 Load</button>
+            <button type="button" class="kilo-beat-pill" data-beat-jump="1" data-cursor="02 FIELD">02 Field</button>
+            <button type="button" class="kilo-beat-pill" data-beat-jump="2" data-cursor="03 TORQUE">03 Torque</button>
+            <button type="button" class="kilo-beat-pill" data-beat-jump="3" data-cursor="04 GATES">04 Gates</button>
+          </div>
+          <span class="kilo-chamber-hint">Move cursor through field · Scroll to step</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         KINETIC VELOCITY TELEMETRY STRIP
+         ================================================================ -->
+    <div class="kilo-marquee" aria-hidden="true">
+      <div class="kilo-marquee-track" data-velocity-marquee>
+        <span>0.6% → 5.1% CONVERSION</span>
+        <i>◆</i>
+        <span>11.6 MB → 0.8 MB FIRST VISIT</span>
+        <i>◆</i>
+        <span>58 → 92 MOBILE SCORE</span>
+        <i>◆</i>
+        <span>16 → 0 ACCESSIBILITY ERRORS</span>
+        <i>◆</i>
+        <span>52 / 60 VOICE EVAL</span>
+        <i>◆</i>
+        <span>217 PRs · 1,628 TESTS</span>
+        <i>◆</i>
+        <span>TOLERANCE +/-2PX</span>
+        <i>◆</i>
+        <span>0.6% → 5.1% CONVERSION</span>
+        <i>◆</i>
+        <span>11.6 MB → 0.8 MB FIRST VISIT</span>
+        <i>◆</i>
+        <span>58 → 92 MOBILE SCORE</span>
+        <i>◆</i>
+        <span>16 → 0 ACCESSIBILITY ERRORS</span>
+        <i>◆</i>
+        <span>52 / 60 VOICE EVAL</span>
+        <i>◆</i>
+        <span>217 PRs · 1,628 TESTS</span>
+        <i>◆</i>
+        <span>TOLERANCE +/-2PX</span>
+        <i>◆</i>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         ACT 03: SHIPPED WORK (DOM-SYNCED WEBGL PLANES + LEDGER)
+         ================================================================ -->
+    <section id="shipped-work" class="kilo-work" aria-labelledby="work-heading">
+      <div class="kilo-wrap">
+        <header class="kilo-section-head">
+          <div>
+            <p class="kilo-section-kicker">05 / REAL PRODUCTION PROOF</p>
+            <h2 id="work-heading" class="kilo-section-title" data-var-heading>Shipped work.</h2>
+          </div>
+          <p class="kilo-section-desc">
+            Live websites I run at Squirro plus independent projects specified, directed, tested and shipped outside the
+            day job. Outside designers and photographers are credited clearly wherever they contributed.
+          </p>
+        </header>
+
+        <!-- Asymmetric editorial gallery with WebGL shader planes synced to each image -->
+        <div class="kilo-gallery-grid">
+          <article class="kilo-plate-card is-hero" data-reveal-card>
+            <a
+              href="https://www.squirro.com/neo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kilo-gl-media"
+              data-cursor="INSPECT ↗"
+              data-cursor-mode="inspect"
+            >
+              <img
+                src="/lab/r2/kilo/work/squirro-neo.webp"
+                alt="Live screenshot of squirro.com/neo product launch page"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </a>
+            <div class="kilo-plate-meta">
+              <span class="kilo-plate-num">01</span>
+              <div>
+                <h3 class="kilo-plate-title">Squirro Neo Launch</h3>
+                <p class="kilo-plate-copy">
+                  Led the website side of the Neo launch: rebuilt 33 pages in four release blocks over five weeks (6
+                  November to 9 December 2026) from a 38-page clickable prototype across 79 review rounds. Matched
+                  prototype within 2px, cut the homepage from 13,080px to 8,309px with no claims lost, and shipped with
+                  zero broken links and zero critical accessibility errors.
+                </p>
+                <span class="kilo-plate-credit">Day job at Squirro · HubSpot CMS, AI-agent workflow (~20 skills, MCP to HubSpot, Figma and Jira)</span>
+              </div>
+              <a
+                href="https://www.squirro.com/neo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kilo-plate-link"
+                data-cursor="VISIT ↗"
+              >
+                squirro.com/neo ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="kilo-plate-card is-left-wide" data-reveal-card>
+            <a
+              href="https://www.squirro.com/demo-center"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kilo-gl-media"
+              data-cursor="INSPECT ↗"
+              data-cursor-mode="inspect"
+            >
+              <img
+                src="/lab/r2/kilo/work/squirro-demo.webp"
+                alt="Live screenshot of the Squirro Demo Center interactive product tours"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </a>
+            <div class="kilo-plate-meta">
+              <span class="kilo-plate-num">02</span>
+              <div>
+                <h3 class="kilo-plate-title">Squirro Demo Center</h3>
+                <p class="kilo-plate-copy">
+                  Built in React and TypeScript so buyers can try Squirro on sample data before talking to sales. Moved
+                  19 interactive guided demos onto one shared tour system so one fix ships everywhere, alongside an AI
+                  skill that turns a prospect meeting brief into a tailored clickable demo.
+                </p>
+                <span class="kilo-plate-credit">Day job at Squirro · Plus streaming AI chat renderer &amp; 8.2% to 10.8% AI search visibility</span>
+              </div>
+              <a
+                href="https://www.squirro.com/demo-center"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kilo-plate-link"
+                data-cursor="VISIT ↗"
+              >
+                demo-center ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="kilo-plate-card is-right-offset" data-reveal-card>
+            <a
+              href="https://scggroupllc.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kilo-gl-media"
+              data-cursor="INSPECT ↗"
+              data-cursor-mode="inspect"
+            >
+              <img
+                src="/lab/r2/kilo/work/scg.webp"
+                alt="Live screenshot of scggroupllc.com homepage"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </a>
+            <div class="kilo-plate-meta">
+              <span class="kilo-plate-num">03</span>
+              <div>
+                <h3 class="kilo-plate-title">SCG Group</h3>
+                <p class="kilo-plate-copy">
+                  Independent project live 25 August 2026. Cut the homepage first visit from 11.6 MB down to 0.8 MB and
+                  rebuilt a heavy Figma water effect as a 2 KB WebGL shader.
+                </p>
+                <span class="kilo-plate-credit">Visual design by an outside designer · Build, performance and shader by Dawood</span>
+              </div>
+              <a
+                href="https://scggroupllc.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kilo-plate-link"
+                data-cursor="VISIT ↗"
+              >
+                scggroupllc.com ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="kilo-plate-card is-left-offset" data-reveal-card>
+            <a
+              href="https://skygroupofcompanies.ca"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kilo-gl-media"
+              data-cursor="INSPECT ↗"
+              data-cursor-mode="inspect"
+            >
+              <img
+                src="/lab/r2/kilo/work/skygroup.webp"
+                alt="Live screenshot of skygroupofcompanies.ca"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </a>
+            <div class="kilo-plate-meta">
+              <span class="kilo-plate-num">04</span>
+              <div>
+                <h3 class="kilo-plate-title">Sky Group of Companies</h3>
+                <p class="kilo-plate-copy">
+                  Independent project live October 2026 (same group as SCG). Consolidated seven separate company sites
+                  into one unified architecture of about 50 pages.
+                </p>
+                <span class="kilo-plate-credit">Visual design by an outside designer · Architecture, build and release gates by Dawood</span>
+              </div>
+              <a
+                href="https://skygroupofcompanies.ca"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kilo-plate-link"
+                data-cursor="VISIT ↗"
+              >
+                skygroupofcompanies.ca ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="kilo-plate-card is-right-wide" data-reveal-card>
+            <a
+              href="https://musubirestaurant.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kilo-gl-media"
+              data-cursor="INSPECT ↗"
+              data-cursor-mode="inspect"
+            >
+              <img
+                src="/lab/r2/kilo/work/musubi.webp"
+                alt="Live screenshot of musubirestaurant.com bilingual Montréal restaurant site"
+                width="1200"
+                height="750"
+                loading="lazy"
+              />
+            </a>
+            <div class="kilo-plate-meta">
+              <span class="kilo-plate-num">05</span>
+              <div>
+                <h3 class="kilo-plate-title">Musubi Montréal</h3>
+                <p class="kilo-plate-copy">
+                  Independent project live 9 November 2026, four weeks after the brief. Bilingual French and English
+                  site for a two-location Montréal restaurant with reservation and catering forms.
+                </p>
+                <span class="kilo-plate-credit">Photos by others · Illustrations by others · Specified, directed, tested and shipped by Dawood</span>
+              </div>
+              <a
+                href="https://musubirestaurant.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kilo-plate-link"
+                data-cursor="VISIT ↗"
+              >
+                musubirestaurant.com ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Independent Systems Ledger -->
+        <div class="kilo-ledger-head">
+          <h3 class="kilo-ledger-title">Independent systems ledger</h3>
+          <span class="kilo-ledger-sub">Built outside the day job · Real measurements, honest failures</span>
+        </div>
+
+        <ul class="kilo-ledger-list">
+          <li class="kilo-ledger-row" data-ledger-row data-cursor="SYSTEM 01">
+            <span class="kilo-ledger-idx">01</span>
+            <div>
+              <h4 class="kilo-ledger-name">Multi-tenant web platform</h4>
+              <span class="kilo-ledger-tag">Next.js 16 · Postgres · Vercel EU (Frankfurt)</span>
+            </div>
+            <p class="kilo-ledger-desc">
+              Multi-tenant platform with passkeys, EU data residency, an AI voice receptionist for table bookings, and
+              a five-part CI gate on every pull request. Wrote 106 plain-language release notes in six weeks.
+            </p>
+            <div class="kilo-ledger-proof">
+              <span class="kilo-ledger-stat">217 PRs / 10 WEEKS</span>
+              <span class="kilo-ledger-tag">707 → 1,628 PASSING TESTS</span>
+            </div>
+          </li>
+
+          <li class="kilo-ledger-row" data-ledger-row data-cursor="SYSTEM 02">
+            <span class="kilo-ledger-idx">02</span>
+            <div>
+              <h4 class="kilo-ledger-name">Mobile truck mechanic marketplace</h4>
+              <span class="kilo-ledger-tag">React Native (Expo) · Supabase + PostGIS · Stripe Connect</span>
+            </div>
+            <p class="kilo-ledger-desc">
+              Dispatches licensed mobile truck mechanics to drivers and fleet dispatchers around Toronto. Built straight
+              out of my years on the workshop floor. Version 1 is code-complete, not launched.
+            </p>
+            <div class="kilo-ledger-proof">
+              <span class="kilo-ledger-stat">319 DB SECURITY ASSERTIONS</span>
+              <span class="kilo-ledger-tag">CODE-COMPLETE, NOT LAUNCHED</span>
+            </div>
+          </li>
+
+          <li class="kilo-ledger-row" data-ledger-row data-cursor="52 / 60 EVAL">
+            <span class="kilo-ledger-idx">03</span>
+            <div>
+              <h4 class="kilo-ledger-name">French AI phone agent</h4>
+              <span class="kilo-ledger-tag">Twilio Voice &amp; SMS · Evaluation-gated</span>
+            </div>
+            <p class="kilo-ledger-desc">
+              Takes restaurant reservations in French, states it is an AI in its first sentence, reads bookings back,
+              and sends approval texts to staff. Took ten live phone calls in French. No customers.
+            </p>
+            <div class="kilo-ledger-proof">
+              <span class="kilo-ledger-stat">52 OF 60 CALLS PASSED · 1.3S</span>
+              <div class="kilo-eval-matrix" aria-label="52 of 60 evaluation calls passed, 8 missed">
+                {evalCells.map((passed) => (
+                  <span class={`kilo-eval-cell ${passed ? '' : 'is-miss'}`} aria-hidden="true"></span>
+                ))}
+              </div>
+            </div>
+          </li>
+
+          <li class="kilo-ledger-row" data-ledger-row data-cursor="ON-DEVICE">
+            <span class="kilo-ledger-idx">04</span>
+            <div>
+              <h4 class="kilo-ledger-name">On-device Mac dictation &amp; meeting tools</h4>
+              <span class="kilo-ledger-tag">Apple MLX · Python &amp; Native Swift</span>
+            </div>
+            <p class="kilo-ledger-desc">
+              Push-to-talk dictation confirmed to run fully on the device (in daily use since July 2026, 74 tests),
+              plus a meeting transcriber tested across real room acoustics: 90 to 95% accurate in normal rooms, dropping
+              to 64 to 90% in a glass-walled room.
+            </p>
+            <div class="kilo-ledger-proof">
+              <span class="kilo-ledger-stat">74 TESTS · 95% → 64% GLASS</span>
+              <span class="kilo-ledger-tag">DAILY USE SINCE JULY 2026</span>
+            </div>
+          </li>
+
+          <li class="kilo-ledger-row" data-ledger-row data-cursor="PYTHON + GPU">
+            <span class="kilo-ledger-idx">05</span>
+            <div>
+              <h4 class="kilo-ledger-name">Marathon training app &amp; home server</h4>
+              <span class="kilo-ledger-tag">Python · Apple Watch · Linux &amp; Tailscale</span>
+            </div>
+            <p class="kilo-ledger-desc">
+              Adapts a 28-week marathon plan from Apple Watch data (8,100 lines of Python, 170 tests). Developed from a
+              private home server with nightly encrypted 3-copy restore-tested backups and a 35B local LLM at ~53
+              tokens/s on a 12 GB laptop GPU.
+            </p>
+            <div class="kilo-ledger-proof">
+              <span class="kilo-ledger-stat">8,100 LOC · 170 TESTS</span>
+              <span class="kilo-ledger-tag">~53 TOK/S LOCAL 35B MODEL</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACT 04: MONUMENTAL FOOTER & DIRECT CONTACT
+         ================================================================ -->
+    <footer id="contact-footer" class="kilo-footer">
+      <img
+        src="/lab/r2/kilo/gen/obsidian-surface.webp"
+        alt=""
+        aria-hidden="true"
+        class="kilo-surface-bg"
+        width="1344"
+        height="756"
+        loading="lazy"
+      />
+      <div class="kilo-wrap">
+        <div class="kilo-footer-grid">
+          <div>
+            <p class="kilo-section-kicker">06 / DIRECT CHANNEL</p>
+            <h2 class="kilo-footer-headline">Plain words.<br />Measured work.</h2>
+            <p class="kilo-footer-copy">
+              Every project on this page was specified, directed, tested and shipped with real measurements. Read the
+              full career record in the CV, find me on LinkedIn, or send a note directly.
+            </p>
+
+            <div class="kilo-footer-links">
+              <a
+                href="/lab/r2/kilo/cv/"
+                class="kilo-btn-primary"
+                data-kilo-nav
+                data-kilo-nav-label="OPENING RECORD // CV"
+                data-cursor="OPEN CV"
+                data-magnetic="0.2"
+              >
+                <span>Open printable CV</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/dawood-kamar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kilo-btn-ghost"
+                data-cursor="LINKEDIN ↗"
+                data-magnetic="0.18"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Netlify Forms exact contract -->
+          <form
+            name="contact"
+            method="POST"
+            action="/lab/r2/kilo/thanks/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="kilo-form"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="sr-only" aria-hidden="true">
+              <label>Do not fill this field: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <p class="kilo-form-title">Send a message</p>
+
+            <div class="kilo-form-row">
+              <div class="kilo-field">
+                <label for="kilo-name">Name</label>
+                <input type="text" id="kilo-name" name="name" required autocomplete="name" />
+              </div>
+
+              <div class="kilo-field">
+                <label for="kilo-email">Email</label>
+                <input type="email" id="kilo-email" name="email" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="kilo-field">
+              <label for="kilo-message">Message</label>
+              <textarea id="kilo-message" name="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="kilo-form-submit" data-cursor="SEND" data-magnetic="0.16">
+              <span>Send message</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="kilo-signature-stage">
+          <div
+            class="kilo-signature"
+            data-kinetic-signature="DAWOOD KAMAR"
+            data-cursor="SWEEP"
+          >
+            DAWOOD KAMAR
+          </div>
+        </div>
+
+        <div class="kilo-colophon">
+          <span>Dawood Kamar · Website &amp; Product-Led Growth Lead</span>
+          <span>Switzerland · English, Arabic, French</span>
+          <a
+            href="/lab/r2/kilo/cv/"
+            data-kilo-nav
+            data-kilo-nav-label="OPENING RECORD // CV"
+            data-cursor="OPEN CV"
+          >
+            CV Record ↗
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    import { bootKiloHome } from '../../../../lab/r2/kilo/scripts/motion';
+    bootKiloHome();
+  </script>
+</KiloLayout>

@@ -1,0 +1,87 @@
+---
+import "./styles.css";
+import { BASE, LINKEDIN, nav } from "./site";
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: "website" | "article" | "profile";
+  bodyClass?: string;
+}
+
+const { title, description, ogType = "website", bodyClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og-default.png", Astro.site).toString();
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf1ef" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={`${BASE}/fonts/archivo-var.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${BASE}/fonts/newsreader-var.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="top-name" href={`${BASE}/`} aria-current={path === `${BASE}/` ? "page" : undefined}>
+        Dawood Kamar
+      </a>
+      <nav aria-label="Main">
+        <ul class="top-links">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path.startsWith(item.href) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <p class="foot-name">Dawood Kamar</p>
+        <p class="foot-line">Head of Web at Squirro. Zurich, Switzerland.</p>
+        <ul class="foot-links">
+          <li><a href={`${BASE}/`}>Home</a></li>
+          <li><a href={`${BASE}/cv/`}>CV</a></li>
+          <li><a href={`${BASE}/thoughts/`}>Thoughts</a></li>
+          <li><a href={`${BASE}/#contact`}>Contact</a></li>
+          <li><a href={LINKEDIN} rel="me noopener">LinkedIn</a></li>
+        </ul>
+        <p class="foot-small">
+          This site is a static build. Most of its code was written by AI agents. I specified it, directed it, tested it and shipped it.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

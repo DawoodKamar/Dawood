@@ -1,0 +1,645 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg: #f5f2eb;
+  --bg-elevated: #fcfbf8;
+  --bg-recessed: #ebe6db;
+  --ink: #151618;
+  --ink-secondary: #43474d;
+  --ink-muted: #5d6168;
+  --rule: rgba(21, 22, 24, 0.14);
+  --rule-strong: rgba(21, 22, 24, 0.28);
+
+  --bench-bg: #111315;
+  --bench-panel: #181b1f;
+  --bench-panel-2: #1f2328;
+  --bench-ink: #f4f1ea;
+  --bench-secondary: #b7bbc1;
+  --bench-muted: #8f959e;
+  --bench-rule: rgba(244, 241, 234, 0.13);
+  --bench-rule-strong: rgba(244, 241, 234, 0.26);
+
+  --signal: #b8321a;
+  --signal-hover: #992713;
+  --signal-dark: #f06449;
+  --pass: #156341;
+  --pass-dark: #42c488;
+  --edge-dark: #e2a43b;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #151618;
+    color: #f5f2eb;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ── Typography helpers ── */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-spec {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Structural Swiss grid container ── */
+.b-container {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .b-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.b-rule-top {
+  border-top: 1px solid var(--rule);
+}
+
+.b-rule-bottom {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── Clear clickable buttons ── */
+.b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.b-btn:active {
+  transform: translateY(1px);
+}
+
+.b-btn-primary {
+  background-color: var(--ink);
+  color: #fcfbf8;
+  border-color: var(--ink);
+}
+
+.b-btn-primary:hover {
+  background-color: #2b2e33;
+  border-color: #2b2e33;
+}
+
+.b-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--ink);
+  border-color: rgba(21, 22, 24, 0.32);
+}
+
+.b-btn-secondary:hover {
+  background-color: #efebe2;
+  border-color: var(--ink);
+}
+
+.b-btn-signal {
+  background-color: var(--signal);
+  color: #ffffff;
+  border-color: var(--signal);
+}
+
+.b-btn-signal:hover {
+  background-color: var(--signal-hover);
+  border-color: var(--signal-hover);
+}
+
+.b-btn-bench {
+  background-color: var(--bench-panel-2);
+  color: var(--bench-ink);
+  border-color: rgba(244, 241, 234, 0.28);
+}
+
+.b-btn-bench:hover {
+  background-color: #292e35;
+  border-color: rgba(244, 241, 234, 0.65);
+}
+
+.b-btn-bench-apply {
+  background-color: #f4f1ea;
+  color: #111315;
+  border-color: #f4f1ea;
+}
+
+.b-btn-bench-apply:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.b-btn-bench-apply[data-applied="true"] {
+  background-color: var(--pass-dark);
+  color: #0b1610;
+  border-color: var(--pass-dark);
+}
+
+/* ── External / proof link pill ── */
+.b-proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(21, 22, 24, 0.22);
+  border-radius: 3px;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.b-proof-link:hover {
+  border-color: var(--ink);
+  background-color: #ffffff;
+  color: var(--signal);
+}
+
+/* ── Form fields: clear fill, clear boundary, unmistakable affordance ── */
+.b-field label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.b-field input,
+.b-field textarea {
+  display: block;
+  width: 100%;
+  background-color: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid #9f9a8f;
+  border-radius: 4px;
+  padding: 0.78rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.b-field input::placeholder,
+.b-field textarea::placeholder {
+  color: #6d7076;
+}
+
+.b-field input:hover,
+.b-field textarea:hover {
+  border-color: #5b5851;
+}
+
+.b-field input:focus,
+.b-field textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(184, 50, 26, 0.16);
+}
+
+.b-field input[aria-invalid="true"],
+.b-field textarea[aria-invalid="true"] {
+  border-color: #b8321a;
+  box-shadow: 0 0 0 3px rgba(184, 50, 26, 0.14);
+}
+
+.b-field textarea {
+  resize: vertical;
+  min-height: 8.5rem;
+}
+
+/* ── Hero Portrait Window ── */
+.b-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background-color: #2b4764;
+  aspect-ratio: 4 / 5;
+}
+
+.b-portrait-frame .b-lake-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 45%;
+  filter: saturate(0.92) contrast(1.02) brightness(0.97);
+}
+
+.b-portrait-frame .b-lake-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 19, 21, 0.34) 0%,
+    rgba(245, 242, 235, 0.06) 45%,
+    rgba(245, 242, 235, 0.14) 100%
+  );
+  pointer-events: none;
+}
+
+.b-portrait-frame .b-portrait-cutout {
+  position: absolute;
+  bottom: 0;
+  right: -2%;
+  height: 86%;
+  width: auto;
+  max-width: 96%;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(0 18px 34px rgba(15, 24, 34, 0.36));
+  pointer-events: none;
+}
+
+/* ── Dark Inspection Bench (The Wow Moment) ── */
+.b-bench {
+  background-color: var(--bench-bg);
+  color: var(--bench-ink);
+  border-top: 1px solid rgba(21, 22, 24, 0.9);
+  border-bottom: 1px solid rgba(21, 22, 24, 0.9);
+}
+
+.b-bench :focus-visible {
+  outline-color: var(--signal-dark);
+}
+
+.b-bench-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.95rem 1.05rem;
+  background-color: var(--bench-panel);
+  color: var(--bench-secondary);
+  border: 1px solid var(--bench-rule);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.b-bench-tab:hover {
+  background-color: var(--bench-panel-2);
+  border-color: var(--bench-rule-strong);
+  color: var(--bench-ink);
+}
+
+.b-bench-tab[aria-selected="true"] {
+  background-color: #21262c;
+  border-color: var(--signal-dark);
+  color: var(--bench-ink);
+  box-shadow: inset 3px 0 0 var(--signal-dark);
+}
+
+.b-gate-step {
+  position: relative;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bench-rule);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.b-gate-step[data-state="checking"] {
+  border-color: var(--edge-dark);
+  background-color: rgba(226, 164, 59, 0.08);
+}
+
+.b-gate-step[data-state="pass"] {
+  border-color: rgba(66, 196, 136, 0.45);
+  background-color: rgba(66, 196, 136, 0.06);
+}
+
+.b-gate-step[data-state="waiting"] {
+  border-color: rgba(240, 100, 73, 0.5);
+  background-color: rgba(240, 100, 73, 0.07);
+}
+
+/* Custom precision range caliper */
+.b-caliper-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(244, 241, 234, 0.18);
+  cursor: pointer;
+}
+
+.b-caliper-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--signal-dark);
+  border: 2px solid #f4f1ea;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: ew-resize;
+}
+
+.b-caliper-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--signal-dark);
+  border: 2px solid #f4f1ea;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: ew-resize;
+}
+
+/* 60-cell evaluation matrix for French voice agent */
+.b-eval-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+.b-eval-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.b-eval-cell[data-result="pass"] {
+  background-color: rgba(66, 196, 136, 0.18);
+  border-color: rgba(66, 196, 136, 0.42);
+  color: #9be8c2;
+}
+
+.b-eval-cell[data-result="edge"] {
+  background-color: rgba(226, 164, 59, 0.18);
+  border-color: rgba(226, 164, 59, 0.62);
+  color: #f6cd7f;
+}
+
+/* ── Filter pills for independent projects ── */
+.b-filter-btn {
+  padding: 0.48rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  border-radius: 3px;
+  border: 1.5px solid rgba(21, 22, 24, 0.24);
+  background-color: var(--bg-elevated);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.b-filter-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.b-filter-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #fcfbf8;
+}
+
+/* ── Subtle, purposeful entrance reveal (progressive enhancement) ── */
+.b-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js-motion-ready .b-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-motion-ready .b-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Editorial prose for Thoughts articles ── */
+.b-prose {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.b-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.b-prose h3 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.b-prose p {
+  margin-top: 0;
+  margin-bottom: 1.3rem;
+}
+
+.b-prose a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.b-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.b-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+}
+
+.b-prose th,
+.b-prose td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.b-prose th {
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  background-color: var(--bg-recessed);
+}
+
+.b-prose ul,
+.b-prose ol {
+  margin: 1.25rem 0;
+  padding-left: 1.4rem;
+}
+
+.b-prose li {
+  margin-bottom: 0.5rem;
+}
+
+/* ── Reduced motion: complete, calm static experience ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-motion-ready .b-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Print stylesheet (A4 CV) ── */
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .no-print,
+  header.b-site-header,
+  footer.b-site-footer {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .cv-sheet {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .cv-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  a[data-print-url]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #333333;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}

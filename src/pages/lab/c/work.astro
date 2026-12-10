@@ -1,0 +1,287 @@
+---
+import Layout from '../../../lab/c/layouts/Layout.astro';
+import Measured from '../../../lab/c/components/Measured.astro';
+import { url, neo, squirroWork, squirroScope, projects, smallProjects, proofLinks } from '../../../lab/c/data';
+
+const all = [neo, ...squirroWork];
+const tone = (s: string) => (s === 'Live' || s === 'Running' || s === 'In daily use' ? 'live' : s.startsWith('Code-complete') || s === 'Demo' ? 'wait' : undefined);
+const todo = (s: string) => s.replace(/\[TODO:[^\]]+\]/g, (m) => `<span class="todo">${m}</span>`);
+---
+
+<Layout
+  title="Work, Dawood Kamar"
+  description="The full record: the Squirro Neo launch, squirro.com, the Demo Center, and the independent projects I build outside the day job, with the numbers for each."
+  current="work"
+>
+  <header class="wrap page-head">
+    <h1 class="display page-title">Work</h1>
+    <p class="lead">The full record. The day job at Squirro first, then what I build on my own time. Every number here was measured.</p>
+    <nav class="jump small" aria-label="On this page">
+      <a class="link" href="#squirro">At Squirro</a>
+      <a class="link" href="#numbers">Before and after</a>
+      <a class="link" href="#independent">Independent projects</a>
+    </nav>
+  </header>
+
+  <section id="squirro" class="section record" aria-labelledby="squirro-title">
+    <div class="wrap">
+      <div class="record__intro">
+        <h2 id="squirro-title" class="section-title">At Squirro</h2>
+        <div>
+          <p class="small muted">Head of Web, since 2024. Zurich.</p>
+          <p class="lead" style="margin-top:10px">{squirroScope}</p>
+        </div>
+      </div>
+      <ul class="entries">
+        {
+          all.map((j) => (
+            <li class="entry">
+              <div class="entry__head">
+                <h3 class="sub-title">{j.title}</h3>
+                {j.when && <p class="small muted">{j.when}</p>}
+              </div>
+              <div class="entry__body">
+                {j.text.map((t) => <p>{t}</p>)}
+                {j.figures && (
+                  <dl class="figs">
+                    {j.figures.map((f) => (
+                      <div>
+                        <dt class="num">{f.value}</dt>
+                        <dd class="small muted">{f.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+              <div class="entry__links small">
+                {j.links?.map((l) => (
+                  <a class="link" href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="proof-line small">
+        <span class="muted">All proof links:</span>
+        {proofLinks.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="section numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="numbers-title" class="section-title">Before and after</h2>
+        <p class="lead">The striped bar is before. The blue bar is after. Each row says which direction is better.</p>
+      </div>
+      <Measured />
+    </div>
+  </section>
+
+  <section id="independent" class="section record" aria-labelledby="independent-title">
+    <div class="wrap">
+      <div class="record__intro">
+        <h2 id="independent-title" class="section-title">Independent projects</h2>
+        <p class="lead">What I build outside the day job, with the same gates. Status is stated plainly: live, running, code-complete or personal.</p>
+      </div>
+      <ul class="entries">
+        {
+          projects.map((p) => (
+            <li class="entry">
+              <div class="entry__head">
+                <h3 class="sub-title">{p.name}</h3>
+                <p>
+                  <span class="status" data-tone={tone(p.status)}>{p.status}</span>
+                </p>
+              </div>
+              <div class="entry__body">
+                {p.text.map((t) => <p>{t}</p>)}
+                {p.stack && <p class="small muted">{p.stack}</p>}
+                {p.sites && (
+                  <ul class="sites">
+                    {p.sites.map((s) => (
+                      <li>
+                        <p class="sites__name">
+                          <a class="link" href={s.href}>{s.name}</a>
+                        </p>
+                        <p class="small muted">{s.live}</p>
+                        <p>{s.text}</p>
+                        <p class="small" set:html={todo(s.credit)} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div class="entry__links" />
+            </li>
+          ))
+        }
+        {
+          smallProjects.map((p) => (
+            <li class="entry">
+              <div class="entry__head">
+                <h3 class="sub-title">{p.name}</h3>
+                <p>
+                  <span class="status" data-tone="live">Live</span>
+                </p>
+              </div>
+              <div class="entry__body">
+                <p>{p.text}</p>
+              </div>
+              <div class="entry__links small">
+                <a class="link" href={p.href}>{p.name}</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight next" aria-label="Next steps">
+    <div class="wrap">
+      <div class="next__inner">
+        <p class="sub-title">Want the short version?</p>
+        <div class="next__actions">
+          <a class="btn" href={url('cv/')}>Read my CV</a>
+          <a class="btn btn--ghost" href={url('contact/')}>Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 22px;
+    padding-top: clamp(28px, 5vw, 72px);
+    padding-bottom: clamp(8px, 2vw, 24px);
+  }
+  .page-title {
+    font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-weight: 600;
+  }
+  .record__intro {
+    display: grid;
+    gap: 20px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  @media (min-width: 960px) {
+    .record__intro {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+    }
+  }
+  .entries {
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  .entry {
+    display: grid;
+    gap: 14px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry__head {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .entry__body {
+    display: grid;
+    gap: 12px;
+    max-width: 44rem;
+  }
+  .entry__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-content: start;
+  }
+  @media (min-width: 960px) {
+    .entry {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr);
+      gap: 40px;
+    }
+    .entry__links {
+      justify-content: flex-end;
+      text-align: right;
+    }
+  }
+  .figs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 10px 0 0;
+  }
+  @media (min-width: 640px) {
+    .figs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .figs dt {
+    font-size: 2rem;
+    font-weight: 740;
+    font-stretch: 110%;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--cobalt);
+  }
+  .figs dd {
+    margin: 6px 0 0;
+  }
+  .sites {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .sites li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .sites__name {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .proof-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 28px;
+    font-weight: 600;
+  }
+  .numbers {
+    background: var(--white);
+  }
+  .next__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 22px;
+    background: var(--mist);
+  }
+  .next__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

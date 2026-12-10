@@ -1,0 +1,483 @@
+---
+import Layout from '../../../lab/c/layouts/Layout.astro';
+import { url, person, skills } from '../../../lab/c/data';
+
+
+const squirroBullets = [
+  'Run squirro.com end to end: about 590 live pages, the interactive product demos and the Demo Center, SEO and AI search visibility, and the design system. One-person web team, with AI agent workflows I build myself.',
+  'Led the website side of the Squirro Neo launch and wrote its web go-to-market strategy. Built a 38-page clickable prototype first and took it through 79 recorded review rounds. Rebuilt 33 pages in four release blocks over five weeks (6 November to 9 December 2026). Every page staged, audited and compared with the prototype to within 2px. Zero broken links at launch.',
+  'New homepage: shortened from 13,080px to 8,309px with no claims lost.',
+  'Lightweight template system for the blog: mobile performance score from 58 to 92, Largest Contentful Paint from 6.0s to 2.7s.',
+  'Audit-and-fix loop on the launch pages: critical accessibility errors from 16 to 0, accessibility score from 92 to 97.',
+  'About 30 interactive guided product demos on sample data (React, TypeScript). 20 live in a filterable Demo Center. A shared guided-tour engine runs in 19+ of them, so one fix ships to every demo.',
+  'Shipped the site’s first AI chat, with a renderer that turns streaming AI output into charts and page elements as it arrives.',
+  'Structured data on 31 templates. Set up tracking for visibility in AI answer engines, which rose from 8.2% to 10.8% in a month.',
+  'Built 21 custom Claude Code skills, a nine-role AI web team workflow with approval gates, a Chrome extension that files a Jira ticket with an AI-ready fix prompt in one click, and a Remotion video system for on-brand social videos.',
+];
+
+const independent = [
+  ['Multi-tenant web platform', 'Next.js 16, Postgres, Vercel, hosted in Frankfurt. 217 pull requests merged in ten weeks, each through a CI gate (typecheck, lint, tests, build, a check that opens every page). Passing tests from 707 to 1,628 in four weeks. AI voice receptionist for table bookings, passkeys, EU data residency.'],
+  ['Three websites launched in 2026', 'scggroupllc.com (homepage first visit from 11.6 MB to 0.8 MB; a Figma water effect rebuilt as a 2 KB WebGL shader), skygroupofcompanies.ca (seven separate sites merged into one of about 50 pages), musubirestaurant.com (bilingual French and English, live four weeks after the brief). Designs by outside designers; I did the build, the performance work and the process.'],
+  ['Mobile truck mechanic marketplace', 'React Native on Expo, Supabase with PostGIS, Stripe Connect. Version 1 code-complete, not launched, with 319 database security assertions.'],
+  ['French AI phone agent', 'Takes restaurant reservations in French, says it is an AI in its first sentence, staff approve by text. Passed 52 of a 60-call evaluation set at a median 1.3 seconds a turn.'],
+  ['On-device Mac tools', 'Push-to-talk dictation (daily use since July 2026, 74 tests), a meeting transcriber with speaker separation, read-aloud, a clipboard manager in Swift, an image converter.'],
+  ['Marathon training app', 'Adapts a 28-week plan from Apple Watch data; a local model answers through tool calls. 8,100 lines of Python, 170 tests.'],
+];
+---
+
+<Layout
+  title="CV, Dawood Kamar"
+  description="CV of Dawood Kamar, Head of Web at Squirro in Zurich. Experience, measured results, independent projects, skills, education and languages. Prints to A4."
+  current="cv"
+  bodyClass="cv-page"
+>
+  <div class="wrap cv-tools no-print">
+    <p class="small muted">One page of facts and numbers. It prints cleanly to A4.</p>
+    <button class="btn" type="button" data-print>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>
+      Print or save as PDF
+    </button>
+  </div>
+
+  <article class="sheet" aria-labelledby="cv-name">
+    <header class="cv-head">
+      <div>
+        <h1 id="cv-name" class="cv-name">Dawood Kamar</h1>
+        <p class="cv-role">Head of Web, Squirro</p>
+      </div>
+      <ul class="cv-contact small">
+        <li>Zurich, Switzerland</li>
+        <li><a class="link" href={person.linkedin}>{person.linkedinLabel}</a></li>
+        <li>Contact form at <a class="link" href={url('contact/')}>dawoodkamar.com</a></li>
+      </ul>
+    </header>
+
+    <p class="cv-summary">
+      I run the web at Squirro, an enterprise AI company, as a one-person web team. I write the spec, decide the architecture and direct AI agents through release gates: tests, a CI check that opens every page, and evaluation sets for anything a model decides. I studied chemistry and worked as a chemical technician and a licensed truck mechanic before I taught myself to build for the web.
+    </p>
+
+    <div class="cv-grid">
+      <div class="cv-main">
+        <section aria-labelledby="exp">
+          <h2 id="exp" class="cv-h">Experience</h2>
+
+          <div class="job">
+            <div class="job__head">
+              <h3>Head of Web, <a class="link" href="https://www.squirro.com" data-print="squirro.com">Squirro</a></h3>
+              <p class="job__when">2024 to present</p>
+            </div>
+            <p class="job__where">Zurich. Enterprise AI company.</p>
+            <ul class="bullets">
+              {squirroBullets.map((b) => <li>{b}</li>)}
+            </ul>
+            <p class="job__proof small">
+              Proof: <a class="link" href="https://www.squirro.com">squirro.com</a>, <a class="link" href="https://www.squirro.com/neo">squirro.com/neo</a>, <a class="link" href="https://www.squirro.com/graphite">squirro.com/graphite</a>, <a class="link" href="https://www.squirro.com/demo-center">squirro.com/demo-center</a>
+            </p>
+          </div>
+
+          <div class="job">
+            <div class="job__head">
+              <h3>Freelance web developer</h3>
+              <p class="job__when">January 2023 to May 2024</p>
+            </div>
+          </div>
+
+          <div class="job">
+            <div class="job__head">
+              <h3>Technical Lead and Software Developer, DK Services</h3>
+              <p class="job__when">September 2018 to January 2024</p>
+            </div>
+            <ul class="bullets">
+              <li>Built a fleet-maintenance work-order web app with Next.js, React, Prisma and MySQL.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job__head">
+              <h3>Before software</h3>
+            </div>
+            <ul class="bullets">
+              <li>Licensed truck mechanic.</li>
+              <li>Chemical technician.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="ind">
+          <h2 id="ind" class="cv-h">Independent projects</h2>
+          <dl class="ind">
+            {
+              independent.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+      </div>
+
+      <aside class="cv-side" aria-label="Skills, education and languages">
+        <section aria-labelledby="edu">
+          <h2 id="edu" class="cv-h">Education</h2>
+          <dl class="side-list">
+            <div>
+              <dt>B.Sc. Chemistry</dt>
+              <dd>Toronto Metropolitan University, 2009 to 2014</dd>
+            </div>
+            <div>
+              <dt>Computer Science, part-time</dt>
+              <dd>IU International University of Applied Sciences. In progress, since January 2022.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="lang">
+          <h2 id="lang" class="cv-h">Languages</h2>
+          <dl class="side-list">
+            <div><dt>English</dt><dd>Native</dd></div>
+            <div><dt>Arabic</dt><dd>Native</dd></div>
+            <div><dt>French</dt><dd>Working level. Shipped French-language sites and a French-speaking phone agent.</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="core">
+          <h2 id="core" class="cv-h">Core skills</h2>
+          <ul class="tags">
+            {skills.core.map((s) => <li>{s}</li>)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="also">
+          <h2 id="also" class="cv-h">Also</h2>
+          <ul class="tags tags--quiet">
+            {skills.also.map((s) => <li>{s}</li>)}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cv-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: clamp(16px, 3vw, 36px);
+    padding-bottom: 20px;
+    max-width: calc(1080px + var(--gutter) * 2);
+  }
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto clamp(56px, 8vw, 112px);
+    padding: clamp(24px, 5vw, 72px);
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(14, 34, 56, 0.06), 0 24px 60px -32px rgba(14, 34, 56, 0.28);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 1140px) {
+    .sheet {
+      margin-inline: var(--gutter);
+    }
+  }
+  @media (max-width: 560px) {
+    .sheet {
+      margin-inline: 0;
+      border-radius: 0;
+      padding-inline: var(--gutter);
+    }
+  }
+  .cv-head {
+    display: grid;
+    gap: 18px;
+    padding-bottom: 22px;
+    border-bottom: 3px solid var(--ink);
+  }
+  @media (min-width: 760px) {
+    .cv-head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+  .cv-name {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+    font-stretch: 114%;
+    font-weight: 780;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  .cv-role {
+    margin-top: 8px;
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+  .cv-contact {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+  }
+  @media (min-width: 760px) {
+    .cv-contact {
+      text-align: right;
+    }
+  }
+  .cv-summary {
+    margin-top: 22px;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    max-width: 50rem;
+  }
+  .cv-grid {
+    display: grid;
+    gap: 40px;
+    margin-top: 32px;
+  }
+  @media (min-width: 900px) {
+    .cv-grid {
+      grid-template-columns: minmax(0, 1fr) 17.5rem;
+      gap: 48px;
+    }
+  }
+  .cv-h {
+    font-size: 0.95rem;
+    font-weight: 720;
+    font-stretch: 112%;
+    letter-spacing: 0.01em;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cv-main section + section,
+  .cv-side section + section {
+    margin-top: 30px;
+  }
+  .job + .job {
+    margin-top: 20px;
+  }
+  .job__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 16px;
+    align-items: baseline;
+  }
+  .job__head h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .job__when,
+  .job__where {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .bullets {
+    margin-top: 8px;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 5px;
+  }
+  .bullets li::marker {
+    color: var(--cobalt);
+  }
+  .job__proof {
+    margin-top: 10px;
+  }
+  .ind {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .ind dt {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.975rem;
+  }
+  .ind dd {
+    margin: 2px 0 0;
+  }
+  .side-list {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .side-list dt {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .side-list dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--slate);
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tags li {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--mist);
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 560;
+    line-height: 1.35;
+  }
+  .tags--quiet li {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 500;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm 13mm 14mm;
+    }
+    .sheet {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+      font-size: 9.2pt;
+      line-height: 1.4;
+    }
+    .cv-head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      border-bottom: 2pt solid #000;
+      padding-bottom: 8pt;
+    }
+    .cv-contact {
+      text-align: right;
+    }
+    .cv-name {
+      font-size: 24pt;
+    }
+    .cv-role {
+      font-size: 12pt;
+      color: #000;
+      margin-top: 3pt;
+    }
+    .cv-summary {
+      font-size: 10pt;
+      margin-top: 10pt;
+      max-width: none;
+    }
+    .cv-grid {
+      grid-template-columns: minmax(0, 1fr) 52mm;
+      gap: 8mm;
+      margin-top: 12pt;
+    }
+    .cv-h {
+      font-size: 9.5pt;
+      border-bottom: 0.75pt solid #000;
+      margin-bottom: 6pt;
+      padding-bottom: 3pt;
+      break-after: avoid;
+    }
+    .cv-main section + section,
+    .cv-side section + section {
+      margin-top: 12pt;
+    }
+    .job + .job {
+      margin-top: 8pt;
+    }
+    .job__head h3 {
+      font-size: 10pt;
+    }
+    .job__when,
+    .job__where,
+    .side-list dd {
+      color: #000;
+      font-size: 8.5pt;
+    }
+    .bullets {
+      gap: 2pt;
+      margin-top: 4pt;
+    }
+    .bullets li,
+    .ind > div,
+    .side-list > div,
+    .job__head {
+      break-inside: avoid;
+    }
+    .bullets li::marker {
+      color: #000;
+    }
+    .tags li {
+      background: none;
+      box-shadow: none;
+      padding: 0;
+      font-size: 8.5pt;
+    }
+    .tags {
+      gap: 0;
+      display: block;
+    }
+    .tags li {
+      display: inline;
+    }
+    .tags li:not(:last-child)::after {
+      content: ', ';
+    }
+    .link {
+      color: #000;
+      text-decoration: none;
+    }
+    .cv-head .link,
+    .job__proof .link {
+      text-decoration: underline;
+    }
+    [data-print]::after {
+      content: ' (' attr(data-print) ')';
+      font-weight: 400;
+    }
+    .cv-contact {
+      font-size: 8.8pt;
+    }
+    .ind dt {
+      font-size: 9.4pt;
+    }
+    .ind {
+      gap: 5pt;
+    }
+    .side-list {
+      gap: 5pt;
+    }
+    .side-list dt {
+      font-size: 8.8pt;
+    }
+    .job__proof {
+      font-size: 8.5pt;
+      margin-top: 4pt;
+    }
+    .tags li {
+      font-weight: 400;
+    }
+    p,
+    li,
+    dd {
+      orphans: 2;
+      widows: 2;
+    }
+  }
+</style>

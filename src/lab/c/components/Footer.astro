@@ -1,0 +1,114 @@
+---
+import { person, url } from '../data';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-ink">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__name">Dawood Kamar</p>
+        <p class="muted" style="margin-top:12px;max-width:30rem">
+          Head of Web at Squirro. I live in Zurich, Switzerland, and speak English, Arabic and French.
+        </p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>On this site</h2>
+        <ul>
+          <li><a class="link" href={url()}>Home</a></li>
+          <li><a class="link" href={url('work/')}>Work</a></li>
+          <li><a class="link" href={url('thoughts/')}>Thoughts</a></li>
+          <li><a class="link" href={url('cv/')}>CV</a></li>
+          <li><a class="link" href={url('contact/')}>Get in touch</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a class="link" href={person.linkedin} rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <p class="small">&copy; {year} Dawood Kamar</p>
+      <div class="check" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+        <button class="btn check-btn" type="button" data-check>Check every page of this site</button>
+        <p class="check-out" data-check-out aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // The same idea as the CI gate I use: open every page, follow every internal link,
+  // and report what broke. This one runs in your browser, on this site, right now.
+  const BASE = '/lab/c/';
+  const btn = document.querySelector<HTMLButtonElement>('[data-check]');
+  const out = document.querySelector<HTMLElement>('[data-check-out]');
+
+  const norm = (href: string, from: string) => {
+    const u = new URL(href, location.origin + from);
+    if (u.origin !== location.origin || !u.pathname.startsWith(BASE)) return null;
+    let p = u.pathname;
+    if (!p.endsWith('/') && !p.split('/').pop()!.includes('.')) p += '/';
+    return { page: p, hash: decodeURIComponent(u.hash.slice(1)) };
+  };
+
+  async function run() {
+    if (!btn || !out) return;
+    btn.disabled = true;
+    out.textContent = 'Opening pages…';
+    const t0 = performance.now();
+    const seen = new Map<string, { status: number; doc?: Document }>();
+    const queue = [BASE];
+    const anchors: { page: string; hash: string; from: string }[] = [];
+    const parser = new DOMParser();
+
+    while (queue.length && seen.size < 60) {
+      const batch = queue.splice(0, 4).filter((p) => !seen.has(p));
+      await Promise.all(
+        batch.map(async (page) => {
+          seen.set(page, { status: 0 });
+          try {
+            const res = await fetch(page, { cache: 'no-store' });
+            const html = res.ok ? await res.text() : '';
+            const doc = html ? parser.parseFromString(html, 'text/html') : undefined;
+            seen.set(page, { status: res.status, doc });
+            doc?.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+              const n = norm(a.getAttribute('href')!, page);
+              if (!n) return;
+              if (n.hash) anchors.push({ ...n, from: page });
+              if (!seen.has(n.page) && !queue.includes(n.page)) queue.push(n.page);
+            });
+          } catch {
+            seen.set(page, { status: -1 });
+          }
+        }),
+      );
+      out.textContent = `Opened ${seen.size} pages…`;
+    }
+
+    const failed = [...seen].filter(([, r]) => r.status !== 200);
+    const missingAnchors = anchors.filter((a) => {
+      const r = seen.get(a.page);
+      return r?.doc && !r.doc.getElementById(a.hash);
+    });
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    const broken = failed.length + missingAnchors.length;
+
+    out.innerHTML = '';
+    const strong = document.createElement('strong');
+    strong.textContent = broken === 0 ? 'Passed.' : `${broken} problem${broken === 1 ? '' : 's'}.`;
+    out.append(strong, ` Opened ${seen.size} pages in ${secs} s. ${seen.size - failed.length} returned 200. `);
+    out.append(
+      broken === 0
+        ? '0 broken internal links.'
+        : [...failed.map(([p, r]) => `${p} (${r.status})`), ...missingAnchors.map((a) => `${a.page}#${a.hash} (missing anchor)`)].join(', '),
+    );
+    btn.disabled = false;
+    btn.textContent = 'Run the check again';
+  }
+
+  btn?.addEventListener('click', run);
+</script>

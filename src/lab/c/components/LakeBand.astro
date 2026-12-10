@@ -1,0 +1,140 @@
+---
+import { FRAG, VERT } from '../scripts/lake';
+// The caption quotes the real size of the shader source, measured at build time.
+const shaderBytes = new TextEncoder().encode(VERT + FRAG).length;
+const shaderKB = (shaderBytes / 1024).toFixed(1);
+---
+
+<figure class="lake" data-lake>
+  <div class="lake__frame">
+    <img
+      src="/lab/c/img/lake-1540.webp"
+      srcset="/lab/c/img/lake-800.webp 800w, /lab/c/img/lake-1540.webp 1540w"
+      sizes="100vw"
+      width="1540"
+      height="750"
+      alt="Lake Zurich on a clear day. Sunlight glitters on the water, with wooded hills, the city shoreline and a Ferris wheel behind."
+      fetchpriority="high"
+      decoding="async"
+    />
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <figcaption class="wrap lake__caption small">
+    <span>Lake Zurich, where I live.</span>
+    <span class="lake__note">
+      <span class="only-motion">The water is a {shaderKB} KB WebGL shader on a <span data-photo-kb>41</span> KB photo, not a video. <strong class="hint-pointer">Move across it.</strong><strong class="hint-touch">Touch the water.</strong></span>
+      <span class="only-still">A <span data-photo-kb>41</span> KB photo. With motion allowed, the water moves through a {shaderKB} KB WebGL shader.</span>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .lake {
+    margin: 0;
+  }
+  .lake__frame {
+    position: relative;
+    height: clamp(300px, 52vh, 640px);
+    overflow: hidden;
+    background: #6d8fb3;
+    touch-action: pan-y;
+  }
+  .lake__frame img,
+  .lake__frame canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 22% 78%;
+  }
+  .lake__frame canvas {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  :global(.is-live) .lake__frame canvas {
+    opacity: 1;
+  }
+  .lake__frame {
+    cursor: crosshair;
+  }
+  .lake__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 32px;
+    padding-top: 14px;
+    color: var(--slate);
+  }
+  .lake__caption strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .lake__note {
+    max-width: 40rem;
+  }
+  .only-still,
+  .hint-touch {
+    display: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .hint-pointer {
+      display: none;
+    }
+    .hint-touch {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .lake__frame {
+      height: clamp(280px, 46svh, 420px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .only-motion {
+      display: none;
+    }
+    .only-still {
+      display: inline;
+    }
+    .lake__frame {
+      cursor: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lake__frame {
+      animation: horizon 1.15s var(--ease-out) 0.2s both;
+    }
+    @keyframes horizon {
+      from {
+        clip-path: inset(46% 0 46% 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+  }
+</style>
+
+<script>
+  import { initLake } from '../scripts/lake';
+  const root = document.querySelector<HTMLElement>('[data-lake]');
+  // Quote the size of the photo this device actually downloaded.
+  const photo = root?.querySelector('img');
+  const sizes: Record<string, string> = { 'lake-800.webp': '19', 'lake-1540.webp': '41' };
+  const setKB = () => {
+    const kb = sizes[(photo?.currentSrc || '').split('/').pop() || ''];
+    if (kb) root?.querySelectorAll('[data-photo-kb]').forEach((el) => (el.textContent = kb));
+  };
+  if (photo?.complete) setKB();
+  else photo?.addEventListener('load', setKB, { once: true });
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root && !still) {
+    const go = () => initLake(root);
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 });
+    else setTimeout(go, 300);
+  }
+</script>

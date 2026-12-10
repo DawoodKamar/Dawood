@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../../../lab/a/Layout.astro";
+import { BASE, categories, formatDate } from "../../../../lab/a/site";
+
+const posts = (
+  await getCollection("blog", ({ data }) => (import.meta.env.PROD ? data.draft !== true : true))
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const items = await Promise.all(
+  posts.map(async (post) => {
+    const { remarkPluginFrontmatter } = await render(post);
+    return { post, minutes: remarkPluginFrontmatter?.minutesRead as string | undefined };
+  }),
+);
+---
+
+<Layout
+  title="Thoughts: Dawood Kamar"
+  description="Occasional writing by Dawood Kamar on AI and work, focus, place, and saying things clearly."
+>
+  <div class="thoughts wrap">
+    <header class="page-head">
+      <h1 class="page-title">Thoughts</h1>
+      <p class="lede">I write now and then, when I have built something and have the numbers. It is the quiet corner of this site.</p>
+    </header>
+
+    {
+      items.length > 0 ? (
+        <ul class="post-list thoughts-list">
+          {items.map(({ post, minutes }) => (
+            <li>
+              <a href={`${BASE}/thoughts/${post.id}/`}>{post.data.title}</a>
+              <p>{post.data.description}</p>
+              <p class="post-meta">
+                {post.data.draft && <span class="tag">Draft</span>}
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                <span>{post.data.category}</span>
+                {minutes && <span>{minutes}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <section class="empty" aria-labelledby="empty-h">
+          <h2 id="empty-h">Nothing is published yet.</h2>
+          <p>That is on purpose. I would rather publish nothing than publish filler. When I do write, it falls under one of these:</p>
+          <ul>
+            {categories.map((c) => <li>{c}</li>)}
+          </ul>
+          <a class="btn" href={`${BASE}/`}>Back to the home page</a>
+        </section>
+      )
+    }
+  </div>
+</Layout>

@@ -1,0 +1,228 @@
+---
+import Layout from '../../../../lab/r2/mike/Layout.astro';
+import Placard from '../../../../lab/r2/mike/Placard.astro';
+import { BASE, FACES, VERBS, SHIPPED, GATES, faceIndex } from '../../../../lab/r2/mike/data';
+---
+
+<Layout
+  title="Dawood Kamar. I run the web at Squirro. I used to fix trucks."
+  description="Dawood Kamar is the Website & Product-Led Growth Lead at Squirro. Before the web he packed, transported and documented hazardous waste and worked as a licensed truck mechanic. Same paperwork, different load."
+>
+  <!-- HERO -->
+  <section class="hero" data-hero data-ink="dark" data-placard-section>
+    <p class="hero-label">
+      Website &amp; Product-Led Growth Lead at Squirro, an enterprise AI company. Switzerland.
+    </p>
+    <h1 class="hero-h" aria-label="I run the web at Squirro. I used to fix trucks.">
+      <span class="hero-l hero-l1"><span class="hero-w">I run the web</span> <span class="hero-w">at Squirro.</span></span>
+      <span class="hero-l hero-l2"><span class="hero-w">I used to fix</span></span>
+      <span class="hero-mega" data-mega>trucks.</span>
+    </h1>
+    <div class="hero-mount" data-placard-anchor data-face="0">
+      <Placard face={FACES[0]} uid="hero" class="placard-fallback" />
+    </div>
+    <p class="hero-hint" aria-hidden="true"><span class="hero-hint-mark"></span>Scroll to check the load</p>
+  </section>
+
+  <!-- ABOUT / SHIPPER -->
+  <section class="about" id="about" data-ink="dark" data-about data-placard-section>
+    <h2 class="about-h" data-lines>
+      For two years I packed, transported and documented hazardous waste. I build websites the same way. Nothing ships without its paperwork.
+    </h2>
+    <div class="about-portrait" data-portrait>
+      <img src={`${BASE}/portrait-900.webp`} width="900" height="1130" alt="Dawood Kamar, smiling, looking off to the side in bright sunlight." loading="eager" decoding="async" />
+      <p class="about-portrait-note" aria-hidden="true">Move over the print to inspect it</p>
+    </div>
+    <div class="about-body">
+      <div class="about-cols">
+        <p>
+          I’m Dawood Kamar. I’m the Website &amp; Product-Led Growth Lead at Squirro, an enterprise AI company, and I live in Switzerland. I run squirro.com end to end: about 590 live pages, the interactive product demos, search and AI search visibility, and the design system.
+        </p>
+        <p>
+          I work as a one-person web team. AI agents write most of the code. I write the spec, decide the architecture and set the gates the work has to pass before it goes anywhere.
+        </p>
+      </div>
+      <dl class="form">
+        <div class="form-cell form-cell--wide">
+          <dt>Declared contents</dt>
+          <dd>Chemistry degree. Hazardous waste field technician. Licensed truck mechanic. Software developer. Web lead.</dd>
+        </div>
+        <div class="form-cell">
+          <dt>Languages</dt>
+          <dd>English, Arabic, French</dd>
+        </div>
+        <div class="form-cell">
+          <dt>Location</dt>
+          <dd>Switzerland</dd>
+        </div>
+        <div class="form-cell form-cell--class">
+          <dt>Class</dt>
+          <dd>
+            <span class="about-mount" data-placard-anchor data-face="0">
+              <Placard face={FACES[0]} uid="about" class="placard-fallback" />
+            </span>
+            <span>9, the placard for goods that fit no other class. Miscellaneous.</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- THE LOAD: same verbs -->
+  <section class="verbs" id="load" data-verbs data-placard-section aria-labelledby="load-h">
+    <div class="verbs-stage" data-verbs-stage>
+      <header class="verbs-head">
+        <h2 id="load-h" class="sr-only">Same verbs. Different load.</h2>
+        <ol class="verbs-dots" aria-hidden="true">
+          {VERBS.map((v, i) => <li data-verbs-dot={i}><span>{v.verb}</span></li>)}
+        </ol>
+      </header>
+
+      <article class="verb verb--intro" data-verb="intro" data-face="0" data-ink="light" style="--bg:#000;--ink:#fff">
+        <div class="verb-side verb-side--a">
+          <p class="verb-num" data-verb-num aria-hidden="true">Same verbs.</p>
+        </div>
+        <div class="verb-side verb-side--b">
+          <p class="verb-num" data-verb-num aria-hidden="true">Different load.</p>
+        </div>
+        <div class="verb-static" aria-hidden="true">
+          <Placard face={FACES[0]} uid="verb-intro" />
+        </div>
+        <div class="verb-note verb-note--field">
+          <p class="verb-note-k">In the field</p>
+          <p class="verb-note-v">What the job was: at an energy-from-waste plant, on hazardous waste runs across Ontario, and on trucks.</p>
+        </div>
+        <div class="verb-note verb-note--web">
+          <p class="verb-note-k">On the web</p>
+          <p class="verb-note-v">The same verb today, with the number it produced. Keep scrolling and the placard turns.</p>
+        </div>
+      </article>
+
+      {
+        VERBS.map((v, i) => (
+          <article class="verb" data-verb={i} data-face={faceIndex(v.face)} data-ink={v.ink === '#FFFFFF' ? 'light' : 'dark'} style={`--bg:${v.bg};--ink:${v.ink}`}>
+            <h3 class="sr-only">{v.verb}</h3>
+            <div class="verb-side verb-side--a">
+              <p class="verb-num" data-verb-num>{v.a}</p>
+              <p class="verb-cap">{v.aCap}</p>
+            </div>
+            <div class="verb-side verb-side--b">
+              <p class="verb-num" data-verb-num>{v.b}</p>
+              <p class="verb-cap">{v.bCap}</p>
+            </div>
+            <div class="verb-static" aria-hidden="true">
+              <Placard face={FACES[faceIndex(v.face)]} uid={`verb-${i}`} />
+            </div>
+            <div class="verb-note verb-note--field">
+              <p class="verb-note-k">In the field</p>
+              <p class="verb-note-v">{v.field}</p>
+            </div>
+            <div class="verb-note verb-note--web">
+              <p class="verb-note-k">On the web</p>
+              <p class="verb-note-v">{v.web}</p>
+            </div>
+          </article>
+        ))
+      }
+
+      <div class="verbs-mount" data-placard-anchor data-verbs-anchor data-face="0" data-arrive="0.62"></div>
+    </div>
+  </section>
+
+  <!-- SHIPPED -->
+  <section class="shipped" id="shipped" data-ink="dark" data-shipped>
+    <header class="shipped-head">
+      <h2 class="shipped-h" data-chars data-fit>Shipped.</h2>
+      <p class="shipped-intro">Six things that left the yard. Each one has a measure next to it, because I’d rather show a number than an adjective.</p>
+    </header>
+    <div class="manifest" role="list">
+      <div class="manifest-key" aria-hidden="true">
+        <span>No.</span><span>Description of goods</span><span></span><span>Measure</span>
+      </div>
+      {
+        SHIPPED.map((s, i) => (
+          <div class="row" role="listitem" data-row={s.id}>
+            <a href={s.href} target="_blank" rel="noopener" data-cursor="Visit" data-peek-src={`${BASE}/work/${s.id}.webp`} data-peek-credit={s.credit ?? ''}>
+              <span class="row-no">{i + 1}</span>
+              <span class="row-name">{s.name}</span>
+              <span class="row-desc">{s.desc}</span>
+              <span class="row-measure">{s.measure}</span>
+              <span class="row-shot">
+                <img src={`${BASE}/work/${s.id}.webp`} width="1200" height="750" alt={`Screenshot of ${s.name}`} loading="lazy" decoding="async" />
+                {s.credit && <span class="row-credit">{s.credit}</span>}
+              </span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- GATES -->
+  <section class="gates" id="gates" data-ink="light" data-gates>
+    <h2 class="gates-h" aria-label="The AI proposes. A person applies.">
+      <span class="gates-hl" data-chars data-fit>The AI proposes.</span>
+      <span class="gates-hl" data-chars data-fit>A person applies.</span>
+    </h2>
+    <div class="gates-copy">
+      <p class="gates-lead">
+        I manage AI agents the way I would manage a team. I write the spec and decide the architecture. Then the work goes through four gates.
+      </p>
+      <ol class="gates-list">
+        {
+          GATES.map((g) => (
+            <li data-gate-item={g.key} style={`--c:${g.color}`}>
+              <span class="gates-n" aria-hidden="true"><i>{g.n}</i></span>
+              <div>
+                <h3>{g.title}</h3>
+                <p>{g.fact}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="gates-figure" aria-hidden="true">
+      <div class="diamond4" data-diamond4>
+        {
+          GATES.map((g) => (
+            <div class="diamond4-q" data-gate-q={g.key} style={`--c:${g.color};--i:${g.ink}`}>
+              <span>{g.n}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER: sign for the load -->
+  <footer class="foot" data-ink="dark" data-foot data-placard-section>
+    <p class="foot-k">End of manifest</p>
+    <h2 class="foot-h" data-chars data-fit>Sign for it.</h2>
+    <div class="foot-grid">
+      <div class="sign" data-sign>
+        <p class="sign-k" id="sign-k">Received in good order by</p>
+        <canvas class="sign-pad" data-sign-pad aria-labelledby="sign-k" role="img"></canvas>
+        <span class="sign-x" aria-hidden="true">×</span>
+        <span class="sign-line" aria-hidden="true"></span>
+        <p class="sign-hint" data-sign-hint>Draw your signature here. It stays on this page.</p>
+        <button class="sign-clear" type="button" data-sign-clear hidden>Clear</button>
+      </div>
+      <div class="foot-side">
+        <div class="foot-mount" data-placard-anchor data-face="0">
+          <Placard face={FACES[0]} uid="foot" class="placard-fallback" />
+        </div>
+      </div>
+    </div>
+    <div class="foot-actions">
+      <a class="btn btn--solid" href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener" data-magnetic data-cursor="Open">Message me on LinkedIn</a>
+      <a class="btn" href={`${BASE}/cv/`} data-magnetic data-cursor="CV">Read the CV</a>
+    </div>
+    <div class="foot-base">
+      <span>Dawood Kamar</span>
+      <span>Website &amp; Product-Led Growth Lead, Squirro</span>
+      <span>Switzerland</span>
+      <span>English, Arabic, French</span>
+    </div>
+  </footer>
+</Layout>

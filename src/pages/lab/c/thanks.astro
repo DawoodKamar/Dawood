@@ -1,0 +1,57 @@
+---
+import Layout from '../../../lab/c/layouts/Layout.astro';
+import { url } from '../../../lab/c/data';
+---
+
+<Layout title="Message sent, Dawood Kamar" description="Your message reached Dawood Kamar. He replies by email.">
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="wrap thanks">
+    <h1 class="display thanks__title">Message sent.</h1>
+    <p class="lead">Thanks for writing. I&rsquo;ll reply by email.</p>
+    <p class="thanks__actions">
+      <a class="btn" href={url()}>Back to the start</a>
+      <a class="btn btn--ghost" href={url('work/')}>See the work</a>
+    </p>
+  </div>
+  <figure class="thanks__lake">
+    <img
+      src="/lab/c/img/lake-1540.webp"
+      srcset="/lab/c/img/lake-800.webp 800w, /lab/c/img/lake-1540.webp 1540w"
+      sizes="100vw"
+      width="1540"
+      height="750"
+      loading="lazy"
+      decoding="async"
+      alt="Lake Zurich on a clear day, with the city shoreline and hills behind."
+    />
+  </figure>
+</Layout>
+
+<style>
+  .thanks {
+    display: grid;
+    gap: 22px;
+    padding-top: clamp(40px, 8vw, 120px);
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+  .thanks__title {
+    font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+  }
+  .thanks__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .thanks__lake {
+    margin: 0;
+    height: clamp(220px, 32vw, 420px);
+    overflow: hidden;
+  }
+  .thanks__lake img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 22% 80%;
+  }
+</style>

@@ -1,0 +1,279 @@
+---
+import LabBLayout from "../../../../lab/b/layouts/LabBLayout.astro";
+import { person, skills, squirroProofLinks } from "../../../../lab/b/data/profile";
+---
+
+<LabBLayout
+  title="CV · Dawood Kamar"
+  description="Curriculum Vitae for Dawood Kamar, Head of Web at Squirro in Zurich, Switzerland. Printable to A4."
+>
+  <section class="py-10 md:py-14">
+    <div class="b-container max-w-4xl">
+      <!-- Screen-only action bar -->
+      <div class="no-print mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--rule)] pb-5">
+        <a href="/lab/b/" class="b-btn b-btn-secondary !text-sm">
+          <span aria-hidden="true">&lt;-</span>
+          <span>Back to home</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="b-print-cv" class="b-btn b-btn-primary !text-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect width="12" height="8" x="6" y="14"></rect>
+            </svg>
+            <span>Print / Save A4 PDF</span>
+          </button>
+          <a href="/lab/b/#contact" class="b-btn b-btn-secondary !text-sm">
+            <span>Contact</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- A4 Document Sheet -->
+      <article class="cv-sheet rounded-md border border-[var(--rule-strong)] bg-[#fcfbf8] p-6 shadow-xs sm:p-10 md:p-12">
+        <!-- Document Header -->
+        <header class="border-b-2 border-[var(--ink)] pb-6">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h1 class="font-editorial text-4xl leading-none font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-5xl">
+                {person.name}
+              </h1>
+              <p class="mt-2 text-lg font-semibold text-[var(--ink)]">
+                Head of Web · Squirro
+              </p>
+            </div>
+            <div class="font-spec space-y-1 text-xs text-[var(--ink-secondary)] sm:text-right">
+              <p>{person.location}</p>
+              <p>English (native) · Arabic (native) · French (working)</p>
+              <p>
+                <a
+                  href={person.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--ink)] underline underline-offset-2"
+                  data-print-url
+                >
+                  linkedin.com/in/dawood-kamar
+                </a>
+              </p>
+              <p>Contact via form at dawoodkamar.com</p>
+            </div>
+          </div>
+
+          <p class="mt-5 max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+            Head of Web running a 590-page enterprise AI website as a one-person team using AI agent workflows I build and gate myself. Background in chemistry (B.Sc.) and licensed truck mechanics before moving into software engineering. I write the spec, set the architecture, enforce automated tests, CI page checks, and evaluation sets, and sign off on every release.
+          </p>
+        </header>
+
+        <!-- Measured Highlights Strip -->
+        <section class="cv-section mt-6 border-b border-[var(--rule)] pb-6" aria-labelledby="cv-results-heading">
+          <h2 id="cv-results-heading" class="font-spec text-xs font-medium tracking-[0.12em] text-[var(--signal)] uppercase">
+            Selected Measured Results
+          </h2>
+          <div class="mt-3 grid gap-3 sm:grid-cols-4">
+            <div class="rounded border border-[var(--rule)] bg-[var(--bg)] p-3">
+              <p class="font-spec text-base font-medium text-[var(--ink)]">33 pages</p>
+              <p class="mt-0.5 text-xs text-[var(--ink-secondary)]">Neo launch in 5 weeks, &lt;= 2px parity, 0 broken links</p>
+            </div>
+            <div class="rounded border border-[var(--rule)] bg-[var(--bg)] p-3">
+              <p class="font-spec text-base font-medium text-[var(--ink)]">58 -&gt; 92</p>
+              <p class="mt-0.5 text-xs text-[var(--ink-secondary)]">Blog mobile score (LCP 6.0s -&gt; 2.7s)</p>
+            </div>
+            <div class="rounded border border-[var(--rule)] bg-[var(--bg)] p-3">
+              <p class="font-spec text-base font-medium text-[var(--ink)]">16 -&gt; 0</p>
+              <p class="mt-0.5 text-xs text-[var(--ink-secondary)]">Critical axe-core errors (score 92 -&gt; 97)</p>
+            </div>
+            <div class="rounded border border-[var(--rule)] bg-[var(--bg)] p-3">
+              <p class="font-spec text-base font-medium text-[var(--ink)]">217 PRs</p>
+              <p class="mt-0.5 text-xs text-[var(--ink-secondary)]">Merged in 10 weeks, 707 -&gt; 1,628 passing tests</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="mt-7 border-b border-[var(--rule)] pb-7" aria-labelledby="cv-experience-heading">
+          <h2 id="cv-experience-heading" class="font-spec text-xs font-medium tracking-[0.12em] text-[var(--signal)] uppercase">
+            Experience
+          </h2>
+
+          <div class="mt-5 space-y-7">
+            <!-- Squirro -->
+            <div class="cv-entry">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--ink)]">
+                  Head of Web · Squirro
+                </h3>
+                <span class="font-spec text-xs text-[var(--ink-muted)]">2024 to present · Zurich, Switzerland</span>
+              </div>
+              <p class="mt-1 text-sm text-[var(--ink-secondary)]">
+                Own squirro.com end to end as a one-person web team: about 590 live pages, interactive product demos and the Demo Center, SEO and AI search visibility, and the design system.
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <li>
+                  Wrote the web go-to-market strategy and led the website side of the Squirro Neo product launch: rebuilt 33 pages in four release blocks over five weeks (6 November to 9 December 2026). Built a 38-page clickable prototype first through 79 recorded review rounds, staged and compared every page to within 2px before launch, and shipped with zero broken links.
+                </li>
+                <li>
+                  Shortened the homepage from 13,080px to 8,309px with no claims lost.
+                </li>
+                <li>
+                  Built a lightweight template system that lifted blog mobile performance from 58 to 92 and lowered Largest Contentful Paint from 6.0s to 2.7s.
+                </li>
+                <li>
+                  Specified, directed, tested, and shipped about 30 interactive guided product demos in React and TypeScript on sample data (20 live in the filterable Demo Center), backed by a shared guided-tour engine running across 19+ demos.
+                </li>
+                <li>
+                  Shipped the site's first AI chat with a streaming renderer that turns incoming AI output into charts and page elements as it arrives.
+                </li>
+                <li>
+                  Ran an accessibility audit-and-fix loop that took launch pages from 16 critical errors to 0 and raised the accessibility score from 92 to 97. Added structured data to 31 templates and set up AI answer-engine visibility tracking, rising from 8.2% to 10.8% in one month.
+                </li>
+                <li>
+                  Built 21 custom Claude Code skills, a nine-role AI web-team workflow with human approval gates, a one-click Chrome extension for colleagues to file Jira tickets with AI-ready fix prompts, and a Remotion system for on-brand social videos.
+                </li>
+              </ul>
+              <p class="font-spec mt-2.5 text-xs text-[var(--ink-muted)]">
+                Live proof:{" "}
+                {squirroProofLinks.map((link, i) => (
+                  <>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" class="underline" data-print-url>
+                      {link.label}
+                    </a>
+                    {i < squirroProofLinks.length - 1 ? " · " : ""}
+                  </>
+                ))}
+              </p>
+            </div>
+
+            <!-- Freelance -->
+            <div class="cv-entry">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--ink)]">
+                  Freelance Web Developer
+                </h3>
+                <span class="font-spec text-xs text-[var(--ink-muted)]">January 2023 to May 2024</span>
+              </div>
+              <p class="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Specified, directed, built, and shipped web projects independently prior to joining Squirro full-time.
+              </p>
+            </div>
+
+            <!-- DK Services -->
+            <div class="cv-entry">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--ink)]">
+                  Technical Lead and Software Developer · DK Services
+                </h3>
+                <span class="font-spec text-xs text-[var(--ink-muted)]">September 2018 to January 2024</span>
+              </div>
+              <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <li>
+                  Built a fleet-maintenance work-order web application using Next.js, React, Prisma, and MySQL.
+                </li>
+                <li>
+                  Transitioned from workshop operations into full-stack software ownership, translating repair-bay workflows into structured digital tooling.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Prior career -->
+            <div class="cv-entry">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-semibold text-[var(--ink)]">
+                  Licensed Truck Mechanic; previously Chemical Technician
+                </h3>
+                <span class="font-spec text-xs text-[var(--ink-muted)]">Prior to September 2018</span>
+              </div>
+              <p class="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Hands-on diagnostics, preventative maintenance checklists, and laboratory analysis prior to moving into software engineering.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Independent Projects -->
+        <section class="mt-7 border-b border-[var(--rule)] pb-7" aria-labelledby="cv-independent-heading">
+          <h2 id="cv-independent-heading" class="font-spec text-xs font-medium tracking-[0.12em] text-[var(--signal)] uppercase">
+            Selected Independent Projects (Outside the Day Job)
+          </h2>
+
+          <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <li class="cv-entry">
+              <strong class="text-[var(--ink)]">Multi-tenant web platform (EU Frankfurt):</strong> Built and run on Next.js 16, Postgres, and Vercel with passkeys, EU data residency, and an AI voice receptionist for table bookings. 217 PRs merged in 10 weeks through CI gates (typecheck, lint, tests, build, open-every-page check); passing tests grew from 707 to 1,628 in four weeks; 106 plain-language release notes written in six weeks.
+            </li>
+            <li class="cv-entry">
+              <strong class="text-[var(--ink)]">Three websites launched in 2026:</strong>{" "}
+              <a href="https://scggroupllc.com" target="_blank" rel="noopener noreferrer" class="underline" data-print-url>scggroupllc.com</a> (25 Aug 2026, cut homepage first visit from 11.6 MB to 0.8 MB and rebuilt a Figma water effect as a 2 KB WebGL shader, outside designer),{" "}
+              <a href="https://skygroupofcompanies.ca" target="_blank" rel="noopener noreferrer" class="underline" data-print-url>skygroupofcompanies.ca</a> (Oct 2026, merged seven sites into about 50 pages, outside designer), and{" "}
+              <a href="https://musubirestaurant.com" target="_blank" rel="noopener noreferrer" class="underline" data-print-url>musubirestaurant.com</a> (9 Nov 2026, bilingual French/English site with reservation and catering forms live in four weeks; photos and illustrations by others).
+            </li>
+            <li class="cv-entry">
+              <strong class="text-[var(--ink)]">Mobile truck mechanic marketplace (code-complete, not launched):</strong> React Native on Expo, Supabase with PostGIS, Stripe Connect for Toronto drivers and dispatchers. Verified with 319 database security assertions.
+            </li>
+            <li class="cv-entry">
+              <strong class="text-[var(--ink)]">French AI phone agent (no customers):</strong> Restaurant reservation phone agent in French (discloses AI in first sentence, reads booking back, staff approve by SMS). Passed 52 of a 60-call evaluation set at 1.3s median turn; completed 10 live French phone calls.
+            </li>
+            <li class="cv-entry">
+              <strong class="text-[var(--ink)]">On-device Mac tools and personal systems:</strong> Push-to-talk dictation (daily use since July 2026, 74 tests), meeting transcriber (90 to 95% normal-room / 64 to 90% glass-room speaker separation), text reader, native Swift clipboard manager, and image converter around open speech models; adaptive marathon training app (8,100 lines Python, 170 tests, tool-calling local LLM); home server with nightly 3-copy restore-tested encrypted pull backups and a 35B local LLM at ~53 tok/s on a 12 GB laptop GPU.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Education -->
+        <section class="cv-section mt-7 border-b border-[var(--rule)] pb-7" aria-labelledby="cv-education-heading">
+          <h2 id="cv-education-heading" class="font-spec text-xs font-medium tracking-[0.12em] text-[var(--signal)] uppercase">
+            Education
+          </h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <h3 class="text-sm font-semibold text-[var(--ink)]">
+                B.Sc. Computer Science (Part-time, in progress)
+              </h3>
+              <p class="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                IU International University of Applied Sciences
+              </p>
+              <p class="font-spec mt-0.5 text-xs text-[var(--ink-muted)]">Started January 2022</p>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold text-[var(--ink)]">
+                B.Sc. Chemistry
+              </h3>
+              <p class="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                Toronto Metropolitan University
+              </p>
+              <p class="font-spec mt-0.5 text-xs text-[var(--ink-muted)]">2009 to 2014</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="cv-section mt-7" aria-labelledby="cv-skills-heading">
+          <h2 id="cv-skills-heading" class="font-spec text-xs font-medium tracking-[0.12em] text-[var(--signal)] uppercase">
+            Technical and Operational Skills
+          </h2>
+          <div class="mt-4 space-y-4">
+            <div>
+              <h3 class="font-spec text-xs font-medium text-[var(--ink)] uppercase">Core</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {skills.core.join(" · ")}
+              </p>
+            </div>
+            <div>
+              <h3 class="font-spec text-xs font-medium text-[var(--ink)] uppercase">Also</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {skills.also.join(" · ")}
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</LabBLayout>
+
+<script>
+  const printBtn = document.getElementById("b-print-cv");
+  printBtn?.addEventListener("click", () => {
+    window.print();
+  });
+</script>

@@ -1,0 +1,8 @@
+---
+import ThoughtsPage from '../../../../lab/c/components/ThoughtsPage.astro';
+import { getPosts } from '../../../../lab/c/posts';
+
+const { posts, drafts } = await getPosts();
+---
+
+<ThoughtsPage posts={posts} drafts={drafts} />

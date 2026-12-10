@@ -1,0 +1,403 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../lab/a/Layout.astro";
+import HexIcon from "../../../lab/a/HexIcon.astro";
+import ContactForm from "../../../lab/a/ContactForm.astro";
+import { BASE, LINKEDIN, gates, measurements, proofLinks, formatDate } from "../../../lab/a/site";
+
+const posts = (
+  await getCollection("blog", ({ data }) => (import.meta.env.PROD ? data.draft !== true : true))
+)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const pct = (v: number, max: number) => `${Math.max((v / max) * 100, 0).toFixed(1)}%`;
+---
+
+<Layout
+  title="Dawood Kamar, Head of Web at Squirro, Zurich"
+  description="Chemist, then truck mechanic, now Head of Web at Squirro in Zurich. I run squirro.com as a one-person web team with AI agents, and nothing ships until it passes the gates."
+  ogType="profile"
+>
+  <!-- Hero -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <h1 class="hero-title" id="hero-h">
+        <span class="vh">Dawood Kamar: </span>
+        <span class="hero-line"><HexIcon kind="ring" /><span>Chemist.</span></span>
+        <span class="hero-line"><HexIcon kind="nut" /><span>Truck mechanic.</span></span>
+        <span class="hero-line"><HexIcon kind="loop" /><span>Head of Web.</span></span>
+      </h1>
+      <p class="hero-intro">
+        I'm Dawood Kamar. I run squirro.com end to end from Zurich, as a one-person web team directing AI agents.
+        The three jobs have one shape in common, and it explains how I work.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--mark" href={`${BASE}/cv/`}>Read the CV</a>
+        <a class="btn" href="#contact">Send a message</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="lake">
+        <img src="/poster.webp" alt="Lake Zurich on a sunny day, with the city, the hills and a Ferris wheel on the shore." width="1920" height="1080" fetchpriority="high" />
+        <video class="lake-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/bgvd-compressed.mp4"></video>
+      </div>
+      <img class="portrait" src="/portrait.webp" alt="Dawood Kamar, smiling, in a black T-shirt in bright sunlight." width="1433" height="1799" fetchpriority="high" />
+    </div>
+
+    <dl class="hero-facts">
+      <div>
+        <dt>Now</dt>
+        <dd>Head of Web at Squirro, an enterprise AI company, since 2024</dd>
+      </div>
+      <div>
+        <dt>Based in</dt>
+        <dd>Zurich, Switzerland</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>English and Arabic, both native. French at working level.</dd>
+      </div>
+      <div>
+        <dt>Proof</dt>
+        <dd>
+          <a href="https://www.squirro.com" rel="noopener">squirro.com</a>, <a href={`${BASE}/cv/`}>the CV</a>, <a href={LINKEDIN} rel="noopener">LinkedIn</a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- The hexagon: one shape, three trades -->
+  <section class="hex" id="path" data-mode="static" aria-labelledby="hex-h">
+    <div class="hex-sticky">
+      <div class="wrap hex-grid">
+        <div class="hex-copy">
+          <h2 class="hex-h" id="hex-h">Same shape, three trades.</h2>
+          <div class="hex-steps">
+            <article class="hex-step" data-step="0">
+              <div class="hex-fig"><HexIcon kind="ring" title="A benzene ring drawn as a hexagon with three double bonds" /></div>
+              <div class="hex-step-body">
+                <h3>In chemistry it is a benzene ring.</h3>
+                <p>
+                  I studied chemistry at Toronto Metropolitan University from 2009 to 2014, then worked as a chemical technician.
+                  The habit I kept is the order of things. You measure first. Then you say what happened.
+                </p>
+              </div>
+            </article>
+
+            <article class="hex-step" data-step="1">
+              <div class="hex-fig"><HexIcon kind="nut" title="A steel hex nut with a yellow torque stripe painted across it" /></div>
+              <div class="hex-step-body">
+                <h3>In the workshop it is a hex nut.</h3>
+                <p>
+                  I became a licensed truck mechanic. The yellow line is a torque stripe. You paint it on after you have checked a nut,
+                  so the next person can see the check was done.
+                </p>
+                <p>
+                  Then I taught myself to build software. At DK Services, from 2018 to 2024, I was technical lead and built a
+                  fleet-maintenance work-order app. Few web leads have run a workshop floor. It explains a lot of how I work.
+                </p>
+              </div>
+            </article>
+
+            <article class="hex-step" data-step="2">
+              <div class="hex-fig"><HexIcon kind="loop" title="A hexagon with a checkpoint on each of its six corners" /></div>
+              <div class="hex-step-body">
+                <h3>On the web it is six gates.</h3>
+                <p>Six corners, six steps. Work goes round all of them before it ships.</p>
+                <ol class="gate-list">
+                  {gates.map((g) => <li><strong>{g.short}.</strong> <span>{g.long}</span></li>)}
+                </ol>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="hex-stage" aria-hidden="true">
+          <canvas class="hex-canvas"></canvas>
+          <div class="hex-poster"><HexIcon kind="ring" /></div>
+          <ol class="hex-labels">
+            {gates.map((g, i) => <li data-i={i}><b>{i + 1}</b><span>{g.short}</span></li>)}
+          </ol>
+        </div>
+      </div>
+      <div class="hex-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- How I work -->
+  <section class="how wrap" id="how" aria-labelledby="how-h">
+    <h2 class="sec-h" id="how-h">How I work</h2>
+    <p class="how-quote">
+      I manage AI agents the way I would manage a team. I write the spec and decide the architecture. Then I set the gates:
+      tests, a CI check that opens every page before a release, evaluation sets for anything a model decides, and a rule that
+      the AI proposes and a person applies.
+    </p>
+    <div class="how-notes">
+      <div>
+        <h3>One person, plus agents</h3>
+        <p>
+          I work as a one-person web team, on agent workflows I build myself. Most of my code is written by AI agents under my
+          direction. I specify it, direct it, test it and ship it.
+        </p>
+      </div>
+      <div>
+        <h3>Numbers over adjectives</h3>
+        <p>
+          Performance scores, page weight, accessibility errors, broken links. If I say something improved, there is a before
+          and an after. If I did not measure it, I do not claim it.
+        </p>
+      </div>
+      <div>
+        <h3>Plain words, on the record</h3>
+        <p>
+          On one independent project I wrote 106 plain-language release notes in six weeks, so a non-technical partner could
+          follow every change. After a 37-minute outage I added the check that would have caught it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day job -->
+  <section class="job" id="squirro" aria-labelledby="job-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="job-h">The day job is squirro.com. All of it.</h2>
+      <p class="lede">
+        Squirro is an enterprise AI company. I have been its Head of Web since 2024. That covers about 590 live pages, the
+        interactive product demos and the Demo Center, SEO and AI search visibility, and the design system.
+      </p>
+
+      <div class="job-grid">
+        <article>
+          <h3>The Neo launch</h3>
+          <p>
+            I led the website side of the Squirro Neo product launch and wrote its web go-to-market strategy. First came a
+            38-page clickable prototype, taken through 79 recorded review rounds. Then 33 pages were rebuilt in four release
+            blocks over five weeks, from 6 November to 9 December 2026. Each page was staged, audited and compared with the
+            prototype to within 2px before it went live. Broken links at launch: zero.
+          </p>
+        </article>
+        <article>
+          <h3>Product demos</h3>
+          <p>
+            About 30 interactive guided demos on sample data, in React and TypeScript. 20 are live in a filterable Demo
+            Center. One guided-tour engine runs in more than 19 of them, so one fix ships to every demo.
+          </p>
+        </article>
+        <article>
+          <h3>AI on the site</h3>
+          <p>
+            I shipped the site's first AI chat. Its renderer turns streaming model output into charts and page elements as it
+            arrives. I added structured data to 31 templates and set up tracking for visibility in AI answer engines.
+          </p>
+        </article>
+        <article>
+          <h3>The tooling</h3>
+          <p>
+            21 custom Claude Code skills. A nine-role AI web team workflow with approval gates. A Chrome extension that lets a
+            colleague file a Jira ticket with an AI-ready fix prompt in one click. A Remotion system for on-brand social videos.
+          </p>
+        </article>
+      </div>
+
+      <table class="log">
+        <caption>Measured on squirro.com, before and after</caption>
+        <thead>
+          <tr>
+            <th scope="col">What</th>
+            <th scope="col">Before</th>
+            <th scope="col">After</th>
+            <th scope="col" class="log-barcol"><span class="vh">To scale</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            measurements.map((m) => (
+              <tr>
+                <th scope="row">{m.what}</th>
+                <td class="log-before">{m.before}</td>
+                <td class="log-after">{m.after}</td>
+                <td class="log-bars" aria-hidden="true">
+                  <span class="bar bar--before" style={`--w:${pct(m.b, m.max)}`} />
+                  <span class="bar bar--after" style={`--w:${pct(m.a, m.max)}`} />
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="log-note">
+        The blog numbers come from a lightweight template system. The accessibility numbers come from an audit-and-fix loop.
+        The bars are drawn to scale, which is why two of them barely differ.
+      </p>
+
+      <div class="proof">
+        <h3>See it live</h3>
+        <ul>
+          {proofLinks.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Independent projects -->
+  <section class="indie wrap" id="independent" aria-labelledby="indie-h">
+    <div class="indie-head">
+      <h2 class="sec-h" id="indie-h">Outside the day job</h2>
+      <p class="lede">
+        Independent projects, built in my own time under the same rules: a spec, gates, and numbers I can show.
+      </p>
+    </div>
+
+    <div class="indie-list">
+      <article class="indie-item">
+        <h3>A multi-tenant web platform</h3>
+        <div class="indie-body">
+          <p>
+            I built it and I run it, on Next.js 16, Postgres and Vercel, hosted in the EU in Frankfurt. It has passkeys, EU data
+            residency and an AI voice receptionist that takes table bookings. Every pull request goes through a CI gate:
+            typecheck, lint, tests, build, and a check that opens every page.
+          </p>
+        </div>
+        <p class="indie-fig"><b>217</b> pull requests merged in ten weeks. Passing tests went from 707 to 1,628 in four weeks.</p>
+      </article>
+
+      <article class="indie-item">
+        <h3>Three websites launched in 2026</h3>
+        <div class="indie-body">
+          <ul class="sites">
+            <li>
+              <a href="https://scggroupllc.com" rel="noopener">scggroupllc.com</a>, live 25 August. Built from an outside
+              designer's Figma handover. I rebuilt a Figma water effect as a 2 KB WebGL shader.
+            </li>
+            <li>
+              <a href="https://skygroupofcompanies.ca" rel="noopener">skygroupofcompanies.ca</a>, live in October. Seven
+              company websites merged into one site of about 50 pages, for the same group as SCG, with an outside designer.
+            </li>
+            <li>
+              <a href="https://musubirestaurant.com" rel="noopener">musubirestaurant.com</a>, live 9 November. French and
+              English, for a two-location Montréal restaurant, with reservation and catering forms. It went live four weeks
+              after the brief. Photos and illustrations are by others.
+            </li>
+          </ul>
+          <p>The designs are by outside designers. The build, the performance work and the process are mine.</p>
+        </div>
+        <p class="indie-fig"><b>0.8 MB</b> for a first visit to the SCG homepage, down from 11.6 MB.</p>
+      </article>
+
+      <article class="indie-item">
+        <h3>A marketplace app for truck repairs</h3>
+        <div class="indie-body">
+          <p>
+            It sends licensed mobile truck mechanics to drivers and dispatchers around Toronto. React Native on Expo, Supabase
+            with PostGIS, Stripe Connect. Version 1 is code-complete, not launched. It comes straight out of my years as a
+            truck mechanic.
+          </p>
+        </div>
+        <p class="indie-fig"><b>319</b> database security assertions in version 1.</p>
+      </article>
+
+      <article class="indie-item">
+        <h3>An AI phone agent that speaks French</h3>
+        <div class="indie-body">
+          <p>
+            It takes restaurant reservations by phone. It says it is an AI in its first sentence, reads the booking back, and
+            staff approve by text. A live phone demo took ten real calls in French. It has no customers.
+          </p>
+        </div>
+        <p class="indie-fig"><b>52 of 60</b> calls passed in the evaluation set, at a median 1.3 seconds a turn.</p>
+      </article>
+
+      <article class="indie-item">
+        <h3>Mac tools that never leave the Mac</h3>
+        <div class="indie-body">
+          <p>
+            Push-to-talk dictation, in daily use since July 2026. A meeting transcriber that separates speakers. Read-aloud. A
+            clipboard manager in native Swift. An image converter. All of it runs on the device. The speech models are other
+            people's. My work is the apps around them.
+          </p>
+        </div>
+        <p class="indie-fig">
+          <b>90 to 95%</b> speaker accuracy in normal rooms. 64 to 90% in a glass-walled one, and I say so.
+        </p>
+      </article>
+
+      <article class="indie-item">
+        <h3>A marathon training app</h3>
+        <div class="indie-body">
+          <p>
+            It reads Apple Watch data and adapts a 28-week plan. A local model answers questions through tool calls, without
+            ever seeing the database.
+          </p>
+        </div>
+        <p class="indie-fig"><b>170</b> tests over 8,100 lines of Python.</p>
+      </article>
+
+      <article class="indie-item">
+        <h3>A home server, and the family apps on it</h3>
+        <div class="indie-body">
+          <p>
+            The server is my only development machine, reached over a private network. Nightly encrypted backups keep three
+            copies. Two are pulled by other machines, so the server cannot alter them, and all three are restore-tested. A local
+            LLM server runs on a 12 GB laptop GPU. For the family there is a meal planner and a French phrase trainer.
+          </p>
+        </div>
+        <p class="indie-fig"><b>53</b> tokens a second, roughly, from a 35B model on that laptop GPU.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Thoughts, quietly -->
+  <section class="quiet wrap" aria-labelledby="quiet-h">
+    <h2 class="sec-h sec-h--small" id="quiet-h">Thoughts</h2>
+    <div class="quiet-body">
+      {
+        posts.length > 0 ? (
+          <>
+            <p>I write now and then. It is not the main thing here.</p>
+            <ul class="post-list post-list--compact">
+              {posts.map((p) => (
+                <li>
+                  <a href={`${BASE}/thoughts/${p.id}/`}>{p.data.title}</a>
+                  <span class="post-meta">
+                    {p.data.draft && <span class="tag">Draft</span>}
+                    <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p><a class="plain-link" href={`${BASE}/thoughts/`}>All thoughts</a></p>
+          </>
+        ) : (
+          <>
+            <p>
+              I write now and then, about AI and work, focus, place, and saying things clearly. Nothing is published at the
+              moment.
+            </p>
+            <p><a class="plain-link" href={`${BASE}/thoughts/`}>The Thoughts page</a></p>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="sec-h" id="contact-h">Write to me.</h2>
+        <p class="lede">
+          I am not looking for a job. I do like hearing from people who build things, especially if you have put agents behind
+          real gates, or you have a list of tools you finally built.
+        </p>
+        <p>The form reaches me directly. I am also on <a href={LINKEDIN} rel="noopener">LinkedIn</a>.</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+
+  <script>
+    import "../../../lab/a/home.js";
+  </script>
+</Layout>

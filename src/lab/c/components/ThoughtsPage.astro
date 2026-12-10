@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url, blogCategories } from '../data';
+import { formatDate, type Post } from '../posts';
+import { render } from 'astro:content';
+
+interface Props {
+  posts: Post[];
+  drafts: number;
+}
+const { posts, drafts } = Astro.props;
+
+const withTime = await Promise.all(
+  posts.map(async (p) => {
+    const { remarkPluginFrontmatter } = await render(p);
+    return { post: p, minutes: remarkPluginFrontmatter.minutesRead as string | undefined };
+  }),
+);
+
+const counts = blogCategories.map((c) => ({ name: c, n: posts.filter((p) => p.data.category === c).length }));
+---
+
+<Layout
+  title="Thoughts, Dawood Kamar"
+  description="Occasional writing by Dawood Kamar on AI and work, focus, place, and writing plainly."
+  current="thoughts"
+>
+  <div class="wrap thoughts">
+    <header class="thoughts__head">
+      <h1 class="section-title">Thoughts</h1>
+      <p class="lead">Occasional writing on AI and work, focus, place, and saying things plainly. I post when I have something specific to say.</p>
+    </header>
+
+    <div class="thoughts__grid">
+      <div class="thoughts__list">
+        {
+          withTime.length > 0 ? (
+            <ol class="posts" reversed>
+              {withTime.map(({ post, minutes }) => (
+                <li>
+                  <a class="post" href={url(`thoughts/${post.id}/`)}>
+                    <span class="post__date small muted num">{formatDate(post.data.date)}</span>
+                    <span class="post__main">
+                      <span class="post__title">{post.data.title}</span>
+                      <span class="post__desc">{post.data.description}</span>
+                      <span class="post__meta small muted">
+                        <span>{post.data.category}</span>
+                        {minutes && <span>{minutes}</span>}
+                        {post.data.draft && <span class="status" data-tone="draft">Draft, only visible in development</span>}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div class="empty">
+              <p class="empty__title">Nothing published yet.</p>
+              <p class="empty__text">
+                {drafts > 0 ? `${drafts === 1 ? 'One draft is' : `${drafts} drafts are`} in progress. ` : ''}
+                Until they are ready, the rest of the site says more about how I work.
+              </p>
+              <p class="empty__links">
+                <a class="btn" href={url('#how')}>How I work</a>
+                <a class="btn btn--ghost" href={url('work/')}>See the work</a>
+              </p>
+            </div>
+          )
+        }
+      </div>
+      <aside class="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title" class="small">{posts.length > 0 ? 'Topics' : 'What I write about'}</h2>
+        <ul>
+          {
+            counts.map((c) => (
+              <li>
+                <span>{c.name}</span>
+                {posts.length > 0 && <span class="num muted">{c.n}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .thoughts {
+    padding-top: clamp(28px, 5vw, 72px);
+    padding-bottom: clamp(72px, 10vw, 144px);
+  }
+  .thoughts__head {
+    display: grid;
+    gap: 20px;
+    padding-bottom: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 960px) {
+    .thoughts__head {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .thoughts__head .lead {
+      padding-top: 0.6rem;
+    }
+  }
+  .thoughts__grid {
+    display: grid;
+    gap: 40px;
+  }
+  @media (min-width: 960px) {
+    .thoughts__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 48px;
+    }
+    .thoughts__list {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .topics {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  .topics h2 {
+    font-weight: 650;
+    margin-bottom: 10px;
+  }
+  .topics ul {
+    list-style: none;
+    border-top: 2px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 0.975rem;
+    font-weight: 540;
+  }
+  .topics li {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 11px;
+    border-bottom: 1px solid var(--line);
+  }
+  .posts {
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  .post {
+    display: grid;
+    gap: 8px;
+    padding-block: 26px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  @media (min-width: 720px) {
+    .post {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+  .post__date {
+    padding-top: 0.35em;
+  }
+  .post__main {
+    display: grid;
+    gap: 8px;
+  }
+  .post__title {
+    font-family: var(--sans);
+    font-size: var(--step-2);
+    font-weight: 700;
+    font-stretch: 104%;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .post:hover .post__title {
+    color: var(--cobalt);
+  }
+  .post__desc {
+    color: var(--slate);
+    max-width: 40rem;
+  }
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+  }
+  .empty {
+    border-top: 2px solid var(--ink);
+    padding-top: clamp(28px, 4vw, 48px);
+    display: grid;
+    gap: 16px;
+  }
+  .empty__title {
+    font-family: var(--sans);
+    font-size: var(--step-3);
+    font-weight: 740;
+    font-stretch: 110%;
+    letter-spacing: -0.022em;
+    line-height: 1;
+    color: var(--slate);
+  }
+  .empty__text {
+    font-size: var(--step-1);
+    max-width: 34rem;
+  }
+  .empty__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+// One hexagon, three readings: a benzene ring, a hex nut, a loop of six gates.
+interface Props {
+  kind: "ring" | "nut" | "loop";
+  class?: string;
+  title?: string;
+}
+const { kind, class: cls, title } = Astro.props;
+const V = [
+  [50, 8], [86.37, 29], [86.37, 71], [50, 92], [13.63, 71], [13.63, 29],
+];
+const hex = V.map((p) => p.join(",")).join(" ");
+---
+
+<svg
+  class:list={["hexicon", `hexicon--${kind}`, cls]}
+  viewBox="0 0 100 100"
+  role={title ? "img" : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : "true"}
+  focusable="false"
+>
+  {
+    kind === "ring" && (
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points={hex} />
+        <path d="M54.4 20.6 75 32.5M75 67.5 54.4 79.4M22.6 61.5V38.5" />
+      </g>
+    )
+  }
+  {
+    kind === "nut" && (
+      <g>
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M50 6 88.1 28v44L50 94 11.9 72V28ZM50 31a19 19 0 1 0 0 38 19 19 0 0 0 0-38Z"
+        />
+        <circle cx="50" cy="50" r="35" fill="none" stroke="var(--icon-cut, #edf1ef)" stroke-width="1.6" />
+        <path d="M50 26.500a23.500 23.500 0 1 1-23.500 23.500" fill="none" stroke="var(--icon-cut, #edf1ef)" stroke-width="1.6" stroke-linecap="round" />
+        <path class="hexicon-stripe" d="M69 50h19.100" stroke="var(--mark)" stroke-width="7" />
+      </g>
+    )
+  }
+  {
+    kind === "loop" && (
+      <g>
+        <polygon points={hex} fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
+        {V.map((p, i) => (
+          <circle cx={p[0]} cy={p[1]} r="7" fill={i === 5 ? "var(--mark)" : "currentColor"} stroke={i === 5 ? "currentColor" : "none"} stroke-width="2.4" />
+        ))}
+      </g>
+    )
+  }
+</svg>

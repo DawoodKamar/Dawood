@@ -1,0 +1,653 @@
+---
+import { getCollection, render } from "astro:content";
+import LabBLayout from "../../../lab/b/layouts/LabBLayout.astro";
+import ReleaseGateBench from "../../../lab/b/components/ReleaseGateBench.astro";
+import ContactForm from "../../../lab/b/components/ContactForm.astro";
+import {
+  person,
+  heroStats,
+  timeline,
+  squirroBlocks,
+  squirroProofLinks,
+  independentProjects,
+  blogCategories,
+} from "../../../lab/b/data/profile";
+
+const allPosts = await getCollection("blog", ({ data }) =>
+  import.meta.env.PROD ? data.draft !== true : true
+);
+
+const publishedPosts = allPosts
+  .filter((post) => post.data.draft !== true)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const publishedWithTime = await Promise.all(
+  publishedPosts.slice(0, 3).map(async (post) => {
+    const { remarkPluginFrontmatter } = await render(post);
+    return { post, minutesRead: remarkPluginFrontmatter.minutesRead };
+  })
+);
+
+const draftCount = allPosts.filter((post) => post.data.draft === true).length;
+---
+
+<LabBLayout
+  title="Dawood Kamar · Head of Web in Zurich"
+  description="Head of Web at Squirro in Zurich. Former chemist and licensed truck mechanic. I specify, direct, test, and ship web systems with AI agents."
+>
+  <!-- HERO -->
+  <section class="border-b border-[var(--rule)] pt-6 pb-14 md:pt-8 md:pb-20">
+    <div class="b-container">
+      <!-- Top Swiss specification rail -->
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-[var(--rule)] pb-4 font-spec text-[0.73rem] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <span class="inline-flex items-center gap-2 text-[var(--ink)]">
+            <span class="inline-block h-2 w-2 rounded-full bg-[var(--pass)]" aria-hidden="true"></span>
+            Head of Web · Squirro
+          </span>
+          <span>Zurich, Switzerland</span>
+          <span>EN · AR · FR</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span data-zurich-clock aria-label="Current local time in Zurich">Zurich local time</span>
+        </div>
+      </div>
+
+      <!-- Main Hero Grid -->
+      <div class="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left column: identity, positioning, recruiter actions, measured proof -->
+        <div class="lg:col-span-7">
+          <h1 class="font-editorial text-[clamp(3.1rem,7.2vw,5.75rem)] leading-[0.96] font-normal tracking-[-0.03em] text-[var(--ink)]">
+            Dawood Kamar
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-lg leading-[1.58] text-[var(--ink-secondary)] sm:text-[1.22rem]">
+            I run <a href="https://www.squirro.com" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--signal)] hover:decoration-[var(--signal)]">squirro.com</a> end to end as a one-person web team in Zurich. Before the web, I studied chemistry and worked as a licensed truck mechanic. I specify, direct, test, and ship web systems with AI agents under strict release gates.
+          </p>
+
+          <!-- Primary action row -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/lab/b/cv/" class="b-btn b-btn-primary">
+              <span>Read CV</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#method" class="b-btn b-btn-secondary">
+              <span>Inspect release gates</span>
+            </a>
+            <a href="#contact" class="b-btn b-btn-secondary">
+              <span>Get in touch</span>
+            </a>
+          </div>
+
+          <!-- Quick proof links -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <span class="font-spec mr-1 text-[0.7rem] tracking-[0.1em] text-[var(--ink-muted)] uppercase">
+              Proof:
+            </span>
+            <a
+              href="https://www.squirro.com/neo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="b-proof-link"
+            >
+              <span>squirro.com/neo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://www.squirro.com/demo-center"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="b-proof-link"
+            >
+              <span>demo-center</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={person.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="b-proof-link"
+            >
+              <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- 3-column Measured Spec Strip (aligned baseline numerals) -->
+          <dl class="mt-9 grid gap-6 border-t border-[var(--rule)] pt-7 sm:grid-cols-3">
+            {heroStats.map((stat) => (
+              <div class="flex flex-col">
+                <dd class="font-editorial tabular text-[2.05rem] leading-none font-medium tracking-[-0.025em] text-[var(--ink)]">
+                  {stat.value}
+                </dd>
+                <dt class="font-spec mt-2.5 text-[0.69rem] leading-snug tracking-[0.07em] text-[var(--ink)] uppercase">
+                  {stat.label}
+                </dt>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {stat.note}
+                </p>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <!-- Right column: Architectural Sunlit Portrait Window (Lake Zurich + Dawood looking left toward his story) -->
+        <div class="lg:col-span-5">
+          <figure class="mx-auto max-w-md lg:max-w-none">
+            <div class="b-portrait-frame">
+              <video
+                id="b-lake-video"
+                class="b-lake-media"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="/poster.webp"
+                aria-hidden="true"
+              >
+                <source src="/bgvd-compressed.mp4" type="video/mp4" />
+              </video>
+              <div class="b-lake-wash" aria-hidden="true"></div>
+              <img
+                src="/portrait.webp"
+                alt="Dawood Kamar smiling in bright sunlight, looking to the left"
+                width="1433"
+                height="1799"
+                fetchpriority="high"
+                decoding="async"
+                class="b-portrait-cutout"
+              />
+              <button
+                type="button"
+                id="b-video-toggle"
+                class="font-spec absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded border border-white/35 bg-black/60 px-2.5 py-1 text-[0.68rem] text-white backdrop-blur-xs transition-colors hover:bg-black/80"
+                aria-pressed="false"
+              >
+                <span data-video-label>Lake Zurich · Pause</span>
+              </button>
+            </div>
+            <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-2 font-spec text-[0.72rem] text-[var(--ink-muted)]">
+              <span>Dawood Kamar · Zurich</span>
+              <span>{person.coordinates}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / BACKGROUND & UNUSUAL PATH -->
+  <section id="background" aria-labelledby="background-heading" class="border-b border-[var(--rule)] py-20 md:py-24">
+    <div class="b-container">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-6">
+          <p class="font-spec text-xs tracking-[0.14em] text-[var(--signal)] uppercase">
+            01 / Background
+          </p>
+          <h2
+            id="background-heading"
+            class="font-editorial mt-3 text-3xl leading-[1.1] font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-4xl md:text-[2.75rem]"
+          >
+            Few web leads have run a workshop floor.
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="text-base leading-[1.7] text-[var(--ink-secondary)]">
+            My route into software ran through a chemistry degree in Toronto, lab work as a chemical technician, and years as a licensed truck mechanic before teaching myself to build web applications. That background still sets how I work: inspect the real thing, measure what changed, and add a check every time something breaks. After a 37-minute outage on an independent platform, I added the automated check that would have caught it.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5-station progression -->
+      <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5" data-reveal>
+        {timeline.map((item, idx) => (
+          <li class="flex flex-col justify-between rounded border border-[var(--rule)] bg-[var(--bg-elevated)] p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 border-b border-[var(--rule)] pb-3 font-spec text-[0.7rem] text-[var(--ink-muted)]">
+                <span class="text-[var(--signal)]">{String(idx + 1).padStart(2, "0")}</span>
+                <span>{item.period}</span>
+              </div>
+              <h3 class="mt-4 text-[0.98rem] leading-snug font-semibold text-[var(--ink)]">
+                {item.role}
+              </h3>
+              <p class="mt-1 font-spec text-xs text-[var(--ink-muted)]">{item.place}</p>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {item.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Languages & ongoing study strip -->
+      <div class="mt-8 grid gap-4 rounded border border-[var(--rule)] bg-[#efebe2] p-5 md:grid-cols-3" data-reveal>
+        <div>
+          <p class="font-spec text-[0.7rem] tracking-[0.1em] text-[var(--ink-muted)] uppercase">Languages</p>
+          <p class="mt-1.5 text-sm font-medium text-[var(--ink)]">
+            English (native), Arabic (native), French (working). Shipped French websites and a French-speaking phone agent.
+          </p>
+        </div>
+        <div>
+          <p class="font-spec text-[0.7rem] tracking-[0.1em] text-[var(--ink-muted)] uppercase">Part-time study</p>
+          <p class="mt-1.5 text-sm font-medium text-[var(--ink)]">
+            Studying Computer Science part-time at IU International University of Applied Sciences (started January 2022, in progress).
+          </p>
+        </div>
+        <div>
+          <p class="font-spec text-[0.7rem] tracking-[0.1em] text-[var(--ink-muted)] uppercase">Plain communication</p>
+          <p class="mt-1.5 text-sm font-medium text-[var(--ink)]">
+            On one independent platform I wrote 106 plain-language release notes in six weeks so a non-technical partner could follow every change.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / THE WOW MOMENT: RELEASE GATE INSPECTION BENCH -->
+  <ReleaseGateBench />
+
+  <!-- 03 / DAY JOB AT SQUIRRO -->
+  <section id="squirro" aria-labelledby="squirro-heading" class="border-b border-[var(--rule)] py-20 md:py-24">
+    <div class="b-container">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="font-spec text-xs tracking-[0.14em] text-[var(--signal)] uppercase">
+            03 / Day job · 2024 to present
+          </p>
+          <h2
+            id="squirro-heading"
+            class="font-editorial mt-3 text-3xl leading-[1.1] font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-4xl md:text-[2.75rem]"
+          >
+            Head of Web at Squirro
+          </h2>
+          <p class="mt-4 max-w-2xl text-base leading-[1.7] text-[var(--ink-secondary)]">
+            Squirro is an enterprise AI company based in Zurich. I run squirro.com end to end: about 590 live pages, interactive product demos and the Demo Center, SEO and AI search visibility, and the design system.
+          </p>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <a href="/lab/b/cv/" class="b-btn b-btn-secondary">
+            <span>Full role summary in CV</span>
+            <span aria-hidden="true">-&gt;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2x2 Architectural Specification Ledger -->
+      <div class="mt-12 grid gap-5 md:grid-cols-2" data-reveal>
+        {squirroBlocks.map((block) => (
+          <article class="flex flex-col justify-between rounded border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-6 md:p-7">
+            <div>
+              <div class="flex items-start justify-between gap-4 border-b border-[var(--rule)] pb-4">
+                <div>
+                  <span class="font-spec text-[0.7rem] tracking-[0.12em] text-[var(--signal)] uppercase">
+                    {block.code}
+                  </span>
+                  <h3 class="mt-1 text-xl leading-snug font-semibold tracking-[-0.015em] text-[var(--ink)]">
+                    {block.title}
+                  </h3>
+                </div>
+                <div class="shrink-0 text-right">
+                  <p class="font-spec text-xl font-medium text-[var(--ink)]">{block.metric}</p>
+                  <p class="font-spec mt-0.5 max-w-[16ch] text-[0.68rem] leading-tight text-[var(--ink-muted)]">
+                    {block.metricLabel}
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed font-medium text-[var(--ink)]">
+                {block.summary}
+              </p>
+
+              <ul class="mt-4 space-y-2.5 border-t border-[var(--rule)] pt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {block.details.map((line) => (
+                  <li class="flex gap-2.5">
+                    <span class="font-spec mt-0.5 text-xs text-[var(--signal)]" aria-hidden="true">+</span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Live Proof Links -->
+      <div class="mt-8 rounded border border-[var(--rule)] bg-[#efebe2] p-5" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <p class="font-spec text-xs tracking-[0.1em] text-[var(--ink-secondary)] uppercase">
+            Live proof links (public)
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            {squirroProofLinks.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-proof-link"
+                title={item.note}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / INDEPENDENT PROJECTS (OUTSIDE THE DAY JOB) -->
+  <section id="independent" aria-labelledby="independent-heading" class="border-b border-[var(--rule)] bg-[#efebe2]/65 py-20 md:py-24">
+    <div class="b-container">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
+        <div>
+          <p class="font-spec text-xs tracking-[0.14em] text-[var(--signal)] uppercase">
+            04 / Independent projects
+          </p>
+          <h2
+            id="independent-heading"
+            class="font-editorial mt-3 text-3xl leading-[1.1] font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-4xl md:text-[2.75rem]"
+          >
+            Built outside the day job
+          </h2>
+          <p class="mt-3 max-w-2xl text-base leading-[1.68] text-[var(--ink-secondary)]">
+            Independent projects I specified, directed, tested, and built on my own time. Most started as a problem I wanted to solve or an assumption I wanted to measure properly.
+          </p>
+        </div>
+
+        <!-- Category Filter Controls -->
+        <div class="flex shrink-0 flex-wrap gap-2" role="group" aria-label="Filter independent projects by type">
+          <button type="button" class="b-filter-btn !px-3 !py-1.5" data-project-filter="all" aria-pressed="true">
+            All ({independentProjects.length})
+          </button>
+          <button type="button" class="b-filter-btn !px-3 !py-1.5" data-project-filter="web" aria-pressed="false">
+            Web &amp; Platforms (4)
+          </button>
+          <button type="button" class="b-filter-btn !px-3 !py-1.5" data-project-filter="device" aria-pressed="false">
+            On-Device &amp; Voice (2)
+          </button>
+          <button type="button" class="b-filter-btn !px-3 !py-1.5" data-project-filter="personal" aria-pressed="false">
+            Hardware &amp; Personal (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured Specification Grid -->
+      <div class="mt-10 grid gap-5 md:grid-cols-2" data-project-grid data-reveal>
+        {independentProjects.map((project) => (
+          <article
+            class="flex flex-col justify-between rounded border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-6"
+            data-project-card
+            data-category={project.category}
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3">
+                <span class="font-spec text-[0.7rem] tracking-[0.09em] text-[var(--ink-muted)] uppercase">
+                  {project.categoryLabel}
+                </span>
+                <span class="font-spec rounded border border-[var(--rule-strong)] bg-[var(--bg)] px-2 py-0.5 text-[0.7rem] text-[var(--ink)]">
+                  {project.status}
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-lg font-semibold tracking-[-0.01em] text-[var(--ink)]">
+                {project.title}
+              </h3>
+
+              <p class="font-spec mt-1 text-xs text-[var(--ink-muted)]">
+                {project.stack}
+              </p>
+
+              <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {project.summary}
+              </p>
+
+              <ul class="mt-4 space-y-2 border-t border-[var(--rule)] pt-3.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {project.facts.map((fact) => (
+                  <li class="flex gap-2.5">
+                    <span class="font-spec mt-0.5 text-xs text-[var(--signal)]" aria-hidden="true">-</span>
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {(project.credit || (project.links && project.links.length > 0)) && (
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-4">
+                {project.credit ? (
+                  <p class="font-spec text-[0.72rem] text-[var(--ink-muted)]">{project.credit}</p>
+                ) : (
+                  <span></span>
+                )}
+                {project.links && (
+                  <div class="flex flex-wrap gap-2">
+                    {project.links.map((link) => (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="b-proof-link !px-2.5 !py-1 !text-[0.74rem]"
+                      >
+                        <span>{link.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / THOUGHTS (QUIET, SECONDARY SECTION) -->
+  <section id="thoughts" aria-labelledby="thoughts-heading" class="border-b border-[var(--rule)] py-16 md:py-20">
+    <div class="b-container" data-reveal>
+      <div class="grid gap-8 rounded border border-[var(--rule)] bg-[var(--bg-elevated)] p-6 md:grid-cols-12 md:items-center md:p-9">
+        <div class="md:col-span-7">
+          <p class="font-spec text-xs tracking-[0.14em] text-[var(--ink-muted)] uppercase">
+            05 / Thoughts (secondary)
+          </p>
+          <h2
+            id="thoughts-heading"
+            class="font-editorial mt-2 text-2xl font-normal tracking-[-0.02em] text-[var(--ink)] sm:text-3xl"
+          >
+            Quiet notebook, kept open for later
+          </h2>
+
+          {publishedWithTime.length > 0 ? (
+            <ul class="mt-5 divide-y divide-[var(--rule)] border-t border-[var(--rule)]">
+              {publishedWithTime.map(({ post, minutesRead }) => (
+                <li class="py-3.5">
+                  <a
+                    href={`/lab/b/thoughts/${post.id}/`}
+                    class="group flex flex-wrap items-baseline justify-between gap-2 text-[var(--ink)] no-underline"
+                  >
+                    <span class="font-medium group-hover:text-[var(--signal)]">{post.data.title}</span>
+                    <span class="font-spec text-xs text-[var(--ink-muted)]">
+                      {post.data.category} · {minutesRead}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-3 max-w-xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+              No published posts right now. I spend most of my time building rather than writing, though the section stays ready when a topic earns a write-up.
+              {draftCount > 0 && (
+                <span class="font-spec ml-1 text-xs text-[var(--ink-muted)]">
+                  ({draftCount} drafts in progress locally.)
+                </span>
+              )}
+            </p>
+          )}
+        </div>
+
+        <div class="flex flex-col items-start gap-4 border-t border-[var(--rule)] pt-5 md:col-span-5 md:items-end md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <div class="grid w-full grid-cols-2 gap-1.5 sm:w-auto">
+            {blogCategories.map((cat) => (
+              <span class="font-spec rounded border border-[var(--rule)] bg-[var(--bg)] px-2.5 py-1 text-center text-[0.7rem] text-[var(--ink-secondary)]">
+                {cat}
+              </span>
+            ))}
+          </div>
+          <a href="/lab/b/thoughts/" class="b-btn b-btn-secondary !text-sm">
+            <span>Open Thoughts index</span>
+            <span aria-hidden="true">-&gt;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / CONTACT -->
+  <section id="contact" aria-labelledby="contact-heading" class="py-20 md:py-24">
+    <div class="b-container" data-reveal>
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="font-spec text-xs tracking-[0.14em] text-[var(--signal)] uppercase">
+            06 / Contact
+          </p>
+          <h2
+            id="contact-heading"
+            class="font-editorial mt-3 text-3xl leading-[1.1] font-normal tracking-[-0.025em] text-[var(--ink)] sm:text-4xl"
+          >
+            Say hello
+          </h2>
+          <p class="mt-4 max-w-md text-base leading-[1.7] text-[var(--ink-secondary)]">
+            I am not looking for a role right now, though I am happy to talk about web architecture, AI workflows, or work that fits my background. Use the form or reach me on LinkedIn.
+          </p>
+
+          <dl class="mt-8 space-y-4 border-t border-[var(--rule)] pt-6 text-sm">
+            <div class="flex items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-3">
+              <dt class="font-spec text-xs text-[var(--ink-muted)] uppercase">Base</dt>
+              <dd class="font-medium text-[var(--ink)]">{person.location}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-3">
+              <dt class="font-spec text-xs text-[var(--ink-muted)] uppercase">Languages</dt>
+              <dd class="font-medium text-[var(--ink)]">English, Arabic, French</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-3">
+              <dt class="font-spec text-xs text-[var(--ink-muted)] uppercase">LinkedIn</dt>
+              <dd>
+                <a
+                  href={person.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-[var(--signal)] underline underline-offset-4 hover:text-[var(--ink)]"
+                >
+                  linkedin.com/in/dawood-kamar ↗
+                </a>
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-spec text-xs text-[var(--ink-muted)] uppercase">Curriculum Vitae</dt>
+              <dd>
+                <a
+                  href="/lab/b/cv/"
+                  class="font-medium text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--signal)]"
+                >
+                  Open printable A4 CV -&gt;
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-md border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-6 md:p-8">
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</LabBLayout>
+
+<script>
+  // Live Zurich clock
+  const clockEl = document.querySelector<HTMLElement>("[data-zurich-clock]");
+  if (clockEl) {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/Zurich",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZoneName: "short",
+        }).format(new Date());
+        clockEl.textContent = `Zurich · ${formatted}`;
+      } catch {
+        clockEl.textContent = "Zurich · CET";
+      }
+    };
+    updateClock();
+    window.setInterval(updateClock, 30_000);
+  }
+
+  // Ambient Lake Zurich video: play only when visible and reduced-motion is off, with user pause toggle
+  const lakeVideo = document.getElementById("b-lake-video") as HTMLVideoElement | null;
+  const videoToggle = document.getElementById("b-video-toggle") as HTMLButtonElement | null;
+  const videoLabel = videoToggle?.querySelector<HTMLElement>("[data-video-label]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (lakeVideo && videoToggle && videoLabel) {
+    let userPaused = reduceMotion;
+
+    const syncLabel = (playing: boolean) => {
+      videoToggle.setAttribute("aria-pressed", playing ? "false" : "true");
+      videoLabel.textContent = playing ? "Lake Zurich · Pause" : "Lake Zurich · Play video";
+    };
+
+    if (reduceMotion) {
+      lakeVideo.pause();
+      syncLabel(false);
+    } else {
+      const startVideo = () => {
+        if (userPaused) return;
+        lakeVideo.play().then(() => syncLabel(true)).catch(() => syncLabel(false));
+      };
+
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !userPaused) {
+          startVideo();
+        } else {
+          lakeVideo.pause();
+        }
+      });
+      io.observe(lakeVideo);
+    }
+
+    videoToggle.addEventListener("click", () => {
+      if (lakeVideo.paused) {
+        userPaused = false;
+        lakeVideo.play().then(() => syncLabel(true)).catch(() => syncLabel(false));
+      } else {
+        userPaused = true;
+        lakeVideo.pause();
+        syncLabel(false);
+      }
+    });
+  }
+
+  // Independent project category filter
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-project-filter]"));
+  const projectCards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-card]"));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.projectFilter || "all";
+      filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      projectCards.forEach((card) => {
+        const show = target === "all" || card.dataset.category === target;
+        card.hidden = !show;
+      });
+    });
+  });
+</script>

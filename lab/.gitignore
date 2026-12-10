@@ -1,0 +1,6 @@
+# Heavy or throwaway lab output: kept on disk, not in git
+**/screens/
+*.webm
+*.log
+.playwright-cli/
+.npm.lock

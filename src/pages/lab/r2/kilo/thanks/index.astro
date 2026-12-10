@@ -1,0 +1,46 @@
+---
+import KiloLayout from '../../../../../lab/r2/kilo/components/KiloLayout.astro';
+---
+
+<KiloLayout
+  title="Message Sent | Dawood Kamar"
+  description="Confirmation that your message to Dawood Kamar was received."
+  isHome={false}
+>
+  <main id="main-content" class="kilo-main kilo-thanks">
+    <div class="kilo-wrap">
+      <p class="kilo-section-kicker" data-cv-reveal>TRANSMISSION RECEIVED</p>
+      <h1 class="kilo-cv-name" data-cv-reveal>Message sent.</h1>
+      <p class="kilo-beat-copy" style="margin-top: 1.2rem;" data-cv-reveal>
+        Thank you for writing. Your note went through and I will read it directly.
+      </p>
+      <div class="kilo-hero-ctas" style="margin-top: 2rem;" data-cv-reveal>
+        <a
+          href="/lab/r2/kilo/"
+          class="kilo-btn-primary"
+          data-kilo-nav
+          data-kilo-nav-label="RETURNING TO OVERVIEW"
+          data-cursor="OVERVIEW"
+        >
+          <span>Back to overview</span>
+          <span aria-hidden="true">←</span>
+        </a>
+        <a
+          href="/lab/r2/kilo/cv/"
+          class="kilo-btn-ghost"
+          data-kilo-nav
+          data-kilo-nav-label="OPENING RECORD // CV"
+          data-cursor="OPEN CV"
+        >
+          <span>Open CV</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    import { bootKiloSubpage } from '../../../../../lab/r2/kilo/scripts/motion';
+    bootKiloSubpage();
+  </script>
+</KiloLayout>

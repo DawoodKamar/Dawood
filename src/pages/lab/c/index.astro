@@ -1,0 +1,997 @@
+---
+import Layout from '../../../lab/c/layouts/Layout.astro';
+import LakeBand from '../../../lab/c/components/LakeBand.astro';
+import Measured from '../../../lab/c/components/Measured.astro';
+import ContactForm from '../../../lab/c/components/ContactForm.astro';
+import {
+  url,
+  person,
+  neo,
+  squirroWork,
+  squirroScope,
+  proofLinks,
+  method,
+  evidence,
+  path,
+  projects,
+} from '../../../lab/c/data';
+import { getPosts, formatDate } from '../../../lab/c/posts';
+
+const { posts, drafts } = await getPosts();
+const latest = posts.slice(0, 3);
+
+const neoSpec = [
+  ['Clickable prototype', '38 pages'],
+  ['Recorded review rounds', '79'],
+  ['Pages rebuilt', '33'],
+  ['Release blocks', '4'],
+  ['Weeks', '5'],
+  ['Largest allowed difference from the prototype', '2px'],
+  ['Broken links at launch', '0'],
+];
+
+const tone = (s: string) => (s === 'Live' || s === 'Running' || s === 'In daily use' ? 'live' : s.startsWith('Code-complete') || s === 'Demo' ? 'wait' : undefined);
+---
+
+<Layout
+  title="Dawood Kamar, Head of Web at Squirro"
+  description="I run squirro.com end to end, as a one-person web team with AI agents I direct. Before the web I studied chemistry and worked as a licensed truck mechanic. Zurich."
+  current="home"
+>
+  <link slot="head" rel="preload" as="image" href="/lab/c/img/lake-1540.webp" imagesrcset="/lab/c/img/lake-800.webp 800w, /lab/c/img/lake-1540.webp 1540w" imagesizes="100vw" fetchpriority="high" />
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__top">
+      <h1 id="hero-title" class="display hero__title">
+        <span class="sr-only">Dawood Kamar. </span>
+        <span class="line"><span>I run the web at Squirro.</span></span>
+        <span class="line"><span>I used to fix trucks.</span></span>
+      </h1>
+      <div class="hero__meta">
+        <p class="hero__intro">
+          I&rsquo;m Dawood Kamar, Head of Web at <a class="link" href="https://www.squirro.com">Squirro</a>, an enterprise AI company. I live in Zurich.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href={url('cv/')}>Read my CV</a>
+          <a class="btn btn--ghost" href="#work">See the work</a>
+        </div>
+      </div>
+    </div>
+    <LakeBand />
+  </section>
+
+  <!-- Squirro -->
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title" class="section-title">Head of Web at Squirro</h2>
+        <p class="lead">{squirroScope}</p>
+      </div>
+
+      <article class="neo" aria-labelledby="neo-title">
+        <div class="neo__text">
+          <p class="small muted">{neo.when}</p>
+          <h3 id="neo-title" class="neo__title">{neo.title}</h3>
+          {neo.text.map((t) => <p>{t}</p>)}
+          <p class="small">
+            Live at <a class="link" href="https://www.squirro.com/neo">squirro.com/neo</a>
+          </p>
+        </div>
+        <div class="neo__sheet">
+          <p class="sheet__head small">Launch record</p>
+          <dl class="sheet">
+            {
+              neoSpec.map(([k, v]) => (
+                <div class="sheet__row">
+                  <dt>{k}</dt>
+                  <dd class="num">{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </article>
+
+      <ul class="jobs">
+        {
+          squirroWork.filter((j) => j.home).map((j) => (
+            <li class="job">
+              <h3 class="sub-title">{j.title}</h3>
+              {j.text.map((t) => <p>{t}</p>)}
+              {j.links && (
+                <p class="small">
+                  {j.links.map((l) => (
+                    <a class="link" href={l.href}>
+                      {l.label}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="proof">
+        <p class="small muted">See it live</p>
+        <ul>
+          {proofLinks.map((l) => <li><a class="link" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Measured -->
+  <section id="measured" class="section section--measured" aria-labelledby="measured-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="measured-title" class="section-title">Before and after</h2>
+        <div>
+          <p class="lead">Numbers over adjectives. I judge work by what I can measure: performance scores, page weight, accessibility errors, broken links.</p>
+          <p class="legend small" aria-hidden="true">
+            <span class="legend__item"><i class="legend__swatch legend__swatch--before"></i>Before</span>
+            <span class="legend__item"><i class="legend__swatch legend__swatch--after"></i>After</span>
+          </p>
+        </div>
+      </div>
+      <Measured />
+    </div>
+  </section>
+
+  <!-- How I work -->
+  <section id="how" class="section on-ink how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="section-title">How I work</h2>
+      <p class="how__statement">
+        I manage AI agents the way I would manage a team. I write the spec and decide the architecture. Then I set the gates.
+      </p>
+
+      <ol class="pipeline">
+        {
+          method.map((m, i) => (
+            <li class:list={['pipeline__step', { 'is-gate': m.step === 'Gates' }]}>
+              <span class="pipeline__node num" aria-hidden="true">{i + 1}</span>
+              <h3 class="pipeline__name">{m.step}</h3>
+              <p class="pipeline__text">{m.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <ul class="evidence">
+        {
+          evidence.map((e) => (
+            <li>
+              <p class="evidence__value num">{e.value}</p>
+              <p class="evidence__text">{e.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Path -->
+  <section id="path" class="section path" aria-labelledby="path-title">
+    <div class="wrap path__grid">
+      <div class="path__main">
+        <h2 id="path-title" class="section-title">I came to the web the long way</h2>
+        <p class="lead path__lead">
+          Chemistry first, then a lab, then a workshop floor. Not many web leads have worked on one. A truck leaves the shop when it passes the check, and I still ship that way.
+        </p>
+
+        <ol class="stairs">
+          {
+            path.map((p, i) => (
+              <li class="stairs__step" style={`--i:${i}`}>
+                <span class="stairs__when small num">{p.when ?? ''}</span>
+                <span class="stairs__body">
+                  <span class="stairs__what">{p.what}</span>
+                  {p.detail && <span class="stairs__detail">{p.detail}</span>}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <dl class="facts">
+          <div>
+            <dt>Studying</dt>
+            <dd>Computer Science, part-time, at IU International University of Applied Sciences. Since January 2022.</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English and Arabic, both native. French at a working level: I have shipped French-language sites and a phone agent that speaks French.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="portrait">
+        <div class="portrait__panel">
+          <img
+            src="/lab/c/img/portrait-560.webp"
+            srcset="/lab/c/img/portrait-560.webp 560w, /lab/c/img/portrait-960.webp 960w"
+            sizes="(min-width: 960px) 34vw, 80vw"
+            width="560"
+            height="703"
+            loading="lazy"
+            decoding="async"
+            alt="Dawood Kamar, smiling and looking off to the side in bright sunlight, in a black T-shirt."
+          />
+        </div>
+        <figcaption class="small muted">Dawood Kamar, Zurich.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Independent projects -->
+  <section id="projects" class="section projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title" class="section-title">Independent projects</h2>
+        <p class="lead">What I build outside the day job. The same rules apply: a spec, gates, and numbers I can check. Open any row for the details.</p>
+      </div>
+
+      <ul class="rows">
+        {
+          projects.map((p) => (
+            <li>
+              <details class="row">
+                <summary class="row__summary">
+                  <span class="row__name">{p.name}</span>
+                  <span class="row__line">{p.line}</span>
+                  <span class="row__status">
+                    <span class="status" data-tone={tone(p.status)}>{p.status}</span>
+                  </span>
+                  <span class="row__icon" aria-hidden="true" />
+                </summary>
+                <div class="row__body">
+                  <div class="row__text">
+                    {p.text.map((t) => <p>{t}</p>)}
+                    {p.stack && <p class="small muted">{p.stack}</p>}
+                  </div>
+                  {p.sites && (
+                    <ul class="sites">
+                      {p.sites.map((s) => (
+                        <li>
+                          <p class="sites__name">
+                            <a class="link" href={s.href}>{s.name}</a>
+                          </p>
+                          <p class="small muted">{s.live}</p>
+                          <p>{s.text}</p>
+                          <p class="small" set:html={s.credit.replace(/\[TODO:[^\]]+\]/g, (m) => `<span class="todo">${m}</span>`)} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="projects__more">
+        <a class="btn btn--ghost" href={url('work/')}>Everything in one place</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Thoughts -->
+  <section id="thoughts" class="section section--tight thoughts" aria-labelledby="thoughts-title">
+    <div class="wrap thoughts__grid">
+      <div>
+        <h2 id="thoughts-title" class="sub-title thoughts__title">Thoughts</h2>
+        <p class="muted">I write now and then, mostly about AI and work.</p>
+      </div>
+      <div>
+        {
+          latest.length > 0 ? (
+            <ul class="post-list">
+              {latest.map((p) => (
+                <li>
+                  <a class="post-link" href={url(`thoughts/${p.id}/`)}>
+                    <span class="post-link__title">{p.data.title}</span>
+                    <span class="post-link__meta small muted">
+                      {formatDate(p.data.date)}
+                      {p.data.draft && <span class="status" data-tone="draft">Draft</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="thoughts__empty">
+              Nothing published yet. {drafts > 0 && `${drafts} draft${drafts === 1 ? ' is' : 's are'} in progress.`}
+            </p>
+          )
+        }
+        <p class="small" style="margin-top:18px"><a class="link" href={url('thoughts/')}>All thoughts</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div>
+        <h2 id="contact-title" class="section-title">Get in touch</h2>
+        <p class="lead" style="margin-top:22px">
+          I don&rsquo;t publish an email address. Send a message here and I&rsquo;ll reply by email. You can also find me on <a class="link" href={person.linkedin}>LinkedIn</a>.
+        </p>
+        <p class="small muted" style="margin-top:18px">
+          Hiring? My <a class="link" href={url('cv/')}>CV</a> prints to A4.
+        </p>
+      </div>
+      <ContactForm idPrefix="home" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero__top {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+    padding-top: clamp(20px, 3.2vw, 44px);
+    padding-bottom: clamp(28px, 3.4vw, 48px);
+  }
+  .hero__title {
+    font-size: clamp(2.6rem, 0.9rem + 6.2vw, 7.25rem);
+    font-stretch: 104%;
+    font-weight: 790;
+    letter-spacing: -0.032em;
+    line-height: 0.93;
+  }
+  .hero__title .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .hero__title .line > span {
+    display: inline-block;
+  }
+  .hero__meta {
+    display: grid;
+    gap: 22px;
+  }
+  .hero__intro {
+    font-size: var(--step-1);
+    line-height: 1.4;
+    max-width: 30rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (min-width: 900px) {
+    .hero__meta {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title .line > span {
+      animation: rise 0.9s var(--ease-out) both;
+    }
+    .hero__title .line:nth-child(3) > span {
+      animation-delay: 0.08s;
+    }
+    .hero__meta {
+      animation: fade 0.8s ease 0.35s both;
+    }
+    @keyframes rise {
+      from {
+        transform: translateY(105%);
+      }
+    }
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+  /* Desktop: each sentence holds one line, so the type can widen on the
+     Archivo width axis while the lake opens below it, without reflowing. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+    .hero__title .line {
+      white-space: nowrap;
+    }
+    .hero__title .line > span {
+      animation: rise 0.9s var(--ease-out) both, widen 1.5s var(--ease-out) both;
+    }
+    .hero__title .line:nth-child(3) > span {
+      animation-delay: 0.08s, 0.08s;
+    }
+    @keyframes widen {
+      from {
+        font-stretch: 70%;
+        letter-spacing: -0.045em;
+      }
+    }
+  }
+
+  /* ---------- Squirro ---------- */
+  .neo {
+    display: grid;
+    gap: 36px;
+    padding: clamp(24px, 4vw, 56px);
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .neo__text {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    max-width: 40rem;
+  }
+  .neo__title {
+    font-size: var(--step-2);
+    font-stretch: 110%;
+    font-weight: 740;
+    letter-spacing: -0.015em;
+  }
+  .sheet__head {
+    font-weight: 650;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .sheet {
+    margin: 0;
+  }
+  .sheet__row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-block: 11px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 0.975rem;
+  }
+  .sheet__row dt {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 500;
+  }
+  .sheet__row dt::after {
+    content: '';
+    flex: 1;
+    min-width: 16px;
+    border-bottom: 2px dotted #a9b5c1;
+    transform: translateY(-4px);
+  }
+  .sheet__row dd {
+    margin: 0;
+    font-weight: 720;
+    font-size: 1.125rem;
+    font-stretch: 108%;
+  }
+  @media (min-width: 960px) {
+    .neo {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 64px;
+    }
+  }
+
+  .jobs {
+    list-style: none;
+    display: grid;
+    gap: 40px 48px;
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+  .job {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink);
+  }
+  .job .sub-title {
+    font-size: 1.3rem;
+  }
+  .job .small {
+    display: flex;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  @media (min-width: 720px) {
+    .jobs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1180px) {
+    .jobs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 28px;
+    margin-top: clamp(48px, 6vw, 80px);
+    padding: 20px 24px;
+    border-radius: 14px;
+    background: var(--mist);
+    font-family: var(--sans);
+  }
+  .proof ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-weight: 600;
+  }
+
+  /* ---------- Measured ---------- */
+  .section--measured {
+    padding-top: 0;
+  }
+  .legend {
+    display: flex;
+    gap: 22px;
+    margin-top: 18px;
+  }
+  .legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend__swatch {
+    width: 26px;
+    height: 12px;
+    border-radius: 0 3px 3px 0;
+  }
+  .legend__swatch--before {
+    background: repeating-linear-gradient(-45deg, #b7c3cf 0 2px, transparent 2px 6px), #dde4ea;
+    box-shadow: inset 0 0 0 1px #b7c3cf;
+  }
+  .legend__swatch--after {
+    background: var(--cobalt);
+  }
+
+  /* ---------- How I work ---------- */
+  .how__statement {
+    margin-top: clamp(28px, 4vw, 48px);
+    max-width: 22em;
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .pipeline {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    margin-top: clamp(56px, 7vw, 104px);
+    counter-reset: step;
+  }
+  .pipeline__step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 18px;
+    padding-bottom: 30px;
+  }
+  .pipeline__step::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    bottom: 0;
+    width: 2px;
+    background: rgba(243, 245, 246, 0.25);
+  }
+  .pipeline__step:last-child::before {
+    display: none;
+  }
+  .pipeline__node {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(243, 245, 246, 0.55);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .is-gate .pipeline__node {
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--ink);
+  }
+  .pipeline__name {
+    font-size: 1.375rem;
+    font-stretch: 110%;
+    font-weight: 720;
+    padding-top: 9px;
+  }
+  .pipeline__text {
+    margin-top: 6px;
+    color: #c9d3de;
+    max-width: 22rem;
+  }
+  @media (min-width: 1000px) {
+    .pipeline {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .pipeline__step {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 0;
+    }
+    .pipeline__step::before {
+      left: 56px;
+      right: -22px;
+      top: 21px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .pipeline__node {
+      grid-row: auto;
+      margin-bottom: 18px;
+    }
+    .pipeline__name {
+      padding-top: 0;
+    }
+  }
+
+  .evidence {
+    list-style: none;
+    display: grid;
+    gap: 32px;
+    margin-top: clamp(56px, 7vw, 104px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid rgba(243, 245, 246, 0.2);
+  }
+  .evidence__value {
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+    font-weight: 760;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--sun);
+  }
+  .evidence__text {
+    margin-top: 10px;
+    color: #c9d3de;
+    max-width: 20rem;
+  }
+  @media (min-width: 720px) {
+    .evidence {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .evidence {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Path ---------- */
+  .path__grid {
+    display: grid;
+    gap: 56px;
+  }
+  .path__lead {
+    margin-top: 24px;
+  }
+  .stairs {
+    list-style: none;
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: 2px solid var(--ink);
+  }
+  .stairs__step {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stairs__when {
+    padding-top: 0.45em;
+    color: var(--slate);
+  }
+  .stairs__body {
+    display: grid;
+    gap: 2px;
+    padding-left: calc(var(--i) * clamp(6px, 2.4vw, 34px));
+  }
+  .stairs__what {
+    font-family: var(--sans);
+    font-size: clamp(1.375rem, 1rem + 1.4vw, 2.125rem);
+    font-weight: 720;
+    font-stretch: 110%;
+    letter-spacing: -0.018em;
+    line-height: 1.1;
+  }
+  .stairs__step:last-child .stairs__what {
+    color: var(--cobalt);
+  }
+  .stairs__detail {
+    color: var(--slate);
+    max-width: 30rem;
+  }
+  .facts {
+    display: grid;
+    gap: 22px;
+    margin: clamp(36px, 4vw, 56px) 0 0;
+  }
+  .facts dt {
+    font-family: var(--sans);
+    font-weight: 650;
+    font-size: 0.95rem;
+  }
+  .facts dd {
+    margin: 4px 0 0;
+    max-width: 34rem;
+  }
+  @media (min-width: 720px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+  }
+  .portrait {
+    margin: 0;
+    align-self: start;
+  }
+  .portrait__panel {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #3f7ad6 0%, var(--cobalt) 55%, var(--cobalt-deep) 100%);
+    overflow: hidden;
+  }
+  .portrait__panel img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 96%;
+    max-width: none;
+    height: auto;
+    transform: translateX(-47%);
+  }
+  .portrait figcaption {
+    margin-top: 12px;
+  }
+  @media (min-width: 960px) {
+    .path__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(48px, 6vw, 96px);
+    }
+    .portrait {
+      position: sticky;
+      top: 32px;
+      margin-top: 8px;
+    }
+  }
+  @media (max-width: 959px) {
+    .portrait {
+      max-width: 420px;
+    }
+  }
+
+  /* ---------- Projects ---------- */
+  .projects {
+    background: var(--white);
+  }
+  .rows {
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  .rows > li {
+    border-bottom: 1px solid var(--line);
+  }
+  .row__summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 8px 16px;
+    align-items: center;
+    padding-block: 22px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .row__summary::-webkit-details-marker {
+    display: none;
+  }
+  .row__name {
+    font-family: var(--sans);
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.625rem);
+    font-weight: 700;
+    font-stretch: 106%;
+    letter-spacing: -0.012em;
+    line-height: 1.15;
+  }
+  .row__line {
+    grid-column: 1;
+    color: var(--slate);
+  }
+  .row__status {
+    grid-column: 1;
+  }
+  .row__icon {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    transition: background-color 0.2s, transform 0.35s var(--ease-out);
+  }
+  .row__icon::before,
+  .row__icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .row__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .row[open] .row__icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  .row__summary:hover .row__icon {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .row__summary:hover .row__name {
+    color: var(--cobalt);
+  }
+  .row__body {
+    display: grid;
+    gap: 28px;
+    padding: 4px 0 32px;
+  }
+  .row__text {
+    display: grid;
+    gap: 12px;
+    max-width: 44rem;
+  }
+  .sites {
+    list-style: none;
+    display: grid;
+    gap: 22px;
+  }
+  .sites li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--paper);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .sites__name {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  @media (min-width: 900px) {
+    .row__summary {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr) 40px;
+      gap: 32px;
+    }
+    .row__line,
+    .row__status {
+      grid-column: auto;
+    }
+    .row__status {
+      justify-self: end;
+    }
+    .row__icon {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .row__body {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr) 40px;
+      gap: 24px 32px;
+    }
+    .row__text {
+      grid-column: 2 / 4;
+    }
+    .sites {
+      grid-column: 2 / 5;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .row::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 0.45s var(--ease-out), content-visibility 0.45s allow-discrete;
+    }
+    .row[open]::details-content {
+      block-size: auto;
+    }
+  }
+  .rows {
+    interpolate-size: allow-keywords;
+  }
+  .projects__more {
+    margin-top: 36px;
+  }
+
+  /* ---------- Thoughts ---------- */
+  .thoughts__grid {
+    display: grid;
+    gap: 24px;
+  }
+  .thoughts__title {
+    font-size: var(--step-2);
+    margin-bottom: 8px;
+  }
+  .post-list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .post-link {
+    display: grid;
+    gap: 6px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .post-link__title {
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .post-link:hover .post-link__title {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .post-link__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .thoughts__empty {
+    font-size: var(--step-1);
+    color: var(--slate);
+    padding-block: 18px;
+    border-block: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .thoughts__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+    }
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    padding-top: clamp(56px, 7vw, 104px);
+  }
+  .contact__grid {
+    display: grid;
+    gap: 40px;
+  }
+  @media (min-width: 960px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 72px;
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,924 @@
+---
+import { person } from "../data/profile";
+
+// 60-call evaluation set: 52 pass, 8 edge cases (distributed transparently, never 60/60)
+const edgeIndices = new Set([7, 14, 23, 31, 38, 46, 53, 58]);
+const evalCells = Array.from({ length: 60 }, (_, idx) => ({
+  num: String(idx + 1).padStart(2, "0"),
+  result: edgeIndices.has(idx + 1) ? "edge" : "pass",
+}));
+---
+
+<section
+  id="method"
+  aria-labelledby="method-heading"
+  class="b-bench py-20 md:py-28"
+>
+  <div class="b-container">
+    <!-- Top spec header -->
+    <div class="grid gap-8 border-b border-[var(--bench-rule)] pb-12 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-5">
+        <p class="font-spec text-xs tracking-[0.14em] text-[var(--signal-dark)] uppercase">
+          02 / How I work
+        </p>
+        <h2
+          id="method-heading"
+          class="font-editorial mt-3 text-3xl leading-[1.08] font-normal tracking-[-0.025em] text-[var(--bench-ink)] sm:text-4xl md:text-5xl"
+        >
+          AI proposes.<br />A person applies.
+        </h2>
+      </div>
+      <div class="lg:col-span-7">
+        <blockquote class="font-editorial border-l-2 border-[var(--signal-dark)] pl-5 text-lg leading-[1.6] text-[var(--bench-secondary)] sm:text-xl">
+          "{person.methodQuote}"
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- Interactive Release Gate Bench -->
+    <div
+      class="mt-12 rounded-md border border-[var(--bench-rule-strong)] bg-[var(--bench-panel)]"
+      data-release-bench
+    >
+      <!-- Bench top telemetry bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--bench-rule)] px-5 py-3.5 md:px-6">
+        <div class="flex items-center gap-3">
+          <span
+            class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--pass-dark)]"
+            data-bench-led
+            aria-hidden="true"
+          ></span>
+          <span class="font-spec text-xs tracking-[0.1em] text-[var(--bench-ink)] uppercase">
+            Release Gate Inspection Bench
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 font-spec text-xs text-[var(--bench-muted)]">
+          <span>Select a real shipped system to inspect its gates</span>
+          <span
+            class="rounded border border-[var(--bench-rule-strong)] bg-[var(--bench-panel-2)] px-2.5 py-1 text-[0.7rem] text-[var(--bench-ink)]"
+            data-bench-status
+            aria-live="polite"
+          >
+            STATE: PROPOSED (AWAITING SIGN-OFF)
+          </span>
+        </div>
+      </div>
+
+      <!-- Main split: Case selector (left) + Live Specimen Panel (right) -->
+      <div class="grid lg:grid-cols-12">
+        <!-- Case tabs -->
+        <div
+          class="border-b border-[var(--bench-rule)] p-4 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-5"
+          role="tablist"
+          aria-label="Shipped systems to inspect"
+        >
+          <p class="font-spec mb-3 px-1 text-[0.68rem] tracking-[0.12em] text-[var(--bench-muted)] uppercase">
+            Shipped Cases (04)
+          </p>
+          <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            <button
+              type="button"
+              role="tab"
+              id="tab-neo"
+              aria-selected="true"
+              aria-controls="panel-neo"
+              data-case-tab="neo"
+              class="b-bench-tab"
+            >
+              <span class="font-spec text-[0.68rem] tracking-[0.1em] text-[var(--signal-dark)] uppercase">
+                Case 01 · Squirro
+              </span>
+              <span class="text-sm font-semibold text-[var(--bench-ink)]">
+                Squirro Neo launch
+              </span>
+              <span class="font-spec text-xs text-[var(--bench-muted)]">
+                33 pages · &lt;= 2px diff · 0 broken links
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-scg"
+              aria-selected="false"
+              aria-controls="panel-scg"
+              data-case-tab="scg"
+              class="b-bench-tab"
+            >
+              <span class="font-spec text-[0.68rem] tracking-[0.1em] text-[var(--signal-dark)] uppercase">
+                Case 02 · Independent
+              </span>
+              <span class="text-sm font-semibold text-[var(--bench-ink)]">
+                SCG Group 2 KB shader rebuild
+              </span>
+              <span class="font-spec text-xs text-[var(--bench-muted)]">
+                11.6 MB -&gt; 0.8 MB · live GLSL proof
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-platform"
+              aria-selected="false"
+              aria-controls="panel-platform"
+              data-case-tab="platform"
+              class="b-bench-tab"
+            >
+              <span class="font-spec text-[0.68rem] tracking-[0.1em] text-[var(--signal-dark)] uppercase">
+                Case 03 · Independent
+              </span>
+              <span class="text-sm font-semibold text-[var(--bench-ink)]">
+                Multi-tenant platform CI
+              </span>
+              <span class="font-spec text-xs text-[var(--bench-muted)]">
+                217 PRs / 10 wks · 707 -&gt; 1,628 tests
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="tab-voice"
+              aria-selected="false"
+              aria-controls="panel-voice"
+              data-case-tab="voice"
+              class="b-bench-tab"
+            >
+              <span class="font-spec text-[0.68rem] tracking-[0.1em] text-[var(--signal-dark)] uppercase">
+                Case 04 · Independent
+              </span>
+              <span class="text-sm font-semibold text-[var(--bench-ink)]">
+                French AI phone agent eval
+              </span>
+              <span class="font-spec text-xs text-[var(--bench-muted)]">
+                52 / 60 eval calls · 1.3s median
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Specimen viewport -->
+        <div class="p-5 md:p-7 lg:col-span-8">
+          <!-- PANEL 1: SQUIRRO NEO CALIPER -->
+          <div
+            id="panel-neo"
+            role="tabpanel"
+            aria-labelledby="tab-neo"
+            data-case-panel="neo"
+          >
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="font-spec text-xs tracking-[0.1em] text-[var(--bench-muted)] uppercase">
+                  6 November to 9 December 2026 · 4 Release Blocks
+                </p>
+                <h3 class="font-editorial mt-1.5 text-2xl font-normal text-[var(--bench-ink)] md:text-3xl">
+                  33 pages rebuilt to within 2px of the prototype
+                </h3>
+              </div>
+              <span class="font-spec rounded border border-[var(--pass-dark)]/40 bg-[var(--pass-dark)]/10 px-2.5 py-1 text-xs text-[var(--pass-dark)]">
+                79 REVIEW ROUNDS
+              </span>
+            </div>
+
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--bench-secondary)]">
+              Built a 38-page clickable prototype first, then staged, audited, and visually diffed every page before launch. Drag the caliper below to compare the measured state before and after the work.
+            </p>
+
+            <!-- Interactive Before / After Measurement Caliper -->
+            <div class="mt-6 rounded border border-[var(--bench-rule)] bg-[var(--bench-bg)] p-4 md:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-spec text-xs">
+                <label for="neo-caliper" class="text-[var(--bench-ink)] uppercase tracking-[0.08em]">
+                  Measured shift caliper
+                </label>
+                <span class="text-[var(--signal-dark)]" data-caliper-label>
+                  After launch (100% applied)
+                </span>
+              </div>
+
+              <div class="mt-3">
+                <input
+                  id="neo-caliper"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="100"
+                  class="b-caliper-range"
+                  aria-label="Slide between before and after launch measurements"
+                />
+                <div class="mt-1.5 flex justify-between font-spec text-[0.68rem] text-[var(--bench-muted)] uppercase">
+                  <span>Before rebuild</span>
+                  <span>After release gates</span>
+                </div>
+              </div>
+
+              <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                <div class="rounded border border-[var(--bench-rule)] bg-[var(--bench-panel)] p-3.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-spec text-[0.7rem] text-[var(--bench-muted)] uppercase">Homepage length</span>
+                    <span class="font-spec text-lg font-medium text-[var(--bench-ink)]" data-neo-height>8,309 px</span>
+                  </div>
+                  <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      class="h-full rounded-full bg-[var(--signal-dark)] transition-[width] duration-150"
+                      style="width: 63.5%;"
+                      data-neo-height-bar
+                    ></div>
+                  </div>
+                  <p class="mt-2 font-spec text-[0.68rem] text-[var(--bench-muted)]">
+                    13,080px -&gt; 8,309px · zero claims lost
+                  </p>
+                </div>
+
+                <div class="rounded border border-[var(--bench-rule)] bg-[var(--bench-panel)] p-3.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-spec text-[0.7rem] text-[var(--bench-muted)] uppercase">Blog mobile score</span>
+                    <span class="font-spec text-lg font-medium text-[var(--pass-dark)]" data-neo-mobile>92 / 100</span>
+                  </div>
+                  <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      class="h-full rounded-full bg-[var(--pass-dark)] transition-[width] duration-150"
+                      style="width: 92%;"
+                      data-neo-mobile-bar
+                    ></div>
+                  </div>
+                  <p class="mt-2 font-spec text-[0.68rem] text-[var(--bench-muted)]">
+                    58 -&gt; 92 · LCP <span data-neo-lcp>2.7s</span> (was 6.0s)
+                  </p>
+                </div>
+
+                <div class="rounded border border-[var(--bench-rule)] bg-[var(--bench-panel)] p-3.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-spec text-[0.7rem] text-[var(--bench-muted)] uppercase">Critical axe-core errors</span>
+                    <span class="font-spec text-lg font-medium text-[var(--pass-dark)]" data-neo-axe>0 errors</span>
+                  </div>
+                  <p class="mt-1.5 font-spec text-[0.68rem] text-[var(--bench-muted)]">
+                    16 -&gt; 0 critical · Accessibility score <span data-neo-a11y>97</span> (was 92)
+                  </p>
+                </div>
+
+                <div class="rounded border border-[var(--bench-rule)] bg-[var(--bench-panel)] p-3.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-spec text-[0.7rem] text-[var(--bench-muted)] uppercase">AI answer visibility</span>
+                    <span class="font-spec text-lg font-medium text-[var(--bench-ink)]" data-neo-ai>10.8%</span>
+                  </div>
+                  <p class="mt-1.5 font-spec text-[0.68rem] text-[var(--bench-muted)]">
+                    8.2% -&gt; 10.8% in one month · structured data on 31 templates
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: SCG GROUP LIVE 2 KB WEBGL SHADER -->
+          <div
+            id="panel-scg"
+            role="tabpanel"
+            aria-labelledby="tab-scg"
+            data-case-panel="scg"
+            hidden
+          >
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="font-spec text-xs tracking-[0.1em] text-[var(--bench-muted)] uppercase">
+                  scggroupllc.com · Live 25 August 2026
+                </p>
+                <h3 class="font-editorial mt-1.5 text-2xl font-normal text-[var(--bench-ink)] md:text-3xl">
+                  11.6 MB cut to 0.8 MB with a 2 KB WebGL shader
+                </h3>
+              </div>
+              <span class="font-spec rounded border border-[var(--pass-dark)]/40 bg-[var(--pass-dark)]/10 px-2.5 py-1 text-xs text-[var(--pass-dark)]">
+                LIVE GLSL SPECIMEN
+              </span>
+            </div>
+
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--bench-secondary)]">
+              Built from an outside designer's Figma handover. Instead of shipping a multi-megabyte video or image sequence for the water effect, I rebuilt it as a 2 KB WebGL shader. Move or tap across the specimen below to disturb the water surface.
+            </p>
+
+            <!-- Live interactive WebGL shader specimen -->
+            <div class="mt-5 overflow-hidden rounded border border-[var(--bench-rule-strong)] bg-[#0b1724]">
+              <div class="relative h-52 w-full sm:h-60">
+                <canvas
+                  id="b-water-shader"
+                  class="block h-full w-full cursor-crosshair"
+                  aria-label="Interactive real-time WebGL water ripple shader specimen"
+                ></canvas>
+                <div class="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-2">
+                  <span
+                    class="font-spec rounded bg-black/65 px-2.5 py-1 text-[0.68rem] text-[#f4f1ea] backdrop-blur-xs"
+                    data-shader-bytes
+                  >
+                    GLSL FRAGMENT: ~1.5 KB
+                  </span>
+                  <span
+                    class="font-spec rounded bg-black/65 px-2.5 py-1 text-[0.68rem] text-[#9be8c2] backdrop-blur-xs"
+                    data-shader-mode
+                  >
+                    WEBGL READY
+                  </span>
+                </div>
+                <div class="pointer-events-none absolute right-3 bottom-3">
+                  <span class="font-spec rounded bg-black/65 px-2.5 py-1 text-[0.68rem] text-[#d6dce2] backdrop-blur-xs">
+                    Pointer or click ripples surface
+                  </span>
+                </div>
+              </div>
+
+              <!-- Payload bar comparison -->
+              <div class="border-t border-[var(--bench-rule)] bg-[var(--bench-bg)] p-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <div class="flex justify-between font-spec text-xs">
+                      <span class="text-[var(--bench-muted)]">Initial handover payload</span>
+                      <span class="text-[var(--bench-secondary)]">11.6 MB</span>
+                    </div>
+                    <div class="mt-1.5 h-2.5 w-full rounded-xs bg-white/10">
+                      <div class="h-full w-full rounded-xs bg-[var(--bench-muted)]/60"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-spec text-xs">
+                      <span class="text-[var(--bench-ink)]">Shipped first visit</span>
+                      <span class="text-[var(--pass-dark)]">0.8 MB</span>
+                    </div>
+                    <div class="mt-1.5 h-2.5 w-full rounded-xs bg-white/10">
+                      <div class="h-full rounded-xs bg-[var(--pass-dark)]" style="width: 6.9%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: MULTI-TENANT PLATFORM CI -->
+          <div
+            id="panel-platform"
+            role="tabpanel"
+            aria-labelledby="tab-platform"
+            data-case-panel="platform"
+            hidden
+          >
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="font-spec text-xs tracking-[0.1em] text-[var(--bench-muted)] uppercase">
+                  Next.js 16 · Postgres · Vercel · EU (Frankfurt)
+                </p>
+                <h3 class="font-editorial mt-1.5 text-2xl font-normal text-[var(--bench-ink)] md:text-3xl">
+                  217 pull requests merged in 10 weeks, every one gated
+                </h3>
+              </div>
+              <span class="font-spec rounded border border-[var(--pass-dark)]/40 bg-[var(--pass-dark)]/10 px-2.5 py-1 text-xs text-[var(--pass-dark)]">
+                1,628 PASSING TESTS
+              </span>
+            </div>
+
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--bench-secondary)]">
+              Every pull request passes five mandatory CI gates before merge. Passing tests grew from 707 to 1,628 in four weeks. After a 37-minute outage, I added the automated check that would have caught it.
+            </p>
+
+            <div class="mt-5 grid gap-2.5">
+              {[
+                { idx: "01", name: "Typecheck", detail: "Strict TypeScript across multi-tenant routes and database schemas" },
+                { idx: "02", name: "Lint", detail: "Static rules enforced before tests run" },
+                { idx: "03", name: "Automated test suite", detail: "Grew from 707 to 1,628 passing tests in four weeks" },
+                { idx: "04", name: "Production build", detail: "Verified Next.js 16 output with EU Frankfurt target" },
+                { idx: "05", name: "Open-every-page check", detail: "Automated browser opens every route before release" },
+              ].map((check) => (
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--bench-rule)] bg-[var(--bench-bg)] px-4 py-3">
+                  <div class="flex items-baseline gap-3">
+                    <span class="font-spec text-xs text-[var(--signal-dark)]">{check.idx}</span>
+                    <span class="text-sm font-semibold text-[var(--bench-ink)]">{check.name}</span>
+                  </div>
+                  <span class="font-spec text-xs text-[var(--bench-secondary)]">{check.detail}</span>
+                </div>
+              ))}
+            </div>
+
+            <p class="mt-4 font-spec text-xs text-[var(--bench-muted)]">
+              Also includes passkeys, an AI voice receptionist for table bookings, and 106 plain-language release notes written in six weeks so a non-technical partner could follow every change.
+            </p>
+          </div>
+
+          <!-- PANEL 4: FRENCH AI PHONE AGENT EVAL MATRIX -->
+          <div
+            id="panel-voice"
+            role="tabpanel"
+            aria-labelledby="tab-voice"
+            data-case-panel="voice"
+            hidden
+          >
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="font-spec text-xs tracking-[0.1em] text-[var(--bench-muted)] uppercase">
+                  Twilio Voice &amp; SMS · French · Live Phone Demo
+                </p>
+                <h3 class="font-editorial mt-1.5 text-2xl font-normal text-[var(--bench-ink)] md:text-3xl">
+                  52 of 60 evaluation calls passed at 1.3s median
+                </h3>
+              </div>
+              <span class="font-spec rounded border border-[var(--edge-dark)]/50 bg-[var(--edge-dark)]/10 px-2.5 py-1 text-xs text-[var(--edge-dark)]">
+                NO CUSTOMERS
+              </span>
+            </div>
+
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--bench-secondary)]">
+              Takes restaurant reservations in French. It states that it is an AI in its first sentence, reads the booking back, and sends staff an SMS to approve. Ten real French calls completed in a live phone demo. I report the measured pass rate, including the 8 calls that missed.
+            </p>
+
+            <div class="mt-5 rounded border border-[var(--bench-rule)] bg-[var(--bench-bg)] p-4">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2 font-spec text-xs">
+                <span class="text-[var(--bench-ink)] uppercase tracking-[0.08em]">
+                  60-Call Evaluation Set (Live Models)
+                </span>
+                <div class="flex items-center gap-4">
+                  <span class="inline-flex items-center gap-1.5 text-[#9be8c2]">
+                    <span class="inline-block h-2.5 w-2.5 rounded-[2px] bg-[var(--pass-dark)]"></span>
+                    52 pass
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-[#f6cd7f]">
+                    <span class="inline-block h-2.5 w-2.5 rounded-[2px] bg-[var(--edge-dark)]"></span>
+                    8 failed / edge
+                  </span>
+                </div>
+              </div>
+
+              <div class="b-eval-grid" role="img" aria-label="60-cell evaluation grid showing 52 passed calls and 8 failed or edge-case calls">
+                {evalCells.map((cell) => (
+                  <div class="b-eval-cell" data-result={cell.result}>
+                    {cell.num}
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-4 grid gap-2 border-t border-[var(--bench-rule)] pt-3.5 font-spec text-xs text-[var(--bench-secondary)] sm:grid-cols-3">
+                <div>Median turn: <strong class="text-[var(--bench-ink)]">1.3 seconds</strong></div>
+                <div>Live French demo: <strong class="text-[var(--bench-ink)]">10 real calls</strong></div>
+                <div>Approval: <strong class="text-[var(--bench-ink)]">Staff approve by SMS</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-Stage Pipeline + Human Sign-Off Gate -->
+      <div class="border-t border-[var(--bench-rule)] bg-[var(--bench-bg)]/70 p-5 md:p-6">
+        <div class="grid gap-3 md:grid-cols-4" data-gate-strip>
+          <div class="b-gate-step" data-gate="1" data-state="pass">
+            <div class="flex items-center justify-between font-spec text-[0.68rem] uppercase">
+              <span class="text-[var(--bench-muted)]">Gate 01</span>
+              <span class="text-[var(--pass-dark)]" data-gate-badge>PASS</span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-[var(--bench-ink)]">Spec &amp; architecture</p>
+            <p class="mt-0.5 text-xs text-[var(--bench-muted)]">Written by Dawood</p>
+          </div>
+
+          <div class="b-gate-step" data-gate="2" data-state="pass">
+            <div class="flex items-center justify-between font-spec text-[0.68rem] uppercase">
+              <span class="text-[var(--bench-muted)]">Gate 02</span>
+              <span class="text-[var(--pass-dark)]" data-gate-badge>PASS</span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-[var(--bench-ink)]">Agent implementation</p>
+            <p class="mt-0.5 text-xs text-[var(--bench-muted)]">Directed via skills &amp; hooks</p>
+          </div>
+
+          <div class="b-gate-step" data-gate="3" data-state="pass">
+            <div class="flex items-center justify-between font-spec text-[0.68rem] uppercase">
+              <span class="text-[var(--bench-muted)]">Gate 03</span>
+              <span class="text-[var(--pass-dark)]" data-gate-badge>PASS</span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-[var(--bench-ink)]">Tests, CI &amp; evals</p>
+            <p class="mt-0.5 text-xs text-[var(--bench-muted)]">Every page opened, measured</p>
+          </div>
+
+          <div class="b-gate-step" data-gate="4" data-state="waiting">
+            <div class="flex items-center justify-between font-spec text-[0.68rem] uppercase">
+              <span class="text-[var(--bench-muted)]">Gate 04</span>
+              <span class="text-[var(--signal-dark)]" data-gate-badge>AWAITING PERSON</span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-[var(--bench-ink)]">Human sign-off</p>
+            <p class="mt-0.5 text-xs text-[var(--bench-muted)]">AI proposes, person applies</p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <p class="font-spec text-xs text-[var(--bench-muted)]">
+            Rule: automated checks qualify a release; a person decides when it ships.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="b-btn b-btn-bench !text-xs" data-run-gates>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+              </svg>
+              <span>Re-run automated gates</span>
+            </button>
+            <button
+              type="button"
+              class="b-btn b-btn-bench-apply !text-xs"
+              data-apply-release
+              data-applied="false"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span data-apply-label>Apply release (Human sign-off)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bench = document.querySelector<HTMLElement>("[data-release-bench]");
+  if (bench) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tabs = Array.from(bench.querySelectorAll<HTMLButtonElement>("[data-case-tab]"));
+    const panels = Array.from(bench.querySelectorAll<HTMLElement>("[data-case-panel]"));
+    const statusEl = bench.querySelector<HTMLElement>("[data-bench-status]");
+    const ledEl = bench.querySelector<HTMLElement>("[data-bench-led]");
+    const runBtn = bench.querySelector<HTMLButtonElement>("[data-run-gates]");
+    const applyBtn = bench.querySelector<HTMLButtonElement>("[data-apply-release]");
+    const applyLabel = bench.querySelector<HTMLElement>("[data-apply-label]");
+    const gateSteps = Array.from(bench.querySelectorAll<HTMLElement>("[data-gate]"));
+
+    let activeCase = "neo";
+    let isApplied = false;
+    let shaderStarted = false;
+    let shaderActive = false;
+
+    const setGateState = (gateNum: number, state: "checking" | "pass" | "waiting", text: string) => {
+      const el = gateSteps.find((g) => Number(g.dataset.gate) === gateNum);
+      if (!el) return;
+      el.dataset.state = state;
+      const badge = el.querySelector<HTMLElement>("[data-gate-badge]");
+      if (badge) {
+        badge.textContent = text;
+        badge.style.color =
+          state === "pass"
+            ? "var(--pass-dark)"
+            : state === "checking"
+              ? "var(--edge-dark)"
+              : "var(--signal-dark)";
+      }
+    };
+
+    const setAppliedState = (applied: boolean) => {
+      isApplied = applied;
+      if (applyBtn) applyBtn.dataset.applied = applied ? "true" : "false";
+      if (applyLabel) {
+        applyLabel.textContent = applied ? "Release applied by human" : "Apply release (Human sign-off)";
+      }
+      if (applied) {
+        setGateState(4, "pass", "APPLIED");
+        if (statusEl) statusEl.textContent = "STATE: APPLIED BY HUMAN";
+        if (ledEl) ledEl.style.backgroundColor = "var(--pass-dark)";
+      } else {
+        setGateState(4, "waiting", "AWAITING PERSON");
+        if (statusEl) statusEl.textContent = "STATE: PROPOSED (AWAITING SIGN-OFF)";
+        if (ledEl) ledEl.style.backgroundColor = "var(--signal-dark)";
+      }
+    };
+
+    const selectCase = (caseId: string) => {
+      activeCase = caseId;
+      for (const tab of tabs) {
+        const selected = tab.dataset.caseTab === caseId;
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.casePanel !== caseId;
+      }
+      setAppliedState(false);
+
+      if (caseId === "scg") {
+        shaderActive = true;
+        if (!shaderStarted) {
+          shaderStarted = true;
+          initWaterShader();
+        }
+      } else {
+        shaderActive = false;
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        if (tab.dataset.caseTab) selectCase(tab.dataset.caseTab);
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          event.preventDefault();
+          const next = tabs[(index + 1) % tabs.length];
+          next.focus();
+          if (next.dataset.caseTab) selectCase(next.dataset.caseTab);
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          if (prev.dataset.caseTab) selectCase(prev.dataset.caseTab);
+        }
+      });
+    });
+
+    // Gate sweep runner
+    let sweepTimers: number[] = [];
+    const runGateSweep = () => {
+      sweepTimers.forEach((t) => window.clearTimeout(t));
+      sweepTimers = [];
+      setAppliedState(false);
+
+      if (reduceMotion) {
+        setGateState(1, "pass", "PASS");
+        setGateState(2, "pass", "PASS");
+        setGateState(3, "pass", "PASS");
+        setGateState(4, "waiting", "AWAITING PERSON");
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = "STATE: RUNNING AUTOMATED GATES";
+      if (ledEl) ledEl.style.backgroundColor = "var(--edge-dark)";
+
+      setGateState(1, "checking", "VERIFYING");
+      setGateState(2, "waiting", "QUEUED");
+      setGateState(3, "waiting", "QUEUED");
+      setGateState(4, "waiting", "LOCKED");
+
+      sweepTimers.push(
+        window.setTimeout(() => {
+          setGateState(1, "pass", "PASS");
+          setGateState(2, "checking", "VERIFYING");
+        }, 170),
+        window.setTimeout(() => {
+          setGateState(2, "pass", "PASS");
+          setGateState(3, "checking", "CHECKING PAGES");
+        }, 360),
+        window.setTimeout(() => {
+          setGateState(3, "pass", "PASS");
+          setGateState(4, "waiting", "AWAITING PERSON");
+          if (statusEl) statusEl.textContent = "STATE: PROPOSED (AWAITING SIGN-OFF)";
+          if (ledEl) ledEl.style.backgroundColor = "var(--signal-dark)";
+        }, 620)
+      );
+    };
+
+    runBtn?.addEventListener("click", runGateSweep);
+    applyBtn?.addEventListener("click", () => {
+      setAppliedState(!isApplied);
+    });
+
+    // Interactive Squirro Neo before/after caliper
+    const caliper = document.getElementById("neo-caliper") as HTMLInputElement | null;
+    const caliperLabel = bench.querySelector<HTMLElement>("[data-caliper-label]");
+    const neoHeight = bench.querySelector<HTMLElement>("[data-neo-height]");
+    const neoHeightBar = bench.querySelector<HTMLElement>("[data-neo-height-bar]");
+    const neoMobile = bench.querySelector<HTMLElement>("[data-neo-mobile]");
+    const neoMobileBar = bench.querySelector<HTMLElement>("[data-neo-mobile-bar]");
+    const neoLcp = bench.querySelector<HTMLElement>("[data-neo-lcp]");
+    const neoAxe = bench.querySelector<HTMLElement>("[data-neo-axe]");
+    const neoA11y = bench.querySelector<HTMLElement>("[data-neo-a11y]");
+    const neoAi = bench.querySelector<HTMLElement>("[data-neo-ai]");
+
+    const updateCaliper = () => {
+      if (!caliper) return;
+      const t = Number(caliper.value) / 100;
+      const heightPx = Math.round(13080 + (8309 - 13080) * t);
+      const mobileScore = Math.round(58 + (92 - 58) * t);
+      const lcpSec = (6.0 + (2.7 - 6.0) * t).toFixed(1);
+      const axeErr = Math.round(16 + (0 - 16) * t);
+      const a11yScore = Math.round(92 + (97 - 92) * t);
+      const aiVis = (8.2 + (10.8 - 8.2) * t).toFixed(1);
+
+      if (caliperLabel) {
+        if (t === 0) caliperLabel.textContent = "Before rebuild (baseline)";
+        else if (t === 1) caliperLabel.textContent = "After launch (100% applied)";
+        else caliperLabel.textContent = `Interpolated view (${Math.round(t * 100)}%)`;
+      }
+      if (neoHeight) neoHeight.textContent = `${heightPx.toLocaleString("en-US")} px`;
+      if (neoHeightBar) neoHeightBar.style.width = `${(heightPx / 13080) * 100}%`;
+      if (neoMobile) neoMobile.textContent = `${mobileScore} / 100`;
+      if (neoMobileBar) neoMobileBar.style.width = `${mobileScore}%`;
+      if (neoLcp) neoLcp.textContent = `${lcpSec}s`;
+      if (neoAxe) neoAxe.textContent = `${axeErr} ${axeErr === 1 ? "error" : "errors"}`;
+      if (neoA11y) neoA11y.textContent = String(a11yScore);
+      if (neoAi) neoAi.textContent = `${aiVis}%`;
+    };
+
+    caliper?.addEventListener("input", updateCaliper);
+
+    // Compact < 2 KB GLSL water-caustic WebGL shader (with clean 2D fallback)
+    function initWaterShader() {
+      const canvas = document.getElementById("b-water-shader") as HTMLCanvasElement | null;
+      const modeBadge = bench?.querySelector<HTMLElement>("[data-shader-mode]");
+      if (!canvas) return;
+
+      const resizeCanvas = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.floor(rect.width * dpr));
+        const h = Math.max(1, Math.floor(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      };
+
+      let gl: WebGLRenderingContext | null = null;
+      try {
+        gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+      } catch {
+        gl = null;
+      }
+
+      if (!gl) {
+        // Clean 2D static/gentle fallback if WebGL is unavailable
+        if (modeBadge) modeBadge.textContent = "2D FALLBACK";
+        resizeCanvas();
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          g.addColorStop(0, "#0f273d");
+          g.addColorStop(0.55, "#194364");
+          g.addColorStop(1, "#2a6285");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = "rgba(195, 232, 255, 0.22)";
+          ctx.lineWidth = 1.5;
+          for (let y = 24; y < canvas.height; y += 22) {
+            ctx.beginPath();
+            for (let x = 0; x <= canvas.width; x += 14) {
+              const dy = Math.sin(x * 0.015 + y * 0.04) * 5;
+              if (x === 0) ctx.moveTo(x, y + dy);
+              else ctx.lineTo(x, y + dy);
+            }
+            ctx.stroke();
+          }
+        }
+        return;
+      }
+
+      const vertSrc = `
+        attribute vec2 a_pos;
+        void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+      `;
+
+      // ~1.3 KB sunlit water-surface fragment shader (layered horizontal waves + pointer ripples)
+      const fragSrc = `
+        precision mediump float;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec2 u_ptr;
+        uniform float u_imp;
+
+        float waterHeight(vec2 p, float t) {
+          float h = 0.0;
+          h += sin(p.y * 18.0 + sin(p.x * 3.2 + t * 0.7) * 1.6 - t * 1.45) * 0.40;
+          h += sin(p.y * 31.0 - p.x * 4.5 + t * 1.15) * 0.24;
+          h += sin(p.y * 52.0 + p.x * 8.2 - t * 1.9) * 0.14;
+          h += sin(p.x * 6.5 + p.y * 14.0 + t * 0.8) * 0.22;
+          return h;
+        }
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / u_res;
+          vec2 aspect = vec2(u_res.x / u_res.y, 1.0);
+
+          // Gentle perspective foreshortening toward the horizon
+          float depth = mix(1.35, 0.55, uv.y);
+          vec2 p = vec2((uv.x - 0.5) * aspect.x * depth, uv.y * depth * 1.5);
+
+          // Concentric ripple from pointer interaction
+          float dist = length((uv - u_ptr) * aspect);
+          float ripple = sin(dist * 46.0 - u_time * 6.5) * exp(-dist * 5.2) * u_imp;
+
+          float eps = 0.012;
+          float h0 = waterHeight(p, u_time) + ripple * 0.85;
+          float hx = waterHeight(p + vec2(eps, 0.0), u_time) + ripple * 0.85;
+          float hy = waterHeight(p + vec2(0.0, eps), u_time) + ripple * 0.85;
+
+          vec3 normal = normalize(vec3((h0 - hx) * 2.2, (h0 - hy) * 3.2, 1.0));
+          vec3 lightDir = normalize(vec3(-0.22, 0.52, 0.82));
+          vec3 viewDir = vec3(0.0, 0.0, 1.0);
+          vec3 halfVec = normalize(lightDir + viewDir);
+
+          float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
+          float spec = pow(clamp(dot(normal, halfVec), 0.0, 1.0), 42.0);
+          float sunPath = exp(-pow((uv.x - 0.36) * 3.4, 2.0));
+
+          vec3 deepWater = vec3(0.055, 0.145, 0.235);
+          vec3 midWater  = vec3(0.115, 0.290, 0.430);
+          vec3 horizonSky = vec3(0.50, 0.68, 0.81);
+
+          vec3 col = mix(deepWater, midWater, clamp(uv.y * 0.78 + diff * 0.32, 0.0, 1.0));
+          col = mix(col, horizonSky, smoothstep(0.68, 1.0, uv.y) * 0.42);
+          col += vec3(0.86, 0.94, 0.98) * spec * (0.45 + sunPath * 0.95);
+          col += vec3(0.98, 0.92, 0.80) * pow(spec, 3.0) * (0.35 + sunPath * 0.8);
+          col += vec3(0.62, 0.86, 0.96) * max(0.0, ripple) * 0.22;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compactFrag = fragSrc.replace(/^\s+/gm, "").trim();
+      const bytesBadge = bench?.querySelector<HTMLElement>("[data-shader-bytes]");
+      if (bytesBadge) {
+        const kb = (new TextEncoder().encode(compactFrag).length / 1024).toFixed(2);
+        bytesBadge.textContent = `GLSL FRAGMENT: ${kb} KB`;
+      }
+
+      const compile = (type: number, src: string) => {
+        const shader = gl!.createShader(type);
+        if (!shader) return null;
+        gl!.shaderSource(shader, src);
+        gl!.compileShader(shader);
+        if (!gl!.getShaderParameter(shader, gl!.COMPILE_STATUS)) {
+          gl!.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, vertSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, compactFrag);
+      if (!vs || !fs) return;
+
+      const prog = gl.createProgram();
+      if (!prog) return;
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      const locPos = gl.getAttribLocation(prog, "a_pos");
+      const locRes = gl.getUniformLocation(prog, "u_res");
+      const locTime = gl.getUniformLocation(prog, "u_time");
+      const locPtr = gl.getUniformLocation(prog, "u_ptr");
+      const locImp = gl.getUniformLocation(prog, "u_imp");
+
+      gl.useProgram(prog);
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+      let ptrX = 0.5;
+      let ptrY = 0.5;
+      let impulse = 0.0;
+      let inView = true;
+
+      const triggerRipple = (clientX: number, clientY: number, boost: number) => {
+        const rect = canvas.getBoundingClientRect();
+        ptrX = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        ptrY = Math.min(1, Math.max(0, 1 - (clientY - rect.top) / rect.height));
+        impulse = Math.min(1.4, Math.max(impulse, boost));
+        if (reduceMotion) renderFrame(2.4);
+      };
+
+      canvas.addEventListener("pointermove", (e) => triggerRipple(e.clientX, e.clientY, 0.75));
+      canvas.addEventListener("pointerdown", (e) => triggerRipple(e.clientX, e.clientY, 1.35));
+
+      const renderFrame = (timeSec: number) => {
+        if (!gl) return;
+        resizeCanvas();
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(locRes, canvas.width, canvas.height);
+        gl.uniform1f(locTime, timeSec);
+        gl.uniform2f(locPtr, ptrX, ptrY);
+        gl.uniform1f(locImp, impulse);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+
+      if (reduceMotion) {
+        if (modeBadge) modeBadge.textContent = "WEBGL · STATIC (REDUCED MOTION)";
+        renderFrame(2.4);
+        window.addEventListener("resize", () => renderFrame(2.4), { passive: true });
+        return;
+      }
+
+      if (modeBadge) modeBadge.textContent = "WEBGL · LIVE";
+
+      const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+      });
+      observer.observe(canvas);
+
+      const start = performance.now();
+      const loop = (now: number) => {
+        if (shaderActive && inView) {
+          impulse *= 0.965;
+          renderFrame((now - start) * 0.001);
+        }
+        window.requestAnimationFrame(loop);
+      };
+      window.requestAnimationFrame(loop);
+    }
+
+    // Initialize default status cleanly
+    setAppliedState(false);
+  }
+</script>

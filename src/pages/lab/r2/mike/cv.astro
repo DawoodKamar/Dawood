@@ -1,0 +1,108 @@
+---
+import Layout from '../../../../lab/r2/mike/Layout.astro';
+import Placard from '../../../../lab/r2/mike/Placard.astro';
+import { BASE, FACES, faceIndex } from '../../../../lab/r2/mike/data';
+const cv = faceIndex('cv');
+---
+
+<Layout
+  page="cv"
+  title="CV. Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+  description="The CV of Dawood Kamar: Website & Product-Led Growth Lead at Squirro, with a path through a chemistry degree, hazardous waste field work, truck repair and software."
+>
+  <article class="cv" data-ink="dark">
+    <header class="cv-head">
+      <p class="cv-k">Curriculum vitae, set as a data sheet</p>
+      <h1 class="cv-h" data-chars data-fit>Dawood Kamar</h1>
+      <p class="cv-role">Website &amp; Product-Led Growth Lead at Squirro, an enterprise AI company. Switzerland. English, Arabic, French.</p>
+      <div class="cv-mount-wrap">
+        <div class="cv-mount" data-placard-anchor data-face={cv}>
+          <Placard face={FACES[cv]} uid="cv" class="placard-fallback" />
+        </div>
+      </div>
+    </header>
+
+    <div class="cv-sheet">
+      <section class="cv-sec">
+        <h2><span>Section 1</span>Now</h2>
+        <div>
+          <div class="cv-job">
+            <h3>Website &amp; Product-Led Growth Lead, Squirro</h3>
+            <p class="cv-when">November 2026 to now. At Squirro since May 2024.</p>
+            <ul>
+              <li>I run squirro.com end to end: about 590 live pages, the interactive product demos and the Demo Center, SEO and AI search visibility, and the design system.</li>
+              <li>The page-view-to-submission rate went from 0.6% to 2.4% in my first year and reached 5.1% by Q3 2025.</li>
+              <li>Led the website side of the Squirro Neo launch: 33 pages rebuilt in four release blocks over five weeks, each compared with the prototype to within 2px. Zero broken links at launch.</li>
+              <li>A lightweight template system took the blog’s mobile performance score from 58 to 92.</li>
+              <li>An audit-and-fix loop took launch pages from 16 critical accessibility errors to 0.</li>
+            </ul>
+          </div>
+          <div class="cv-job">
+            <h3>Website Manager and Developer, Squirro</h3>
+            <p class="cv-when">May 2024 to November 2026. Joined as Creative Website Developer to lead the overhaul of squirro.com.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2><span>Section 2</span>Before</h2>
+        <div>
+          <div class="cv-job">
+            <h3>Freelance web developer, Toronto</h3>
+            <p class="cv-when">January 2023 to May 2024</p>
+          </div>
+          <div class="cv-job">
+            <h3>Technical Lead and Software Developer, DK Services</h3>
+            <p class="cv-when">September 2018 to January 2024</p>
+            <ul>
+              <li>Built a custom work-order web app for a fleet maintenance company, replacing its JotForm setup. Migrated all operational data with zero downtime.</li>
+            </ul>
+          </div>
+          <div class="cv-job">
+            <h3>Licensed truck mechanic</h3>
+          </div>
+          <div class="cv-job">
+            <h3>Chemical/Environmental Field Service Technician, Aevitas Inc.</h3>
+            <p class="cv-when">September 2016 to September 2018</p>
+            <ul>
+              <li>Packed, transported and documented hazardous waste for recycling across Ontario, including spill response and site safety inspections.</li>
+            </ul>
+          </div>
+          <div class="cv-job">
+            <h3>Environmental Specialist Assistant, Covanta Durham York Energy Centre</h3>
+            <p class="cv-when">October 2015 to January 2016</p>
+            <ul>
+              <li>Ash sampling, emissions-monitoring data review and spill response at an energy-from-waste facility.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2><span>Section 3</span>Education</h2>
+        <div class="cv-plain">
+          <p>B.Sc. in Chemistry, Toronto Metropolitan University, 2009 to 2014.</p>
+          <p>Studying Computer Science part-time at IU International University of Applied Sciences, since January 2022.</p>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2><span>Section 4</span>Proof</h2>
+        <div class="cv-plain">
+          <p>
+            <a href="https://www.squirro.com" target="_blank" rel="noopener">squirro.com</a>,
+            <a href="https://www.squirro.com/neo" target="_blank" rel="noopener">Squirro Neo</a>,
+            <a href="https://www.squirro.com/demo-center" target="_blank" rel="noopener">the Demo Center</a>,
+            <a href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener">LinkedIn</a>.
+          </p>
+          <p>This page is a sketch of the CV. The full version carries the skills list and the independent projects, and prints to A4.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="cv-actions">
+      <button class="btn btn--solid" type="button" data-print data-magnetic>Print or save as PDF</button>
+      <a class="btn" href={`${BASE}/`} data-magnetic data-cursor="Home">Back to the load</a>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,91 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import './styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'cv';
+}
+const { title, description, page } = Astro.props;
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname, site);
+const og = new URL('/lab/r2/lima/gen/og.jpg', site).toString();
+const base = '/lab/r2/lima';
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#EEF2F1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <link rel="preload" href={`${base}/fonts/switzer-var.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}/fonts/sentient-var-italic.woff2`} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (rm) d.classList.add('rm');
+        var gl = false;
+        try { var c = document.createElement('canvas'); gl = !!c.getContext('webgl2'); } catch (e) {}
+        if (!gl) d.classList.add('no-gl');
+        var seen = false;
+        try { seen = sessionStorage.getItem('lima-intro') === '1'; } catch (e) {}
+        if (!rm && gl && !seen && location.pathname.replace(/\/$/, '') === '/lab/r2/lima') d.classList.add('intro');
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <canvas id="water" class="water" aria-hidden="true" transition:persist="water"></canvas>
+
+    <header class="nav" data-flood-track>
+      <a class="nav-name" href={`${base}/`} data-cursor="link">Dawood Kamar</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href={`${base}/#conversions`} class="nav-l" data-cursor="link">Work</a>
+        <a href={`${base}/#method`} class="nav-l" data-cursor="link">Method</a>
+        <a href={`${base}/cv/`} class="nav-cv magnetic" data-cursor="link" aria-current={page === 'cv' ? 'page' : undefined}>
+          <span class="nav-cv-dot" aria-hidden="true"></span>CV
+        </a>
+      </nav>
+      <button class="nav-sound" type="button" aria-pressed="false" data-sound data-cursor="link">
+        <span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="snd-label">Sound off</span>
+      </button>
+    </header>
+
+    <slot />
+
+    <canvas id="cover" class="cover" aria-hidden="true" transition:persist="cover"></canvas>
+    <div class="cover-label" aria-hidden="true" transition:persist="cover-label"></div>
+    <div class="cursor" aria-hidden="true" transition:persist="cursor">
+      <span class="c-ring"></span>
+      <span class="c-dot"></span>
+      <span class="c-label"></span>
+    </div>
+    <div class="peek" aria-hidden="true" transition:persist="peek">
+      <div class="peek-in"><img alt="" decoding="async" /><span class="peek-tint"></span></div>
+      <span class="peek-cap"></span>
+    </div>
+
+    <script>
+      import './main.js';
+    </script>
+  </body>
+</html>

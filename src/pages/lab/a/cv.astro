@@ -1,0 +1,207 @@
+---
+import Layout from "../../../lab/a/Layout.astro";
+import { BASE, LINKEDIN, skillsCore, skillsAlso } from "../../../lab/a/site";
+---
+
+<Layout
+  title="CV: Dawood Kamar, Head of Web at Squirro"
+  description="The CV of Dawood Kamar, Head of Web at Squirro in Zurich. Experience, measured results, independent projects, education and skills. Prints cleanly to A4."
+  ogType="profile"
+>
+  <article class="cv wrap">
+    <header class="cv-head">
+      <div>
+        <h1 class="page-title">Dawood Kamar</h1>
+        <p class="cv-role">Head of Web at Squirro. Zurich, Switzerland.</p>
+        <p class="cv-contact">
+          <a href={LINKEDIN} rel="noopener" data-print-plain>linkedin.com/in/dawood-kamar</a>
+          <a href="https://dawoodkamar.com" data-print-plain>dawoodkamar.com</a>
+          <span>English and Arabic (native), French (working level)</span>
+        </p>
+      </div>
+      <div class="cv-tools">
+        <button class="btn btn--mark" type="button" id="print-cv">Print or save as PDF</button>
+        <a class="btn" href={`${BASE}/#contact`}>Send a message</a>
+      </div>
+    </header>
+
+    <div class="cv-body">
+      <section class="cv-sec" aria-labelledby="cv-profile">
+        <h2 id="cv-profile">Profile</h2>
+        <div>
+          <p>
+            I run squirro.com end to end as a one-person web team: about 590 live pages, the interactive product demos, SEO and
+            AI search visibility, and the design system. I manage AI agents the way I would manage a team. I write the spec,
+            decide the architecture and set the gates: tests, a CI check that opens every page before a release, evaluation
+            sets for anything a model decides, and a rule that the AI proposes and a person applies. Most of my code is written by
+            AI agents under my direction: I specify it, direct it, test it and ship it. Before the web I was a chemist and a
+            licensed truck mechanic.
+          </p>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-exp">
+        <h2 id="cv-exp">Experience</h2>
+        <div>
+          <div class="cv-entry">
+            <h3>Head of Web, Squirro</h3>
+            <p class="cv-when">2024 to present. Zurich. Enterprise AI.</p>
+            <ul>
+              <li>
+                Run <a href="https://www.squirro.com" rel="noopener">squirro.com</a> end to end: about 590 live pages, the
+                Demo Center, SEO and AI search visibility, and the design system.
+              </li>
+              <li>
+                Led the website side of the Squirro Neo launch and wrote its web go-to-market strategy. Rebuilt 33 pages in
+                four release blocks over five weeks (6 November to 9 December 2026), each staged, audited and compared with
+                the prototype to within 2px. Zero broken links at launch.
+              </li>
+              <li>Built a 38-page clickable prototype first and took it through 79 recorded review rounds.</li>
+              <li>Shortened the homepage from 13,080px to 8,309px with no claims lost.</li>
+              <li>
+                Built a lightweight template system that took the blog's mobile performance score from 58 to 92 and its
+                Largest Contentful Paint from 6.0s to 2.7s.
+              </li>
+              <li>
+                Built about 30 interactive guided product demos on sample data (React, TypeScript). 20 are live in a
+                filterable <a href="https://www.squirro.com/demo-center" rel="noopener">Demo Center</a>. One guided-tour
+                engine runs in more than 19 of them.
+              </li>
+              <li>
+                Shipped the site's first AI chat, with a renderer that turns streaming AI output into charts and page
+                elements as it arrives.
+              </li>
+              <li>
+                Added structured data to 31 templates and set up tracking for visibility in AI answer engines, which rose
+                from 8.2% to 10.8% in a month.
+              </li>
+              <li>
+                Ran an audit-and-fix loop that took launch pages from 16 critical accessibility errors to 0 and the
+                accessibility score from 92 to 97.
+              </li>
+              <li>
+                Built 21 custom Claude Code skills, a nine-role AI web team workflow with approval gates, a Chrome extension
+                that files a Jira ticket with an AI-ready fix prompt in one click, and a Remotion system for social videos.
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <h3>Freelance web developer</h3>
+            <p class="cv-when">January 2023 to May 2024.</p>
+            <p><span class="todo">[TODO: one or two lines on the freelance work from this period]</span></p>
+          </div>
+
+          <div class="cv-entry">
+            <h3>Technical Lead and Software Developer, DK Services</h3>
+            <p class="cv-when">September 2018 to January 2024.</p>
+            <ul>
+              <li>Built a fleet-maintenance work-order web app on Next.js, React, Prisma and MySQL.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <h3>Licensed truck mechanic. Before that, chemical technician.</h3>
+            <p class="cv-when"><span class="todo">[TODO: employers and years]</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-ind">
+        <h2 id="cv-ind">Independent projects</h2>
+        <div>
+          <div class="cv-entry">
+            <h3>A multi-tenant web platform</h3>
+            <p>
+              Built and run on Next.js 16, Postgres and Vercel, hosted in the EU (Frankfurt). 217 pull requests merged in ten
+              weeks, each through a CI gate: typecheck, lint, tests, build, and a check that opens every page. Passing tests
+              grew from 707 to 1,628 in four weeks. Includes passkeys, EU data residency and an AI voice receptionist that
+              takes table bookings.
+            </p>
+          </div>
+          <div class="cv-entry">
+            <h3>Three websites launched in 2026</h3>
+            <ul>
+              <li>
+                <a href="https://scggroupllc.com" rel="noopener" data-print-plain>scggroupllc.com</a> (25 August). Built from
+                an outside designer's Figma handover. First visit to the homepage cut from 11.6 MB to 0.8 MB. A Figma water
+                effect rebuilt as a 2 KB WebGL shader.
+              </li>
+              <li>
+                <a href="https://skygroupofcompanies.ca" rel="noopener" data-print-plain>skygroupofcompanies.ca</a> (October).
+                Seven company websites merged into one site of about 50 pages, with an outside designer.
+              </li>
+              <li>
+                <a href="https://musubirestaurant.com" rel="noopener" data-print-plain>musubirestaurant.com</a> (9 November).
+                Bilingual French and English, with reservation and catering forms, live four weeks after the brief. Photos
+                and illustrations by others.
+              </li>
+            </ul>
+          </div>
+          <div class="cv-entry">
+            <h3>A marketplace app for mobile truck mechanics</h3>
+            <p>
+              Sends licensed mobile truck mechanics to drivers and dispatchers around Toronto. React Native on Expo, Supabase
+              with PostGIS, Stripe Connect. Version 1 is code-complete, not launched, with 319 database security assertions.
+            </p>
+          </div>
+          <div class="cv-entry">
+            <h3>An AI phone agent for restaurant reservations in French</h3>
+            <p>
+              Says it is an AI in its first sentence, reads the booking back, and staff approve by text. Live models passed 52
+              of a 60-call evaluation set at a median 1.3 seconds a turn. A live phone demo took ten real calls. No customers.
+            </p>
+          </div>
+          <div class="cv-entry">
+            <h3>On-device Mac tools, and a marathon training app</h3>
+            <p>
+              Push-to-talk dictation (in daily use since July 2026, 74 tests), a meeting transcriber that separates speakers,
+              read-aloud, a clipboard manager in native Swift and an image converter. The speech models are other people's.
+              The marathon app reads Apple Watch data and adapts a 28-week plan: 8,100 lines of Python, 170 tests.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-edu">
+        <h2 id="cv-edu">Education</h2>
+        <div>
+          <div class="cv-entry">
+            <h3>Computer Science, part-time, in progress</h3>
+            <p class="cv-when">IU International University of Applied Sciences. Started January 2022.</p>
+          </div>
+          <div class="cv-entry">
+            <h3>B.Sc. in Chemistry</h3>
+            <p class="cv-when">Toronto Metropolitan University. 2009 to 2014.</p>
+          </div>
+          <div class="cv-entry">
+            <h3>Truck mechanic licence</h3>
+            <p class="cv-when"><span class="todo">[TODO: licence name and year]</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-skills">
+        <h2 id="cv-skills">Skills</h2>
+        <div class="cv-skills">
+          <p><b>Core.</b> {skillsCore.join(", ")}.</p>
+          <p><b>Also.</b> {skillsAlso.join(", ")}.</p>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-lang">
+        <h2 id="cv-lang">Languages</h2>
+        <div class="cv-skills">
+          <p>
+            English and Arabic, both native. French at working level: I have shipped French-language sites and a
+            French-speaking phone agent.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <script>
+    document.getElementById("print-cv")?.addEventListener("click", () => window.print());
+  </script>
+</Layout>

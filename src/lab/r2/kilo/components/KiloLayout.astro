@@ -1,0 +1,153 @@
+---
+import '../styles/kilo.css';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+}
+
+const { title, description, isHome = false } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-default.png', Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090a0c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/lab/r2/kilo/fonts/ClashDisplay-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/lab/r2/kilo/fonts/Satoshi-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/lab/r2/kilo/fonts/JetBrainsMono-Variable-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {isHome && (
+      <script is:inline>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('kilo-booting');
+        }
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="kilo-skip" href="#main-content">Skip to main content</a>
+    <div class="kilo-grain" aria-hidden="true"></div>
+
+    <!-- Custom inertial cursor (fine pointers only) -->
+    <div id="kilo-cursor" aria-hidden="true">
+      <div class="kilo-cursor-dot"></div>
+      <div class="kilo-cursor-ring">
+        <span class="kilo-cursor-tag"></span>
+      </div>
+    </div>
+
+    <!-- Blast-shutter page transition curtain -->
+    <div id="kilo-shutter" aria-hidden="true">
+      <div class="kilo-shutter-inner">
+        <span class="kilo-shutter-pip"></span>
+        <span data-shutter-label>LOADING RECORD</span>
+      </div>
+    </div>
+
+    <!-- Persistent minimal Swiss navigation -->
+    <header class="kilo-nav">
+      <a
+        href="/lab/r2/kilo/"
+        class="kilo-brand"
+        data-kilo-nav
+        data-kilo-nav-label="RETURNING TO OVERVIEW"
+        data-cursor="HOME"
+        data-magnetic="0.16"
+      >
+        <span class="kilo-brand-mark" aria-hidden="true"></span>
+        <span>Dawood Kamar</span>
+      </a>
+
+      <div class="kilo-nav-clock" data-swiss-clock aria-label="Local time in Switzerland">
+        SWITZERLAND · --:--:--
+      </div>
+
+      <nav class="kilo-nav-actions" aria-label="Primary">
+        {isHome ? (
+          <>
+            <a href="#load-chamber" class="kilo-nav-link" data-cursor="METHOD">Method</a>
+            <a href="#shipped-work" class="kilo-nav-link" data-cursor="WORK">Work</a>
+            <a href="#contact-footer" class="kilo-nav-link" data-cursor="WRITE">Contact</a>
+          </>
+        ) : (
+          <a
+            href="/lab/r2/kilo/"
+            class="kilo-nav-link"
+            data-kilo-nav
+            data-kilo-nav-label="RETURNING TO OVERVIEW"
+            data-cursor="HOME"
+          >
+            Overview
+          </a>
+        )}
+
+        <button
+          type="button"
+          class="kilo-sound-btn"
+          data-sound-toggle
+          data-cursor="SOUND"
+          aria-pressed="false"
+        >
+          <span class="kilo-sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-sound-label>AUDIO OFF</span>
+        </button>
+
+        <a
+          href="/lab/r2/kilo/cv/"
+          class="kilo-cv-pill"
+          data-kilo-nav
+          data-kilo-nav-label="OPENING RECORD // CV"
+          data-cursor="OPEN CV"
+          data-magnetic="0.22"
+          aria-current={!isHome && Astro.url.pathname.includes('/cv') ? 'page' : undefined}
+        >
+          <span>CV</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <div class="kilo-nav-progress" aria-hidden="true">
+        <div class="kilo-nav-progress-fill" data-scroll-progress></div>
+      </div>
+    </header>
+
+    <slot />
+  </body>
+</html>

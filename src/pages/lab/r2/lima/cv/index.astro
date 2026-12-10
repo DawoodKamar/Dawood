@@ -1,0 +1,183 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../../../../lab/r2/lima/Layout.astro';
+
+const portrait = '/lab/r2/lima/gen/portrait-ink.webp';
+const hasPortrait = fs.existsSync(path.join(process.cwd(), 'public', portrait));
+
+// the name is set on a titration curve: weight stays low, jumps at the equivalence point, then levels off heavy
+const nameWords = ['Dawood', 'Kamar'].map((w, wi, all) => {
+  const start = all.slice(0, wi).reduce((n, x) => n + x.length + 1, 0);
+  return [...w].map((c, i) => ({ c, i: start + i }));
+});
+const mid = ('Dawood Kamar'.length - 1) / 2;
+const curve = (i: number) => Math.round(160 + 720 / (1 + Math.exp(-(i - mid) * 1.3)));
+
+const skills = [
+  'HubSpot CMS', 'JavaScript', 'TypeScript', 'HTML and CSS', 'React', 'Next.js', 'Astro', 'Postgres and SQL',
+  'Multi-tenant architecture', 'CI release gates', 'Claude Code: skills, hooks, subagents', 'Multi-agent workflow design',
+  'LLM evaluation sets', 'Claude and OpenAI APIs', 'Core Web Vitals and Lighthouse', 'Structured data',
+  'Answer-engine optimisation', 'WCAG and axe-core', 'Playwright', 'Interactive product demos', 'Design systems',
+  'Prototyping', 'Website go-to-market for a product launch', 'Competitive benchmarking',
+];
+const also = [
+  'Tailwind', 'React Native and Expo', 'Supabase', 'Stripe Connect', 'Twilio voice and SMS', 'Python and FastAPI',
+  'Swift', 'Chrome extensions', 'MCP servers with OAuth 2.1', 'Voice agents', 'Local LLMs with Ollama', 'WebGL shaders',
+  'Remotion', 'Linux and Tailscale',
+];
+---
+<Layout
+  title="CV, Dawood Kamar"
+  description="Dawood Kamar, Website & Product-Led Growth Lead at Squirro. Experience, independent projects, education and skills on one page."
+  page="cv"
+>
+  <main id="main" class="cv">
+    <header class="cv-head">
+      <h1 class="cv-name" aria-label="Dawood Kamar">{nameWords.map((w) => (<><span class="cv-word" aria-hidden="true">{w.map(({ c, i }) => <span style={`font-weight:${curve(i)}`}>{c}</span>)}</span>{' '}</>))}</h1>
+      <div class="cv-actions">
+        <button class="cv-print magnetic" type="button" data-print data-cursor="link">Print or save as PDF</button>
+        <a class="ppt-link cv-back" href="/lab/r2/lima/" data-cursor="link">Back to the water</a>
+      </div>
+      <p class="cv-role">
+        Website &amp; Product-Led Growth Lead at Squirro, an enterprise AI company. I live in Switzerland and work in English, Arabic and French.
+        <span class="voice">I manage AI agents the way I would manage a team: I write the spec, decide the architecture, and set the gates.</span>
+      </p>
+      {hasPortrait && (
+        <figure class="cv-portrait">
+          <img src={portrait} alt="Dawood Kamar, painted as an ink wash illustration" width="768" height="1024" />
+        </figure>
+      )}
+    </header>
+
+    <ol class="cv-path" aria-label="Path">
+      <li>Chemistry degree</li>
+      <li>Environmental field work</li>
+      <li>Truck mechanic</li>
+      <li>Fleet software</li>
+      <li>Freelance web</li>
+      <li>Squirro</li>
+    </ol>
+
+    <section class="cv-sec" aria-labelledby="cv-exp">
+      <h2 id="cv-exp">Experience</h2>
+      <div class="cv-body">
+        <article class="cv-job">
+          <h3>Website &amp; Product-Led Growth Lead <span class="cv-org">Squirro</span></h3>
+          <p class="cv-when">Nov 2026 to now</p>
+          <ul>
+            <li>I own squirro.com and the parts of it where buyers find, explore and try Squirro&rsquo;s products on their own, before they talk to sales.</li>
+            <li>Website side of the Squirro Neo launch: 33 pages rebuilt in four release blocks over five weeks, each staged, audited and compared with a 38-page prototype to within 2px. The prototype went through 79 recorded review rounds. Zero broken links at launch.</li>
+            <li>Wrote the web go-to-market strategy for the Neo launch.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Website Manager and Developer <span class="cv-org">Squirro</span></h3>
+          <p class="cv-when">May 2024 to Nov 2026</p>
+          <ul>
+            <li>Joined as Creative Website Developer to lead the overhaul of squirro.com. Led the redesign and rebuild in HubSpot CMS with designers, marketing, product and content writers, and set up HubSpot for lead capture, automation and analytics.</li>
+            <li>Page-view-to-submission rate from 0.6% to 2.4% in my first year (Q2 2024 to Q1 2025), and 5.1% by Q3 2025.</li>
+            <li>Run about 590 live pages, the interactive product demos and the Demo Center, SEO and AI search visibility, and the style guide every new page starts from.</li>
+            <li>Built the Demo Center in React and TypeScript and moved 19 guided demos onto one shared tour system, so one fix ships to every demo. Built an AI skill that turns a seller&rsquo;s description of a prospect meeting into a tailored, clickable demo.</li>
+            <li>A lighter template system took the blog&rsquo;s mobile performance score from 58 to 92 and its LCP from 6.0 s to 2.7 s. The new homepage went from 13,080px to 8,309px with no claims lost.</li>
+            <li>Launch pages from 16 critical accessibility errors to 0, and the accessibility score from 92 to 97. Structured data on 31 templates. AI answer-engine visibility from 8.2% to 10.8% in a month.</li>
+            <li>Shipped the site&rsquo;s first AI chat, with a renderer that turns streaming output into charts and page elements as it arrives.</li>
+            <li>Set up the AI-agent workflow for the web practice: project instructions, about 20 reusable skills, MCP connections to HubSpot, Figma and Jira, and a weekly site-health audit of about 220 pages. Deploys stay manual.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Freelance web developer <span class="cv-org">Toronto</span></h3>
+          <p class="cv-when">Jan 2023 to May 2024</p>
+          <ul>
+            <li>A business website for Sharp Truck and Trailer Repair: React, TypeScript, Tailwind, technical SEO.</li>
+            <li>A WordPress content site for the Call of Duty community that I built and ran, later moved to a static site (codscope.com).</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Technical Lead and Software Developer <span class="cv-org">DK Services</span></h3>
+          <p class="cv-when">Sep 2018 to Jan 2024</p>
+          <ul>
+            <li>Built a custom work-order web app for a fleet maintenance company, replacing its JotForm setup. React, Next.js, REST APIs, and a data layer on Prisma, MySQL and PlanetScale with role-based access control.</li>
+            <li>Migrated all operational data from JotForm with zero downtime.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Chemical/Environmental Field Service Technician <span class="cv-org">Aevitas Inc.</span></h3>
+          <p class="cv-when">Sep 2016 to Sep 2018</p>
+          <ul>
+            <li>Packed, transported and documented hazardous waste for recycling across Ontario, including spill response and site safety inspections.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Environmental Specialist Assistant <span class="cv-org">Covanta Durham York Energy Centre</span></h3>
+          <p class="cv-when">Oct 2015 to Jan 2016</p>
+          <ul>
+            <li>Ash sampling, emissions-monitoring data review and spill response at an energy-from-waste facility.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Licensed truck mechanic</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-ind">
+      <h2 id="cv-ind">Independent projects</h2>
+      <div class="cv-body">
+        <article class="cv-job">
+          <h3>A multi-tenant web platform</h3>
+          <ul>
+            <li>Built and run on Next.js 16, Postgres and Vercel, hosted in the EU. 217 pull requests merged in ten weeks, each through a CI gate that typechecks, lints, tests, builds and opens every page. Passing tests grew from 707 to 1,628 in four weeks. Includes an AI voice receptionist for table bookings, passkeys and EU data residency.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Three websites launched in 2026</h3>
+          <ul>
+            <li><a href="https://scggroupllc.com">scggroupllc.com</a>, from an outside designer&rsquo;s Figma: first homepage visit cut from 11.6 MB to 0.8 MB, and a Figma water effect rebuilt as a 2 KB WebGL shader.</li>
+            <li><a href="https://skygroupofcompanies.ca">skygroupofcompanies.ca</a>, with an outside designer: seven company websites merged into one site of about 50 pages.</li>
+            <li><a href="https://musubirestaurant.com">musubirestaurant.com</a>: a bilingual French and English site for a two-location Montr&eacute;al restaurant, with reservation and catering forms, live four weeks after the brief. Photos and illustrations by others.</li>
+          </ul>
+        </article>
+        <article class="cv-job">
+          <h3>Voice, mobile and on-device tools</h3>
+          <ul>
+            <li>An AI phone agent that takes restaurant reservations in French. It says it is an AI in its first sentence and reads the booking back. Passed 52 of a 60-call evaluation set at a median 1.3 s a turn.</li>
+            <li>A marketplace app that sends licensed mobile truck mechanics to drivers around Toronto. React Native, Supabase with PostGIS, Stripe Connect. Code-complete, not launched, with 319 database security assertions.</li>
+            <li>Mac tools: push-to-talk dictation that runs fully on the device (in daily use since July 2026, 74 tests), a meeting transcriber that separates speakers, read-aloud, a clipboard manager in Swift and an image converter.</li>
+            <li>A marathon training app that reads Apple Watch data and adapts a 28-week plan. 8,100 lines of Python, 170 tests.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-edu">
+      <h2 id="cv-edu">Education</h2>
+      <div class="cv-body">
+        <article class="cv-job">
+          <h3>B.Sc. in Chemistry <span class="cv-org">Toronto Metropolitan University</span></h3>
+          <p class="cv-when">2009 to 2014</p>
+        </article>
+        <article class="cv-job">
+          <h3>Computer Science, part-time, in progress <span class="cv-org">IU International University of Applied Sciences</span></h3>
+          <p class="cv-when">Since Jan 2022</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Skills</h2>
+      <div class="cv-body">
+        <ul class="cv-tags">{skills.map((s) => <li>{s}</li>)}</ul>
+        <p class="cv-p cv-also">Also: {also.join(', ')}.</p>
+      </div>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-lang">
+      <h2 id="cv-lang">Languages and links</h2>
+      <div class="cv-body">
+        <p class="cv-p">English and Arabic, native. French, working level: I have shipped French-language sites and a French-speaking phone agent.</p>
+        <p class="cv-p"><a href="https://www.squirro.com">squirro.com</a> and <a href="https://linkedin.com/in/dawood-kamar">LinkedIn</a></p>
+      </div>
+    </section>
+  </main>
+</Layout>

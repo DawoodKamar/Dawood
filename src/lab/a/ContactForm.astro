@@ -1,0 +1,64 @@
+---
+import { BASE } from "./site";
+---
+
+<form
+  class="form"
+  name="contact"
+  method="POST"
+  action={`${BASE}/thanks/`}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="form-trap" hidden>
+    <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="field">
+    <label for="cf-name">Your name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err" />
+    <p class="field-err" id="cf-name-err" hidden>Add your name so I know who is writing.</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">Your email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err" />
+    <p class="field-err" id="cf-email-err" hidden>Add an email address I can reply to, like name@example.com.</p>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-err"></textarea>
+    <p class="field-err" id="cf-message-err" hidden>Write a message before you send.</p>
+  </div>
+
+  <button class="btn btn--mark btn--big" type="submit">Send message</button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("form.form");
+  if (form) {
+    form.noValidate = true;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]"));
+    const check = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const err = document.getElementById(`${el.id}-err`);
+      const ok = el.value.trim().length > 0 && el.validity.valid;
+      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (err) err.hidden = ok;
+      return ok;
+    };
+    fields.forEach((el) =>
+      el.addEventListener("input", () => {
+        if (el.getAttribute("aria-invalid") === "true") check(el);
+      }),
+    );
+    form.addEventListener("submit", (event) => {
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length > 0) {
+        event.preventDefault();
+        bad[0].focus();
+      }
+    });
+  }
+</script>

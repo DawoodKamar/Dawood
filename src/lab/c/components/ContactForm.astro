@@ -1,0 +1,133 @@
+---
+import { url } from '../data';
+interface Props {
+  idPrefix?: string;
+}
+const { idPrefix = 'c' } = Astro.props;
+const id = (s: string) => `${idPrefix}-${s}`;
+---
+
+<form
+  name="contact"
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  action={url('thanks/')}
+  class="contact-form"
+  data-contact
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="hp" aria-hidden="true">
+    <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="contact-form__row">
+    <div class="field">
+      <label for={id('name')}>Your name</label>
+      <input id={id('name')} name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={id('email')}>Your email</label>
+      <input id={id('email')} name="email" type="email" autocomplete="email" inputmode="email" required />
+    </div>
+  </div>
+  <div class="field">
+    <label for={id('message')}>Message</label>
+    <textarea id={id('message')} name="message" rows="6" required></textarea>
+  </div>
+  <div class="contact-form__foot">
+    <button class="btn" type="submit">
+      Send message
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7-7-1Z"></path></svg>
+    </button>
+    <p class="small muted">I reply by email.</p>
+  </div>
+</form>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 22px;
+    padding: clamp(20px, 3vw, 36px);
+    background: var(--mist);
+    border-radius: 18px;
+  }
+  .contact-form__row {
+    display: grid;
+    gap: 22px;
+  }
+  @media (min-width: 640px) {
+    .contact-form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact-form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+  .contact-form__foot .small {
+    max-width: 22rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact]').forEach((form) => {
+    form.noValidate = true;
+    const messages: Record<string, (el: HTMLInputElement | HTMLTextAreaElement) => string | null> = {
+      name: (el) => (el.value.trim() ? null : 'Add your name so I know who is writing.'),
+      email: (el) => {
+        const v = el.value.trim();
+        if (!v) return 'Add your email so I can reply.';
+        if (!v.includes('@')) return 'An email address needs an @, like name@example.com.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? null : 'Check the part after the @. It needs a domain, like example.com.';
+      },
+      message: (el) => (el.value.trim() ? null : 'Write a message before sending.'),
+    };
+
+    const check = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const rule = messages[el.name];
+      if (!rule) return true;
+      const problem = rule(el);
+      const errId = `${el.id}-error`;
+      el.parentElement?.querySelector(`#${CSS.escape(errId)}`)?.remove();
+      if (problem) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', errId);
+        const p = document.createElement('p');
+        p.className = 'error';
+        p.id = errId;
+        p.textContent = problem;
+        el.insertAdjacentElement('afterend', p);
+        return false;
+      }
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+      return true;
+    };
+
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name="name"], input[name="email"], textarea[name="message"]')];
+    fields.forEach((el) =>
+      el.addEventListener('blur', () => {
+        if (el.hasAttribute('aria-invalid')) check(el);
+      }),
+    );
+
+    form.addEventListener('submit', (e) => {
+      const results = fields.map(check);
+      const first = fields[results.indexOf(false)];
+      if (first) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  });
+</script>

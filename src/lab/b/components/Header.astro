@@ -1,0 +1,141 @@
+---
+interface Props {
+  activePath?: string;
+}
+
+const { activePath = "/lab/b/" } = Astro.props;
+const isHome = activePath === "/lab/b/" || activePath === "/lab/b";
+const isCv = activePath.startsWith("/lab/b/cv");
+const isThoughts = activePath.startsWith("/lab/b/thoughts");
+
+const navItems = [
+  { label: "Method", href: isHome ? "#method" : "/lab/b/#method" },
+  { label: "Squirro", href: isHome ? "#squirro" : "/lab/b/#squirro" },
+  { label: "Independent", href: isHome ? "#independent" : "/lab/b/#independent" },
+  { label: "Thoughts", href: "/lab/b/thoughts/", current: isThoughts },
+  { label: "Contact", href: isHome ? "#contact" : "/lab/b/#contact" },
+];
+---
+
+<header class="b-site-header sticky top-0 z-40 border-b border-[var(--rule)] bg-[#f5f2eb]/92 backdrop-blur-md">
+  <div class="b-container flex h-16 items-center justify-between gap-4">
+    <a
+      href="/lab/b/"
+      class="group inline-flex items-baseline gap-2.5 text-[var(--ink)] no-underline"
+    >
+      <span class="font-editorial text-xl font-medium tracking-[-0.02em]">Dawood Kamar</span>
+      <span class="hidden font-spec text-[0.72rem] tracking-[0.06em] text-[var(--ink-muted)] uppercase sm:inline">
+        Zurich
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-6 md:flex">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.current ? "page" : undefined}
+          class:list={[
+            "text-[0.88rem] font-medium no-underline transition-colors",
+            item.current
+              ? "text-[var(--signal)]"
+              : "text-[var(--ink-secondary)] hover:text-[var(--ink)]",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/lab/b/cv/"
+        aria-current={isCv ? "page" : undefined}
+        class:list={[
+          "b-btn !px-3.5 !py-2 !text-[0.82rem]",
+          isCv ? "b-btn-signal" : "b-btn-primary",
+        ]}
+      >
+        <span>CV</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2.5 md:hidden">
+      <a
+        href="/lab/b/cv/"
+        class:list={[
+          "b-btn !px-3 !py-1.5 !text-[0.8rem]",
+          isCv ? "b-btn-signal" : "b-btn-primary",
+        ]}
+      >
+        CV
+      </a>
+      <button
+        type="button"
+        id="b-mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="b-mobile-drawer"
+        class="b-btn b-btn-secondary !px-3 !py-1.5 !text-[0.8rem]"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="b-mobile-drawer"
+    hidden
+    class="border-t border-[var(--rule)] bg-[#fcfbf8] md:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="b-container flex flex-col py-3">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-nav-link
+          aria-current={item.current ? "page" : undefined}
+          class:list={[
+            "border-b border-[var(--rule)] py-3 text-base font-medium no-underline last:border-b-0",
+            item.current ? "text-[var(--signal)]" : "text-[var(--ink)]",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("b-mobile-menu-btn");
+  const drawer = document.getElementById("b-mobile-drawer");
+
+  if (btn && drawer) {
+    const closeMenu = () => {
+      drawer.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Menu";
+    };
+
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      if (open) {
+        closeMenu();
+      } else {
+        drawer.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        btn.textContent = "Close";
+      }
+    });
+
+    drawer.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !drawer.hidden) {
+        closeMenu();
+        btn.focus();
+      }
+    });
+  }
+</script>
