@@ -1,0 +1,9 @@
+v7 quicker desk 0 [ 1440, 900, 1 ] first [ 83, 16.7, 33.4 ] fcp [ 'first-contentful-paint', 216 ]
+open chemistry 79 16.8 333.4 3 0 undefined - trip 830ms [[66.7,2793,0,"chemistry"],[333.4,3659,0,"chemistry"],[49.9,3709,0,"chemistry"]]
+return chemistry 85 16.7 16.8 0 2652 5.1% chemistry trip 809ms 
+v7 quicker desk 1 [ 1440, 900, 1 ] first [ 88, 16.7, 16.8 ] fcp [ 'first-contentful-paint', 60 ]
+open chemistry 80 16.8 333.4 3 0 undefined - trip 828ms [[50,2686,0,"chemistry"],[333.4,3569,0,"chemistry"],[50,3619,0,"chemistry"]]
+return chemistry 83 16.8 33.4 0 2652 5.1% chemistry trip 795ms [[33.3,4386,2652,"sol7"],[33.4,4419,2652,"sol7"]]
+v7 quicker desk 2 [ 1440, 900, 1 ] first [ 87, 16.7, 33.3 ] fcp [ 'first-contentful-paint', 44 ]
+open chemistry 81 16.8 300 3 0 undefined - trip 829ms [[50.1,2703,0,"chemistry"],[300,3552,0,"chemistry"],[66.7,3619,0,"chemistry"]]
+return chemistry 85 16.8 16.8 0 2652 5.1% chemistry trip 808ms 

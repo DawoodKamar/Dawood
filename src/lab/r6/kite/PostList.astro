@@ -1,0 +1,50 @@
+---
+import { formatDate, getPosts, labels, language, root, type Edition } from './site';
+interface Props { home: Edition; archive?: boolean }
+const { home, archive = false } = Astro.props;
+const lang = language(home);
+const copy = labels[lang];
+const posts = await getPosts();
+const display = archive ? posts : posts.slice(0, 3);
+const base = root(home) + 'thoughts/';
+---
+{display.length === 0 ? <p>{copy.empty}</p> : (
+  <ol class="posts" role="list">
+    {display.map(({ id, data }) => (
+      <li>
+        <a href={base + id + '/'}>
+          <span class="byline">
+            <time datetime={data.date.toISOString()}>{formatDate(data.date, lang)}</time>
+            {data.draft && <span class="draft">{copy.draft}</span>}
+          </span>
+          <span class="post-title" lang="en" dir="ltr">{data.title}</span>
+          {archive && <span class="description" lang="en" dir="ltr">{data.description}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+)}
+{posts.length > display.length && <a class="archive" href={base}>{copy.all}</a>}
+<style>
+  ol { display: grid; gap: var(--article-gap, 2rem); padding: 0; list-style: none; }
+  a { display: grid; justify-items: start; gap: .55rem; text-decoration: none; }
+  .byline {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    font-size: .925rem;
+    font-weight: 520;
+    color: var(--muted);
+  }
+  .draft { font-weight: 660; color: var(--accent); }
+  .post-title {
+    font-size: var(--article-size, clamp(1.375rem, 2.4vw, 1.875rem));
+    font-weight: var(--article-weight, 600);
+    line-height: 1.22;
+    letter-spacing: -.035em;
+    text-wrap: pretty;
+  }
+  a:hover .post-title, a:focus-visible .post-title, .archive { text-decoration: underline; text-decoration-thickness: .06em; }
+  .description { color: var(--muted); }
+  .archive { margin-block-start: 1.75rem; }
+</style>

@@ -1,0 +1,35 @@
+---
+const data = [
+  { q:'Q2 2024', rate:'0.6%', n:6 },
+  { q:'Q1 2025', rate:'2.4%', n:24 },
+  { q:'Q3 2025', rate:'5.1%', n:51 }
+];
+---
+<figure class="instrument" aria-label="Conversion on squirro.com" data-instrument data-total="51">
+  <div class="wheel" data-wheel tabindex="0" role="slider" aria-label="Form submission rate by quarter"
+    aria-valuemin="0" aria-valuemax="2" aria-valuenow="2"
+    aria-valuetext="Q3 2025, 5.1%, 51 form submissions per 1,000 page views" aria-describedby="drag-hint">
+    <div class="housing" aria-hidden="true">
+      <div class="poster"></div>
+      <canvas width="814" height="692"></canvas>
+    </div>
+  </div>
+  <figcaption>
+    <p class="conversion"><span class="sr" data-units>51</span>Form submissions<br/> per 1,000 page views</p>
+    <div class="dates" role="group" aria-label="Choose a quarter">
+      {data.map(({q,rate,n},i)=><button type="button" aria-pressed={i===2?"true":"false"} data-rate={rate} data-count={n} data-quarter={q}>
+        <b>{rate}</b><span>{q}</span>
+      </button>)}
+      <div class="track" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <b>
+          <svg viewBox="0 0 42 20" width="42" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m10 4-6 6 6 6m22-12 6 6-6 6M16 10h10"/>
+          </svg>
+        </b>
+      </div>
+    </div>
+    <span class="finger" id="drag-hint">Drag to compare</span>
+    <noscript><p>Q2 2024, 0.6% (6) · Q1 2025, 2.4% (24) · Q3 2025, 5.1% (51).</p></noscript>
+  </figcaption>
+</figure>

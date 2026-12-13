@@ -1,0 +1,98 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Arrow from './Arrow.astro';
+import '../../r3/shared/tokens.css';
+import './rogue.css';
+const { thanks = false } = Astro.props;
+const title = thanks ? 'Message sent | Dawood Kamar' : 'Dawood Kamar | Website & Product-Led Growth Lead at Squirro';
+const description = thanks ? 'Thanks for getting in touch with Dawood Kamar.' : 'I build the site where buyers try Squirro’s AI. Page views that led to a form submission went from 0.6% to 5.1%.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = thanks ? '/lab/r4/rogue/' : '';
+const nav = [['Work', '#work'],['Before the web', '#past'],['Contact', '#contact']];
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style="--page-ground:#f8f8f5">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f8f5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/lab/r4/rogue/social.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href="/lab/r3/shared/fonts/switzer-var.woff2" crossorigin="anonymous" />
+    <script is:inline>
+      // Rooms expect these state classes both on entry and on Back.
+      (function () {
+        function apply() {
+          const root = document.documentElement.classList;
+          root.add('js');
+          root.toggle('rm', matchMedia('(prefers-reduced-motion: reduce)').matches);
+          root.toggle('fine', matchMedia('(hover: hover) and (pointer: fine)').matches);
+          if (window.__r3gl === undefined) {
+            window.__r3gl = false;
+            try {
+              const gl = document.createElement('canvas').getContext('webgl2');
+              if (gl) {
+                window.__r3gl = true;
+                gl.getExtension('WEBGL_lose_context')?.loseContext();
+              }
+            } catch {}
+          }
+          root.toggle('no-gl', !window.__r3gl);
+        }
+        apply();
+        if (!window.__r3classes) {
+          window.__r3classes = apply;
+          document.addEventListener('astro:after-swap', apply);
+        }
+      })();
+    </script>
+    <ClientRouter/>
+  </head>
+  <body data-page={thanks ? 'rogue-thanks' : 'rogue'}>
+    <a class="r3-skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap">
+        <a href={home+'#main'} class="brand">
+          <span class="mark" aria-hidden="true">{Array.from({length:9},()=> <i></i>)}</span>
+          Dawood Kamar
+        </a>
+        <span class="location"><i aria-hidden="true"></i>Switzerland</span>
+        <nav aria-label="Main">{nav.map(([name,url])=><a href={home+url}>{name}</a>)}</nav>
+        <a class="key cv" href="/lab/r3/cv/">CV <Arrow/></a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="r3-panel" data-menu>Menu</button>
+      </div>
+    </header>
+    <div id="r3-panel" class="r3-panel" inert>
+      <nav aria-label="Menu">
+        <a href={home+'#main'}>Home</a>
+        {nav.map(([name,url])=><a href={home+url}>{name}</a>)}
+        <a href="/lab/r3/thoughts/">Thoughts</a>
+        <a href="/lab/r3/cv/">CV</a>
+      </nav>
+      <button type="button" class="r3-menu r3-menu--close" data-menu-close>Close</button>
+    </div>
+    <slot/>
+    <footer class="wrap">
+      <span>Dawood Kamar<span class="small-location">Switzerland</span></span>
+      <a href="/lab/r3/thoughts/">Thoughts</a>
+      <a href="#main">Back to top <Arrow direction="north"/></a>
+    </footer>
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+    <script>
+      import '../../r3/shared/chrome.js';
+    </script>
+  </body>
+</html>

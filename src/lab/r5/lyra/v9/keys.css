@@ -1,0 +1,42 @@
+/* The bottom edge is a separate, opaque navigation strip. It has no
+   floating corners through which lines can peek, and focused controls
+   scroll entirely into the reading area above it. */
+:root {
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --strip:calc(71px + max(0px,var(--safe-bottom) - 14px));
+  --usable:calc(100svh - max(0px,var(--safe-top) - 12px) - max(0px,var(--safe-bottom) - 14px));
+  scroll-padding-bottom:calc(var(--strip) + 16px);
+}
+.dock {
+  position:fixed; left:0; bottom:0; right:0; z-index:49; isolation:isolate;
+  display:flex; align-items:center; justify-content:center; white-space:nowrap; gap:4px;
+  min-height:var(--strip); padding:10px 0 max(10px,var(--safe-bottom));
+  background:#fff; color:var(--ink); border-top:1px solid #cbd6e6;
+  transition:translate var(--snap);
+}
+.dock[data-away] { translate:0 100%; pointer-events:none; }
+.dock a {
+  min-height:46px; min-width:44px; display:flex; align-items:center; justify-content:center;
+  gap:5px; padding-inline:20px; position:relative;
+  border-radius:8px; font:650 16px/1 var(--read); letter-spacing:-.025em;
+  transition:color var(--snap),background-color var(--snap),transform var(--snap);
+}
+.dock .icon { width:15px; height:15px; }
+.dock a[aria-current]::after { content:''; position:absolute; bottom:7px; width:16px; height:2px; background:currentColor; }
+.dock a:last-child { background:var(--blue); color:white; }
+.dock a:not(:last-child):hover { background:#edf2f9; }
+.dock a:last-child:hover { background:#002a9c; }
+.dock a:active { transform:scale(.94); }
+.dock a:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
+@media(max-width:535px) {
+  .dock { gap:0; justify-content:space-evenly; padding-inline:2.5vw; }
+  .dock a { min-height:46px; font-size:clamp(15px,4.04vw,16px); padding-inline:clamp(11px,3.55vw,19px); }
+  .dock a:last-child { margin-left:4px; padding-inline:clamp(13px,4vw,21px); }
+  .dock .icon { width:13px; height:13px; }
+}
+@media(max-height:690px) {
+  :root { --strip:calc(61px + max(0px,var(--safe-bottom) - 10px)); }
+  .dock { padding-block:6px max(6px,var(--safe-bottom)); }
+  .dock a { min-height:44px; }
+}

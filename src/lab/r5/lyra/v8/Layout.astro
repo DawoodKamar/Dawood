@@ -1,0 +1,69 @@
+---
+import { motionStyle } from './motion.js'
+import { ClientRouter } from 'astro:transitions'
+import '../../../r3/shared/tokens.css'
+import './style.css'
+import './keys.css'
+import './poster.css'
+import './lens.css'
+import './closing.css'
+const {thanks = false} = Astro.props
+const title = thanks ? 'Thanks for writing | Dawood Kamar' : 'Dawood Kamar | Website & Product-Led Growth Lead at Squirro'
+const description = thanks ? 'Your message is on its way to Dawood Kamar.' : 'I build squirro.com with AI agents and own conversion. Form submissions rose from 6 to 51 per 1,000 page views. See what I changed and how I ship.'
+const url = new URL(Astro.url.pathname, Astro.site)
+const image = new URL('/lab/r5/lyra/v8/og.webp', Astro.site)
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style={motionStyle+";--page-ground:#fff"}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={url}/>
+  <link rel="icon" type="image/svg+xml" href="/lab/r5/lyra/mark.svg"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Dawood Kamar"/>
+  <meta property="og:url" content={url}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={image}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={image}/>
+  <link rel="preload" as="font" type="font/woff2" href="/lab/r3/workshop/fonts/archivo-var.woff2" crossorigin="anonymous"/>
+  <link rel="preload" as="font" type="font/woff2" href="/lab/r4/ember/mona.woff2" crossorigin="anonymous"/>
+  {!thanks && <link rel="preload" as="image" href="/lab/r5/lyra/counter.webp" fetchpriority="high"/>}
+  <script is:inline>
+    (() => {
+      const d = document.documentElement;
+      function apply() {
+        d.classList.add('js');
+        d.classList.toggle('rm',matchMedia('(prefers-reduced-motion: reduce)').matches);
+        d.classList.toggle('fine',matchMedia('(hover: hover) and (pointer: fine)').matches);
+      }
+      apply();
+      if(!window.__r3classes){
+        window.__r3classes = apply;
+        document.addEventListener('astro:after-swap',apply);
+      }
+    })()
+  </script>
+  <ClientRouter/>
+</head>
+<body id="top" data-page={thanks ? 'lyra-v8-thanks' : 'lyra-v8'} data-chrome="light">
+  <a class="r3-skip" href="#main">Skip to content</a>
+  <slot/>
+  <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+  <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+  <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+  <script>
+    import '../../../r3/shared/chrome.js'
+    import './interactions.js'
+  </script>
+</body>
+</html>

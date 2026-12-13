@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import Shell from '../../../../lab/r3/shared/Shell.astro';
+import { SITE } from '../../../../lab/r3/shared/experiences';
+import { TITLE } from '../../../../lab/r3/front/data';
+import '../../../../lab/r3/front/site.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => (import.meta.env.PROD ? data.draft !== true : true));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Shell
+  title={`${post.data.title}, Dawood Kamar`}
+  description={post.data.description}
+  page="post"
+  serif
+  current="thoughts"
+>
+  <main id="main" class="pg">
+    <header class="pg-grid post-head">
+      <a class="post-back ul" href={`${SITE}/thoughts/`}>All thoughts</a>
+      <p class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+        <span>{post.data.category}</span>
+        {remarkPluginFrontmatter.minutesRead && <span>{remarkPluginFrontmatter.minutesRead}</span>}
+        {post.data.draft && <span class="th-draft" style="margin:8px 0 0">Draft</span>}
+      </p>
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="post-desc">{post.data.description}</p>
+    </header>
+    <div class="pg-grid">
+      <article class="prose"><Content /></article>
+    </div>
+  </main>
+  <footer class="pg-foot">
+    <span>Dawood Kamar, {TITLE} at Squirro. Switzerland.</span>
+    <span class="pg-foot-links"><a class="ul" href={`${SITE}/thoughts/`}>All thoughts</a><a class="ul" href={`${SITE}/`}>Front page</a></span>
+  </footer>
+</Shell>

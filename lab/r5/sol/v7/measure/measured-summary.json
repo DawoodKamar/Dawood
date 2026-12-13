@@ -1,0 +1,938 @@
+{
+  "v5": {
+    "phone": {
+      "visits": 2,
+      "errors": [],
+      "fcp": {
+        "n": 2,
+        "min": 52,
+        "median": 108,
+        "max": 164
+      },
+      "drag": {
+        "n": 6,
+        "p95": 16.8,
+        "maximum": 16.8
+      },
+      "tap": {
+        "n": 2,
+        "p95": 16.7,
+        "maximum": 16.8
+      },
+      "first": {
+        "n": 4,
+        "p95": 16.8,
+        "maximum": 16.8
+      },
+      "tour": {
+        "n": 2,
+        "p95": 16.7,
+        "maximum": 16.8
+      },
+      "trip": {
+        "n": 12,
+        "min": 929,
+        "median": 990.5,
+        "max": 1076
+      },
+      "entry": {
+        "n": 6,
+        "p95": 16.8,
+        "maximum": 250
+      },
+      "exit": {
+        "n": 6,
+        "p95": 16.8,
+        "maximum": 50
+      },
+      "travel": [
+        {
+          "id": "open workshop",
+          "trip": 1062,
+          "preparation": 9,
+          "p95": 16.8,
+          "overall": 83.3,
+          "exposed": [
+            33.4
+          ],
+          "overlay": [
+            83.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 1014,
+          "preparation": 2,
+          "p95": 16.8,
+          "overall": 33.3,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.3
+          ],
+          "focus": "workshop",
+          "y": 2506
+        },
+        {
+          "id": "open hazmat",
+          "trip": 1076,
+          "preparation": 8,
+          "p95": 16.8,
+          "overall": 66.6,
+          "exposed": [
+            33.4
+          ],
+          "overlay": [
+            66.6,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 990,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 49.9,
+          "exposed": [],
+          "overlay": [
+            33.4,
+            49.9
+          ],
+          "focus": "hazmat",
+          "y": 2753
+        },
+        {
+          "id": "open chemistry",
+          "trip": 991,
+          "preparation": 7,
+          "p95": 16.8,
+          "overall": 233.3,
+          "exposed": [
+            50,
+            233.3
+          ],
+          "overlay": [
+            50
+          ],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 938,
+          "preparation": 2,
+          "p95": 16.8,
+          "overall": 33.3,
+          "exposed": [],
+          "overlay": [
+            33.3
+          ],
+          "focus": "chemistry",
+          "y": 3000
+        },
+        {
+          "id": "open workshop",
+          "trip": 1031,
+          "preparation": 9,
+          "p95": 16.7,
+          "overall": 50,
+          "exposed": [],
+          "overlay": [
+            50
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 948,
+          "preparation": 1,
+          "p95": 16.7,
+          "overall": 33.3,
+          "exposed": [],
+          "overlay": [
+            33.3
+          ],
+          "focus": "workshop",
+          "y": 2506
+        },
+        {
+          "id": "open hazmat",
+          "trip": 1031,
+          "preparation": 8,
+          "p95": 16.7,
+          "overall": 33.3,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 983,
+          "preparation": 0,
+          "p95": 16.7,
+          "overall": 50,
+          "exposed": [],
+          "overlay": [
+            50
+          ],
+          "focus": "hazmat",
+          "y": 2753
+        },
+        {
+          "id": "open chemistry",
+          "trip": 962,
+          "preparation": 6,
+          "p95": 16.8,
+          "overall": 250,
+          "exposed": [
+            250,
+            33.3
+          ],
+          "overlay": [
+            33.4
+          ],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 929,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 16.8,
+          "exposed": [],
+          "overlay": [],
+          "focus": "chemistry",
+          "y": 3000
+        }
+      ]
+    },
+    "desk": {
+      "visits": 2,
+      "errors": [],
+      "fcp": {
+        "n": 2,
+        "min": 44,
+        "median": 46,
+        "max": 48
+      },
+      "drag": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 33.4
+      },
+      "tap": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 33.3
+      },
+      "first": {
+        "n": 4,
+        "p95": 16.7,
+        "maximum": 16.8
+      },
+      "tour": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 16.8
+      },
+      "trip": {
+        "n": 12,
+        "min": 968,
+        "median": 1041.5,
+        "max": 1112
+      },
+      "entry": {
+        "n": 6,
+        "p95": 33.4,
+        "maximum": 333.3
+      },
+      "exit": {
+        "n": 6,
+        "p95": 33.4,
+        "maximum": 116.7
+      },
+      "travel": [
+        {
+          "id": "open workshop",
+          "trip": 1098,
+          "preparation": 31,
+          "p95": 33.3,
+          "overall": 50,
+          "exposed": [],
+          "overlay": [
+            33.4,
+            50,
+            33.3,
+            33.3,
+            33.2,
+            33.4,
+            33.3,
+            33.3,
+            33.3,
+            33.4,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 994,
+          "preparation": 0,
+          "p95": 33.3,
+          "overall": 33.4,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            33.4,
+            33.3,
+            33.4,
+            33.3,
+            33.3
+          ],
+          "focus": "workshop",
+          "y": 2616
+        },
+        {
+          "id": "open hazmat",
+          "trip": 1055,
+          "preparation": 29,
+          "p95": 16.8,
+          "overall": 49.9,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.4,
+            49.9,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 1019,
+          "preparation": 2,
+          "p95": 16.8,
+          "overall": 33.4,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            33.4
+          ],
+          "focus": "hazmat",
+          "y": 2616
+        },
+        {
+          "id": "open chemistry",
+          "trip": 984,
+          "preparation": 19,
+          "p95": 16.8,
+          "overall": 300,
+          "exposed": [
+            300,
+            49.9
+          ],
+          "overlay": [],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 1086,
+          "preparation": 2,
+          "p95": 16.8,
+          "overall": 100,
+          "exposed": [],
+          "overlay": [
+            100,
+            100
+          ],
+          "focus": "chemistry",
+          "y": 2616
+        },
+        {
+          "id": "open workshop",
+          "trip": 1112,
+          "preparation": 4,
+          "p95": 33.4,
+          "overall": 50.1,
+          "exposed": [
+            33.3,
+            33.3,
+            33.3,
+            33.4,
+            33.4,
+            33.2,
+            33.4
+          ],
+          "overlay": [
+            50,
+            33.3,
+            33.2,
+            33.3,
+            33.3,
+            50.1,
+            33.3,
+            50,
+            33.3,
+            33.3,
+            33.3,
+            33.4
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 1006,
+          "preparation": 2,
+          "p95": 33.4,
+          "overall": 50.1,
+          "exposed": [],
+          "overlay": [
+            33.2,
+            33.4,
+            33.3,
+            33.3,
+            33.4,
+            33.3,
+            33.3,
+            33.3,
+            33.3,
+            33.4,
+            33.3,
+            33.3,
+            50.1
+          ],
+          "focus": "workshop",
+          "y": 2616
+        },
+        {
+          "id": "open hazmat",
+          "trip": 1063,
+          "preparation": 2,
+          "p95": 33.3,
+          "overall": 50,
+          "exposed": [],
+          "overlay": [
+            50,
+            33.3,
+            50,
+            33.4,
+            33.3,
+            33.3,
+            33.4,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 1028,
+          "preparation": 0,
+          "p95": 16.8,
+          "overall": 66.6,
+          "exposed": [],
+          "overlay": [
+            66.6
+          ],
+          "focus": "hazmat",
+          "y": 2616
+        },
+        {
+          "id": "open chemistry",
+          "trip": 968,
+          "preparation": 6,
+          "p95": 16.8,
+          "overall": 333.3,
+          "exposed": [
+            333.3,
+            66.7
+          ],
+          "overlay": [],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 1110,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 116.7,
+          "exposed": [],
+          "overlay": [
+            33.4,
+            116.7,
+            83.4
+          ],
+          "focus": "chemistry",
+          "y": 2616
+        }
+      ]
+    }
+  },
+  "v7": {
+    "phone": {
+      "visits": 2,
+      "errors": [],
+      "fcp": {
+        "n": 2,
+        "min": 72,
+        "median": 108,
+        "max": 144
+      },
+      "drag": {
+        "n": 6,
+        "p95": 16.7,
+        "maximum": 16.8
+      },
+      "tap": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 66.7
+      },
+      "first": {
+        "n": 4,
+        "p95": 16.8,
+        "maximum": 16.8
+      },
+      "tour": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 16.8
+      },
+      "trip": {
+        "n": 12,
+        "min": 795,
+        "median": 822,
+        "max": 831
+      },
+      "entry": {
+        "n": 6,
+        "p95": 16.8,
+        "maximum": 250
+      },
+      "exit": {
+        "n": 6,
+        "p95": 16.8,
+        "maximum": 66.7
+      },
+      "travel": [
+        {
+          "id": "open workshop",
+          "trip": 830,
+          "preparation": 9,
+          "p95": 16.8,
+          "overall": 83.4,
+          "exposed": [],
+          "overlay": [
+            83.4
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 820,
+          "preparation": 2,
+          "p95": 16.8,
+          "overall": 33.3,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.3
+          ],
+          "focus": "workshop",
+          "y": 2491
+        },
+        {
+          "id": "open hazmat",
+          "trip": 795,
+          "preparation": 21,
+          "p95": 16.8,
+          "overall": 83.4,
+          "exposed": [
+            50.1
+          ],
+          "overlay": [
+            83.4,
+            33.4
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 820,
+          "preparation": 2,
+          "p95": 16.8,
+          "overall": 66.7,
+          "exposed": [],
+          "overlay": [
+            33.4,
+            66.7
+          ],
+          "focus": "hazmat",
+          "y": 2734
+        },
+        {
+          "id": "open chemistry",
+          "trip": 822,
+          "preparation": 8,
+          "p95": 16.8,
+          "overall": 216.7,
+          "exposed": [
+            216.7,
+            33.3
+          ],
+          "overlay": [
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 828,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 33.3,
+          "exposed": [],
+          "overlay": [
+            33.3
+          ],
+          "focus": "chemistry",
+          "y": 2978
+        },
+        {
+          "id": "open workshop",
+          "trip": 822,
+          "preparation": 32,
+          "p95": 16.7,
+          "overall": 50,
+          "exposed": [
+            33.4
+          ],
+          "overlay": [
+            50
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 830,
+          "preparation": 0,
+          "p95": 16.8,
+          "overall": 33.4,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.4
+          ],
+          "focus": "workshop",
+          "y": 2491
+        },
+        {
+          "id": "open hazmat",
+          "trip": 804,
+          "preparation": 33,
+          "p95": 16.8,
+          "overall": 66.6,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.4,
+            66.6
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 820,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 66.6,
+          "exposed": [],
+          "overlay": [
+            66.6
+          ],
+          "focus": "hazmat",
+          "y": 2734
+        },
+        {
+          "id": "open chemistry",
+          "trip": 831,
+          "preparation": 10,
+          "p95": 16.8,
+          "overall": 250,
+          "exposed": [
+            250
+          ],
+          "overlay": [
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 827,
+          "preparation": 3,
+          "p95": 16.7,
+          "overall": 33.4,
+          "exposed": [],
+          "overlay": [
+            33.4
+          ],
+          "focus": "chemistry",
+          "y": 2978
+        }
+      ]
+    },
+    "desk": {
+      "visits": 2,
+      "errors": [],
+      "fcp": {
+        "n": 2,
+        "min": 48,
+        "median": 48,
+        "max": 48
+      },
+      "drag": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 33.3
+      },
+      "tap": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 33.3
+      },
+      "first": {
+        "n": 4,
+        "p95": 16.8,
+        "maximum": 16.8
+      },
+      "tour": {
+        "n": 2,
+        "p95": 16.8,
+        "maximum": 33.3
+      },
+      "trip": {
+        "n": 12,
+        "min": 792,
+        "median": 812,
+        "max": 836
+      },
+      "entry": {
+        "n": 6,
+        "p95": 33.4,
+        "maximum": 316.7
+      },
+      "exit": {
+        "n": 6,
+        "p95": 33.3,
+        "maximum": 66.6
+      },
+      "travel": [
+        {
+          "id": "open workshop",
+          "trip": 836,
+          "preparation": 8,
+          "p95": 33.3,
+          "overall": 50,
+          "exposed": [
+            33.4,
+            33.3
+          ],
+          "overlay": [
+            50,
+            33.3,
+            33.4,
+            33.3,
+            33.3,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 826,
+          "preparation": 0,
+          "p95": 33.3,
+          "overall": 50,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            33.4,
+            33.4,
+            33.3,
+            33.3,
+            50
+          ],
+          "focus": "workshop",
+          "y": 2652
+        },
+        {
+          "id": "open hazmat",
+          "trip": 822,
+          "preparation": 30,
+          "p95": 16.7,
+          "overall": 33.3,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.3,
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 799,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 33.4,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            33.4,
+            33.3
+          ],
+          "focus": "hazmat",
+          "y": 2652
+        },
+        {
+          "id": "open chemistry",
+          "trip": 830,
+          "preparation": 8,
+          "p95": 16.7,
+          "overall": 300,
+          "exposed": [
+            300,
+            50
+          ],
+          "overlay": [
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 797,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 33.4,
+          "exposed": [],
+          "overlay": [
+            33.4,
+            33.2
+          ],
+          "focus": "chemistry",
+          "y": 2652
+        },
+        {
+          "id": "open workshop",
+          "trip": 813,
+          "preparation": 8,
+          "p95": 33.4,
+          "overall": 50,
+          "exposed": [
+            33.4,
+            33.3,
+            33.4,
+            33.3,
+            33.3,
+            33.3
+          ],
+          "overlay": [
+            50,
+            33.3,
+            33.4,
+            33.3,
+            33.3,
+            33.4
+          ],
+          "y": 0
+        },
+        {
+          "id": "return workshop",
+          "trip": 811,
+          "preparation": 1,
+          "p95": 33.3,
+          "overall": 66.6,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            33.3,
+            33.4,
+            33.4,
+            66.6
+          ],
+          "focus": "workshop",
+          "y": 2652
+        },
+        {
+          "id": "open hazmat",
+          "trip": 792,
+          "preparation": 24,
+          "p95": 16.8,
+          "overall": 33.4,
+          "exposed": [
+            33.3
+          ],
+          "overlay": [
+            33.3,
+            33.4
+          ],
+          "y": 0
+        },
+        {
+          "id": "return hazmat",
+          "trip": 794,
+          "preparation": 1,
+          "p95": 16.8,
+          "overall": 50,
+          "exposed": [],
+          "overlay": [
+            33.3,
+            50,
+            33.3
+          ],
+          "focus": "hazmat",
+          "y": 2652
+        },
+        {
+          "id": "open chemistry",
+          "trip": 831,
+          "preparation": 11,
+          "p95": 16.8,
+          "overall": 316.7,
+          "exposed": [
+            316.7,
+            50
+          ],
+          "overlay": [
+            33.3
+          ],
+          "y": 0
+        },
+        {
+          "id": "return chemistry",
+          "trip": 796,
+          "preparation": 0,
+          "p95": 16.7,
+          "overall": 33.4,
+          "exposed": [],
+          "overlay": [
+            33.4
+          ],
+          "focus": "chemistry",
+          "y": 2652
+        }
+      ]
+    }
+  }
+}

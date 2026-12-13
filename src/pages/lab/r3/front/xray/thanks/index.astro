@@ -1,0 +1,18 @@
+---
+import Shell from '../../../../../../lab/r3/shared/Shell.astro';
+import { ROUTE, ASSETS } from '../../../../../../lab/r3/front-xray/data';
+import '../../../../../../lab/r3/front-xray/xray.css';
+---
+<Shell
+  title="Message sent. Dawood Kamar"
+  description="Your message to Dawood Kamar was received."
+  page="thanks-xray"
+  ground="#F6F6F3"
+>
+  <link slot="head" rel="preload" href={`${ASSETS}/fonts/unbounded-var.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+  <main id="main" class="x-thanks">
+    <h1>Sent.</h1>
+    <p>Your message came straight to me. I will reply myself.</p>
+    <a class="x-btn" href={`${ROUTE}/`}>Back to Dawood Kamar</a>
+  </main>
+</Shell>

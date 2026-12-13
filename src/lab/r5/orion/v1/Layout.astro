@@ -1,0 +1,86 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Arrow from './Arrow.astro';
+import '../../../r3/shared/tokens.css';
+import './orion.css';
+const { thanks = false } = Astro.props;
+const title = thanks ? 'Message sent | Dawood Kamar' : 'Dawood Kamar | Website & Product-Led Growth Lead at Squirro';
+const description = thanks ? 'Thanks for getting in touch with Dawood Kamar.' : 'I build squirro.com and its demos. Form submissions went from 6 to 51 per 1,000 page views.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = thanks ? '/lab/r5/orion/v1/' : '';
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style="--page-ground:#f6f6f2">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f6f2" />
+    <link rel="icon" type="image/svg+xml" href="/lab/r5/orion/v1/mark.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/lab/r5/orion/v1/social.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href="/lab/r3/hazmat/fonts/big-shoulders-latin.woff2" crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href="/lab/r2/kilo/fonts/Satoshi-Variable.woff2" crossorigin="anonymous" />
+    <script is:inline>
+      // Rooms expect these state classes both on entry and on Back.
+      (function () {
+        function apply() {
+          const root = document.documentElement.classList;
+          root.add('js');
+          root.toggle('rm', matchMedia('(prefers-reduced-motion: reduce)').matches);
+          root.toggle('fine', matchMedia('(hover: hover) and (pointer: fine)').matches);
+          if (window.__r3gl === undefined) {
+            window.__r3gl = false;
+            try {
+              const gl = document.createElement('canvas').getContext('webgl2');
+              if (gl) {
+                window.__r3gl = true;
+                gl.getExtension('WEBGL_lose_context')?.loseContext();
+              }
+            } catch {}
+          }
+          root.toggle('no-gl', !window.__r3gl);
+        }
+        apply();
+        if (!window.__r3classes) {
+          window.__r3classes = apply;
+          document.addEventListener('astro:after-swap', apply);
+        }
+      })();
+    </script>
+    <ClientRouter/>
+  </head>
+  <body data-page={thanks ? 'orion-v1-thanks' : 'orion-v1'}>
+    <a class="r3-skip" href="#main">Skip to content</a>
+    <nav class="dock" aria-label="Main">
+      <a href={home+'#main'} aria-label="Dawood Kamar, back to top" class="start" data-index="main">
+        <span class="six" aria-hidden="true">{Array.from({length:6},()=> <i></i>)}</span>
+      </a>
+      <a href={home+'#work'} data-index="work">Work</a>
+      <a href={home+'#past'} data-index="past">Past</a>
+      <a href="/lab/r3/cv/" class="cv">CV <Arrow/></a>
+      <a href={home+'#contact'} data-index="contact">Write to me</a>
+    </nav>
+    <slot/>
+    <footer class="wrap">
+      <a href="/lab/r3/thoughts/">Thoughts</a>
+      <a href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener">LinkedIn <Arrow/></a>
+      <a href="#main">Back to top <Arrow direction="north"/></a>
+    </footer>
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+    <script>
+      import '../../../r3/shared/chrome.js';
+    </script>
+  </body>
+</html>

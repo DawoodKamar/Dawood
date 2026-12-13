@@ -1,0 +1,24 @@
+---
+const angle = 22
+const ticks = Array.from({length:49},(_,i)=>({
+  rotation:angle-i*2*angle/48,
+  length:i%24===0 ? 20 : i%6===0 ? 14 : i%3===0 ? 10 : 6,
+  weight:i%24===0 ? 2 : i%6===0 ? 1.35 : 1
+}))
+---
+<div class="scale" aria-hidden="true">
+  <svg viewBox="0 0 350 51" class="arc" fill="none" focusable="false">
+    <defs>
+      <path id="lyra-units" d="M22 -28A314 314 0 0 0 328 -28"/>
+    </defs>
+    <text class="engraving" text-anchor="middle" fill="currentColor"><textPath href="#lyra-units" startOffset="50%"><tspan data-measure>Forms per 1,000 page views</tspan><tspan data-month></tspan></textPath></text>
+    {ticks.map(t=>
+      <path transform={'rotate('+t.rotation+' 175 -292)'} d={'M175 46v-'+t.length} stroke-width={t.weight} stroke-linecap="round" stroke="currentColor"/>
+    )}
+    <g class="needle">
+      <path d="M175 29v17" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M175 29v17" stroke="#ed3b0c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M169 19H181L175 27Z" fill="#ed3b0c"/>
+    </g>
+  </svg>
+</div>

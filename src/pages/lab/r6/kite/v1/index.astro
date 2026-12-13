@@ -1,0 +1,171 @@
+---
+import Shell from '../../../../../lab/r6/kite/Shell.astro';
+import Contact from '../../../../../lab/r6/kite/Contact.astro';
+import Lettering from '../../../../../lab/r6/kite/Lettering.astro';
+import PostList from '../../../../../lab/r6/kite/PostList.astro';
+import { cv, linkedin, role } from '../../../../../lab/r6/kite/site';
+---
+<Shell home="v1">
+  <header>
+    <div class="place">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <rect width="18" height="18" rx="2" fill="#ce2a1d" />
+        <path d="M9 3.5v11M3.5 9h11" stroke="white" stroke-width="3.4" />
+      </svg>
+      Switzerland
+    </div>
+    <nav aria-label="Navigation">
+      <a href="#work">Work</a>
+      <a href="#thoughts">Thoughts</a>
+      <a href="#contact">Contact</a>
+      <a href={cv}>CV</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hello" aria-label="Introduction">
+      <img class="portrait" width="864" height="1152"
+        src="/lab/r3/front/portrait-graphite.webp"
+        srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w"
+        sizes="(max-width: 600px) 76vw, 380px" alt="Ink portrait of Dawood Kamar smiling" fetchpriority="high" />
+      <Lettering />
+      <p>I run the web at <a href="#work">Squirro</a>.<br />I build <a href="#thoughts">Mac apps</a> for myself.</p>
+    </section>
+
+    <section id="work" aria-labelledby="work-title" class="spread">
+      <h2 id="work-title">What I do</h2>
+      <div class="copy">
+        <p class="lead">If you’ve found <a href="https://www.squirro.com">squirro.com</a> through a search and tried a demo, you’ve seen both halves of my job.</p>
+        <p>I joined Squirro, an enterprise AI company, in May 2024 to rebuild the site. Since November 2026, I’ve been {role}.</p>
+        <p>I’m a web team of one. I write the spec, decide how the pieces fit together and direct the AI agents that write most of the code. I test the result and approve what ships.</p>
+        <h3>Inside the Demo Center</h3>
+        <p>I built the <a href="https://www.squirro.com/demo-center">Demo Center</a> so you can try the products using sample data. I moved 19 tours onto one shared system. When I fix how you step through one tour, they all get the fix.</p>
+        <h3>Five weeks to launch</h3>
+        <p>From 6 November to 9 December 2026, I led the rebuild of 33 pages for <a href="https://www.squirro.com/neo">Squirro Neo</a>. We compared each one with the prototype, down to two pixels. We launched with no broken links.</p>
+        <details>
+          <summary>How I got into the web</summary>
+          <p>I used to take a service van out to fix trucks in Canada. From 2018 to 2020 I was mostly working on the trucks. I needed a way to keep track of the jobs, so I built a work-order app.</p>
+          <p>From 2020 to 2024, most of my time went into the app and getting it into the hands of other mechanics. I moved the records over from JotForm without any downtime.</p>
+          <a href="/lab/r3/workshop/">Visit the workshop</a>
+        </details>
+      </div>
+    </section>
+
+    <section class="spread" id="thoughts" aria-labelledby="thoughts-title">
+      <h2 id="thoughts-title"><a href="./thoughts/">Thoughts</a></h2>
+      <div class="copy">
+        <p class="lead">I write about the tools I build for myself and where they break.</p>
+        <PostList home="v1" />
+      </div>
+    </section>
+
+    <section class="spread" id="contact" aria-labelledby="hello-title">
+      <h2 id="hello-title">Write to me</h2>
+      <div class="copy">
+        <p>You can also find me on <a href={linkedin}>LinkedIn</a>.</p>
+        <Contact home="v1" />
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/lab/versions/" title="Other versions of this site" aria-label="Dawood Kamar, other versions of this site">Dawood Kamar</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</Shell>
+
+<style>
+  header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: min(100% - 2 * var(--gutter), 88rem);
+    margin-inline: auto;
+    padding-block: clamp(.65rem, 1.7vw, 1.75rem);
+    font-size: clamp(.9rem, 1.25vw, 1rem);
+    font-weight: 610;
+  }
+  .place, nav { display: flex; align-items: center; }
+  .place { gap: .6rem; }
+  nav { gap: clamp(1.1rem, 3vw, 2.75rem); }
+  header a, footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  header a:hover, footer a:hover, h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .hello {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    margin: 0 auto;
+    padding: 0 var(--gutter) clamp(2rem, 5vh, 4rem);
+    min-height: clamp(40rem, calc(93svh - 6rem), 60rem);
+    text-align: center;
+  }
+  .portrait {
+    width: min(76vw, max(16rem, 38svh), 25rem);
+    margin-block-end: -.6rem;
+    height: auto;
+  }
+  .hello p {
+    max-width: 28ch;
+    margin-block-start: .9rem;
+    font-size: clamp(1.375rem, 1rem + .85vw, 1.875rem);
+    letter-spacing: -.031em;
+    font-weight: 520;
+    line-height: 1.38;
+    text-wrap: balance;
+  }
+  .hello a { text-decoration-color: var(--accent); }
+  .hello a:hover { color: var(--accent); }
+  .spread {
+    width: min(100% - 2 * var(--gutter), 55.5rem);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 2.4fr);
+    gap: 2rem;
+    margin: clamp(5rem, 10vw, 10.25rem) auto 0;
+    scroll-margin-top: clamp(3rem, 7vw, 6rem);
+  }
+  #work { margin-top: clamp(3.5rem, 6vw, 6rem); }
+  h2 {
+    color: var(--accent);
+    letter-spacing: -.04em;
+    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+    line-height: 1.36;
+  }
+  h2 a { text-decoration: none; }
+  .copy { display: grid; gap: 1.275rem; }
+  .copy a { text-decoration-color: var(--accent); }
+  .copy a:hover { color: var(--accent); }
+  .lead {
+    font-size: clamp(1.375rem, 2.15vw, 1.75rem);
+    font-weight: 530;
+    letter-spacing: -.033em;
+    line-height: 1.38;
+    margin-bottom: .5rem;
+  }
+  h3 { font-size: 1.25em; margin-block: 1.5rem -.5rem; letter-spacing: -.035em; }
+  details { margin-top: .85rem; }
+  details p { margin-block: 1rem; }
+  summary {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    list-style: none;
+    font-weight: 645;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+'; font-size: 1.375em; font-weight: 480; width: .85em; transition: transform .2s; text-align: center; }
+  details[open] summary::before { transform: rotate(45deg); }
+  footer { margin-block-start: clamp(5rem, 10vw, 11rem); color: var(--muted); }
+  @media (max-width: 44rem) {
+    .spread { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
+    .hello { min-height: clamp(35rem, calc(93svh - 4rem), 49rem); }
+    .hello p { margin-top: 1.4rem; }
+    h2 { font-size: 1.625rem; }
+  }
+  @media (max-width: 29rem) {
+    header { padding-top: .9rem; font-size: clamp(.8125rem, 3.7vw, .975rem); }
+    .place { gap: .4rem; }
+    .place svg { width: 15px; }
+    nav { gap: 3.7vw; }
+    .portrait { margin-block-end: .25rem; }
+  }
+</style>

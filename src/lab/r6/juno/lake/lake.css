@@ -1,0 +1,217 @@
+/* juno, lake study (not registered): his name standing on the lake. White sky, real water, one reflection. */
+@font-face {
+  font-family: 'Audiowide';
+  src: url('/lab/r6/juno/fonts/audiowide.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geologica';
+  src: url('/lab/r6/juno/fonts/geologica.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --sky: #ffffff;
+  --deep: #0e2740;
+  --lake: #1b5a9c;
+  --mist: #55657a;
+  --glint: #eef4fa;
+  --line: #d9e2ec;
+  --field-edge: #7f8ea0;
+  --display: 'Audiowide', 'Trebuchet MS', sans-serif;
+  --text: 'Geologica', system-ui, sans-serif;
+  --gutter: 1.25rem;
+  /* Audiowide at line-height 0.92: the baseline sits this far above the bottom of the line box */
+  --below: 0.116em;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--deep);
+  font: 300 1.0625rem/1.62 var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+b, strong { font-weight: 500; }
+
+a { color: var(--lake); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 2px; }
+::selection { background: #cfe1f3; }
+
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--deep); color: #fff; padding: 0.6rem 0.9rem; border-radius: 6px; z-index: 10; }
+.skip:focus { top: 0.75rem; }
+
+/* ------------------------------------------------------------ first screen */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.top { padding: 1.1rem var(--gutter) 0; }
+.top ul { display: flex; gap: 1.2rem; font-size: 1rem; font-weight: 400; }
+.top a { color: var(--deep); text-decoration: none; display: inline-block; padding: 0.4rem 0; white-space: nowrap; }
+.top a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.say-role { padding: 0.9rem var(--gutter) 0; color: var(--mist); font-size: 1rem; font-weight: 400; text-wrap: balance; }
+.say-line { padding-inline: var(--gutter); margin-bottom: 1.5rem; max-width: 24em; font-size: 1.3125rem; line-height: 1.36; letter-spacing: -0.012em; text-wrap: balance; }
+
+.shore { margin-top: auto; padding-top: 2.5rem; display: flex; flex-direction: column; }
+.name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: calc((100vw - 2 * var(--gutter)) / 4.42);
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+  color: var(--deep);
+  padding-inline: var(--gutter);
+  margin-bottom: calc(-1 * var(--below));
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+.name span { display: block; }
+
+.water { position: relative; height: 44vh; height: 44svh; min-height: 17rem; overflow: hidden; background: #5f7f9d; touch-action: pan-y; }
+.water video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 22% 100%; }
+.water canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.water.is-live canvas { opacity: 1; }
+/* a still reflection, shown until the live one is ready, and whenever it can't run */
+.name-still {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin: 0;
+  transform-origin: 50% calc(100% - var(--below));
+  transform: translateY(var(--below)) scaleY(-1);
+  color: #0a1e30;
+  opacity: 0.5;
+  filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  transition: opacity 0.6s;
+}
+.water.is-live .name-still { opacity: 0; }
+
+/* ------------------------------------------------------------ sections */
+.page { max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+.block { padding-top: 5.5rem; }
+.block > h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 1.75rem;
+}
+.narrow { max-width: 41rem; }
+.narrow > p + p { margin-top: 1rem; }
+
+.now-big { font-size: 1.4375rem; line-height: 1.4; letter-spacing: -0.012em; text-wrap: pretty; }
+
+/* the work: two real captures, then results in sentences */
+.piece + .piece { margin-top: 3.5rem; }
+.piece-shot { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--glint); }
+.piece-shot img { width: 100%; }
+.piece-text { margin-top: 1.25rem; max-width: 41rem; }
+.piece-text h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.3; }
+.piece-text p { margin-top: 0.5rem; }
+.piece-when { color: var(--mist); font-size: 0.9375rem; }
+
+.also { margin-top: 4rem; max-width: 41rem; }
+.also li { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.also li:last-child { border-bottom: 1px solid var(--line); }
+
+.how-first { font-size: 1.3125rem; line-height: 1.4; letter-spacing: -0.012em; }
+
+.posts li + li { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.post-title { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; }
+.post-title a { color: var(--deep); text-decoration-color: var(--line); }
+.post-title a:hover { text-decoration-color: var(--deep); }
+.post-desc { margin-top: 0.3rem; }
+.post-meta { margin-top: 0.45rem; color: var(--mist); font-size: 0.9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.draft { border: 1px solid var(--field-edge); color: var(--deep); border-radius: 4px; padding: 0 0.4rem; font-size: 0.8125rem; line-height: 1.55; font-weight: 400; }
+.posts-more { margin-top: 2rem; }
+.posts-empty { color: var(--mist); }
+
+.cf { margin-top: 1.75rem; }
+.cf-pair { display: grid; gap: 0 1rem; }
+.cf-field { margin-bottom: 1rem; }
+.cf-field label { display: block; font-size: 0.9375rem; font-weight: 500; margin-bottom: 0.35rem; }
+.cf-field input,
+.cf-field textarea {
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  color: var(--deep);
+  background: var(--glint);
+  border: 1px solid var(--field-edge);
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+}
+.cf-field textarea { resize: vertical; min-height: 8rem; display: block; }
+.cf-field input:focus-visible,
+.cf-field textarea:focus-visible { outline: 2px solid var(--lake); outline-offset: 1px; border-color: var(--lake); background: #fff; }
+.cf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+.cf-send {
+  font: 500 1rem/1 var(--text);
+  color: #fff;
+  background: var(--deep);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.cf-send:hover { background: var(--lake); }
+.cf-note { color: var(--mist); font-size: 0.9375rem; }
+.elsewhere { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* the page closes where his own site began: him, by the lake */
+.lakeside { margin-top: 6rem; position: relative; overflow: hidden; aspect-ratio: 5 / 6; background: #6f93b8 url('/lab/c/img/lake-800.webp') 30% 50% / cover no-repeat; }
+.lakeside img { position: absolute; right: -6%; bottom: 0; height: 78%; width: auto; max-width: none; }
+
+.foot { padding: 1.75rem var(--gutter) 2.25rem; color: var(--mist); font-size: 0.9375rem; }
+.foot p + p { margin-top: 0.4rem; }
+.foot a { color: var(--mist); }
+.foot a:hover { color: var(--deep); }
+
+.ty { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem; }
+.ty h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.75rem, 6.5vw, 3rem); letter-spacing: -0.012em; line-height: 1.1; }
+.ty p { margin-top: 1.25rem; }
+
+/* ------------------------------------------------------------ wider screens */
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+  body { font-size: 1.125rem; }
+  .hero { position: relative; }
+  .top { position: absolute; right: 0; top: 0; padding-top: 1.35rem; }
+  .top ul { gap: 2.25rem; font-size: inherit; }
+  .say-role { font-size: 1.0625rem; padding-top: 1.75rem; padding-right: 28rem; }
+  .say-line { font-size: clamp(1.5rem, 2.1vw, 1.9375rem); margin-bottom: 2.25rem; max-width: 23em; }
+  .name { font-size: calc((100vw - 2 * var(--gutter)) / 8.2); }
+  .name span { display: inline; }
+  .water { height: 40vh; height: 40svh; min-height: 15rem; }
+  .water video { object-position: 50% 100%; }
+  .block { padding-top: 8.5rem; }
+  .block > h2 { font-size: 1.5rem; margin-bottom: 2.25rem; }
+  .now-big { font-size: 1.875rem; line-height: 1.36; }
+  .how-first { font-size: 1.5rem; }
+  .cf-pair { grid-template-columns: 1fr 1fr; }
+  .lakeside { margin-top: 9rem; aspect-ratio: auto; height: min(74vh, 40rem); background-image: url('/lab/c/img/lake-1540.webp'); background-position: 50% 62%; }
+  .lakeside img { right: 0; height: 92%; }
+}
+@media (min-width: 64rem) {
+  .piece { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem; align-items: end; }
+  .piece + .piece { margin-top: 5rem; }
+  .piece-text { margin-top: 0; padding-bottom: 0.25rem; }
+  .also { margin-top: 6rem; }
+}

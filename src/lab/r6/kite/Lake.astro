@@ -1,0 +1,245 @@
+---
+import { cv, role } from './site';
+
+// Sparse, repeatable pinpoints of light in the sky after dark.
+const stars = Array.from({ length: 88 }, (_, n) => {
+  const x = ((n * 71.219) % 100).toFixed(2);
+  const y = ((n * n * .729 + n * 1.71) % 25).toFixed(2);
+  return `${x}vw ${y}svh ${n % 3}px ${n % 9 === 0 ? .45 : 0}px rgb(223 238 255 / ${.32 + (n % 6) * .1})`;
+}).join(',');
+---
+<section class="lake" aria-label="Introduction" data-lake>
+  <img class="photo" src="/lab/c/img/lake-1540.webp" width="1540" height="750" alt="" fetchpriority="high" />
+  <div class="light" aria-hidden="true"></div>
+  <div class="stars" style={{ boxShadow: stars }} aria-hidden="true"></div>
+  <header>
+    <button type="button" class="motion" data-motion hidden aria-label="Pause the water" title="Pause the water">
+      <svg aria-hidden="true" width="44" height="25" viewBox="0 0 44 25" stroke="currentColor" fill="none" stroke-width="1.8">
+        <path d="M1 10Q7.5 5 14 10T27 10 M1 17Q7.5 12 14 17T27 17" />
+        <path class="pause" d="M34 7v11M40 7v11" />
+        <path class="play" d="M33 7v11l9-5.5Z" />
+      </svg>
+    </button>
+    <nav aria-label="Navigation">
+      <a href="#work">Work</a>
+      <a href="#thoughts">Thoughts</a>
+      <a href="#contact">Contact</a>
+      <a href={cv}>CV</a>
+    </nav>
+  </header>
+
+  <h1 class="shore" data-name><span>Dawood</span> <span>Kamar</span></h1>
+  <div class="mirror" aria-hidden="true">
+    <div class="shore"><span>Dawood</span> <span>Kamar</span></div>
+  </div>
+  <button type="button" class="surface" disabled data-water aria-label="Make a ripple in the lake">
+    <canvas aria-hidden="true"></canvas>
+  </button>
+
+  <div class="caption">
+    <div aria-live="polite">
+      <p data-by-day>{role}</p>
+      <p data-by-night hidden>Side projects I use myself</p>
+      <p class="where">Switzerland</p>
+    </div>
+    <a class="down" href="#work" aria-label="See my work">
+      <svg aria-hidden="true" width="25" height="36" viewBox="0 0 25 36" stroke="currentColor" stroke-width="1.75" fill="none">
+        <path d="M12.5 1v31M2 22l10.5 11L23 22" />
+      </svg>
+    </a>
+    <button type="button" class="switch" data-light hidden aria-controls="work">
+      <span data-by-day>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+          <path d="M21.5 14A9.7 9.7 0 0 1 10 2.5 9.7 9.7 0 1 0 21.5 14Z"/>
+        </svg>
+        Side projects
+      </span>
+      <span data-by-night hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+        </svg>
+        Day job
+      </span>
+    </button>
+  </div>
+</section>
+
+<style>
+  @font-face {
+    font-family: Audiowide;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/lab/r6/kite/font/audiowide.woff2') format('woff2');
+  }
+  .lake {
+    --shore: 52%;
+    --gap: clamp(.6rem, 1.8svh, 1.5rem);
+    --edge: clamp(1.375rem, 4.1vw, 5rem);
+    color: white;
+    position: relative;
+    height: max(34rem, 100svh);
+    isolation: isolate;
+    overflow: clip;
+    background: #1c4973;
+  }
+  .photo {
+    position: absolute;
+    width: 112%;
+    max-width: none;
+    height: 114%;
+    inset: -7% -6%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: rotate(-3deg);
+  }
+  .light {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      rgb(2 28 59 / 66%), rgb(10 47 87 / 45%) 27%, rgb(5 34 61 / 50%) 48%,
+      rgb(7 45 80 / 17%) 58%, rgb(0 23 49 / 65%) 81%, rgb(0 23 49 / 79%) 100%);
+  }
+  .light::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #020f28 0%, #051e4ee8 15%, #18326f66 39%, #203b6800 50%, #03193c55 100%);
+    opacity: 0;
+    transition: opacity .85s;
+  }
+  .stars {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 1;
+    width: 1.2px;
+    height: 1.2px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .55s;
+  }
+  .photo, .surface { transition: filter .8s; }
+  :global(.after-dark) .photo, :global(.after-dark) .surface { filter: saturate(1.7) hue-rotate(9deg) brightness(.7); }
+  :global(.after-dark) .light::after, :global(.after-dark) .stars { opacity: 1; }
+  header, .caption {
+    position: absolute;
+    z-index: 2;
+    inset-inline: var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 1.35;
+    font-size: clamp(1rem, 1.4vw, 1.3125rem);
+    font-weight: 490;
+    letter-spacing: -.018em;
+  }
+  header { top: clamp(1rem, 3.2svh, 2rem); }
+  nav { display: flex; gap: clamp(1.375rem, 3.15vw, 3.75rem); margin-inline-start: auto; }
+  .lake a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .lake :focus-visible { outline-color: white; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .motion { width: 44px; height: 44px; display: grid; place-items: center; }
+  .motion:not(.paused) .play, .motion.paused .pause { display: none; }
+  .shore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: .245em;
+    width: 100%;
+    font: 400 10.55vw/.94 Audiowide, sans-serif;
+    letter-spacing: -.062em;
+    text-align: center;
+  }
+  h1 {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% - var(--shore) + var(--gap));
+    text-shadow: 0 .014em .09em rgb(8 36 64 / 12%);
+  }
+  .mirror, .surface { position: absolute; inset: var(--shore) 0 0; width: 100%; height: calc(100% - var(--shore)); }
+  .mirror { overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000, transparent 65%); }
+  .mirror .shore { margin-top: var(--gap); transform: scaleY(-1); opacity: .43; filter: blur(3px); }
+  .surface { display: block; margin: 0; cursor: default; appearance: none; }
+  .surface:focus-visible { outline-offset: -6px; }
+  .lake:has(.surface:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--shore) + 4px) 4px 4px;
+    z-index: 1;
+    border: 3px solid white;
+    pointer-events: none;
+  }
+  .surface canvas { width: 100%; height: 100%; }
+  .surface:enabled { cursor: pointer; }
+  .lake.enhanced .mirror { display: none; }
+  .caption {
+    bottom: clamp(1.75rem, 5svh, 4.75rem);
+    pointer-events: none;
+    font-size: clamp(1.125rem, 1.6vw, 1.5625rem);
+  }
+  .caption p { max-width: 24ch; text-wrap: balance; }
+  .where { font-size: .9em; margin-top: .25rem; font-weight: 420; }
+  .switch {
+    pointer-events: auto;
+    font-weight: 510;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    min-height: 44px;
+  }
+  .switch span { display: flex; align-items: center; gap: .6rem; }
+  .switch:hover span { text-decoration: underline; text-underline-offset: .25em; }
+  .down {
+    pointer-events: auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    justify-content: center;
+  }
+  .down svg { transition: transform .3s ease-out; }
+  .down:hover svg { transform: translateY(5px); }
+  @media (max-aspect-ratio: 10/11) {
+    .photo { object-position: 30% 50%; }
+    .shore { font-size: 20.7vw; flex-direction: column; }
+    .lake { --shore: 50%; }
+  }
+  @media (min-aspect-ratio: 2) {
+    .lake { --shore: 53%; }
+    .photo { height: 125%; top: -12.5%; }
+  }
+  @media (max-width: 44rem) {
+    nav { gap: clamp(1rem, 4.8vw, 1.8rem); }
+    header { top: .75rem; }
+    .caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: end; }
+    .caption p { font-size: clamp(1rem, 4.45vw, 1.125rem); }
+    .caption .where { font-size: 1rem; }
+    .switch span { align-items: end; flex-direction: column; gap: .35rem; }
+    .lake .down { display: none; }
+  }
+</style>
+
+<script>
+  import { initLake } from './water';
+  const lake = document.querySelector<HTMLElement>('[data-lake]');
+  if (lake) initLake(lake);
+  const light = document.querySelector<HTMLButtonElement>('[data-light]');
+  if (light) {
+    const showNight = (night: boolean) => {
+      document.body.classList.toggle('after-dark', night);
+      document.querySelectorAll<HTMLElement>('[data-by-day], [data-day]').forEach(el => el.hidden = night);
+      document.querySelectorAll<HTMLElement>('[data-by-night], [data-night]').forEach(el => el.hidden = !night);
+    };
+    showNight(new URL(location.href).searchParams.get('view') === 'night');
+    light.hidden = false;
+    light.addEventListener('click', () => {
+      const night = !document.body.classList.contains('after-dark');
+      showNight(night);
+      const url = new URL(location.href);
+      if (night) url.searchParams.set('view', 'night');
+      else url.searchParams.delete('view');
+      history.replaceState(history.state, '', url);
+    });
+  }
+</script>

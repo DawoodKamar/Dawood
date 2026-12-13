@@ -1,0 +1,267 @@
+---
+// uniform, pass 2: "The system", as the whole page. Three real projects run down five bands (spec, agents, gates,
+// person, shipped) as one stream of units, one unit per real thing. Scrolling opens each band; the work flows through.
+// The one hand-made picture sits where the one human step is.
+import Shell from '../../../../../lab/r3/shared/Shell.astro';
+import { EXPERIENCES, SITE } from '../../../../../lab/r3/shared/experiences';
+import ContactForm from '../../../../../lab/r3/front-uniform/ContactForm.astro';
+import Fig from '../../../../../lab/r3/front-uniform/Fig.astro';
+import { TITLE, CONVERSION, LANES, BANDS, FLOW, ALSO, AXIS, PATH, FACE, INK } from '../../../../../lab/r3/front-uniform/data';
+import '../../../../../lab/r3/front-uniform/uniform.css';
+
+const doorOf = (id?: string) => EXPERIENCES.find((e) => e.id === id);
+const pct = (t: number) => ((t - AXIS.from) / (AXIS.to - AXIS.from)) * 100;
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const fmt = (n: number) => n.toLocaleString('en-US');
+// a unit grid's box, wide and phone: columns × pitch, rows × pitch (the canvas draws the units into it)
+const gridStyle = (n: number, cols: [number, number], p: [number, number]) =>
+  `--w1:${r2(cols[0] * p[0])}px;--h1:${r2(Math.ceil(n / cols[0]) * p[0])}px;--w2:${r2(cols[1] * p[1])}px;--h2:${r2(Math.ceil(n / cols[1]) * p[1])}px`;
+
+// the conversion readings as a small, true chart: x is time, y is the rate
+const CW = 240, CH = 72, PL = 4, PR = 4, PT = 4, PB = 4;
+const t0 = CONVERSION.points[0].t, t1 = CONVERSION.points[CONVERSION.points.length - 1].t;
+const cpts = CONVERSION.points.map((p) => ({
+  ...p,
+  x: r2(PL + ((p.t - t0) / (t1 - t0)) * (CW - PL - PR)),
+  y: r2(PT + (1 - p.v / 5.1) * (CH - PT - PB)),
+}));
+const cline = cpts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+
+// the path: every chapter starts at its true year on one axis (same placement as /lab/r3/)
+const WIN = 24, CAP = 28, GAP = 2, PLAIN = 30;
+const rows = PATH.map((r) => {
+  const d = doorOf(r.door);
+  const x = pct(Math.min(...r.spans.map((s) => s.from)));
+  let tx: number;
+  let flip = false;
+  if (d) {
+    if (x + WIN + GAP + CAP <= 100) tx = x + WIN + GAP;
+    else { tx = x - GAP - CAP; flip = true; }
+  } else {
+    tx = Math.min(x, 100 - PLAIN);
+  }
+  return { ...r, d, x: r2(x), tx: r2(Math.max(0, tx)), flip };
+});
+
+// the hazmat glimpse's placard leaf (same table as /lab/r3/)
+type Leaf = { cx: number; cy: number; hw: number; hh: number; face: string; band?: string; line?: string };
+const LEAF: Record<string, Leaf> = {
+  [`${SITE}/hazmat/glimpse.webp`]: { cx: 50, cy: 47.92, hw: 50.89, hh: 38.17, face: '#FDFDFD', band: '2.95,50 50,2.95 97.05,50 94.38,50 50,5.62 5.62,50' },
+  [`${SITE}/shared/doors/hazmat-placard.webp`]: { cx: 49.84, cy: 42.31, hw: 33.55, hh: 25.5, face: '#F2F2EE', line: '50,7 91,47 9,47' },
+};
+---
+<Shell
+  title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+  description="I build with AI agents and grow products. Spec, agents, gates, a person, shipped: run live on three real projects."
+  page="front-uniform"
+  ground="#F3F4F5"
+>
+  <link slot="head" rel="preload" href={`${SITE}/front-uniform/fonts/fragment-mono-latin.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+
+  <header class="u-top">
+    <div class="hero-id">
+      <img class="hero-face" src={FACE} width="96" height="96" alt="" fetchpriority="high" decoding="async" />
+      <div>
+        <h1 class="hero-name">Dawood Kamar</h1>
+        <p class="hero-role">{TITLE} at Squirro<span class="hero-place">Switzerland</span></p>
+      </div>
+    </div>
+    <nav class="u-nav" aria-label="Main">
+      <a href="#system">How I build</a>
+      <a href="#shipped">Shipped</a>
+      <a href="#path">Path</a>
+      <a href={`${SITE}/thoughts/`}>Thoughts</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="u">
+    <!-- ------------------------------------------------------------ hero -->
+    <section class="hero" aria-label="Introduction">
+      <p class="hero-claim">
+        <span class="w" data-wipe="load"><span class="w-in">I build</span></span>
+        <span class="w" data-wipe="load" style="--d:0.07s"><span class="w-in">with AI agents</span></span>
+        <span class="w" data-wipe="load" style="--d:0.16s"><span class="w-in">and grow</span></span>
+        <span class="w" data-wipe="load" style="--d:0.23s"><span class="w-in">products.</span></span>
+      </p>
+      <figure class="conv">
+        <p class="conv-fig w" data-wipe="load" style="--d:0.3s"><span class="w-in"><Fig text={`${CONVERSION.from} → ${CONVERSION.to}`} /></span></p>
+        <div class="conv-plot" role="img" aria-label="Conversion rate on squirro.com: 0.6% in Q2 2024, 2.4% in Q1 2025, 5.1% in Q3 2025.">
+          <svg viewBox={`0 0 ${CW} ${CH}`} aria-hidden="true">
+            <line x1="0" x2={CW} y1={CH - PB} y2={CH - PB} class="conv-base" />
+            <path d={cline} class="conv-line" pathLength="1" />
+            {cpts.map((p, i) => {
+              const s = i === cpts.length - 1 ? 8 : 6;
+              return <rect x={r2(p.x - s / 2)} y={r2(p.y - s / 2)} width={s} height={s} class={i === cpts.length - 1 ? 'conv-now' : 'conv-pt'} style={`--i:${i}`} />;
+            })}
+          </svg>
+        </div>
+        <figcaption class="conv-cap">Conversion on squirro.com, 2024 to 2025.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ------------------------------------------------------------ the system: the whole middle of the page -->
+    <section id="system" class="sys" aria-labelledby="sys-h" data-flow={JSON.stringify(FLOW)}>
+      <canvas class="flow" aria-hidden="true"></canvas>
+      <h2 id="sys-h" class="sr">How I build</h2>
+      <div class="lanes-head">
+        <ol class="lanes-names">
+          {LANES.map((l) => <li data-lane={l.id}>{l.name}</li>)}
+        </ol>
+      </div>
+
+      {BANDS.map((b, bi) => (
+        <section class={`band band--${b.id}`} data-band={b.id} aria-labelledby={`band-${b.id}`}>
+          <div class="band-head">
+            <div class="band-sticky">
+              <h3 id={`band-${b.id}`} class="band-word w" data-w={b.word}><span class="w-in">{b.word}</span></h3>
+              <p class="band-line">{b.line}</p>
+              {b.id === 'person' && (
+                <figure class="ink">
+                  <span class="ink-block" aria-hidden="true"></span>
+                  <img src={INK} width="720" height="960" alt="Ink drawing of Dawood, smiling" loading="lazy" decoding="async" />
+                </figure>
+              )}
+              {b.id === 'ship' && (
+                <button class="again" type="button" data-run-again hidden>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8.4A5.2 5.2 0 1 1 11.6 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /><path d="M12.4 1.6v3.2H9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <span>Run again</span>
+                </button>
+              )}
+            </div>
+          </div>
+          <div class="band-lanes">
+            {b.cells.map((c, li) => (
+              <div class={`cell cell--${c.kind}`} data-lane={LANES[li].id} role="group" aria-label={LANES[li].name}>
+                <i class="node" data-node={b.id} aria-hidden="true"></i>
+                {c.kind === 'text' && <p class="cell-t">{c.text}</p>}
+                {c.kind === 'checks' && (
+                  <ul class="checks">
+                    {c.checks.map((k) => (
+                      <li class="ck" data-from={k.from} data-to={k.to}>
+                        <svg class="ck-box" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" rx="1.5" /><path d="M3 6.2l2 2 4-4.4" /></svg>
+                        <span class="ck-l">{k.label}</span>
+                        {k.to !== undefined && <span class="ck-n"><Fig text={`${fmt(k.from ?? 0)} → ${fmt(k.to)}`} class="ck-fig" /></span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {c.kind === 'eval' && (
+                  <>
+                    <div class="grid" data-grid="eval" data-n={c.n} data-cols={c.cols.join(',')} style={gridStyle(c.n, c.cols, c.pitch)}></div>
+                    <p class="ev"><b class="fig" data-count={c.pass}>{c.pass}</b> {c.text}</p>
+                    <p class="ev-note">{c.note}</p>
+                  </>
+                )}
+                {c.kind === 'person' && <p class="cell-t"><mark class="hl">{c.text}</mark></p>}
+                {c.kind === 'ship' && (
+                  <>
+                    <p class="big"><b class="fig" data-count={c.n}>{fmt(c.n)}</b></p>
+                    <p class="cell-t cell-t--ship">{c.text}</p>
+                    <div class="grid" data-grid="ship" data-n={c.n} data-cols={c.cols.join(',')} style={gridStyle(c.n, c.cols, c.pitch)}></div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <!-- ------------------------------------------------------------ also shipped -->
+    <section id="shipped" class="also" aria-labelledby="also-h">
+      <h2 id="also-h" class="also-h w" data-wipe="view"><span class="w-in">Also shipped</span></h2>
+      <ul class="also-list">
+        {ALSO.map((a, i) => (
+          <li class="also-it" data-rail style={`--i:${i}`}>
+            <p class="also-fig"><Fig text={a.fig} /></p>
+            <p class="also-t">{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ------------------------------------------------------------ path: before the web, with its doors -->
+    <section id="path" class="spine" aria-labelledby="path-h">
+      <h2 id="path-h" class="spine-h w" data-wipe="view"><span class="w-in">Path</span></h2>
+      <div class="spine-body">
+        <ol class="spine-rows">
+          {rows.map((r) => (
+            <li
+              id={r.id}
+              class={`srow${r.d ? ' srow--door' : ''}${r.flip ? ' srow--flip' : ''}`}
+              style={`--x:${r.x};--tx:${r.tx}`}
+              data-door-row={r.d ? '' : undefined}
+              data-tone={r.d?.tone}
+              data-world={r.d?.id}
+            >
+              {r.d && (
+                <><i class="srow-tint" aria-hidden="true"></i><i class="srow-grain" aria-hidden="true"></i></>
+              )}
+              {r.d && (
+                <div class="glimpse" data-door-glimpse data-reveal aria-hidden="true">
+                  <div class="glimpse-in">
+                    <div class="glimpse-art">
+                      <img src={r.d.glimpse} alt="" width="600" height="800" loading="lazy" decoding="async" />
+                      {r.d.id === 'chemistry' && (
+                        <div class="sig sig--drop"><b class="sig-drop"></b><span class="sig-dip"></span><span class="sig-glint"></span><span class="sig-rings"><i></i><i></i><i></i></span></div>
+                      )}
+                      {r.d.id === 'hazmat' && LEAF[r.d.glimpse] && (
+                        <div class="sig sig--leaf" style={`--cx:${LEAF[r.d.glimpse].cx};--cy:${LEAF[r.d.glimpse].cy};--hw:${LEAF[r.d.glimpse].hw};--hh:${LEAF[r.d.glimpse].hh}`}>
+                          <svg class="sig-leaf" viewBox="0 0 100 50" preserveAspectRatio="none">
+                            <polygon points="50,0 100,50 0,50" fill={LEAF[r.d.glimpse].face} />
+                            {LEAF[r.d.glimpse].band && <polygon points={LEAF[r.d.glimpse].band} fill="#0A0A0A" />}
+                            {LEAF[r.d.glimpse].line && <polygon points={LEAF[r.d.glimpse].line} fill="none" stroke="#111" stroke-width="1.3" vector-effect="non-scaling-stroke" />}
+                          </svg>
+                        </div>
+                      )}
+                      {r.d.id === 'workshop' && <div class="sig sig--beacon"><b></b></div>}
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div class="srow-cap">
+                <p class="srow-years">{r.years}</p>
+                <h3 class="srow-name">{r.name}</h3>
+                {r.d && (
+                  <a class="door" href={r.d.href} aria-label={`Step inside: ${r.d.name}, ${r.d.length}`} data-door={r.d.id} data-door-img={r.d.glimpse} data-door-ground={r.d.ground} data-door-tone={r.d.tone} data-door-through={r.d.through ? '' : undefined}>
+                    <svg class="door-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2.5 18.5V2.5h9v16" fill="none" stroke="currentColor" stroke-width="1.4" /><path class="door-leaf" d="M2.5 2.5l6 1.6v15.4l-6-1" fill="currentColor" /></svg>
+                    <span>Step inside</span>
+                  </a>
+                )}
+              </div>
+              <div class="srow-track" aria-hidden="true">
+                {r.spans.map((s) => (
+                  <span class={`bar${s.open ? ' bar--open' : ''}${s.shift ? ' bar--shift' : ''}`} style={`left:${r2(pct(s.from))}%;width:${r2(pct(s.to) - pct(s.from))}%`}></span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ contact -->
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="contact-text">
+        <h2 id="contact-h" class="contact-h w" data-wipe="view"><span class="w-in">Write to me.</span></h2>
+        <ul class="contact-links">
+          <li><a class="ul" href="https://linkedin.com/in/dawood-kamar" rel="noopener">LinkedIn</a></li>
+          <li><a class="ul" href={`${SITE}/cv/`}>CV</a></li>
+          <li><a class="ul" href={`${SITE}/thoughts/`}>Thoughts</a></li>
+        </ul>
+      </div>
+      <ContactForm />
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Dawood Kamar</p>
+    <p class="foot-role">{TITLE} at Squirro. Switzerland.</p>
+    <a class="foot-top ul" href="#main">Back to the top</a>
+  </footer>
+</Shell>
+
+<script>
+  import '../../../../../lab/r3/front-uniform/uniform.js';
+</script>

@@ -1,0 +1,8 @@
+0 {"size":[390,844,3],"fcp":160,"start":222,"end":1055,"duration":833,"p95":16.8,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+1 {"size":[390,844,3],"fcp":44,"start":176,"end":1009,"duration":833,"p95":16.8,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+2 {"size":[390,844,3],"fcp":40,"start":169,"end":1002,"duration":833,"p95":16.7,"max":16.8,"long":[],"cls":0,"early":[[52,33.4,0,false]],"slow":[],"value":"5.1%"}
+3 {"size":[390,844,3],"fcp":40,"start":167,"end":1000,"duration":833,"p95":16.7,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+4 {"size":[390,844,3],"fcp":40,"start":161,"end":994,"duration":833,"p95":16.8,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+5 {"size":[390,844,3],"fcp":44,"start":160,"end":993,"duration":833,"p95":16.8,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+6 {"size":[390,844,3],"fcp":40,"start":171,"end":1004,"duration":833,"p95":16.7,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+7 {"size":[390,844,3],"fcp":44,"start":164,"end":997,"duration":833,"p95":16.7,"max":16.7,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}

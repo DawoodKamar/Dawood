@@ -1,0 +1,39 @@
+---
+import { experience } from '../../r3/shared/experiences'
+import Arrow from './Arrow.astro'
+import Plate from './Plate.astro'
+const history = [
+  { id: 'workshop', photo:'van', place:'Canada', heading:'Truck mechanic', text:'My first app handled work orders for me, other mechanics and a fleet company.' },
+  { id: 'hazmat', photo:'drums', place:'Ontario', heading:'Hazardous waste', text:'I transported hazardous waste for recycling.' },
+  { id: 'chemistry', photo:'glass', place:'Toronto', heading:'Chemistry', text:'B.Sc., Toronto Metropolitan University.' },
+] as const
+---
+{history.map(({id,photo,place,heading,text})=>{
+  const room = experience(id)!
+  const inside = id === 'workshop' ? '/lab/r3/workshop/photo/open-doors.webp' : room.glimpse
+  const runtime = room.length === 'about a minute' ? '≈1 min' : room.length.replace('about ', '≈').replace('seconds', 'sec')
+  return (
+    <section id={room.row} class={`room ${id}`} data-door-row aria-labelledby={id}>
+      <div class="screen" aria-hidden="true">
+        <Plate name={photo} class="footage"/>
+      </div>
+      {id === "workshop" && <Plate name="forest" class="treeline" />}
+      <div class="stop">
+        <div class="reading">
+          <p class="date">{room.roomYears} <span>{place}</span></p>
+          <h2 id={id}>{heading}</h2>
+          <p>{text}</p>
+          {id === 'workshop' && <p>Shipping software other businesses use since 2018.</p>}
+          <a class="door" href={room.href} data-door={room.id} data-door-img={inside}
+            data-door-ground={room.ground} data-door-tone={room.tone} aria-label={`Step inside ${heading}, ${room.length}`}>
+            <span class="finder" aria-hidden="true">
+              <span class="window" data-door-glimpse><img loading="lazy" src={inside} alt="" width="900" height="1200" decoding="async"/></span>
+            </span>
+            <span class="pill">Step inside <Arrow /></span>
+            <span class="length">{runtime}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+})}

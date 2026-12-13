@@ -1,0 +1,119 @@
+---
+// Site-only copy of the shared shell. Keep the same overlay nodes and lifecycle in the rooms.
+import { ClientRouter } from 'astro:transitions';
+import '../../r3/shared/tokens.css';
+import './site.css';
+import Arrow from './Arrow.astro';
+interface Props { title: string; description: string; thanks?: boolean }
+const { title, description, thanks = false } = Astro.props;
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname, site);
+const ogUrl = new URL('/lab/r3/shared/og.jpg', site).toString();
+const ground = '#F6F6F3';
+const home = thanks ? '/lab/r4/yankee/' : '';
+const nav = [['Work','work'],['How I ship','method'],['Before the web','path'],['Contact','contact']];
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style={ground ? `--page-ground:${ground}` : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={ground ?? '#F1F2EE'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <link rel="preload" href="/lab/r3/shared/fonts/switzer-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/lab/r3/shared/fonts/martian-mono-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <script is:inline>
+      // State classes on <html>. The ClientRouter replaces <html> attributes on every swap,
+      // so the same function runs again on astro:after-swap.
+      (function () {
+        var d = document.documentElement;
+        function apply() {
+          var c = d.classList;
+          var mq = function (q) { return window.matchMedia(q).matches; };
+          c.add('js');
+          c.toggle('rm', mq('(prefers-reduced-motion: reduce)'));
+          c.toggle('fine', mq('(hover: hover) and (pointer: fine)'));
+          // no-gl: only when a WebGL2 context really can't be made (tested once, then the context is let go)
+          if (window.__r3gl === undefined) {
+            window.__r3gl = false;
+            try {
+              var g = document.createElement('canvas').getContext('webgl2');
+              if (g) { window.__r3gl = true; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+            } catch (e) { /* blocked */ }
+          }
+          c.toggle('no-gl', !window.__r3gl);
+        }
+        apply();
+        if (!window.__r3classes) {
+          window.__r3classes = apply;
+          document.addEventListener('astro:after-swap', apply);
+        }
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body data-page={thanks ? 'yankee-thanks' : 'yankee'} data-chrome="light">
+    <a class="r3-skip" href="#main">Skip to content</a>
+    <header class="y-header y-wrap">
+      <a class="brand" href={home || '#main'}>
+        <svg aria-hidden="true" width="42" height="32" viewBox="0 0 42 32" fill="currentColor">
+          <circle cx="16" cy="16" r="15.5" />
+          <circle cx="26" cy="16" r="15.5" />
+          <path fill="var(--paper)" d="M21 1.33A15.5 15.5 0 0 0 21 30.67A15.5 15.5 0 0 0 21 1.33Z"/>
+        </svg>
+        <span>Dawood Kamar<span class="place">Switzerland</span></span>
+      </a>
+      <span class="location">Switzerland</span>
+      <nav aria-label="Main">
+        {nav.map(([title,hash]) => <a href={home + '#' + hash}>{title}</a>)}
+      </nav>
+    </header>
+    <div class="r3-chrome r3-chrome--site">
+      <div class="r3-right">
+        <a class="r3-cv" href="/lab/r3/cv/">View CV <Arrow dir="out" /></a>
+        <button class="r3-menu" type="button" aria-expanded="false" aria-controls="r3-panel" data-menu>Menu</button>
+      </div>
+    </div>
+    <div class="r3-panel" id="r3-panel" inert>
+      <nav aria-label="Menu">
+        <a href={home || '#main'}>Dawood Kamar</a>
+        {nav.map(([title,hash]) => <a href={home + '#' + hash}>{title}</a>)}
+        <a href="/lab/r3/cv/">View CV</a>
+        <a href="/lab/r3/thoughts/">Thoughts</a>
+      </nav>
+      <button class="r3-menu r3-menu--close" type="button" data-menu-close>Close</button>
+    </div>
+
+    <slot />
+
+    <footer class="y-footer y-wrap">
+      <a href={home || '#main'}>Dawood Kamar <Arrow dir={thanks ? 'left' : 'down'}/></a>
+      <a href="/lab/r3/thoughts/">Thoughts</a>
+      <a href="https://linkedin.com/in/dawood-kamar">LinkedIn <Arrow dir="out"/></a>
+    </footer>
+    <div class="r3-scrim" aria-hidden="true"></div>
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+
+
+    <script>
+      import './chrome.js';
+    </script>
+  </body>
+</html>

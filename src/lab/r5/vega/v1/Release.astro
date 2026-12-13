@@ -1,0 +1,45 @@
+---
+import { EXPERIENCES } from '../../../r3/shared/experiences';
+import Arrow from './Arrow.astro';
+const targets = [
+  { name:'CV', id:'cv', href:'/lab/r3/cv/' },
+  { name:'Thoughts', id:'thoughts', href:'/lab/r3/thoughts/' },
+  ...EXPERIENCES
+];
+---
+<section class="release" id="release" aria-labelledby="check-title" data-release>
+  <div class="spread">
+    <div class="copy">
+      <h2 id="check-title">Does it<br/>open?</h2>
+      <p>My side project went down for 37 minutes. I added the check that would’ve caught it. Now CI opens every page before release.</p>
+      <p>217 pull requests went through CI in ten weeks.</p>
+    </div>
+    <div class="tester">
+      <div class="arc" aria-hidden="true">
+        <svg viewBox="0 0 380 213" fill="none">
+          <defs>
+            <linearGradient id="brass" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="#ecefed"/>
+              <stop offset=".55" stop-color="#d3d7d6"/>
+              <stop offset="1" stop-color="#b0b7bb"/>
+            </linearGradient>
+          </defs>
+          {targets.map((_,i)=><g class="station" transform={`rotate(${36*i} 190 190)`}>
+            <path d="M1 188A189 189 0 0 1 36.05 80.34L67.23 102.98A150.5 150.5 0 0 0 39.5 188Z" fill="url(#brass)"/>
+            <path d="M1 188A189 189 0 0 1 36.05 80.34L67.23 102.98A150.5 150.5 0 0 0 39.5 188Z" class="pulse"/>
+            {Array.from({length:15},(_,i)=><path d={i===7?'M13 190H35':'M26 190H35'} transform={`rotate(${(i+1)*2.25} 190 190)`} stroke="currentColor" stroke-width="1.5"/>)}
+          </g>)}
+          <g class="needle"><path fill="#fe5309" d="M6 190l37-5v10z"/></g>
+        </svg>
+        <div class="count-window"><span data-responded>0</span><span>/5</span></div>
+        <span class="status-text" data-current>Pages checked</span>
+      </div>
+      <ul class="tested" aria-label="Pages in this check">
+        {targets.map(t=><li data-url={t.href} data-key={t.id}><i aria-hidden="true"></i>{t.name}</li>)}
+      </ul>
+      <p role="status" class="sr" data-report></p>
+      <button type="button" class="action test" data-run><span>Check these pages</span><Arrow/></button>
+      <noscript><p>Turn on JavaScript to run the live check.</p></noscript>
+    </div>
+  </div>
+</section>

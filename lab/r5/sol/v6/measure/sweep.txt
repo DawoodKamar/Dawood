@@ -1,0 +1,10 @@
+{
+  first: 360,
+  last: 1920,
+  total: 1585,
+  maxOver: 0,
+  minTarget: 44,
+  tiny: 13,
+  gap: 12.75,
+  problems: 0
+} []

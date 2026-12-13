@@ -1,0 +1,177 @@
+/* The second count. On this side of the launch the instrument is resting
+   on a cool white surface, with its case closed again. */
+.outage {
+  background:#eff4fa; box-shadow:0 0 0 100vw #eff4fa;
+  padding-block:clamp(58px,7vw,129px); align-items:center;
+}
+.outage-heading { width:100%; }
+.outage-heading .label { min-height:0; }
+.outage-heading>p:last-child { margin:1.2em 0 0; max-width:22em; }
+.pulls { width:100%; align-self:center; }
+.change-count { width:100%; display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; border-radius:10px; }
+.change-count:focus-visible { outline-color:var(--blue); }
+.front-view {
+  width:min(100%,590px); position:relative; aspect-ratio:1248/832; display:block;
+  container-type:inline-size; isolation:isolate; background:#eff4fa;
+  transform-origin:50% 95%; pointer-events:none; user-select:none; -webkit-user-select:none;
+}
+.front-view img { display:block; width:100%; height:auto; }
+/* Keep the white photo backdrop and the cap on their own layer. WebKit can
+   multiply the light lettering into its black window if they share a layer. */
+.front-photo { position:relative; display:block; mix-blend-mode:multiply; }
+.front-photo::before,.front-photo::after {
+  content:''; position:absolute; pointer-events:none;
+}
+.front-photo::before { top:13%; left:40%; width:20%; height:9%; background:white; }
+.front-photo::after {
+  inset:0; clip-path:polygon(39% 12%,61% 12%,61% 24.5%,51.5% 24.5%,51.5% 27%,48.5% 27%,48.5% 24.5%,39% 24.5%);
+  background:url('/lab/r5/lyra/counter-flat.webp') center/100% auto no-repeat; transition:transform var(--snap);
+}
+.change-count:active .front-photo::after { transform:translateY(2.6%); }
+.front-view .bezel {
+  left:32.66%; top:50.55%; width:33.95%; height:19.55%; transform:none;
+  font-size:13.65cqw; padding-inline:1.1cqw; border-radius:.4cqw;
+  display:block;
+}
+.film-strip { display:block; height:100%; }
+.exposure-count { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; height:100%; gap:.35cqw; }
+.exposure-count:last-child { font-size:12.65cqw; }
+.front-view .drum { height:100%; display:grid; place-content:center; text-shadow:.15cqw .35cqw .15cqw #0008; }
+.front-view .drum::before { content:attr(data-number); }
+.front-view .under { width:65%; height:6%; bottom:1.2%; left:17.5%; translate:none; background:radial-gradient(ellipse at center,#0a275961, #10307439 32%,transparent 69%); }
+#release-count { margin-top:19px; font-weight:680; font-size:clamp(16px,1.43vw,24px); letter-spacing:-.024em; text-align:center; }
+.change-label { display:flex; gap:.53em; align-items:center; min-height:44px; font-size:clamp(16px,1.15vw,18px); font-weight:690; color:var(--blue); }
+.change-label .icon { transition:transform var(--snap); }
+.change-count:hover .icon { transform:rotate(-30deg); }
+.change-count:active .icon { transform:rotate(10deg); }
+@media(max-width:790px) {
+  .outage { align-items:stretch; }
+  .outage h3 { font-size:clamp(38px,10.4vw,75px); }
+  .outage-heading>p:last-child { max-width:25em; }
+  .pulls { margin-top:30px; }
+  .front-view { width:min(126%,485px); }
+  #release-count { margin-top:14px; }
+}
+@media (max-width:510px) and (max-height:690px) {
+  .outage { padding-block:45px 72px; }
+  .pulls { margin-top:20px; }
+  .front-view { width:min(116%,397px); }
+}
+@media(scripting:none) { .change-label { display:none; } }
+
+/* The edge and see-through gears are from the same clear case as the
+   front counter. The aperture behind each label is a native form field. */
+.contact {
+  --metal:linear-gradient(124deg,#647486,#f1f7ff 13%,#8696ad 27%,#e2edff 47%,#485c79 73%,#f9ffff 90%,#647e95);
+  position:relative; isolation:isolate; color:#fff;
+  padding-block:clamp(54px,6.5vw,118px);
+  background:#111e35;
+}
+.contact { overflow:hidden; }
+.contact::before {
+  content:""; z-index:-1; position:absolute; inset:-3%;
+  background:linear-gradient(178deg,#5471a320,#163a591a 25%,#0e254163 51%,#0b192feb 94%),
+    url('/lab/c/img/lake-1540.webp') left 43% / cover no-repeat;
+  filter:blur(3px);
+}
+.station {
+  display:grid; grid-template-columns:1fr 1fr; align-items:stretch;
+  column-gap:clamp(25px,5vw,90px); max-width:1440px;
+}
+.contact-head { display:grid; justify-items:start; align-content:end; gap:clamp(12px,1.25vw,24px); }
+.contact h2 { font-size:clamp(45px,5.75vw,110px); }
+.portrait {
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:end; justify-items:end;
+  position:absolute; z-index:-1; inset:0; pointer-events:none;
+}
+.portrait img { height:min(93%,52vw); width:auto; min-height:0; margin-right:calc(47.5% - 24px); }
+.portrait::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#081731 0%,#081731ed 9%,#0c1d3ac9 26%,transparent 56%),linear-gradient(90deg,#0a204537,transparent 43%);
+}
+.coordinates { display:flex; align-items:center; gap:clamp(22px,3.5vw,57px); }
+.coordinates .location,.coordinates .label { font-size:clamp(16px,1.15vw,20px); font-weight:660; }
+.coordinates .label { color:white; }
+.coordinates .label:focus-visible { outline-color:white; }
+.contact form {
+  --bevel:clamp(18px,2.35vw,41px);
+  position:relative; width:100%; display:grid; gap:clamp(15px,1.5vw,25px);
+  padding:clamp(34px,4vw,75px); isolation:isolate; overflow:hidden;
+  border-radius:var(--bevel);
+  color:#fff;
+  background:
+    linear-gradient(115deg,#bfe5ff2e,transparent 24%,transparent 90%,#bdeaff1a),
+    linear-gradient(140deg,#043e9bbf 0%,#021c5dc7 50%,#07368aea 84%),
+    url('/lab/r5/lyra/mechanism.webp') 52% center / cover no-repeat,#0d3392;
+  box-shadow:0 0 0 2px #06357c,0 5px 0 1px #052769,0 8px 0 #225098,
+    inset 0 2px 1px 2px #b9e4ffbf,inset 0 -3px 3px #438fff,inset 0 0 9px 3px #0b6dff,
+    0 18px 32px -12px #0b285c61;
+}
+.contact form::before,.contact form::after {
+  content:""; position:absolute; inset:12px; z-index:-1; pointer-events:none;
+  border-radius:calc(var(--bevel) - 9px);
+  border:1px solid #86c5ff75;
+  box-shadow:inset 0 0 10px 2px #08285fa6,0 0 4px 1px #001d6170;
+}
+.contact form::after {
+  border:0; box-shadow:none;
+  --screw:radial-gradient(circle,#152c4b 10%,#455066 16%,#f3faff 23%,#b1bfd8 30%,#24374d 42%,#4a81ba 51%,#123982 60%,transparent 68%);
+  background:var(--screw) top left,var(--screw) top right,var(--screw) bottom left,var(--screw) bottom right;
+  background-size:16px 16px; background-repeat:no-repeat;
+}
+.contact label { display:grid; gap:9px; font:660 clamp(16px,1.23vw,23px)/1.2 var(--read); letter-spacing:-.016em; }
+.contact input,.contact textarea {
+  width:100%; min-height:52px; color:white; padding:13px 16px;
+  background:linear-gradient(#0c121ffc,#111c2af9);
+  border:1px solid #becde0; border-radius:6px;
+  font:525 18px/1.35 var(--read); resize:vertical;
+  box-shadow:inset 0 2px 7px #000b,0 -1px 1px 2px #051c49,0 0 0 3px #75abf68a;
+  caret-color:#fefeff;
+}
+.contact :is(input,textarea):focus-visible { outline:2px solid white; outline-offset:3px; background:#001232; }
+.contact :is(input,textarea):user-invalid { border-color:#ffca72; }
+.contact .primary {
+  width:100%; min-height:57px; font-size:18px; border-radius:8px; margin-top:3px;
+  color:#fff; background:linear-gradient(#da360e,#bf2504 68%,#b92200);
+  border:1px solid #ffb29a;
+  box-shadow:0 0 0 3px #091c42,0 0 0 5px #b9c9e4,inset 0 1px 2px #fff6,inset 0 -4px 1px #8d2108,0 7px 3px #021024ad;
+  text-shadow:0 1px 1px #620900b3;
+}
+.contact .primary:focus-visible { outline-color:white; outline-offset:7px; }
+.contact .primary:active { transform:translateY(3px); box-shadow:0 0 0 3px #091c42,0 0 0 5px #b9c9e4,inset 0 4px 3px #4a1209c0; }
+.foot {
+  display:grid; grid-template-columns:auto auto auto; justify-content:space-between; align-items:center; gap:clamp(14px,2.1vw,34px);
+  padding-block:20px calc(24px + env(safe-area-inset-bottom));
+}
+.foot .home {
+  grid-column:1/-1; color:var(--blue); margin:0;
+  font:720 min(12.95vw,234px)/.99 var(--read); letter-spacing:-.069em;
+  white-space:nowrap; transition:color var(--snap);
+}
+.foot .home:hover { color:var(--ink); }
+.thanks>a:first-child { font-weight:750; color:var(--blue); }
+@media(max-width:790px) {
+  .contact { padding-block:0 43px; }
+  .contact::before {
+    height:clamp(270px,72vw,420px); inset:-5px -6px auto;
+    background:linear-gradient(0deg,#111e35 6%,#13264499 29%,transparent 75%),
+      url('/lab/c/img/lake-800.webp') 32% 54% / cover no-repeat;
+    filter:blur(2px);
+  }
+  .station { display:flex; align-items:stretch; flex-direction:column; gap:9px; }
+  .contact-head { position:relative; isolation:isolate; min-height:clamp(270px,72vw,420px); align-content:end; gap:4px; padding-bottom:14px; }
+  .portrait { position:absolute; z-index:-1; inset:0 calc(-1 * var(--edge)); height:100%; width:auto; max-width:none; aspect-ratio:auto; }
+  .portrait img { height:94%; margin-right:0; }
+  .portrait::after { background:linear-gradient(0deg,#111e35 0,#0b213fac 32%,transparent 62%),linear-gradient(90deg,#0c1e3b52,transparent 62%); }
+  .contact-head h2 { color:white; font-size:clamp(40px,10.7vw,76px); }
+  .coordinates .location,.coordinates .label { color:white; }
+  .contact form { width:min(100%,565px); align-self:center; padding:30px 25px 33px; gap:16px; }
+  .contact form::before,.contact form::after { inset:8px; }
+  .contact form::after { background-size:12px 12px; }
+  .contact label { gap:7px; }
+  .contact input,.contact textarea { border-radius:5px; min-height:48px; padding:11px 12px; font-size:16px; }
+  .contact textarea { min-height:115px; }
+  .contact .primary { min-height:52px; font-size:16px; }
+  .foot { padding-block:14px calc(24px + env(safe-area-inset-bottom)); gap:16px 0; }
+  .foot button,.foot a { font-size:15px; }
+}

@@ -1,0 +1,16 @@
+---
+// Each valid field closes one stroke of this three-part envelope.
+const marks = [
+  ['11111111111','10000000001','10000000001','10000000001','10000000001','10000000001','10000000001','11111111111'],
+  ['00000000000','01000000010','00100000100','00010001000','00001110000'],
+  ['00000000000','00000000000','00000000000','00000000000','00000000000','00110001100','01000000010']
+];
+const { sent = false } = Astro.props;
+---
+<svg class="trio" aria-hidden="true" viewBox="0 0 55 40" width="55" height="40">
+  {marks.map(rows=> (
+    <g class:list={[{on:sent}]}>
+      {rows.map((row,j)=>Array.from(row,(cell,i)=>cell==='1' && <circle cx={i*5+2.5} cy={j*5+2.5} r="2"/>))}
+    </g>
+  ))}
+</svg>

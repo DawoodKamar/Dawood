@@ -1,0 +1,41 @@
+---
+import { EXPERIENCES } from '../../../r3/shared/experiences';
+import Arrow from './Arrow.astro';
+const targets = [
+  { name:'CV', id:'cv', href:'/lab/r3/cv/' },
+  { name:'Thoughts', id:'thoughts', href:'/lab/r3/thoughts/' },
+  ...EXPERIENCES
+];
+---
+<section class="release" id="release" aria-labelledby="check-title" data-release>
+  <div class="spread">
+    <div class="copy">
+      <h2 id="check-title">37 minutes<br/>offline.</h2>
+      <p>That’s how long my side project was down. I added the check that would’ve caught it. Now CI opens every page before release.</p>
+      <p>217 pull requests through CI in ten weeks. I approve what ships.</p>
+    </div>
+    <div class="tester">
+      <div class="arc">
+        <div class="count-window" aria-hidden="true">
+          <div class="fraction">
+            <canvas width="814" height="692"></canvas>
+            <b data-responded>0</b>
+          </div>
+          <span>/5</span>
+        </div>
+        <span class="status-text" data-current aria-hidden="true">Pages checked</span>
+      </div>
+      <ul class="tested" aria-label="Pages in this check">
+        {targets.map(t=><li class="station" data-url={t.href} data-key={t.id}>
+          <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true">
+            <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="m4.7 9.1 3 3 5.6-6.2" fill="none" stroke-width="2" stroke="white"/>
+          </svg>{t.name}
+        </li>)}
+      </ul>
+      <p role="status" class="sr" data-report></p>
+      <button type="button" class="action test" data-run><span>Check these pages</span><Arrow/></button>
+    </div>
+    <noscript><p>The live page check needs JavaScript.</p></noscript>
+  </div>
+</section>

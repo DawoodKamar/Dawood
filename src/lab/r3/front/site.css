@@ -1,0 +1,165 @@
+/* CV, Thoughts and thanks: the same grid and type as the front page, set for reading. */
+
+.pg { padding: calc(var(--bar) + clamp(40px, 8vh, 96px)) var(--m) 0; }
+.pg-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.pg-title { font: 300 clamp(56px, 8.4vw, 140px)/0.9 var(--serif); letter-spacing: -0.035em; margin-left: -0.04em; }
+.pg-kicker { font: 520 15px/1.4 var(--sans); color: var(--ink-2); }
+.ul {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-out);
+}
+.ul:hover { background-size: 0 1px; background-position: 100% 100%; }
+.pg-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px;
+  margin-top: clamp(96px, 12vw, 180px);
+  padding: 24px var(--m) 40px;
+  border-top: 1px solid var(--line-2);
+  font: 450 15px/1.45 var(--sans);
+  color: var(--ink-2);
+}
+.pg-foot a { color: var(--ink); font-weight: 560; }
+.pg-foot-links { display: flex; gap: 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 46px; padding: 0 22px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sans);
+  transition: background-color 0.3s var(--ease-quiet), color 0.3s var(--ease-quiet), border-color 0.3s var(--ease-quiet), transform 0.4s var(--ease-out);
+}
+.btn--solid { background: var(--ink); color: var(--ground); }
+.btn--solid:hover { background: #2C3240; }
+.btn--line { border: 1px solid var(--ink); }
+.btn--line:hover { background: var(--ink); color: var(--ground); }
+.btn:active { transform: scale(0.97); }
+
+/* ---------------------------------------------------------------- CV */
+.cv-head { align-items: end; padding-bottom: clamp(40px, 6vw, 80px); }
+.cv-head .pg-title { grid-column: 1 / 9; }
+.cv-portrait { grid-column: 10 / 13; grid-row: 1 / 3; align-self: end; }
+.cv-portrait img { width: 100%; height: auto; }
+.cv-intro { grid-column: 1 / 8; margin-top: 28px; }
+.cv-role { font: 560 17px/1.4 var(--sans); }
+.cv-role span { display: block; font-weight: 450; color: var(--ink-2); }
+.cv-voice { margin-top: 18px; max-width: 30em; font: italic 380 clamp(20px, 1.7vw, 24px)/1.35 var(--serif); }
+.cv-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.cv-sec { padding: 22px 0 clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-2); }
+.cv-sec h2 { grid-column: 1 / 4; font: 400 clamp(24px, 2vw, 30px)/1.1 var(--serif); letter-spacing: -0.015em; }
+.cv-body { grid-column: 4 / 13; }
+.cv-job { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding-bottom: 28px; break-inside: avoid; }
+.cv-job + .cv-job { padding-top: 24px; border-top: 1px solid var(--line); }
+.cv-job h3 { font: 600 18px/1.3 var(--sans); }
+.cv-org { font-weight: 450; color: var(--ink-2); }
+.cv-when { font: 500 14px/1.6 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv-job ul { grid-column: 1 / -1; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; max-width: 46em; }
+.cv-job li { position: relative; padding-left: 18px; font: 450 16px/1.55 var(--sans); }
+.cv-job li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 7px; height: 1px; background: var(--ink); }
+.cv-job a, .cv-p a { color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.cv-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-tags li { font: 500 14px/1 var(--sans); padding: 9px 13px; border: 1px solid var(--line-2); border-radius: 999px; }
+.cv-p { font: 450 16px/1.55 var(--sans); max-width: 46em; }
+.cv-p + .cv-p { margin-top: 12px; }
+.cv-also { margin-top: 18px; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- Thoughts */
+.th-head { padding-bottom: clamp(48px, 6vw, 88px); }
+.th-head .pg-title { grid-column: 1 / 10; }
+.th-note { grid-column: 1 / 7; margin-top: 24px; font: 360 clamp(21px, 1.8vw, 26px)/1.35 var(--serif); }
+.th-list { border-top: 1px solid var(--line-2); }
+.th-item { border-bottom: 1px solid var(--line); }
+.th-link { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: 28px 0 30px; align-items: baseline; }
+.th-date { grid-column: 1 / 3; font: 500 14px/1.4 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.th-main { grid-column: 4 / 11; }
+.th-title { font: 400 clamp(26px, 2.6vw, 40px)/1.1 var(--serif); letter-spacing: -0.018em; transition: transform 0.6s var(--ease-out); }
+.th-desc { margin-top: 10px; max-width: 38em; font: 450 16px/1.5 var(--sans); color: var(--ink-2); }
+.th-meta { grid-column: 11 / 13; justify-self: end; font: 500 14px/1.4 var(--sans); color: var(--ink-2); text-align: right; }
+.th-draft { display: inline-block; margin-left: 10px; padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 999px; font: 600 12px/1 var(--sans); color: var(--ink-2); vertical-align: middle; }
+html.fine .th-link:hover .th-title { transform: translateX(8px); }
+.th-empty { grid-column: 4 / 11; padding: 40px 0 0; }
+.th-empty-lines { display: flex; flex-direction: column; gap: 0; margin-bottom: 36px; }
+.th-empty-lines span { height: 64px; border-bottom: 1px solid var(--line); }
+.th-empty-lines span:first-child { border-top: 1px solid var(--line-2); }
+.th-empty h2 { font: 400 clamp(26px, 2.4vw, 36px)/1.15 var(--serif); letter-spacing: -0.015em; }
+.th-empty p { margin-top: 12px; max-width: 32em; font: 450 16px/1.55 var(--sans); color: var(--ink-2); }
+.th-empty .cv-actions { margin-top: 24px; }
+
+/* the post */
+.post-head { padding-bottom: clamp(36px, 5vw, 64px); }
+.post-back { grid-column: 1 / -1; margin-bottom: 40px; font: 560 15px/1 var(--sans); justify-self: start; }
+.post-meta { grid-column: 1 / 4; font: 500 14px/1.6 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.post-meta span { display: block; }
+.post-meta .th-draft { display: inline-block; }
+.post-title { grid-column: 4 / 12; font: 350 clamp(40px, 5.2vw, 84px)/1.02 var(--serif); letter-spacing: -0.028em; }
+.post-desc { grid-column: 4 / 11; margin-top: 22px; font: 360 clamp(20px, 1.7vw, 24px)/1.4 var(--serif); color: var(--ink-2); }
+.prose { grid-column: 4 / 11; padding-top: 36px; border-top: 1px solid var(--line-2); font: 400 20px/1.62 var(--serif); }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { margin-top: 2em; font: 600 21px/1.3 var(--sans); letter-spacing: -0.005em; }
+.prose h3 { margin-top: 1.6em; font: 600 18px/1.35 var(--sans); }
+.prose a { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.prose strong { font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote { padding-left: 20px; border-left: 2px solid var(--ink); font-style: italic; }
+.prose code { font: 500 0.82em/1 ui-monospace, SFMono-Regular, Menlo, monospace; background: #E6E8E3; padding: 2px 5px; border-radius: 4px; }
+.prose pre { overflow-x: auto; padding: 18px; background: #E6E8E3; border-radius: 6px; font-size: 15px; }
+.prose pre code { background: none; padding: 0; }
+.prose img { border-radius: 3px; }
+
+/* ---------------------------------------------------------------- thanks */
+.ty { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: var(--bar) var(--m) 64px; }
+.ty-title { font: 300 clamp(56px, 9vw, 150px)/0.92 var(--serif); letter-spacing: -0.035em; max-width: 9em; }
+.ty-p { margin-top: 28px; max-width: 30em; font: 360 clamp(21px, 1.8vw, 26px)/1.35 var(--serif); }
+.ty .cv-actions { margin-top: 36px; }
+
+@media (max-width: 767px) {
+  .pg-grid { display: block; }
+  .cv-portrait { width: 46vw; margin: 0 0 24px auto; }
+  .cv-sec h2 { margin-bottom: 18px; }
+  .cv-job { grid-template-columns: 1fr; }
+  .cv-when { white-space: normal; }
+  .th-link { display: block; padding: 22px 0 24px; }
+  .th-meta { margin-top: 10px; text-align: left; }
+  .th-date { display: block; margin-bottom: 6px; }
+  .post-meta { margin-bottom: 18px; }
+  .post-meta span { display: inline; }
+  .post-meta span + span::before { content: ', '; }
+  .prose { font-size: 18px; }
+}
+
+/* ---------------------------------------------------------------- print: the CV on A4 */
+@page { size: A4; margin: 11mm 13mm 12mm; }
+@media print {
+  /* two A4 pages: a narrow label column, 9pt text, skills as one running line */
+  body { font-size: 9.5pt; }
+  .pg { padding: 0; }
+  .pg-foot, .cv-actions, .cv-portrait { display: none !important; }
+  .pg-grid { column-gap: 4mm; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .cv-head { padding-bottom: 4mm; }
+  .cv-head .pg-title { font-size: 26pt; grid-column: 1 / -1; }
+  .cv-intro { margin-top: 2mm; grid-column: 1 / -1; }
+  .cv-role { font-size: 10pt; }
+  .cv-role span, .cv-org { color: #333 !important; }
+  .cv-voice { font-size: 11pt; margin-top: 1.5mm; max-width: none; }
+  .cv-sec { padding: 2.5mm 0 3mm; border-top: 0.6pt solid #000; break-inside: auto; }
+  .cv-sec h2 { grid-column: 1 / 3; font-size: 11.5pt; }
+  .cv-body { grid-column: 3 / 13; }
+  .cv-job { padding-bottom: 2mm; column-gap: 4mm; }
+  .cv-job + .cv-job { padding-top: 2mm; border-top: 0.3pt solid #999; }
+  .cv-job h3 { font-size: 9.8pt; }
+  .cv-when { font-size: 8.8pt; line-height: 1.5; color: #000; }
+  .cv-job ul { margin-top: 1mm; gap: 0.8mm; max-width: none; }
+  .cv-job li, .cv-p { font-size: 9pt; line-height: 1.34; max-width: none; }
+  .cv-job li { padding-left: 3.5mm; }
+  .cv-job li::before { background: #000; }
+  .cv-p + .cv-p { margin-top: 1mm; }
+  .cv-org, .cv-also { color: #333; }
+  .cv-tags { display: block; font-size: 9pt; line-height: 1.34; }
+  .cv-tags li { display: inline; padding: 0; border: 0; font: inherit; }
+  .cv-tags li:not(:last-child)::after { content: ', '; }
+  .cv-also { margin-top: 1mm; }
+  /* the one link that needs its address on paper */
+  a[href*='linkedin.com']::after { content: ' (linkedin.com/in/dawood-kamar)'; color: #333; }
+  h2, h3 { break-after: avoid; }
+}

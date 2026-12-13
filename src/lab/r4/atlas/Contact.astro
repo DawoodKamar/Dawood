@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { ROOT } from './history';
+---
+<section class="wrap section pair contact" id="contact" aria-labelledby="contact-title">
+  <div>
+    <h2 id="contact-title">Write to me<span>.</span></h2>
+    <div class="contacts">
+      <a href="https://linkedin.com/in/dawood-kamar" rel="noopener" target="_blank">LinkedIn<Icon icon="out" /></a>
+      <a href="/lab/r3/cv/">CV<Icon icon="out" /></a>
+    </div>
+  </div>
+  <form name="contact" method="POST" action={`${ROOT}thanks/`} data-netlify="true" netlify-honeypot="bot-field" data-astro-reload>
+    <input type="hidden" name="form-name" value="contact" />
+    <label hidden>Leave empty<input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    <label>Name<input name="name" type="text" autocomplete="name" required /></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+    <label class="message">Message<textarea name="message" rows="4" required></textarea></label>
+    <button type="submit" class="primary">Send message<Icon /></button>
+  </form>
+</section>

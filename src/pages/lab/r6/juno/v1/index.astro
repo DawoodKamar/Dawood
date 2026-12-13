@@ -1,0 +1,174 @@
+---
+import Head from '../../../../../lab/r6/juno/Head.astro';
+import Contact from '../../../../../lab/r6/juno/Contact.astro';
+import { BASE, TITLE, LINKS, getPosts, fmtDate, versionNumber } from '../../../../../lab/r6/juno/shared';
+import '../../../../../lab/r6/juno/v1/v1.css';
+
+const posts = await getPosts();
+const ver = versionNumber('r6-juno-v1');
+
+const DONE = [
+  {
+    name: 'The Squirro Neo launch',
+    text: 'I led the website side: <b>33 pages</b> rebuilt in four release blocks over five weeks. Each page was staged, audited and compared with the prototype to within 2px before it went live. <b>Zero broken links</b> at launch.',
+    when: '6 Nov to 9 Dec 2026',
+    link: { href: LINKS.neo, text: 'squirro.com/neo' },
+  },
+  {
+    name: 'Conversion on squirro.com',
+    text: 'The share of page views that end in a form submission went from <b>0.6% to 2.4%</b> in my first year and reached <b>5.1%</b> by Q3 2025. I cut the site to one goal, took the demo form from eight required fields to one email address on its first step, and kept testing.',
+    when: 'Q2 2024 to Q3 2025',
+  },
+  {
+    name: 'The Demo Center',
+    text: 'Guided product demos on sample data, built in React and TypeScript. I moved <b>19 of them</b> onto one shared tour system, so one fix ships to every demo.',
+    link: { href: LINKS.demoCenter, text: 'squirro.com/demo-center' },
+  },
+  {
+    name: 'Faster, more accessible pages',
+    text: 'A lightweight template system took the blog’s mobile performance score from <b>58 to 92</b> and its Largest Contentful Paint from <b>6.0s to 2.7s</b>. An audit-and-fix loop took launch pages from <b>16 critical accessibility errors to 0</b>.',
+  },
+  {
+    name: 'Side projects and freelance work',
+    text: 'A multi-tenant web platform I built and run: <b>217 pull requests</b> merged in ten weeks, each through a CI gate. <b>Three websites</b> launched in 2026 as freelance work. An AI phone agent that takes restaurant reservations in French.',
+    when: '2026',
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="Dawood Kamar runs squirro.com as Website & Product-Led Growth Lead at Squirro. What he has delivered, how he works with AI agents, his writing and a way to reach him."
+      fonts={['unbounded.woff2', 'geologica.woff2']}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="top">
+      <p class="here">Switzerland<span data-clock-wrap hidden>, <time data-clock></time></span></p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href={LINKS.cv}>CV</a></li>
+          <li><a href="#contact">Write to me</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <img
+          class="hero-portrait"
+          src="/lab/r3/front/portrait-graphite-600.webp"
+          srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w"
+          sizes="(max-width: 767px) 76vw, 26rem"
+          width="864"
+          height="1152"
+          alt="Dawood Kamar, smiling, in an ink-wash portrait"
+          fetchpriority="high"
+        />
+        <h1 id="name" class="hero-name">Dawood Kamar</h1>
+        <p class="hero-role">{TITLE}</p>
+      </section>
+
+      <div class="col">
+        <section class="lede" aria-label="What I do">
+          <p class="lede-big">I run the web at Squirro, an enterprise AI company. That is squirro.com end to end: about 590 live pages, the product demos buyers try on their own, and the style guide every new page starts from.</p>
+          <p>I work as a one-person web team. AI agents write most of the code. I write the spec, set the gates and approve what ships. I live in Switzerland.</p>
+        </section>
+
+        <section class="block" aria-labelledby="done-h">
+          <h2 id="done-h">What I’ve delivered</h2>
+          <ul class="done">
+            {DONE.map((d) => (
+              <li>
+                <h3>{d.name}</h3>
+                <p set:html={d.text} />
+                {d.link && <p class="proof"><a href={d.link.href} rel="noopener">{d.link.text}</a></p>}
+                {d.when && <p class="when">{d.when}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="block" aria-labelledby="how-h">
+          <h2 id="how-h">How I work</h2>
+          <p class="how-first">I manage AI agents the way I would manage a team.</p>
+          <p>I write the spec and decide the architecture. Then I set the gates: tests, a CI check that opens every page before a release, evaluation sets for anything a model decides, and a rule that the AI proposes and a person applies.</p>
+          <p>I care about what can be measured: performance scores, page weight, accessibility errors, broken links. After a 37-minute outage on one project, I added the check that would have caught it.</p>
+        </section>
+
+        <section id="writing" class="block" aria-labelledby="writing-h">
+          <h2 id="writing-h">Writing</h2>
+          {posts.length > 0 ? (
+            <>
+              <ul class="posts">
+                {posts.map((p) => (
+                  <li>
+                    <h3 class="post-title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+                    <p class="post-desc">{p.description}</p>
+                    <p class="post-meta">
+                      {p.draft && <span class="draft">Draft</span>}
+                      <time datetime={p.date.toISOString()}>{fmtDate(p.date)}</time>
+                      {p.minutes && <span>{p.minutes}</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p class="posts-more"><a href={LINKS.thoughts}>All thoughts</a></p>
+            </>
+          ) : (
+            <p class="posts-empty">Nothing published yet. I post when I have something specific to say. <a href={LINKS.thoughts}>Thoughts</a> is where it will be.</p>
+          )}
+        </section>
+
+        <section class="block" aria-labelledby="past-h">
+          <h2 id="past-h">Before the web</h2>
+          <p>I studied chemistry, then spent two years packing and transporting hazardous waste across Ontario. After that I ran my own mobile repair service for 18‑wheelers. From 2020 I mostly built its work-order app and rolled it out to other mechanics.</p>
+          <p>Each chapter has a room you can step into.</p>
+          <ul class="rooms">
+            <li><a href={LINKS.rooms.chemistry}>Chemistry</a></li>
+            <li><a href={LINKS.rooms.hazmat}>Hazardous waste</a></li>
+            <li><a href={LINKS.rooms.workshop}>The workshop</a></li>
+          </ul>
+        </section>
+
+        <section id="contact" class="block" aria-labelledby="contact-h">
+          <h2 id="contact-h">Write to me</h2>
+          <p>There’s no public email address. This form is the way in.</p>
+          <Contact action={`${BASE}/v1/thanks/`} />
+          <ul class="elsewhere">
+            <li><a href={LINKS.cv}>Read the CV</a></li>
+            <li><a href={LINKS.linkedin} rel="noopener">LinkedIn</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar, {TITLE}. Switzerland.</p>
+      <p><a href={LINKS.versions}>This is version {ver.n} of this page. The earlier ones are kept.</a></p>
+    </footer>
+
+    <script>
+      // local time where he lives; the zone id is the generic Central European one
+      const wrap = document.querySelector<HTMLElement>('[data-clock-wrap]');
+      const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+      if (wrap && clock) {
+        const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'CET' });
+        const tick = () => {
+          const now = new Date();
+          clock.textContent = fmt.format(now);
+          clock.dateTime = now.toISOString();
+        };
+        tick();
+        wrap.hidden = false;
+        setInterval(tick, 15000);
+      }
+      console.info('You opened the console. No errors in here: a check opens every page before I ship it.');
+    </script>
+  </body>
+</html>

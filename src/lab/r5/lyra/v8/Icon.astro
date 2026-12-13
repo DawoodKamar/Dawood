@@ -1,0 +1,18 @@
+---
+const { type = 'up-right' } = Astro.props
+const defs:Record<string,string> = {
+  'up-right':'M5 19 19 5 M5 5H19V19',
+  'right':'M2 12H22M13 3l9 9-9 9',
+  'left':'M22 12H2M11 3l-9 9 9 9',
+  'up':'M12 22V2M3 11l9-9 9 9',
+  'down':'M12 2v20M3 13l9 9 9-9',
+  'drag':'M1 12H23 M6 7l-5 5 5 5 M18 7l5 5-5 5',
+  'close':'M4 4L20 20M4 20 20 4',
+  'open':'M17 3h4v4M7 21H3v-4M21 3l-7 7M3 21l7-7',
+  'mail':'M2 5H22V19H2ZM2 5l10 9L22 5',
+  'tick':'M2 12l7 7L22 5',
+  'again':'M3 10A9 9 0 1 1 5 18M3 3V10H10',
+  'door':'M5 20V3H19V20M12 13H22M17 8l5 5-5 5',
+}
+---
+<svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={defs[type]}/></svg>

@@ -1,0 +1,58 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../../../r3/shared/tokens.css';
+import './styles.css';
+import Icon from './Icon.astro';
+
+interface Props { thanks?: boolean }
+const { thanks=false }=Astro.props;
+const home='/lab/r5/sol/v3/';
+const assets='/lab/r5/sol/v3/';
+const title = thanks ? 'Thanks for writing · Dawood Kamar' : 'Dawood Kamar · Website & Product-Led Growth Lead at Squirro';
+const description = thanks ? 'Thank you for sending a message.' : 'I run squirro.com as a one-person web team. Form submissions rose from 6 to 51 per 1,000 page views. Here’s what I changed.';
+const canonical = new URL(Astro.url.pathname,Astro.site);
+const card = new URL(assets+'share.jpg',Astro.site);
+---
+<!doctype html>
+<html lang="en" style="--page-ground:#ffed77" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffed77" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={assets+'favicon.svg'} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" href="/lab/r3/workshop/fonts/archivo-var.woff2" type="font/woff2" crossorigin="anonymous"/>
+    <ClientRouter />
+  </head>
+  <body id="top" data-page={thanks?'sol3-thanks':'sol3'} data-chrome="light">
+    <a class="r3-skip" href="#main">Skip to content</a>
+    {!thanks && (
+      <nav aria-label="Main" class="dock">
+        <a href="#top" class="dock-mark" aria-label="Dawood Kamar, back to top"><Icon name="fan"/></a>
+        <a href="#work">Work <Icon name="down"/></a>
+        <a href="/lab/r3/cv/">CV <Icon name="diagonal"/></a>
+        <a href="#write">Write to me</a>
+      </nav>
+    )}
+    <slot/>
+    <i class="sol-cover-three" aria-hidden="true"></i>
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+    <script>
+      import '../../../r3/shared/chrome.js';
+      import './main.js';
+      import './trip.js';
+    </script>
+  </body>
+</html>

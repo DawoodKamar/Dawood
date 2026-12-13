@@ -1,0 +1,115 @@
+---
+// First Proof - The Operator Bench (Pass 3 + Wayback Evidence):
+// Daylight Swiss plotter with dated levers pinned on the 0.6% -> 2.4% -> 5.1% curve,
+// plus one real before/after squirro.com pair (Mar 2024 vs Dec 2026 connectors scene).
+import { SITE } from '../shared/experiences';
+import { BENCH_MODES } from './data';
+---
+<section id="bench" class="vb" aria-label="Interactive before and after benchmarks" data-bench>
+  <div class="vb-top">
+    <div class="vb-modes" role="tablist" aria-label="Optimization benchmarks">
+      {BENCH_MODES.map((m, i) => (
+        <button
+          type="button"
+          class={`vb-mode${i === 0 ? ' is-active' : ''}`}
+          role="tab"
+          id={`vb-tab-${m.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls="vb-panel"
+          data-ch={m.id}
+        >
+          {m.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="vb-meta">
+      <span class="vb-sub" data-bench-sub>51/1,000 views</span>
+      <span class="vb-delta" data-bench-delta>~8x</span>
+    </div>
+  </div>
+
+  <div id="vb-panel" class="vb-stage-wrap" role="tabpanel" aria-labelledby="vb-tab-conversion" data-phase="shipped">
+    <div class="vb-readout">
+      <span class="vb-num" data-bench-num>5.1%</span>
+      <p class="vb-teach" data-bench-teach aria-live="polite" aria-atomic="true">
+        Continuous A/B tests (layout, images, headlines, buttons, forms), nav-less demo, 2-step form, Demo Center.
+      </p>
+    </div>
+
+    <div class="vb-stage" data-bench-stage>
+      <canvas
+        class="vb-canvas"
+        data-bench-canvas
+        aria-label="Live telemetry visualization comparing baseline and shipped measurements with dated conversion levers"
+      ></canvas>
+      <div class="vb-labels" data-bench-labels aria-hidden="true"></div>
+      <noscript>
+        <p class="vb-noscript">Conversion on squirro.com moved from 0.6% to 2.4% to 5.1%.</p>
+      </noscript>
+    </div>
+
+    <div class="vb-bar">
+      <div class="vb-stops" data-bench-stops role="group" aria-label="Measured readings">
+        <button type="button" class="vb-stop" data-stop="0">0.6%</button>
+        <button type="button" class="vb-stop" data-stop="50">2.4%</button>
+        <button type="button" class="vb-stop is-on" data-stop="100">5.1%</button>
+      </div>
+
+      <div class="vb-scrub-wrap">
+        <span class="vb-end" aria-hidden="true">Before</span>
+        <input
+          id="vb-scrubber"
+          class="vb-scrubber"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="100"
+          aria-label="Scrub between baseline and shipped"
+          data-bench-scrubber
+        />
+        <span class="vb-end" aria-hidden="true">After</span>
+      </div>
+
+      <button type="button" class="vb-replay" data-bench-replay>Replay</button>
+    </div>
+
+    <!-- Dated before/after Wayback evidence pair (squirro.com Mar 2024 vs Dec 2026 live) -->
+    <div class="vb-ev" data-wayback-slot data-ev-active="after">
+      <button type="button" class="vb-ev-card vb-ev-card--before" data-ev-pick="0" aria-label="Show March 2024 baseline state on plotter">
+        <span class="vb-ev-frame">
+          <img
+            src={`${SITE}/front-victor/squirro-2024-03.webp`}
+            width="1200"
+            height="750"
+            alt="Archived squirro.com homepage from March 2024 showing two competing header buttons and Pricing in the navigation"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <span class="vb-ev-cap">
+          <span class="vb-ev-date">Mar 2024</span>
+          <span class="vb-ev-note">2 CTAs</span>
+        </span>
+      </button>
+
+      <button type="button" class="vb-ev-card vb-ev-card--after" data-ev-pick="100" aria-label="Show shipped state on plotter">
+        <span class="vb-ev-frame">
+          <img
+            src={`${SITE}/front-victor/squirro-2026-12.webp`}
+            width="1200"
+            height="750"
+            alt="Live squirro.com homepage from December 2026 showing the top campaign bar, single header CTA, Demo Center hero button and connectors scene"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <span class="vb-ev-cap">
+          <span class="vb-ev-date">Dec 2026</span>
+          <span class="vb-ev-note">Demo Center</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>

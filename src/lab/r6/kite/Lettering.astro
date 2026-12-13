@@ -1,0 +1,36 @@
+---
+// An original wordmark. The pen lifts between letters, so crossing strokes stay intact.
+const strokes = [
+  [4.6, 0, 160, 'M91 44C79 69 48 122 36 151Q32 161 39 156'],
+  [4.8, 145, 310, 'M19 87C-4 73 90 11 137 32C195 58 79 157 24 143Q7 138 34 125'],
+  [4.4, 425, 110, 'M171 99C163 81 115 119 132 132C143 140 169 105 178 93C145 150 186 125 201 108'],
+  [4.8, 510, 145, 'M206 91C201 102 187 137 200 132Q211 129 232 96C226 114 222 147 245 120C257 106 266 83 260 87C254 96 266 104 281 98'],
+  [4.4, 640, 94, 'M305 96C285 82 259 123 275 131C293 138 314 100 302 93C292 89 299 108 326 99'],
+  [4.7, 724, 98, 'M350 94C331 85 306 122 321 130C341 140 360 101 349 94C340 88 344 108 370 99'],
+  [4.5, 810, 196, 'M398 98C383 80 344 124 362 132C380 139 445 35 431 36C425 36 399 83 390 117C383 143 413 128 439 104'],
+  [5.2, 1040, 109, 'M517 30C499 54 462 131 457 149Q454 157 460 150'],
+  [4.8, 1140, 191, 'M587 25C571 46 512 85 475 104C489 96 511 112 546 143C569 162 590 175 606 165'],
+  [4.5, 1292, 98, 'M572 90C559 80 521 116 535 125C546 133 573 97 579 89C555 140 582 119 604 100'],
+  [4.6, 1372, 140, 'M610 88C606 99 596 121 594 126C615 99 643 67 626 109L619 125C635 102 668 66 656 100C643 136 661 126 686 103'],
+  [4.5, 1494, 124, 'M717 91C703 77 663 115 679 124C691 131 716 95 724 87C700 137 726 119 747 101'],
+  [4.4, 1590, 190, 'M753 87Q744 106 736 124C751 105 774 79 782 87C789 92 777 102 788 104C796 107 815 99 828 93'],
+] as const;
+---
+<h1>
+  <span class="visually-hidden">Dawood Kamar</span>
+  <svg viewBox="0 -10 850 214" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-4 425 102)">
+      {strokes.map(([width, delay, duration, d]) =>
+        <path d={d} stroke-width={width} pathLength="1" style={`--delay:${delay}ms;--duration:${duration}ms`} />
+      )}
+    </g>
+  </svg>
+</h1>
+<style>
+  h1 { margin: 0 auto; width: min(100%, 34rem); color: var(--accent); position: relative; }
+  svg { width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    path { stroke-dasharray: 1 1; animation: write var(--duration) linear var(--delay) backwards; }
+    @keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+</style>

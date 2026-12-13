@@ -1,0 +1,37 @@
+---
+// Netlify form. The contract is fixed: name="contact", form-name, the bot-field honeypot, fields name/email/message.
+import { ROUTE } from './data';
+---
+<form
+  class="cf"
+  name="contact"
+  method="POST"
+  action={`${ROUTE}/thanks/`}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-astro-reload
+  novalidate
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="cf-hp" aria-hidden="true">
+    <label>Do not fill this field: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="cf-row">
+    <div class="cf-field">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" type="text" required autocomplete="name" />
+    </div>
+    <div class="cf-field">
+      <label for="cf-email">Your email</label>
+      <input id="cf-email" name="email" type="email" required autocomplete="email" inputmode="email" />
+    </div>
+  </div>
+  <div class="cf-field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="5" required></textarea>
+  </div>
+  <div class="cf-foot">
+    <button class="cf-send" type="submit">Send</button>
+  </div>
+</form>

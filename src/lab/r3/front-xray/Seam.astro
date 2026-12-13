@@ -1,0 +1,11 @@
+---
+// The one tear on the page: a rule above the Path with one place where the page is thin, showing a slice of each
+// of the three rooms in door order. Closed, the tear has no height. It opens once as the Path arrives
+// (never under reduced motion, and never again on a return from a room).
+import { PATH_SEAM } from './data';
+interface Props { imgs: string[] }
+const { imgs } = Astro.props;
+---
+<div class="seam" data-seam aria-hidden="true" style={`--sx:${PATH_SEAM.x}%`}>
+  <span class="seam-tear">{imgs.map((img, i) => <i style={`--img:url(${img});--sy:${PATH_SEAM.y[i]}%`}></i>)}</span>
+</div>

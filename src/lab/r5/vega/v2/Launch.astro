@@ -1,0 +1,28 @@
+---
+import Arrow from './Arrow.astro';
+---
+<section class="production" aria-labelledby="method">
+  <div class="spread">
+    <div class="copy">
+      <h2 id="method">33 pages.<br/>Five weeks.</h2>
+      <p>I wrote the spec and directed AI agents on the <a class="inline-link" href="https://www.squirro.com/neo" target="_blank" rel="noopener">Squirro Neo<Arrow turn="out"/></a> rebuild.</p>
+      <p>We staged and audited every page, matching the prototype within 2px. Zero broken links at launch.</p>
+    </div>
+    <figure class="proof">
+      <div class="stack" aria-hidden="true">
+        {Array.from({length:32},(_,i)=><i style={`--j:${i};--t:${((i-15.5)/16).toFixed(4)}`}></i>)}
+        <div class="cover">
+          <img src="/lab/r3/front/shots/neo-1100.webp" alt="" width="1100" height="565" loading="lazy"
+             srcset="/lab/r3/front/shots/neo-1100.webp 1100w, /lab/r3/front/shots/neo-2000.webp 2000w"
+             sizes="(max-width: 810px) 60vw, 28vw"/>
+        </div>
+      </div>
+      <figcaption>
+        <span>Staged</span>
+        <span>Audited</span>
+        <span>Compared</span>
+        <b>Shipped</b>
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,209 @@
+[
+  {
+    "sample": "base",
+    "patched": 0,
+    "entries": [
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 283
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 283
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 297
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 283
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 299
+      }
+    ],
+    "errors": []
+  },
+  {
+    "sample": "late",
+    "patched": 1,
+    "entries": [
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 335
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 284
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 332
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 326
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 313
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 334
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 312
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 342
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 318
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 329
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 309
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 380
+      }
+    ],
+    "errors": []
+  },
+  {
+    "sample": "retained",
+    "patched": 0,
+    "entries": [
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 283
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "5.1%",
+        "late": [
+          [
+            366,
+            50,
+            "pile-51.webp"
+          ]
+        ],
+        "seen": 283
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 299
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 297
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 283
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 299
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "2.4%",
+        "late": [],
+        "seen": 298
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 299
+      },
+      {
+        "label": "0.6%",
+        "late": [],
+        "seen": 283
+      },
+      {
+        "label": "5.1%",
+        "late": [],
+        "seen": 283
+      }
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,8 @@
+---
+import Voice from '../../../../../../lab/r6/kite/Voice.astro';
+export function getStaticPaths() {
+  return (['ar', 'fr'] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+---
+<Voice home={`v2/${lang}`} />

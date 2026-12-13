@@ -1,0 +1,93 @@
+{
+  "tests": [
+    {
+      "reduce": false,
+      "y": 2251,
+      "focus": "workshop",
+      "events": [
+        [
+          "astro:after-preparation",
+          true,
+          "sol7"
+        ],
+        [
+          "astro:page-load",
+          true,
+          "workshop"
+        ],
+        [
+          "r3:door-reveal",
+          true,
+          "workshop"
+        ],
+        [
+          "r3:door-revealed",
+          false,
+          "workshop"
+        ],
+        [
+          "astro:after-preparation",
+          true,
+          "workshop"
+        ],
+        [
+          "astro:page-load",
+          true,
+          "sol7"
+        ],
+        [
+          "r3:door-closed",
+          true,
+          "sol7"
+        ]
+      ],
+      "active": false,
+      "today": "workshop"
+    },
+    {
+      "reduce": true,
+      "y": 2486,
+      "focus": "workshop",
+      "events": [
+        [
+          "astro:after-preparation",
+          false,
+          "sol7"
+        ],
+        [
+          "astro:page-load",
+          false,
+          "workshop"
+        ],
+        [
+          "r3:door-reveal",
+          false,
+          "workshop"
+        ],
+        [
+          "r3:door-revealed",
+          false,
+          "workshop"
+        ],
+        [
+          "astro:after-preparation",
+          false,
+          "workshop"
+        ],
+        [
+          "astro:page-load",
+          false,
+          "sol7"
+        ],
+        [
+          "r3:door-closed",
+          false,
+          "sol7"
+        ]
+      ],
+      "active": false,
+      "today": "workshop"
+    }
+  ],
+  "errors": []
+}

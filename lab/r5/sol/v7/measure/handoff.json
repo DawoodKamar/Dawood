@@ -1,0 +1,257 @@
+{
+  "tests": [
+    {
+      "profile": "phone",
+      "lag": 0,
+      "frames": 108,
+      "result": [
+        {
+          "t": 107,
+          "moving": false,
+          "n": 6,
+          "selected": 6,
+          "available": true
+        },
+        {
+          "t": 207,
+          "moving": true,
+          "n": 6,
+          "selected": 6,
+          "available": true
+        },
+        {
+          "t": 373,
+          "moving": true,
+          "n": 24,
+          "selected": 24,
+          "available": true
+        },
+        {
+          "t": 790,
+          "moving": true,
+          "n": 51,
+          "selected": 51,
+          "available": true
+        },
+        {
+          "t": 1040,
+          "moving": false,
+          "n": 51,
+          "selected": 51,
+          "available": true
+        }
+      ],
+      "mismatch": [],
+      "missedInk": [],
+      "post": {
+        "t": 1890,
+        "moving": false,
+        "n": 51,
+        "selected": 51,
+        "available": true
+      },
+      "landed": [
+        [
+          "pile-24.webp",
+          true,
+          false
+        ],
+        [
+          "pile-6.webp",
+          true,
+          false
+        ],
+        [
+          "pile-51.webp",
+          true,
+          false
+        ],
+        [
+          "pile-6.webp",
+          true,
+          false
+        ],
+        [
+          "pile-24.webp",
+          true,
+          false
+        ],
+        [
+          "pile-51.webp",
+          true,
+          false
+        ]
+      ],
+      "released": true
+    },
+    {
+      "profile": "phone",
+      "lag": 550,
+      "frames": 141,
+      "result": [
+        {
+          "t": 90,
+          "moving": false,
+          "n": 6,
+          "selected": 6,
+          "available": true
+        },
+        {
+          "t": 740,
+          "moving": true,
+          "n": 6,
+          "selected": 6,
+          "available": true
+        },
+        {
+          "t": 906,
+          "moving": true,
+          "n": 24,
+          "selected": 24,
+          "available": true
+        },
+        {
+          "t": 1323,
+          "moving": true,
+          "n": 51,
+          "selected": 51,
+          "available": true
+        },
+        {
+          "t": 1573,
+          "moving": false,
+          "n": 51,
+          "selected": 51,
+          "available": true
+        }
+      ],
+      "mismatch": [],
+      "missedInk": [],
+      "post": {
+        "t": 2440,
+        "moving": false,
+        "n": 51,
+        "selected": 51,
+        "available": true
+      },
+      "landed": [
+        [
+          "pile-24.webp",
+          true,
+          false
+        ],
+        [
+          "pile-6.webp",
+          true,
+          false
+        ],
+        [
+          "pile-51.webp",
+          true,
+          false
+        ],
+        [
+          "pile-6.webp",
+          true,
+          false
+        ],
+        [
+          "pile-24.webp",
+          true,
+          false
+        ],
+        [
+          "pile-51.webp",
+          true,
+          false
+        ]
+      ],
+      "released": true
+    },
+    {
+      "profile": "desktop",
+      "lag": 0,
+      "frames": 109,
+      "result": [
+        {
+          "t": 80,
+          "moving": false,
+          "n": 6,
+          "selected": 6,
+          "available": true
+        },
+        {
+          "t": 180,
+          "moving": true,
+          "n": 6,
+          "selected": 6,
+          "available": true
+        },
+        {
+          "t": 346,
+          "moving": true,
+          "n": 24,
+          "selected": 24,
+          "available": true
+        },
+        {
+          "t": 763,
+          "moving": true,
+          "n": 51,
+          "selected": 51,
+          "available": true
+        },
+        {
+          "t": 1013,
+          "moving": false,
+          "n": 51,
+          "selected": 51,
+          "available": true
+        }
+      ],
+      "mismatch": [],
+      "missedInk": [],
+      "post": {
+        "t": 1896,
+        "moving": false,
+        "n": 51,
+        "selected": 51,
+        "available": true
+      },
+      "landed": [
+        [
+          "pile-24.webp",
+          true,
+          false
+        ],
+        [
+          "pile-6.webp",
+          true,
+          false
+        ],
+        [
+          "pile-51.webp",
+          true,
+          false
+        ],
+        [
+          "pile-6.webp",
+          true,
+          false
+        ],
+        [
+          "pile-24.webp",
+          true,
+          false
+        ],
+        [
+          "pile-51.webp",
+          true,
+          false
+        ]
+      ],
+      "released": true
+    }
+  ],
+  "errors": []
+}

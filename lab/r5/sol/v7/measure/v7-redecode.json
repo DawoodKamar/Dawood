@@ -1,0 +1,641 @@
+[
+  {
+    "v": "v7",
+    "tag": "redecode",
+    "kind": "phone",
+    "lap": 0,
+    "stay": 1290,
+    "state": {
+      "size": [
+        390,
+        844,
+        3
+      ],
+      "paint": [
+        [
+          "first-paint",
+          224
+        ],
+        [
+          "first-contentful-paint",
+          224
+        ]
+      ],
+      "sample": [
+        78,
+        16.799999999999983,
+        33.299999999999955
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "180px flick",
+        "n": 57,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            1629,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            1879,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "0.6%",
+        "doc": "sol7"
+      },
+      {
+        "name": "slow drag 72",
+        "n": 106,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            3345,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            4428,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "2.4%",
+        "doc": "sol7"
+      },
+      {
+        "name": "continuous",
+        "n": 207,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            5862,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            6909,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            7545,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            8497,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol7"
+      },
+      {
+        "name": "taps",
+        "n": 273,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            9346,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            9347,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            10096,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            10097,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            10846,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            10846,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            11578,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            11578,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            12313,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            12313,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            13061,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            13061,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol7"
+      }
+    ]
+  },
+  {
+    "v": "v7",
+    "tag": "redecode",
+    "kind": "phone",
+    "lap": 1,
+    "stay": 1290,
+    "state": {
+      "size": [
+        390,
+        844,
+        3
+      ],
+      "paint": [
+        [
+          "first-paint",
+          72
+        ],
+        [
+          "first-contentful-paint",
+          72
+        ]
+      ],
+      "sample": [
+        86,
+        16.700000000000045,
+        16.80000000000001
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "180px flick",
+        "n": 58,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            1620,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            1870,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "0.6%",
+        "doc": "sol7"
+      },
+      {
+        "name": "slow drag 72",
+        "n": 108,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            3354,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            4453,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "2.4%",
+        "doc": "sol7"
+      },
+      {
+        "name": "continuous",
+        "n": 206,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            5869,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            6872,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            7503,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            8506,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol7"
+      },
+      {
+        "name": "taps",
+        "n": 271,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            9353,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            9353,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            10086,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            10086,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            10819,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            10819,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            11553,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            11553,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            12288,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            12289,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            13037,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            13038,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol7"
+      }
+    ]
+  },
+  {
+    "v": "v7",
+    "tag": "redecode",
+    "kind": "phone",
+    "lap": 2,
+    "stay": 1290,
+    "state": {
+      "size": [
+        390,
+        844,
+        3
+      ],
+      "paint": [
+        [
+          "first-paint",
+          48
+        ],
+        [
+          "first-contentful-paint",
+          48
+        ]
+      ],
+      "sample": [
+        85,
+        16.80000000000001,
+        50
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "180px flick",
+        "n": 58,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            1611,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            1862,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "0.6%",
+        "doc": "sol7"
+      },
+      {
+        "name": "slow drag 72",
+        "n": 106,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            3341,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            4424,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "2.4%",
+        "doc": "sol7"
+      },
+      {
+        "name": "continuous",
+        "n": 227,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            5858,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            6960,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            7591,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            8831,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol7"
+      },
+      {
+        "name": "taps",
+        "n": 274,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            9692,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            9693,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            10425,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            10425,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            11159,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            11160,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            11909,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            11910,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            12660,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            12660,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerdown",
+            13409,
+            0,
+            "sol7"
+          ],
+          [
+            "pointerup",
+            13409,
+            0,
+            "sol7"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol7"
+      }
+    ]
+  }
+]

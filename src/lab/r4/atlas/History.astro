@@ -1,0 +1,66 @@
+---
+import { EXPERIENCES } from '../../r3/shared/experiences';
+import { CHAPTERS, SITE, TODAY, TITLE } from './history';
+import Icon from './Icon.astro';
+---
+<section class="intro" aria-label="Dawood Kamar, past and present">
+  <div class="wrap lead">
+    <div id="versions" class="versions" aria-live="polite" aria-atomic="true">
+      <div data-page-version={TODAY} class="current">
+        <p class="title">{TITLE}</p>
+        <h1>I build the site<br/>where buyers<br/>try Squirro<span>.</span></h1>
+        <p class="summary">I’m a one-person web team directing AI agents. I built the <a href={`${SITE}/demo-center`} target="_blank" rel="noopener">Demo Center<Icon icon="out" /></a>. One fix updates 19 tours.</p>
+        <a class="result" href="#work" aria-label="Conversion rose from 0.6% to 5.1%. See what changed.">
+          <div class="metric">0.6% <svg width="80" height="52" viewBox="0 0 80 52" aria-hidden="true"><path d="M1 26h73M51 3l23 23-23 23" stroke="currentColor" stroke-width="5" fill="none"/></svg> <strong>5.1%</strong></div>
+          <span class="metric-note">squirro.com conversion<Icon icon="down" /></span>
+        </a>
+      </div>
+      {CHAPTERS.slice(0, TODAY).map((v, i) => (
+        <div data-page-version={i} inert aria-hidden="true" class="earlier">
+          <p class="title">{v.role}</p>
+          <h1>{v.headline?.map(line => <span>{line}</span>)}</h1>
+          <p class="summary">{v.story} <strong>{v.kept}</strong></p>
+          <div class="entry">
+            {i < 3 ? (
+              <a class="primary enter" href={EXPERIENCES[i].href} data-door={v.key} data-door-img={EXPERIENCES[i].glimpse} data-door-ground={EXPERIENCES[i].ground} data-door-tone={EXPERIENCES[i].tone} aria-label={`Step inside ${v.name}, ${EXPERIENCES[i].length}`}>
+                <span data-door-glimpse><img loading="lazy" width="60" height="60" src={EXPERIENCES[i].glimpse} alt=""/></span>Step inside<Icon/>
+              </a>
+            ) : <a class="primary" href="#projects">Freelance work<Icon icon="down" /></a>}
+            <button data-today>Back to today<Icon icon="rewind" /></button>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="machine">
+      <button class="deck" type="button" aria-label="See the previous version">
+        {CHAPTERS.map((v, i) => (
+          <span class="plate" aria-hidden="true" data-active={i===TODAY || undefined} data-key={v.key} data-index={i} style={`--i:${i};--gap:${i-TODAY};--gap-abs:${TODAY-i};z-index:${i+1}`}>
+            <span class="print">
+              <span class="field"></span>
+              <img alt="" src={v.portrait} width="720" height="904" fetchpriority={i===TODAY?'high':'low'} decoding={i===TODAY ? "sync" : "async"} draggable="false"/>
+              <span class="etch"></span>
+              <span class="plate-head"><span>v{1+i}.0</span><i></i></span>
+              <span class="plate-bottom"><strong>{v.name}</strong><span>{v.years}</span></span>
+            </span>
+          </span>
+        ))}
+      </button>
+      <div class="scrubber" id="history">
+        <div class="instructions">
+          <label for="version"><Icon icon="rewind" />Release history</label>
+          <span>Drag through my past <Icon icon="drag" /></span>
+        </div>
+        <div class="track">
+          <div class="scale" aria-hidden="true">
+            {Array.from({length:81}, (_,i)=> <i class:list={[i%20===0 ? 'major' : i%5===0 ? 'mid' : '']}></i>)}
+            <div class="cursor"><i></i></div>
+          </div>
+          <input id="version" type="range" min="0" max={TODAY} value={TODAY} step="1" aria-valuetext="Squirro, today" aria-controls="versions"/>
+          <div class="stops">
+            {CHAPTERS.map((v,i)=><button type="button" data-stop={i} aria-label={`${v.year}, ${v.name}`} aria-pressed={i===TODAY}>{v.year}</button>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

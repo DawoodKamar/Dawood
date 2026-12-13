@@ -1,0 +1,12 @@
+630 375 { height: 375, navGap: 17.625 }
+667 375 { height: 375, navGap: 17.625 }
+740 360 { height: 360, navGap: 17.390625 }
+930 661 { height: 661, navGap: 34.484375 }
+1161 661 { height: 672.6875, navGap: 22.796875 }
+1200 660 { height: 660, navGap: 21.890625 }
+1280 631 { height: 631, navGap: 21.453125 }
+1440 690 { height: 690, navGap: 25.125 }
+1600 760 { height: 760, navGap: 26.453125 }
+1920 800 { height: 800, navGap: 27.203125 }
+1920 720 { height: 720, navGap: 25.6875 }
+1920 610 { height: 610, navGap: 21.140625 }

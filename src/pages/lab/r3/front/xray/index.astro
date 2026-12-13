@@ -1,0 +1,270 @@
+---
+// xray: "the portal". The present is a crisp, still, light page that says who he is and what he moved.
+// The past shows only where the page is thin: three short tears in the rules, a brief frame on the portrait,
+// and the three doors on the Path, where the portal really opens. Hollow type is a "before", solid type is "now".
+import Shell from '../../../../../lab/r3/shared/Shell.astro';
+import { EXPERIENCES, SITE } from '../../../../../lab/r3/shared/experiences';
+import ContactForm from '../../../../../lab/r3/front-xray/ContactForm.astro';
+import Seam from '../../../../../lab/r3/front-xray/Seam.astro';
+import Arrow from '../../../../../lab/r3/front-xray/Arrow.astro';
+import { ASSETS, TITLE, CONVERSION, AXIS, PHONE_X, LINKS, PINS, TESTED, THEN, NOW, OUTAGE, FLOW, FLOW_PERSON, PRODUCED, DELTAS, SITE_LABEL, PLATFORM, PLATFORM_DELTAS, DOOR_NAMES, FRAMES, SINCE, FREELANCE, SQUIRRO, SIDE, WORK_ORDER, THEN_CAPTION, PATH_LEAD, ME_CAPTION } from '../../../../../lab/r3/front-xray/data';
+import '../../../../../lab/r3/front-xray/xray.css';
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+// the conversion readings on a true time axis that runs to today; the levers are pinned on it by date
+const X = (t: number) => r2(((t - AXIS.from) / (AXIS.to - AXIS.from)) * 100);
+const Y = (v: number) => r2((1 - v / 5.1) * 100);
+// on phones the readings use the whole width (the levers are a list there, not pins)
+const T0 = CONVERSION.points[0].t, T1 = CONVERSION.points[CONVERSION.points.length - 1].t;
+const XP = (t: number) => r2(PHONE_X.from + ((t - T0) / (T1 - T0)) * (PHONE_X.to - PHONE_X.from));
+const pts = CONVERSION.points.map((p) => ({ ...p, x: X(p.t), xp: XP(p.t), y: Y(p.v) }));
+const path = (k: 'x' | 'xp') => pts.map((p, i) => `${i ? 'L' : 'M'}${p[k]} ${p.y}`).join(' ');
+const shapes = (['x', 'xp'] as const).map((k) => ({ k, line: path(k), area: `${path(k)} L${pts[pts.length - 1][k]} 100 L${pts[0][k]} 100 Z` }));
+const today = X(AXIS.today);
+// the rate at a date, between two readings (nothing before the first or after the last)
+const rateAt = (t: number) => {
+  const P = CONVERSION.points;
+  for (let i = 0; i < P.length - 1; i++) if (t >= P[i].t && t <= P[i + 1].t) return P[i].v + ((t - P[i].t) / (P[i + 1].t - P[i].t)) * (P[i + 1].v - P[i].v);
+  return null;
+};
+const pins = PINS.map((p, i) => { const v = rateAt(p.t); return { ...p, x: X(p.t), h: v === null ? 0 : r2(100 - Y(v)) }; });
+
+// the hazmat glimpse's placard leaf (same table as /lab/r3/)
+type Leaf = { cx: number; cy: number; hw: number; hh: number; face: string; band?: string; line?: string };
+const LEAF: Record<string, Leaf> = {
+  [`${SITE}/hazmat/glimpse.webp`]: { cx: 50, cy: 47.92, hw: 50.89, hh: 38.17, face: '#FDFDFD', band: '2.95,50 50,2.95 97.05,50 94.38,50 50,5.62 5.62,50' },
+  [`${SITE}/shared/doors/hazmat-placard.webp`]: { cx: 49.84, cy: 42.31, hw: 33.55, hh: 25.5, face: '#F2F2EE', line: '50,7 91,47 9,47' },
+};
+---
+<Shell
+  title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+  description="I build where buyers find and try the product. Conversion on squirro.com went from 0.6% to 5.1%. A one-person web team working with AI agents."
+  page="front-xray"
+  ground="#F6F6F3"
+>
+  <Fragment slot="head">
+    <link rel="preload" href={`${ASSETS}/fonts/unbounded-var.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={`${SITE}/shared/fonts/martian-mono-var.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
+
+  <header class="x-top">
+    <a class="x-name" href="#main">Dawood Kamar</a>
+    <nav class="x-nav" aria-label="Main">
+      <a href="#proof">Proof</a>
+      <a href="#path">Path</a>
+      <a href={`${SITE}/thoughts/`}>Thoughts</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="x">
+    <!-- ------------------------------------------------------------ hero: who, the builder verb, the number -->
+    <section class="hero" aria-label="Introduction">
+      <p class="hero-id"><span>{TITLE} at Squirro</span><span>Switzerland</span></p>
+      <h1 class="hero-claim">
+        I build where buyers find and try the product.
+      </h1>
+      <p class="hero-num">
+        <span class="hollow">{CONVERSION.from}</span><Arrow /><span class="solid">{CONVERSION.to}</span>
+      </p>
+      <div class="hero-foot">
+        <p class="hero-cap">Page view to form submission, <a class="ul" href={LINKS.site} target="_blank" rel="noopener">squirro.com</a>. About 8x.</p>
+        <p class="hero-sub">A one-person web team. I specify, direct, test and ship squirro.com with AI agents.</p>
+      </div>
+
+      <figure class="me" data-me data-frames={JSON.stringify(FRAMES.map((f) => ({ id: f.id, src: `${ASSETS}/past-${f.id}.webp`, small: `${ASSETS}/past-${f.id}-s.webp` })))}>
+        <img class="me-now" src={`${ASSETS}/now.webp`} srcset={`${ASSETS}/now-s.webp 248w, ${ASSETS}/now.webp 720w`} sizes="(max-width: 767px) 116px, 34vw" width="720" height="904" alt="Dawood Kamar, smiling, looking off to the left" fetchpriority="high" decoding="async" />
+        <canvas class="me-fx" aria-hidden="true"></canvas>
+        {FRAMES.map((f) => <figcaption class="me-stamp" data-stamp={f.id} aria-hidden="true">{f.stamp}</figcaption>)}
+      </figure>
+      <!-- the portal's rule in plain words. It is also the control: focus or a tap plays a past frame -->
+      <button class="me-cap" type="button" data-me-btn disabled>{ME_CAPTION}</button>
+    </section>
+    <div class="hero-rule" aria-hidden="true"></div>
+
+    <!-- ------------------------------------------------------------ 01: what moved the number -->
+    <section id="proof" class="sec moved" aria-labelledby="moved-h">
+      <div class="sec-head">
+        <h2 id="moved-h" class="h2">What moved it</h2>
+      </div>
+      <figure class="plot" data-draw>
+        <div class="plot-box" role="img" aria-label="Conversion on squirro.com: 0.6% in Q2 2024, 2.4% in Q1 2025, 5.1% in Q3 2025, with the dated changes behind it.">
+          {shapes.map((s) => (
+            <svg class={`plot-svg plot-svg--${s.k}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id={`x-hatch-${s.k}`} width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="currentColor" stroke-width="0.5" vector-effect="non-scaling-stroke" /></pattern>
+              </defs>
+              <path class="plot-area" d={s.area} fill={`url(#x-hatch-${s.k})`} />
+              <path class="plot-line" d={s.line} vector-effect="non-scaling-stroke" />
+            </svg>
+          ))}
+          <i class="plot-axis" style={`--today:${today}`}></i>
+          {pins.map((p, i) => <i class="plot-tick" style={`left:${p.x}%;height:${p.h}%;--i:${i}`}></i>)}
+          {pts.map((p, i) => <i class={`plot-pt${i === pts.length - 1 ? ' plot-pt--now' : ''}`} style={`--x:${p.x};--xp:${p.xp};top:${p.y}%;--i:${i}`}></i>)}
+          <ol class="plot-read">
+            {pts.map((p, i) => (
+              <li style={`--x:${p.x};--xp:${p.xp};top:${p.y}%;--i:${i}`} class={i === pts.length - 1 ? 'is-now' : i === 0 ? 'is-first' : ''}>
+                <b>{p.v}%</b><span>{p.pre && <>{p.pre}<br /></>}{p.q}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <ol class="pins">
+          {pins.map((p, i) => (
+            <li class={`pin${p.low ? ' pin--low' : ''}`} style={`left:${p.x}%;--i:${i}`}>
+              <span class="pin-d">{p.d}</span>
+              <span class="pin-t">{p.link && <a class="ul" href={p.href} target="_blank" rel="noopener">{p.link}</a>}{p.text}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+
+      <figure class="then rv" data-then>
+        <div class="then-frame">
+          <img class="then-now" src={NOW.src} width="1440" height="900" loading="lazy" decoding="async" alt="squirro.com today: one Book a Demo button in the header, and Explore the Demo Center as the main button." />
+          <div class="then-past" aria-hidden="true"><img src={THEN.src} width="1440" height="900" loading="lazy" decoding="async" alt="" /></div>
+          <input class="then-range" data-then-range type="range" min="14" max="86" step="2" value="86" aria-orientation="vertical" aria-label="Move the strip that shows squirro.com in March 2024" />
+          <span class="then-grip" data-then-grip aria-hidden="true">
+            <svg viewBox="0 0 12 20" width="12" height="20"><path d="M2 7l4-4 4 4M2 13l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <i></i>
+          </span>
+        </div>
+        <figcaption class="then-cap">{THEN_CAPTION}</figcaption>
+      </figure>
+      <p class="tested rv" style="--i:1">{TESTED}</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ 02: the agent system, by what it produced -->
+    <section class="sec rule" aria-labelledby="rule-h">
+      <div class="sec-head">
+        <h2 id="rule-h" class="rule-h"><span class="hollow">The AI proposes.</span> <span class="solid">A person applies.</span></h2>
+      </div>
+      <ol class="flow" aria-label="How a change ships">
+        {FLOW.map((f, i) => <li class={i === FLOW_PERSON ? 'is-person' : i > FLOW_PERSON ? 'is-done' : ''} style={`--i:${i}`}>{f}</li>)}
+      </ol>
+      <div class="outage rv">
+        <p class="outage-fig"><b>{OUTAGE.fig}</b> <span>{OUTAGE.unit}</span></p>
+        <p class="gate-t">{OUTAGE.text}</p>
+      </div>
+      <ul class="made">
+        {PRODUCED.map((p, i) => (
+          <li class="rv" style={`--i:${i + 1}`}><b class="fig">{p.fig}</b><span>{p.text}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ------------------------------------------------------------ 03: shipping discipline -->
+    <section class="sec ship" aria-labelledby="ship-h">
+      <div class="sec-head">
+        <h2 id="ship-h" class="h2">Shipping discipline</h2>
+      </div>
+      <p class="own own--site rv">{SITE_LABEL}</p>
+      <ul class="deltas deltas--own">
+        {DELTAS.map((d, i) => (
+          <li class="delta rv" style={`--i:${i}`}>
+            <p class="delta-fig">{d.from && <><span class="hollow">{d.from}</span><Arrow /></>}<span class="solid">{d.to}</span></p>
+            <p class="delta-t">{d.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="own rv">{PLATFORM}</p>
+      <ul class="deltas deltas--own">
+        {PLATFORM_DELTAS.map((d, i) => (
+          <li class="delta rv" style={`--i:${i}`}>
+            <p class="delta-fig">{d.from && <><span class="hollow">{d.from}</span><Arrow /></>}<span class="solid">{d.to}</span></p>
+            <p class="delta-t">{d.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="neo rv"><b>Launch engineering.</b> <a class="ul" href={LINKS.neo} target="_blank" rel="noopener">Squirro Neo</a>: 33 pages, five weeks, zero broken links.</p>
+    </section>
+
+    <Seam imgs={EXPERIENCES.map((e) => e.glimpse)} />
+
+    <!-- ------------------------------------------------------------ path: where the portal opens -->
+    <section id="path" class="sec path" aria-labelledby="path-h">
+      <div class="sec-head">
+        <h2 id="path-h" class="h2">Path</h2>
+        <div class="path-lead"><p>{PATH_LEAD}</p><p>{SINCE}</p></div>
+      </div>
+      <ol class="doors">
+        {EXPERIENCES.map((d, i) => (
+          <li id={d.row} class="pd" data-door-row data-tone={d.tone} data-world={d.id} style={`--i:${i}`}>
+            <div class="glimpse" data-door-glimpse data-reveal aria-hidden="true" style={`--img:url(${d.glimpse})`}>
+              <div class="glimpse-in">
+                <div class="glimpse-art">
+                  <img src={d.glimpse} alt="" width="600" height="800" loading="lazy" decoding="async" />
+                  {d.id === 'chemistry' && (
+                    <div class="sig sig--drop"><b class="sig-drop"></b><span class="sig-dip"></span><span class="sig-glint"></span><span class="sig-rings"><i></i><i></i><i></i></span></div>
+                  )}
+                  {d.id === 'hazmat' && LEAF[d.glimpse] && (
+                    <div class="sig sig--leaf" style={`--cx:${LEAF[d.glimpse].cx};--cy:${LEAF[d.glimpse].cy};--hw:${LEAF[d.glimpse].hw};--hh:${LEAF[d.glimpse].hh}`}>
+                      <svg class="sig-leaf" viewBox="0 0 100 50" preserveAspectRatio="none">
+                        <polygon points="50,0 100,50 0,50" fill={LEAF[d.glimpse].face} />
+                        {LEAF[d.glimpse].band && <polygon points={LEAF[d.glimpse].band} fill="#0A0A0A" />}
+                        {LEAF[d.glimpse].line && <polygon points={LEAF[d.glimpse].line} fill="none" stroke="#111" stroke-width="1.3" vector-effect="non-scaling-stroke" />}
+                      </svg>
+                    </div>
+                  )}
+                  {d.id === 'workshop' && <div class="sig sig--beacon"><b></b></div>}
+                </div>
+                <i class="pd-tint"></i><i class="pd-grain"></i>
+              </div>
+            </div>
+            <div class="pd-cap">
+              <p class="pd-years">{d.years}</p>
+              <h3 class="pd-name">{DOOR_NAMES[d.id]}</h3>
+              <a class="door" href={d.href} aria-label={`Step inside: ${DOOR_NAMES[d.id]}, ${d.length}`} data-door={d.id} data-door-img={d.glimpse} data-door-ground={d.ground} data-door-tone={d.tone} data-door-through={d.through ? '' : undefined}>
+                <svg class="door-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2.5 18.5V2.5h9v16" fill="none" stroke="currentColor" stroke-width="1.4" /><path class="door-leaf" d="M2.5 2.5l6 1.6v15.4l-6-1" fill="currentColor" /></svg>
+                <span>Step inside</span>
+              </a>
+              {d.id === 'workshop' && <p class="pd-note">{WORK_ORDER}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <!-- after the rooms the Path reaches today: no door, because these are the present -->
+      <ol class="today">
+        <li class="td rv">
+          <p class="pd-years">{FREELANCE.years}</p>
+          <h3 class="pd-name">{FREELANCE.name}</h3>
+          <p class="td-t">{FREELANCE.text}</p>
+        </li>
+        <li class="td td--now rv" style="--i:1">
+          <p class="pd-years">{SQUIRRO.years}</p>
+          <h3 class="pd-name"><a href={LINKS.site} target="_blank" rel="noopener">{SQUIRRO.name}<svg viewBox="0 0 12 12" width="0.6em" height="0.6em" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a></h3>
+          <p class="td-t">{SQUIRRO.text}</p>
+        </li>
+        <li class="td td--side rv" style="--i:2">
+          <h3 class="pd-years">Side projects</h3>
+          <ul class="side">
+            {SIDE.map((s) => <li><b>{s.name}</b>{s.text && <>{' '}{s.text}</>}</li>)}
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ------------------------------------------------------------ contact -->
+    <section id="contact" class="sec contact" aria-labelledby="contact-h">
+      <div class="contact-text">
+        <h2 id="contact-h" class="h2 h2--big">Write to me.</h2>
+        <ul class="contact-links">
+          <li><a class="ul" href="https://linkedin.com/in/dawood-kamar" rel="noopener">LinkedIn</a></li>
+          <li><a class="ul" href={`${SITE}/cv/`}>CV</a></li>
+        </ul>
+      </div>
+      <ContactForm />
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Dawood Kamar</p>
+    <p class="foot-role">{TITLE} at Squirro. Switzerland.</p>
+    <p class="foot-links"><a class="ul" href={`${SITE}/thoughts/`}>Thoughts</a><a class="foot-top ul" href="#main">Back to the top</a></p>
+  </footer>
+</Shell>
+
+<script>
+  import '../../../../../lab/r3/front-xray/xray.js';
+</script>

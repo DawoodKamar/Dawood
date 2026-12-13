@@ -1,0 +1,270 @@
+---
+import Shell from '../../../lab/r3/shared/Shell.astro';
+import { EXPERIENCES, SITE } from '../../../lab/r3/shared/experiences';
+import ContactForm from '../../../lab/r3/front/ContactForm.astro';
+import { TITLE, CONVERSION, PROOFS, WORK, AXIS, PATH, STEPS } from '../../../lab/r3/front/data';
+import '../../../lab/r3/front/front.css';
+
+const doorOf = (id?: string) => EXPERIENCES.find((e) => e.id === id);
+const pct = (t: number) => ((t - AXIS.from) / (AXIS.to - AXIS.from)) * 100;
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+// the conversion chart: x is time, y is the rate; the line is drawn from real readings only.
+// Labels are HTML on top of the SVG, so they keep their size on a phone.
+const CW = 560, CH = 210, PAD = { l: 8, r: 8, t: 40, b: 34 };
+const t0 = CONVERSION.points[0].t, t1 = CONVERSION.points[CONVERSION.points.length - 1].t;
+const pts = CONVERSION.points.map((p, i, a) => ({
+  ...p,
+  x: PAD.l + ((p.t - t0) / (t1 - t0)) * (CW - PAD.l - PAD.r),
+  y: PAD.t + (1 - p.v / 5.4) * (CH - PAD.t - PAD.b),
+  align: i === 0 ? 'start' : i === a.length - 1 ? 'end' : 'middle',
+  last: i === a.length - 1,
+}));
+const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+const base = CH - PAD.b;
+
+// the spine: every chapter starts at its true year on one axis. Windows and captions are placed in
+// container units (cqw) of the content width: a door row's window sits on its first year, and its
+// caption goes to the right of the window, or to the left when the right would run out of room.
+const WIN = 24, CAP = 28, GAP = 2, PLAIN = 30;
+const rows = PATH.map((r) => {
+  const d = doorOf(r.door);
+  const x = pct(Math.min(...r.spans.map((s) => s.from)));
+  const end = pct(Math.max(...r.spans.map((s) => s.to)));
+  let tx: number;
+  let flip = false;
+  if (d) {
+    if (x + WIN + GAP + CAP <= 100) tx = x + WIN + GAP;
+    else { tx = x - GAP - CAP; flip = true; }
+  } else {
+    tx = Math.min(x, 100 - PLAIN);
+  }
+  return { ...r, d, x: r2(x), end: r2(end), tx: r2(Math.max(0, tx)), flip };
+});
+
+// the hazmat glimpse's placard leaf, drawn to fit each placard image: hinge centre (cx, cy), half width and height of the
+// leaf, all in % of the 3:4 image; its face colour; and its border band, in the leaf's 100×50 box
+type Leaf = { cx: number; cy: number; hw: number; hh: number; face: string; band?: string; line?: string };
+const LEAF: Record<string, Leaf> = {
+  // papa's glimpse (900×1200): face apex at y 117, hinge at y 575 (just into the rail, so no stripe ends show under the
+  // leaf), 45° sides, so the leaf runs a little past both edges
+  [`${SITE}/hazmat/glimpse.webp`]: { cx: 50, cy: 47.92, hw: 50.89, hh: 38.17, face: '#FDFDFD', band: '2.95,50 50,2.95 97.05,50 94.38,50 50,5.62 5.62,50' },
+  // the interim crop of the og card
+  [`${SITE}/shared/doors/hazmat-placard.webp`]: { cx: 49.84, cy: 42.31, hw: 33.55, hh: 25.5, face: '#F2F2EE', line: '50,7 91,47 9,47' },
+};
+---
+<Shell
+  title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+  description="I own the part of Squirro where buyers find, explore and try the product before they talk to sales. Results, selected work, my path and how I work with AI agents."
+  page="front"
+  serif
+>
+  <main id="main" class="fp">
+    <!-- ------------------------------------------------------------ hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <h1 id="hero-name" class="hero-name"><span>Dawood</span> <span>Kamar</span></h1>
+      <div class="hero-meta">
+        <p class="hero-role">{TITLE} at Squirro</p>
+        <p class="hero-place">Switzerland</p>
+      </div>
+      <p class="hero-line">I own the part of Squirro where buyers find, explore and try the product before they talk to sales.</p>
+      <p class="hero-path">Before the web: chemistry, hazardous waste and 18-wheelers. <a href="#path" class="ul">Step into those chapters</a></p>
+      <figure class="hero-portrait">
+        <img
+          src={`${SITE}/front/portrait-graphite-600.webp`}
+          srcset={`${SITE}/front/portrait-graphite-600.webp 600w, ${SITE}/front/portrait-graphite.webp 864w`}
+          sizes="(max-width: 767px) 78vw, 40vw"
+          width="864" height="1152"
+          alt="Dawood Kamar, smiling, in an ink-wash portrait"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+    </section>
+
+    <!-- ------------------------------------------------------------ results -->
+    <section id="results" class="sec" aria-labelledby="results-h">
+      <div class="sec-head" data-reveal><h2 id="results-h">Results</h2></div>
+      <div class="sec-body results">
+        <figure class="conv" data-reveal>
+          <p class="conv-fig">
+            <span class="conv-from">{CONVERSION.from}%</span>
+            <span class="conv-to-word">to</span>
+            <span class="conv-to">{CONVERSION.to}%</span>
+          </p>
+          <div class="conv-plot" role="img" aria-label="Conversion rate by quarter: 0.6% in Q2 2024, 2.4% in Q1 2025, 5.1% in Q3 2025.">
+            <svg class="conv-chart" viewBox={`0 0 ${CW} ${CH}`} aria-hidden="true">
+              <line x1={PAD.l} x2={CW - PAD.r} y1={base} y2={base} class="conv-base" />
+              {pts.map((p) => <line x1={p.x} x2={p.x} y1={p.y} y2={base} class="conv-drop" />)}
+              <path d={line} class="conv-line" pathLength="1" />
+              {pts.map((p, i) => (
+                <g class={`conv-pt${p.last ? ' conv-pt--now' : ''}`} style={`--i:${i}`}>
+                  {p.last && <circle cx={p.x} cy={p.y} r="11" class="conv-halo" />}
+                  <circle cx={p.x} cy={p.y} r={p.last ? 5.5 : 4} />
+                </g>
+              ))}
+            </svg>
+            {pts.map((p, i) => (
+              <span class={`conv-lab conv-lab--${p.align}${p.last ? ' conv-lab--now' : ''}`} style={`--i:${i};left:${r2((p.x / CW) * 100)}%;top:${r2((p.y / CH) * 100)}%`} aria-hidden="true">{p.v}%</span>
+            ))}
+            {pts.map((p) => (
+              <span class={`conv-q conv-lab--${p.align}`} style={`left:${r2((p.x / CW) * 100)}%`} aria-hidden="true">{p.q}</span>
+            ))}
+          </div>
+          <figcaption class="conv-cap">{CONVERSION.caption} About eight times where it started.</figcaption>
+        </figure>
+        <dl class="ledger">
+          {PROOFS.map((p) => (
+            <div class="ledger-row" data-reveal>
+              <dt class="ledger-cap">{p.cap}</dt>
+              <dd class="ledger-fig">
+                {p.pre && <span class="ledger-pre">{p.pre}</span>}
+                <span>{p.fig}</span>
+                {p.to && <><span class="ledger-pre">to</span><span>{p.to}</span></>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ work -->
+    <section id="work" class="sec" aria-labelledby="work-h">
+      <div class="sec-head" data-reveal><h2 id="work-h">Selected work</h2></div>
+      <div class="sec-body work">
+        {WORK.map((w, i) => (
+          <article class={`wk wk--${w.id}`} data-reveal>
+            <a class="wk-shot" href={w.href} target="_blank" rel="noopener" tabindex="-1">
+              <img src={w.img.src} srcset={w.img.srcset} sizes={i === 0 ? '(max-width: 767px) 92vw, 72vw' : '(max-width: 767px) 92vw, 64vw'} width={w.w} height={w.h} alt={w.alt} loading="lazy" decoding="async" />
+            </a>
+            <div class="wk-cap">
+              <h3 class="wk-name">{w.name}</h3>
+              <p class="wk-text">{w.text}</p>
+              <a class="wk-link ul" href={w.href} target="_blank" rel="noopener">{w.link}<span class="sr"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ path: the page's spine, oldest first -->
+    <section id="path" class="spine" aria-labelledby="path-h">
+      <div class="spine-head" data-reveal>
+        <h2 id="path-h">Path</h2>
+        <p class="spine-note">2009 to today. Three chapters have a room you can step into.</p>
+      </div>
+      <div class="spine-body">
+        <div class="spine-axis" aria-hidden="true">
+          {AXIS.ticks.map((t) => <span style={`--x:${r2(pct(t))}`}>{t}</span>)}
+          <span class="spine-now" style={`--x:${r2(pct(2026.95))}`}>now</span>
+        </div>
+        <ol class="spine-rows">
+          {rows.map((r) => (
+            <li
+              id={r.id}
+              class={`srow${r.d ? ' srow--door' : ''}${r.flip ? ' srow--flip' : ''}`}
+              style={`--x:${r.x};--end:${r.end};--tx:${r.tx}`}
+              data-door-row={r.d ? '' : undefined}
+              data-tone={r.d?.tone}
+              data-world={r.d?.id}
+            >
+              {r.d && (
+                <><i class="srow-tint" aria-hidden="true"></i><i class="srow-grain" aria-hidden="true"></i></>
+              )}
+              {r.d && (
+                <div class="glimpse" data-door-glimpse data-reveal aria-hidden="true">
+                  <div class="glimpse-in">
+                    <div class="glimpse-art">
+                      <img src={r.d.glimpse} alt="" width="600" height="800" loading="lazy" decoding="async" />
+                      {r.d.id === 'chemistry' && (
+                        <div class="sig sig--drop"><b class="sig-drop"></b><span class="sig-dip"></span><span class="sig-glint"></span><span class="sig-rings"><i></i><i></i><i></i></span></div>
+                      )}
+                      {r.d.id === 'hazmat' && LEAF[r.d.glimpse] && (
+                        <div class="sig sig--leaf" style={`--cx:${LEAF[r.d.glimpse].cx};--cy:${LEAF[r.d.glimpse].cy};--hw:${LEAF[r.d.glimpse].hw};--hh:${LEAF[r.d.glimpse].hh}`}>
+                          <svg class="sig-leaf" viewBox="0 0 100 50" preserveAspectRatio="none">
+                            <polygon points="50,0 100,50 0,50" fill={LEAF[r.d.glimpse].face} />
+                            {LEAF[r.d.glimpse].band && <polygon points={LEAF[r.d.glimpse].band} fill="#0A0A0A" />}
+                            {LEAF[r.d.glimpse].line && <polygon points={LEAF[r.d.glimpse].line} fill="none" stroke="#111" stroke-width="1.3" vector-effect="non-scaling-stroke" />}
+                          </svg>
+                        </div>
+                      )}
+                      {r.d.id === 'workshop' && <div class="sig sig--beacon"><b></b></div>}
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div class="srow-cap">
+                <p class="srow-years">{r.years}</p>
+                <h3 class="srow-name">{r.name}{r.org && <span class="srow-org">, {r.org}</span>}</h3>
+                {r.text && <p class="srow-text">{r.text}</p>}
+                {r.d && (
+                  <a class="door" href={r.d.href} data-door={r.d.id} data-door-img={r.d.glimpse} data-door-ground={r.d.ground} data-door-tone={r.d.tone} data-door-through={r.d.through ? '' : undefined}>
+                    <svg class="door-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2.5 18.5V2.5h9v16" fill="none" stroke="currentColor" stroke-width="1.4" /><path class="door-leaf" d="M2.5 2.5l6 1.6v15.4l-6-1" fill="currentColor" /></svg>
+                    <span>Step inside</span>
+                    <span class="door-meta">{r.d.name}<span class="door-len">, {r.d.length}</span></span>
+                  </a>
+                )}
+              </div>
+              <div class="srow-track" aria-hidden="true">
+                {r.spans.map((s) => (
+                  <span class={`bar${s.open ? ' bar--open' : ''}${s.shift ? ' bar--shift' : ''}`} style={`left:${r2(pct(s.from))}%;width:${r2(pct(s.to) - pct(s.from))}%`}></span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ method: the second full-bleed band -->
+    <section id="method" class="band" aria-labelledby="method-h">
+      <div class="band-head" data-reveal>
+        <h2 id="method-h">How I work</h2>
+        <p class="method-lead">I manage AI agents the way I would manage a team.</p>
+      </div>
+      <div class="band-body" data-reveal>
+        <div class="steps-groups" aria-hidden="true">
+          <span class="steps-group steps-group--mine">My part</span>
+          <span class="steps-group steps-group--gates">The gates</span>
+        </div>
+        <ol class="steps-list">
+          {STEPS.map((s, i) => (
+            <li class={`step${s.mine ? ' step--mine' : ''}`}>
+              {i === 0 && <span class="step-g">My part</span>}
+              {i === 2 && <span class="step-g">The gates</span>}
+              <span class="step-n">{s.n}</span>
+              <span class="step-t">{s.t}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ contact -->
+    <section id="contact" class="sec" aria-labelledby="contact-h">
+      <div class="sec-head" data-reveal><h2 id="contact-h">Contact</h2></div>
+      <div class="sec-body contact">
+        <div class="contact-text" data-reveal>
+          <p class="contact-lead">Write to me.</p>
+          <p class="contact-p">There’s no public email address. This form comes straight to me.</p>
+          <ul class="contact-links">
+            <li><a class="ul" href="https://linkedin.com/in/dawood-kamar" rel="noopener">LinkedIn</a></li>
+            <li><a class="ul" href={`${SITE}/cv/`}>CV</a></li>
+            <li><a class="ul" href={`${SITE}/thoughts/`}>Thoughts</a></li>
+          </ul>
+        </div>
+        <div data-reveal><ContactForm /></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Dawood Kamar</p>
+    <p class="foot-role">{TITLE} at Squirro. Switzerland.</p>
+    <a class="foot-top ul" href="#main">Back to the top</a>
+  </footer>
+</Shell>
+
+<script>
+  import '../../../lab/r3/front/front.js';
+</script>

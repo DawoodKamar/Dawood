@@ -1,0 +1,43 @@
+---
+import Arrow from './Arrow.astro';
+import { EXPERIENCES } from '../../../r3/shared/experiences';
+const scenic = [
+  { image:'/lab/r4/nova/gen/glass.webp', pos:'89% 50%', desc:'A chemistry flask in blue light' },
+  { image:'/lab/r4/nova/gen/drums.webp',pos:'56% 50%', desc:'Rust on an orange drum' },
+  { image:'/lab/r3/workshop/photo/hero.webp',pos:'74% 50%',desc:'The white service van, beacon on, in a snowy yard' }
+];
+---
+<section class="history" id="past" aria-labelledby="past-title" data-history>
+  <div class="spread">
+    <div class="past-copy">
+      <h2 id="past-title">My office<br/>was a van.</h2>
+      <p>I fixed 18-wheelers in Canada. The first app I shipped ran my work orders. Other mechanics and a fleet company used it too.</p>
+    </div>
+    <div class="lens-frame">
+      <button type="button" class="lens" aria-label="Open Trucks, 2018–2023" data-lens>
+        <img class="rim" src="/lab/r5/vega/v3/iris.webp" alt="" width="940" height="940" loading="lazy" draggable="false"/>
+        <span class="iris" data-aperture>
+          {scenic.map((s,i)=><img src={s.image} draggable="false" alt={s.desc} style={`object-position:${s.pos}`} loading="lazy" data-plate={i}/>)}
+          <span class="open-indicator"><Arrow turn="out"/></span>
+        </span>
+      </button>
+      <noscript>
+        <a class="still-door" href="/lab/r3/workshop/" aria-label="Open Trucks, 2018–2023">
+          <img src={scenic[2].image} loading="lazy" alt={scenic[2].desc} width="1344" height="756"/>
+        </a>
+      </noscript>
+      <small>Scenes reconstructed for these stories</small>
+    </div>
+    <nav class="chapters" aria-label="Step into a room">
+      {EXPERIENCES.map((room,i)=><div data-door-row id={room.row}>
+        <a class="room" data-selected={i===2?"true":"false"} href={room.href} data-door={room.id} data-door-ground={room.ground}
+           data-door-img={scenic[i].image} data-door-tone={room.tone} data-year={room.roomYears}>
+          <span class="pip" aria-hidden="true"></span>
+          <strong>{room.name}</strong>
+          <span>{room.roomYears}</span>
+          <Arrow turn="out"/>
+        </a>
+      </div>)}
+    </nav>
+  </div>
+</section>

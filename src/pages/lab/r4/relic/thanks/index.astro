@@ -1,0 +1,16 @@
+---
+import Shell from '../../../../../lab/r4/relic/shared/Shell.astro';
+import { FRONT } from '../../../../../lab/r4/relic/shared/experiences';
+import Still from '../../../../../lab/r4/relic/Object.astro';
+import Arrow from '../../../../../lab/r4/relic/Arrow.astro';
+import '../../../../../lab/r4/relic/studio.css';
+---
+<Shell title="Message sent | Dawood Kamar" description="Thanks for writing to Dawood Kamar." page="relic-thanks" ground="#f8f8f6">
+  <main id="main" class="studio thanks">
+    <div>
+      <h1>Message sent.</h1>
+      <a class="solid" href={FRONT}>Back to Dawood Kamar <Arrow dir="right"/></a>
+    </div>
+    <Still name="switch" hero />
+  </main>
+</Shell>

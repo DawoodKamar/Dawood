@@ -1,0 +1,85 @@
+---
+import { SITE, CHANGES } from './history';
+import Icon from './Icon.astro';
+---
+<section class="wrap section work" id="work" aria-labelledby="work-title">
+  <div class="pair">
+    <div>
+      <h2 id="work-title">What changed<span>.</span></h2>
+      <p class="explain">I A/B tested layouts, headlines and forms throughout.</p>
+    </div>
+    <figure class="readings">
+      <figcaption><a href={SITE} target="_blank" rel="noopener">squirro.com<Icon icon="out" /></a> page view to submission</figcaption>
+      <ol>
+        {['0.6%','2.4%','5.1%'].map((rate,i)=>(
+          <li><strong>{rate}</strong><span class="micro">{['Q2 2024','Q1 2025','Q3 2025'][i]}</span></li>
+        ))}
+      </ol>
+    </figure>
+  </div>
+  <div class="changes pair">
+    <div class="diff" role="group" aria-label="Choose a change to compare">
+      {CHANGES.map(({date,before,after},i) => (
+        <button aria-pressed={i===0} aria-controls="capture" data-diff={i} type="button">
+          <time aria-label={`Live by ${date}`}>{i>1 ? "By " : ""}{date.slice(0,3)}’{date.slice(-2)}</time>
+          <span><s>{before}</s> <b>{after}</b></span>
+          <Icon />
+        </button>
+      ))}
+    </div>
+    <figure class="viewer" id="capture">
+      <div class="glass">
+        {CHANGES.map(({shots},i)=> shots.map((shot,j)=> (
+          <a class="capture" data-file={`${i}-${j}`} href={shot.image} target="_blank" rel="noopener" hidden={i!==0||j!==1} data-date={shot.date} aria-label={`Enlarge screenshot, ${shot.date}. ${shot.description}`}>
+            <img alt={shot.description} loading="lazy" width="1440" height="900" decoding="async" src={shot.image}/>
+            <span><Icon icon="zoom" /></span>
+          </a>
+        )))}
+      </div>
+      <figcaption>
+        <div class="switch" role="group" aria-label="Compare screenshots">
+          <button type="button" data-side="0" aria-pressed="false">Before</button>
+          <button type="button" data-side="1" aria-pressed="true">After</button>
+        </div>
+        <span class="micro" aria-live="polite">Captured <span data-date-label>{CHANGES[0].shots[1].date}</span></span>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="first-tour"><time class="micro">May 2025</time> First interactive tour. By September, demo links rose from 4 to 14.</p>
+  <dialog class="expand" aria-label="Squirro screenshot">
+    <form method="dialog"><button aria-label="Close screenshot"><Icon icon="close"/></button></form>
+    <img width="1440" height="900" alt=""/>
+  </dialog>
+</section>
+<section class="wrap section checks" id="projects" aria-labelledby="tests-title">
+  <div class="pair">
+    <div>
+      <h2 id="tests-title">The AI proposes.<br/><span>A person applies.</span></h2>
+      <p class="explain">After my platform’s 37-minute outage, I added a CI check that opens every page.</p>
+    </div>
+    <div class="measures">
+      <div>
+        <h3>Squirro</h3>
+        <p><a href={`${SITE}/neo`} target="_blank" rel="noopener">Neo launch<Icon icon="out" /></a> in five weeks. 33 pages, zero broken links.</p>
+      </div>
+      <dl>
+        <div><dt>Blog mobile performance</dt><dd>58<Icon/>92</dd></div>
+        <div><dt>Critical accessibility errors</dt><dd>16<Icon/>0</dd></div>
+      </dl>
+      <div>
+        <h3>Side projects</h3>
+        <p>Multi-tenant platform, Next.js and Postgres</p>
+      </div>
+      <dl>
+        <div><dt>PRs through CI</dt><dd>217</dd></div>
+        <div><dt>Passing tests</dt><dd>707<Icon/>1,628</dd></div>
+      </dl>
+      <p>French AI phone agent. 52/60 evals passed, median 1.3s per turn.</p>
+      <div>
+        <h3>Freelance</h3>
+        <p><a href="https://scggroupllc.com" target="_blank" rel="noopener">SCG<Icon icon="out"/></a> from an outside designer’s Figma.</p>
+      </div>
+      <dl><div><dt>Homepage weight</dt><dd>11.6<Icon/>0.8 MB</dd></div></dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { EXPERIENCES } from '../../r3/shared/experiences';
+import Icon from './Icon.astro';
+---
+<section class="wrap section past" id="past" aria-labelledby="past-title">
+  <div class="pair">
+    <h2 id="past-title">Before the web<span>.</span></h2>
+    <p class="explain">Shipping software since 2018. My first app ran work orders for mechanics and a fleet company.</p>
+  </div>
+  <ol class="rooms">
+    {EXPERIENCES.map((room,i) => (
+      <li id={room.row} data-door-row>
+        <a href={room.href} data-door={room.id} data-door-img={room.glimpse} data-door-ground={room.ground} data-door-tone={room.tone} aria-label={`${room.name}, enter, ${room.length}`}>
+          <div class="window" data-door-glimpse>
+            <img alt="" width="600" height="800" src={room.glimpse} fetchpriority="low" decoding="async"/>
+          </div>
+          <div class="room-label">
+            <span class="micro">{room.roomYears}</span>
+            <h3>{room.name}</h3>
+            <span class="open">Enter<Icon /></span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

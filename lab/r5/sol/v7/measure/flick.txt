@@ -1,0 +1,12 @@
+v7 -0.05 px/ms 100 ms delay 51 expected 51
+v7 -0.07 px/ms 108 ms delay 51 expected 51
+v7 -0.08 px/ms 106 ms delay 24 expected 24
+v7 -0.11 px/ms 125 ms delay 24 expected 24
+v7 0.11 px/ms 133 ms delay 24 expected 24
+v7 -0.91 px/ms 33 ms delay 6 expected 6
+v7 -0.92 px/ms 84 ms delay 6 expected 6
+v7 -0.94 px/ms 110 ms delay 6 expected 6
+v7 0.93 px/ms 125 ms delay 24 expected 24
+v7 -0.93 px/ms 177 ms delay 24 expected 24
+v7 -0.22 px/ms 16 ms delay 24 expected 24
+v7 0.23 px/ms 177 ms delay 24 expected 24

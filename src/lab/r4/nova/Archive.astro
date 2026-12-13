@@ -1,0 +1,38 @@
+---
+import Arrow from './Arrow.astro'
+const captures = [
+  {file:'home-2024-12-modal-demo-form', date:'12.2024', title:'8 required fields', alt:'The archived homepage with the demo form open in place, showing all eight required fields.'},
+  {file:'demo-2026-12-live', date:'12.2026', title:'2 steps, email first', alt:'The live demo page asks for just an email before proceeding to scheduling.'},
+  {file:'democenter-2026-12-live', date:'12.2026', title:'Demo Center', alt:'The Demo Center, with product tours available without a form.'}
+]
+---
+<section class="proof stop" id="work" aria-labelledby="evidence">
+  <div class="reading">
+    <p class="date">Squirro.com</p>
+    <h2 id="evidence">Behind the 8×</h2>
+    <p>June 2024. One homepage goal, “Book a Demo”. I kept A/B testing headlines, layouts and forms.</p>
+    <ol class="rates" aria-label="Page view to form submission rate">
+      <li>0.6% <span>Q2 2024</span></li>
+      <li>2.4% <span>Q1 2025</span></li>
+      <li>5.1% <span>Q3 2025</span></li>
+    </ol>
+    <p>I built the <a class="under" href="https://www.squirro.com/demo-center" target="_blank" rel="noopener">Demo Center<Arrow dir="out"/></a>. 19 demos share one tour system.</p>
+  </div>
+  <div class="archive">
+    <div class="negatives">
+      {captures.map(({file, alt, title, date}, i) =>
+        <a class="negative" id={`capture-${i}`} href={`/lab/r4/nova/${file}.webp`} target="_blank" rel="noopener" aria-label={`Enlarge ${date}, ${title}`}>
+          <img width="1440" height="900" loading="lazy" decoding="async" src={`/lab/r4/nova/${file}.webp`} alt={alt} />
+          <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></svg></span>
+        </a>
+      )}
+    </div>
+    <div class="frames" role="group" aria-label="View a capture of squirro.com">
+      {captures.map(({date, title}, i) =>
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`capture-${i}`}>
+          <span>{date}</span>{title}
+        </button>
+      )}
+    </div>
+  </div>
+</section>

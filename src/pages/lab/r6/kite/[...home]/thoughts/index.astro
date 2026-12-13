@@ -1,0 +1,14 @@
+---
+import Reading from '../../../../../../lab/r6/kite/Reading.astro';
+import PostList from '../../../../../../lab/r6/kite/PostList.astro';
+import { editions, labels, language } from '../../../../../../lab/r6/kite/site';
+export function getStaticPaths() {
+  return editions.map((home) => ({ params: { home }, props: { home } }));
+}
+const { home } = Astro.props;
+const text = labels[language(home)];
+---
+<Reading home={home} title={`${text.thoughts} — Dawood Kamar`}>
+  <h1>{text.thoughts}</h1>
+  <PostList home={home} archive />
+</Reading>

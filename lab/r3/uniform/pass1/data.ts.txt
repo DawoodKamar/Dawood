@@ -1,0 +1,201 @@
+// uniform: the front page as the system. Every fact and number comes from lab/BRIEF.md (11 Dec);
+// keep them here so they're checked in one place.
+import { SITE } from '../shared/experiences';
+
+export const TITLE = 'Website & Product-Led Growth Lead';
+
+// ---------------------------------------------------------------- hero: the growth proof
+export const CONVERSION = {
+  from: '0.6%', to: '5.1%',
+  // x is time in years, so the gaps between readings are true
+  points: [
+    { q: 'Q2 2024', t: 2024.375, v: 0.6 },
+    { q: 'Q1 2025', t: 2025.125, v: 2.4 },
+    { q: 'Q3 2025', t: 2025.625, v: 5.1 },
+  ],
+};
+
+// ---------------------------------------------------------------- the system: five stages, three runs
+export const STAGES = [
+  { id: 'spec', n: '01', name: 'Spec', def: 'I write it and choose the architecture.' },
+  { id: 'agents', n: '02', name: 'Agents', def: 'AI agents do the work.' },
+  { id: 'gates', n: '03', name: 'Gates', def: 'Tests and evals decide what passes.' },
+  { id: 'person', n: '04', name: 'Person', def: 'The AI proposes. A person applies.' },
+  { id: 'ship', n: '05', name: 'Shipped', def: 'Live, and counted.' },
+] as const;
+
+/** A check on the gate. `from`/`to` make it count while units cross it. */
+export type Check = { label: string; from?: number; to?: number; fig?: string };
+/** One wave of units through the system. `to` is the grid it lands in; `fail` lists units that stop at the gate. */
+export type Wave = { n: number; to: 'gate' | 'ship'; fail?: number[]; emit: number };
+
+export type Run = {
+  id: string;
+  name: string;
+  kind: string;
+  spec: string;
+  agents: string;
+  checks?: Check[];
+  /** a grid in the gate cell (an evaluation set), and the sentence under it */
+  gate?: { n: number; cols: number; pass: number; text: string };
+  gateNote?: string;
+  person: string;
+  ship: { n: number; cols: number; fig: number; text: string };
+  waves: Wave[];
+  /** unit pitch in px, desktop and phone */
+  pitch: [number, number];
+};
+
+export const RUNS: Run[] = [
+  {
+    id: 'platform',
+    name: 'A multi-tenant web platform',
+    kind: 'Side project',
+    spec: 'Next.js 16 and Postgres, hosted in the EU.',
+    agents: 'Agents write the pull requests.',
+    checks: [
+      { label: 'typecheck' },
+      { label: 'lint' },
+      { label: 'tests', from: 707, to: 1628 },
+      { label: 'build' },
+      { label: 'opens every page' },
+    ],
+    gateNote: 'Passing tests, over four weeks.',
+    person: 'I approve what ships.',
+    // 217 = 31 × 7, so the merged pull requests fill a clean block
+    ship: { n: 217, cols: 31, fig: 217, text: 'pull requests merged in ten weeks' },
+    waves: [{ n: 217, to: 'ship', emit: 2400 }],
+    pitch: [6.4, 9.6],
+  },
+  {
+    id: 'voice',
+    name: 'A French AI phone agent',
+    kind: 'Side project',
+    spec: 'It says it is an AI in its first sentence and reads the booking back.',
+    agents: 'A live voice model takes the call.',
+    gate: { n: 60, cols: 15, pass: 52, text: 'of a 60-call evaluation set passed, at a median 1.3\u00A0s a turn.' },
+    person: 'Staff approve by text.',
+    ship: { n: 10, cols: 10, fig: 10, text: 'real calls in French, in a live demo' },
+    // which eight stop is for the picture only; the count is the fact
+    waves: [
+      { n: 60, to: 'gate', emit: 1100, fail: [4, 11, 19, 26, 33, 41, 48, 57] },
+      { n: 10, to: 'ship', emit: 450 },
+    ],
+    pitch: [12, 16],
+  },
+  {
+    id: 'neo',
+    name: 'The Squirro Neo launch',
+    kind: 'Day job, squirro.com',
+    spec: 'A 38-page clickable prototype, through 79 review rounds.',
+    agents: 'About 20 agent skills, connected to HubSpot, Figma and Jira.',
+    checks: [
+      { label: 'staged' },
+      { label: 'audited' },
+      { label: 'within 2px of the prototype' },
+      { label: 'critical a11y errors', from: 16, to: 0 },
+    ],
+    person: 'Deploys stay manual.',
+    ship: { n: 33, cols: 11, fig: 33, text: 'pages in four release blocks, zero broken links' },
+    waves: [{ n: 33, to: 'ship', emit: 800 }],
+    pitch: [14, 18],
+  },
+];
+
+// ---------------------------------------------------------------- also shipped
+export type Item = { name: string; fig?: string; text: string; href?: string; link?: string };
+export const SQUIRRO: Item[] = [
+  {
+    name: 'AI chat on squirro.com',
+    text: 'The site’s first. Its renderer turns the streaming answer into charts and page elements as it arrives.',
+  },
+  {
+    name: 'The Demo Center',
+    fig: '19 demos',
+    text: 'One tour system for all of them, and an AI skill that builds a tailored demo from a seller’s notes.',
+    href: 'https://www.squirro.com/demo-center', link: 'squirro.com/demo-center',
+  },
+  {
+    name: 'Answer-engine visibility',
+    fig: '8.2% → 10.8%',
+    text: 'In AI answer engines, in one month. Structured data on 31 templates.',
+  },
+];
+export const OWN: Item[] = [
+  {
+    name: 'Freelance websites',
+    fig: '11.6 → 0.8 MB',
+    text: 'Three launched in 2026. That’s one homepage’s first visit; its Figma water effect became a 2 KB WebGL shader.',
+    href: 'https://scggroupllc.com', link: 'scggroupllc.com',
+  },
+  {
+    name: 'Local AI',
+    fig: '~53 tok/s',
+    text: 'A 35B model on my home server. A marathon app whose local model answers through tool calls.',
+  },
+  {
+    name: 'A marketplace app',
+    fig: '319 checks',
+    text: 'Licensed mobile mechanics for truck drivers around Toronto, with 319 database security checks. It launched and was used for a while.',
+  },
+];
+
+// ---------------------------------------------------------------- the path (same rows as /lab/r3/)
+export const AXIS = { from: 2009, to: 2027, ticks: [2009, 2012, 2015, 2018, 2021, 2024] };
+
+export type Span = { from: number; to: number; open?: boolean; shift?: boolean };
+export type PathRow = {
+  id: string;
+  years: string;
+  name: string;
+  org?: string;
+  text: string;
+  spans: Span[];
+  door?: 'chemistry' | 'hazmat' | 'workshop';
+};
+
+export const PATH: PathRow[] = [
+  {
+    id: 'row-chemistry',
+    years: '2009–2014',
+    name: 'B.Sc. in Chemistry',
+    org: 'Toronto Metropolitan University',
+    text: '',
+    spans: [{ from: 2009.67, to: 2014.4 }],
+    door: 'chemistry',
+  },
+  {
+    id: 'row-hazmat',
+    years: '2015–2018',
+    name: 'Environmental field work',
+    text: 'Emissions data, then hazardous waste across Ontario.',
+    spans: [{ from: 2015.75, to: 2016.05 }, { from: 2016.67, to: 2018.7 }],
+    door: 'hazmat',
+  },
+  {
+    id: 'row-workshop',
+    years: '2018–2023',
+    name: 'DK Services',
+    org: 'my own business',
+    text: 'Mobile repair on 18-wheelers from my own van, then a work-order app for other mechanics.',
+    spans: [{ from: 2018.0, to: 2024.0, shift: true }],
+    door: 'workshop',
+  },
+  {
+    id: 'row-freelance',
+    years: '2023–2024',
+    name: 'Freelance web developer',
+    text: 'Websites for a truck repair shop and a gaming community.',
+    spans: [{ from: 2023.0, to: 2024.37 }],
+  },
+  {
+    id: 'row-squirro',
+    years: '2024–now',
+    name: 'Squirro',
+    org: 'an enterprise AI company',
+    text: 'I joined in May 2024 to lead the overhaul of squirro.com.',
+    spans: [{ from: 2024.37, to: 2026.95, open: true }],
+  },
+];
+
+export const FACE = `${SITE}/front-uniform/face.webp`;

@@ -1,0 +1,124 @@
+---
+import Shell from '../../../../lab/r4/relic/shared/Shell.astro';
+import { FRONT, EXPERIENCES } from '../../../../lab/r4/relic/shared/experiences';
+import Still from '../../../../lab/r4/relic/Object.astro';
+import Contact from '../../../../lab/r4/relic/Contact.astro';
+import Arrow from '../../../../lab/r4/relic/Arrow.astro';
+import '../../../../lab/r4/relic/studio.css';
+
+const changes = [
+  {date: 'Mar 2024', image:'baseline', text: 'Trial or demo?', alt: 'The earlier homepage offered a free trial and a demo side by side.'},
+  {date: 'Dec 2024', image:'form', text: 'One goal. Book a demo on the homepage.', alt: 'Demo form over the homepage, with eight required fields.'},
+  {date: 'Sep 2025', image:'tours', text: 'Interactive tours. 4 to 14 demo links.', alt: 'Squirro homepage during the shift to product tours and use cases.'},
+  {date: 'Today', image:'demos', text: 'I built the Demo Center. 19 demos share one system.', alt: 'The Demo Center with categories and guided product demos.'},
+];
+const objects = [
+  {name: 'flask', title: 'Chemistry', alt: 'Glass laboratory flask'},
+  {name: 'helmet', title: 'Hazardous waste', alt: 'Safety helmet'},
+  {name: 'wrench', title: 'Truck mechanic', alt: 'Click-type torque wrench'},
+];
+---
+<Shell
+  page="relic" title="Dawood Kamar | Website & Product-Led Growth Lead at Squirro"
+  description="I build the site and demos buyers use before they talk to sales. Conversion on squirro.com rose from 0.6% to 5.1%. I live in Switzerland."
+  ground="#f8f8f6"
+>
+  <main class="studio" id="main">
+    <section class="intro" aria-labelledby="builder">
+      <div class="story">
+        <p class="job">Website &amp; Product-Led Growth Lead at <a class="text-link" target="_blank" rel="noopener" href="https://www.squirro.com">Squirro <Arrow /></a></p>
+        <h1 id="builder">I build the demos buyers try before they talk to sales.</h1>
+        <p class="about">I’m the one-person web team at squirro.com. I write specs, direct AI agents and approve what ships.</p>
+        <div class="outcome">
+          <p class="metric" aria-label="Conversion rose from 0.6% to 5.1%">
+            0.6% <svg aria-hidden="true" viewBox="0 0 92 62" fill="none"><path d="M2 31H84M57 4L84 31 57 58" stroke="currentColor" stroke-width="7"/></svg> 5.1%
+          </p>
+          <p>Page views to form submissions <span>Q2 2024 – Q3 2025</span></p>
+        </div>
+      </div>
+      <a class="instrument" data-press href="#work" aria-label="See what changed on squirro.com">
+        <Still name="switch" hero />
+        <span class="command"><span class="return"><svg viewBox="0 0 21 16" width="17" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 1v9H2m5-5-5 5 5 5"/></svg></span> See what changed</span>
+      </a>
+    </section>
+
+    <section class="evidence band" id="work" tabindex="-1" aria-labelledby="work-title">
+      <div class="work-head">
+        <h2 id="work-title">What changed.</h2>
+        <p>By Q1 2025, conversion reached 2.4%. I kept A/B testing layouts, headlines and forms.</p>
+      </div>
+      <div class="archive">
+        <div class="records">
+          {changes.map((item,i)=>(
+            <button class="record" type="button" aria-pressed={i === 1 ? 'true' : 'false'} aria-controls="capture">
+              <span>{item.date}</span><span>{item.text}</span>
+              <Arrow dir="right"/>
+            </button>
+          ))}
+        </div>
+        <figure id="capture" aria-live="polite">
+          <div class="plate">
+            {changes.map((item,i)=>(
+              <img class="capture" width="1440" height="900" alt={item.alt} src={FRONT + item.image+'.webp'} loading="lazy" hidden={i !== 1} />
+            ))}
+          </div>
+          <figcaption><a class="text-link" data-photo aria-label="Dec 2024, open the full screenshot of squirro.com" target="_blank" rel="noopener" href={FRONT + changes[1].image + ".webp"}><span data-date>Dec 2024</span> <Arrow/></a><a class="text-link" target="_blank" rel="noopener" href="https://www.squirro.com/demo-center">Demo Center <Arrow/></a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="method band" aria-labelledby="method-title">
+      <div>
+        <h2 id="method-title">The AI proposes.<br/>A person applies.</h2>
+        <p>After a 37-minute outage on my platform, I added the check that would’ve caught it. CI opens every page before release.</p>
+      </div>
+      <dl>
+        <div>
+          <dt><a class="text-link" href="https://www.squirro.com/neo" target="_blank" rel="noopener">Squirro Neo <Arrow/></a></dt>
+          <dd>33 pages shipped with AI agents in five weeks. Zero broken links.</dd>
+          <dd class="delta">16 → 0 <span>critical accessibility errors</span></dd>
+          <dd class="delta">58 → 92 <span>blog mobile performance</span></dd>
+        </div>
+        <div>
+          <dt>Side projects</dt>
+          <dd>My multi-tenant Next.js platform. 217 PRs through CI.</dd>
+          <dd class="delta">707 → 1,628 <span>passing tests</span></dd>
+          <dd>French AI phone agent. 52/60 test calls passed, 1.3s median per turn.</dd>
+        </div>
+        <div>
+          <dt>Freelance</dt>
+          <dd>I built <a class="text-link" href="https://scggroupllc.com" target="_blank" rel="noopener">SCG <Arrow /></a> from a designer’s Figma.</dd>
+          <dd class="delta">11.6 → 0.8 MB <span>first homepage visit</span></dd>
+        </div>
+      </dl>
+    </section>
+    <section id="objects" class="objects band" aria-labelledby="object-title">
+      <div class="work-head">
+        <h2 id="object-title">Four objects.</h2>
+        <p>I check my work before it leaves my hands.</p>
+      </div>
+      <div class="shelf">
+        {EXPERIENCES.map((room,i)=>(
+          <div data-door-row id={room.row}>
+            <a href={room.href} data-door={room.id} data-door-ground={room.ground} data-door-img={FRONT+objects[i].name+'.webp'} data-door-tone={room.tone}
+              aria-label={objects[i].title+', '+room.years+'. '+objects[i].alt+'. Enter the room, '+room.length}>
+              <Still name={objects[i].name}/>
+              <span class="shelf-caption"><span>{room.years}</span><strong>{objects[i].title}</strong><Arrow /></span>
+            </a>
+          </div>
+        ))}
+        <div data-today>
+          <a href="#main" aria-label="Web and AI, today. Return key. Back to the top.">
+            <Still name="switch" />
+            <span class="shelf-caption"><span>Today</span><strong>Web &amp; AI</strong><Arrow dir="up" /></span>
+          </a>
+        </div>
+      </div>
+      <p class="bridge">Shipping software since 2018. Mechanics and a fleet company used my first work-order app.</p>
+    </section>
+    <Contact/>
+  </main>
+</Shell>
+<script>
+  import '../../../../lab/r4/relic/studio.js';
+</script>

@@ -1,0 +1,95 @@
+{
+  "samples": [
+    {
+      "v": "v6",
+      "lap": 0,
+      "delay": 135,
+      "start": {
+        "at": 233,
+        "width": 352,
+        "quarter": "0.6%"
+      },
+      "p95": 16.8,
+      "max": 33.3,
+      "over34": [],
+      "n": 103,
+      "y": 596,
+      "width": 352,
+      "phases": [
+        {
+          "playing": false,
+          "ms": 1325,
+          "quiet": 351,
+          "width": 352
+        }
+      ],
+      "quarter": "5.1%",
+      "img": "pile-51.webp"
+    },
+    {
+      "v": "v6",
+      "lap": 0,
+      "delay": 1270,
+      "start": {
+        "at": 1360,
+        "width": 352,
+        "quarter": "5.1%"
+      },
+      "p95": 16.8,
+      "max": 33.3,
+      "over34": [],
+      "n": 97,
+      "y": 607,
+      "width": 352,
+      "phases": [],
+      "quarter": "5.1%",
+      "img": "pile-51.webp"
+    },
+    {
+      "v": "v6",
+      "lap": 1,
+      "delay": 135,
+      "start": {
+        "at": 232,
+        "width": 352,
+        "quarter": "0.6%"
+      },
+      "p95": 16.7,
+      "max": 16.8,
+      "over34": [],
+      "n": 102,
+      "y": 596,
+      "width": 352,
+      "phases": [
+        {
+          "playing": false,
+          "ms": 1284,
+          "quiet": 351,
+          "width": 352
+        }
+      ],
+      "quarter": "5.1%",
+      "img": "pile-51.webp"
+    },
+    {
+      "v": "v6",
+      "lap": 1,
+      "delay": 1270,
+      "start": {
+        "at": 1364,
+        "width": 352,
+        "quarter": "5.1%"
+      },
+      "p95": 16.7,
+      "max": 33.3,
+      "over34": [],
+      "n": 97,
+      "y": 608,
+      "width": 352,
+      "phases": [],
+      "quarter": "5.1%",
+      "img": "pile-51.webp"
+    }
+  ],
+  "errors": []
+}

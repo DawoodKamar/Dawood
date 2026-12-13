@@ -1,0 +1,108 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { SITE } from '../../r3/shared/experiences';
+import '../../r3/shared/tokens.css';
+import './paper.css';
+import Icon from './Icon.astro';
+
+interface Props { title: string; description: string; thanks?: boolean }
+const {title, description, thanks = false} = Astro.props;
+const home = '/lab/r4/zulu/';
+const anchors = [['work', 'Work'], ['process','Process'], ['past', 'Past'], ['contact','Contact']];
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname,site);
+const og = new URL(SITE+'/shared/og.jpg',site);
+const nav = anchors.map(([id,name])=>({name,href: (thanks?home:'') + '#' + id}));
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style="--page-ground:#f8f9f7">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="theme-color" content="#f8f9f7"/>
+    <link rel="icon" type="image/svg+xml" href="/lab/r4/zulu/mark.svg"/>
+    <link rel="canonical" href={canonical}/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:site_name" content="Dawood Kamar"/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={og}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    {['switzer','martian-mono'].map(face => <link rel="preload" href={SITE+'/shared/fonts/'+face+'-var.woff2'} as="font" type="font/woff2" crossorigin="anonymous"/>)}
+    {!thanks && <link rel="preload" as="image" href="/portrait.webp" fetchpriority="high"/>}
+    <script is:inline>
+      // Set the optional ink strokes before the first paint. The router drops this
+      // attribute on the next navigation, so a return never signs the page again.
+      if (location.pathname.endsWith('/zulu/') && !location.hash &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          if (!sessionStorage.getItem('z-paper-intro')) {
+            document.documentElement.setAttribute('data-z-intro','');
+            sessionStorage.setItem('z-paper-intro','1');
+          }
+        } catch {}
+      }
+      // Establish the room shell's capabilities on first load, including from the thanks page.
+      if (!window.__r3classes) {
+        window.__r3classes = function () {
+          var classes = document.documentElement.classList;
+          classes.add('js');
+          classes.toggle('rm', matchMedia('(prefers-reduced-motion: reduce)').matches);
+          classes.toggle('fine', matchMedia('(hover: hover) and (pointer: fine)').matches);
+          if (window.__r3gl === undefined) {
+            window.__r3gl = false;
+            try {
+              var ctx = document.createElement('canvas').getContext('webgl2');
+              if (ctx) { window.__r3gl = true; ctx.getExtension('WEBGL_lose_context')?.loseContext(); }
+            } catch {}
+          }
+          classes.toggle('no-gl', !window.__r3gl);
+        };
+        document.addEventListener('astro:after-swap', window.__r3classes);
+      }
+      window.__r3classes();
+    </script>
+    <ClientRouter/>
+  </head>
+  <body data-page={thanks ? 'z-thanks' : 'zulu'} class="z-paper" data-chrome="light">
+    <a class="r3-skip" href="#main">Skip to content</a>
+    <header class="z-head z-wrap">
+      <a class="brand" href={thanks ? home : '#main'}>
+        <img src="/lab/r4/zulu/mark.svg" width="39" height="39" alt=""/>
+        Dawood Kamar
+      </a>
+      <nav aria-label="Main">
+        {nav.map(link=><a href={link.href}>{link.name}</a>)}
+      </nav>
+      <div class="z-actions">
+        <a class="z-cv" href={SITE+'/cv/'}>CV <Icon name="out"/></a>
+        <button class="z-menu" type="button" aria-expanded="false" aria-controls="r3-panel" data-menu>Menu</button>
+      </div>
+    </header>
+    <div class="r3-panel" id="r3-panel" inert>
+      <nav aria-label="Menu">
+        <a href={thanks ? home : '#main'}>Dawood Kamar</a>
+        {nav.map(link=><a href={link.href}>{link.name}</a>)}
+        <a href={SITE+'/thoughts/'}>Thoughts</a>
+        <a href={SITE+'/cv/'}>CV</a>
+      </nav>
+      <button class="r3-menu r3-menu--close" type="button" data-menu-close>Close</button>
+    </div>
+    <slot/>
+    <footer class="z-wrap z-foot">
+      <a href={home}>Dawood Kamar</a>
+      <a href={SITE+'/thoughts/'}>Thoughts</a>
+      <a href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener">LinkedIn <Icon name="out"/></a>
+    </footer>
+    <!-- Same persisted layers and runtime as the rooms. Only the local sheet animates before a trip. -->
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+    <script>
+      import '../../r3/shared/chrome.js';
+    </script>
+  </body>
+</html>

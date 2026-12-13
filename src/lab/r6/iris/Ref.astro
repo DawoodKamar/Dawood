@@ -1,0 +1,7 @@
+---
+// v2: an underlined phrase with its proof in the margin. On a phone the note opens in place.
+// A link rather than a button, so a long phrase can wrap across lines; on a phone it becomes a toggle.
+interface Props { n: number; text: string; p?: string }
+const { n, text, p = '' } = Astro.props;
+---
+<a class="ref" href={`#note-${n}`} data-ref={n}>{text}</a><sup class="ref-n" aria-hidden="true">{n}</sup>{p}<span class="note" id={`note-${n}`} role="note" data-note={n}><span class="note-n" aria-hidden="true">{n}</span><slot /></span>

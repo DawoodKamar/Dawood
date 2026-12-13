@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import Plot from './Plot.astro';
+const changes = [
+  ['03.2024','Trial or demo.','march','The previous Squirro homepage offered both Start for Free and Get a Demo.'],
+  ['12.2024','Demo only. Eight-field form opens in place.','december','The homepage demo form with eight required fields in December 2024.'],
+  ['12.2026','Two steps. Just email first.','email','Step one of the two-step demo form in December 2026, with only an email field.'],
+  ['12.2026','Self-serve demos.','tours','The Squirro Demo Center in December 2026.'],
+];
+---
+<div class="z-split work">
+  <div>
+    <h2>Behind the 8×</h2>
+    <p class="z-body">I kept A/B testing layouts, headlines and forms.</p>
+    <Plot/>
+  </div>
+  <div class="archive">
+    <div class="captures">
+      {changes.map(([, ,src,alt],i)=>
+        <a class="capture" aria-label={'Enlarge screenshot. '+alt} href={'/lab/r4/zulu/'+src+'.webp'} target="_blank" rel="noopener" inert={i!==1} data-current={i===1 ? "" : undefined}>
+          <img width="1440" height="900" loading={i===1?"eager":"lazy"} fetchpriority="low" decoding="async" src={'/lab/r4/zulu/'+src+'.webp'} alt={alt}/>
+          <span class="enlarge"><Icon name="out"/></span>
+        </a>)}
+    </div>
+    <div class="change-list" role="group" aria-label="Show dated screenshots from squirro.com">
+      {changes.map(([date,label],i)=>
+        <button type="button" aria-pressed={i===1?'true':'false'}><span class="z-mono">{date}</span><span>{label}</span><Icon name="next"/></button>
+      )}
+    </div>
+  </div>
+  <p class="z-body today">I built the <a class="z-link" href="https://www.squirro.com/demo-center" target="_blank" rel="noopener">Demo Center<Icon name="out"/></a>. Today, 19 demos share one tour system.</p>
+</div>

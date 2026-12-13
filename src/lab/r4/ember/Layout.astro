@@ -1,0 +1,113 @@
+---
+// The front keeps the room shell's router, focus, sound, Escape and history contract.
+// Its masthead and navigation are local, including the phone links.
+import { ClientRouter } from 'astro:transitions';
+import '../../r3/shared/tokens.css';
+import './ember.css';
+import Arrow from './Arrow.astro';
+
+interface Props { thanks?: boolean }
+const { thanks = false } = Astro.props;
+const title = thanks ? 'Message sent | Dawood Kamar' : 'Dawood Kamar, Website & Product-Led Growth Lead at Squirro';
+const description = thanks ? 'Thanks for writing to Dawood Kamar.' : 'I build the site and demos buyers use to try Squirro. Page views converting to form submissions rose from 0.6% to 5.1%.';
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/lab/r3/shared/og.jpg', Astro.site);
+const home = '/lab/r4/ember/';
+const start = thanks ? home : '#top';
+const links = [
+  ['Work', home+'#work'], ['Before the web', home+'#past'],
+  ['Thoughts', '/lab/r3/thoughts/'], ['Contact', home+'#contact'],
+];
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style="--page-ground:#f7f7f2">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="theme-color" content="#f7f7f2"/>
+    <link rel="icon" type="image/svg+xml" href="/lab/r4/ember/oo.svg"/>
+    <link rel="canonical" href={url}/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Dawood Kamar"/>
+    <meta property="og:url" content={url}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={image}/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content={title}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={image}/>
+    <link rel="preload" href="/lab/r4/ember/mona.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+    <script is:inline>
+      // State classes on <html>. The ClientRouter replaces <html> attributes on every swap,
+      // so the same function runs again on astro:after-swap.
+      (function () {
+        var d = document.documentElement;
+        function apply() {
+          var c = d.classList;
+          var mq = function (q) { return window.matchMedia(q).matches; };
+          c.add('js');
+          c.toggle('rm', mq('(prefers-reduced-motion: reduce)'));
+          c.toggle('fine', mq('(hover: hover) and (pointer: fine)'));
+          // no-gl: only when a WebGL2 context really can't be made (tested once, then the context is let go)
+          if (window.__r3gl === undefined) {
+            window.__r3gl = false;
+            try {
+              var g = document.createElement('canvas').getContext('webgl2');
+              if (g) { window.__r3gl = true; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+            } catch (e) { /* blocked */ }
+          }
+          c.toggle('no-gl', !window.__r3gl);
+        }
+        apply();
+        if (!window.__r3classes) {
+          window.__r3classes = apply;
+          document.addEventListener('astro:after-swap', apply);
+        }
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body id="top" data-page={thanks ? 'ember-thanks' : 'ember'} data-chrome="light">
+    <a class="r3-skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="frame mast-inner">
+        <a class="mark" href={start} aria-label="Dawood Kamar, home">
+          <span class="oo-mark" aria-hidden="true"></span><span>Dawood Kamar</span>
+        </a>
+        <nav aria-label="Main">
+          {links.map(([name,url]) => <a class="nav-link" href={url}>{name}</a>)}
+          <a class="cv" href="/lab/r3/cv/">CV <Arrow up/></a>
+          <button class="r3-menu" type="button" aria-expanded="false" aria-controls="r3-panel" data-menu>Menu</button>
+        </nav>
+      </div>
+    </header>
+    <div class="r3-panel" id="r3-panel" inert>
+      <span class="mark"><span class="oo-mark" aria-hidden="true"></span>Dawood Kamar</span>
+      <nav aria-label="Menu">
+        {links.map(([name,url]) => <a href={url}>{name}<Arrow/></a>)}
+        <a href="/lab/r3/cv/">CV <Arrow up/></a>
+      </nav>
+      <button class="r3-menu r3-menu--close" type="button" data-menu-close>Close</button>
+    </div>
+    <slot/>
+    <footer class="frame foot">
+      <a href={start} class="mark" aria-label="Dawood Kamar, home"><span class="oo-mark" aria-hidden="true"></span><span>Dawood Kamar</span></a>
+      <a class="nav-link" href="/lab/r3/thoughts/">Thoughts</a>
+      <a class:list={['nav-link', { 'desktop-link': !thanks }]} href="https://linkedin.com/in/dawood-kamar" rel="noopener" target="_blank">LinkedIn <Arrow up/></a>
+      {!thanks && <a class="nav-link" href="#top">Top <Arrow top/></a>}
+    </footer>
+    <span class="counter-plate" aria-hidden="true"></span>
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+    <script>
+      import '../../r3/shared/chrome.js';
+      import './type.js';
+    </script>
+  </body>
+</html>

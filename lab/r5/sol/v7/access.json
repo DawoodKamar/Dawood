@@ -1,0 +1,380 @@
+{
+  "tests": {
+    "meta360": {
+      "name": "Dawood Kamar",
+      "role": "Website & Product-Led Growth Lead at Squirro",
+      "words": 216,
+      "withoutLabels": 212,
+      "text": "Dawood Kamar Website & Product-Led Growth Lead at Squirro I build and run squirro.com. I used to fix 18‑wheelers. I direct AI agents and approve what ships. Drag Q3 2025. 51 forms sent per 1,000 page views. 0.6% Q2 2024 2.4% Q1 2025 5.1% Q3 2025 Eight questions for a demo? I’m Squirro’s one-person web team. I removed the demo page’s menu, added a homepage form and A/B tested headlines. Tear off 8 required Dec 2024 First name Last name Email Phone number Company name Country What Date Works Best How did you hear about us? squirro.com View original The first form I replaced was mine. In Canada I replaced my van’s JotForm work orders with a Next.js app. Other mechanics and a fleet company adopted it. 2018–2023 Truck repair 2016–2018 Hazardous waste 2009–2014 Chemistry Reconstructed scenes. I write the specs. AI agents write most of the code. Print again Squirro Neo 33 pages Five weeks Zero broken links I led Squirro Neo’s web launch. We checked every page against the prototype to within 2px. See Squirro Neo Side project A check I added too late. My platform went down for 37 minutes. Now CI opens every page before release. 217 pull requests in ten weeks. One last form. Switzerland Your name Email Message Send message",
+      "links": [
+        "#main",
+        "#work",
+        "/lab/r3/cv/",
+        "#write",
+        "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+        "/lab/r4/nova/demo-2026-12-live.webp",
+        "https://www.squirro.com/demo-center",
+        "/lab/r3/workshop/",
+        "/lab/r3/hazmat/",
+        "/lab/r3/chemistry/",
+        "https://www.squirro.com/neo",
+        "/lab/r3/cv/",
+        "https://linkedin.com/in/dawood-kamar",
+        "/lab/r3/thoughts/",
+        "#top",
+        "/lab/r4/nova/home-2024-12-modal-demo-form.webp"
+      ],
+      "canonical": "https://dawoodkamar.com/lab/r5/sol/v7/",
+      "form": [
+        "contact",
+        "POST",
+        "true",
+        "bot-field",
+        "/lab/r5/sol/v7/thanks/",
+        [
+          "form-name",
+          "bot-field",
+          "name",
+          "email",
+          "message"
+        ]
+      ],
+      "ratios": [
+        [
+          ".masthead p",
+          16.74
+        ],
+        [
+          ".pitch",
+          16.74
+        ],
+        [
+          ".quarters button[aria-pressed=true]",
+          8.1
+        ],
+        [
+          ".dock a",
+          8.87
+        ],
+        [
+          ".case h2",
+          8.76
+        ],
+        [
+          ".case .inline",
+          7.45
+        ],
+        [
+          ".story h2",
+          16.74
+        ],
+        [
+          ".note",
+          16.74
+        ],
+        [
+          ".to-workshop .tab",
+          15.39
+        ],
+        [
+          ".to-hazmat .tab",
+          6.84
+        ],
+        [
+          ".to-chemistry .tab",
+          15.85
+        ],
+        [
+          ".lesson h2",
+          8.76
+        ],
+        [
+          ".flag",
+          15.39
+        ],
+        [
+          ".check-ink",
+          6.44
+        ],
+        [
+          ".letter label",
+          18.11
+        ],
+        [
+          ".letter button",
+          8.87
+        ],
+        [
+          ".stamp figcaption",
+          8.76
+        ],
+        [
+          ".foot a",
+          16.74
+        ]
+      ]
+    },
+    "links360": {
+      "home": [
+        0,
+        "24",
+        "Sample"
+      ],
+      "work": 0,
+      "write": 0.078125
+    },
+    "meta390": {
+      "name": "Dawood Kamar",
+      "role": "Website & Product-Led Growth Lead at Squirro",
+      "words": 216,
+      "withoutLabels": 212,
+      "text": "Dawood Kamar Website & Product-Led Growth Lead at Squirro I build and run squirro.com. I used to fix 18‑wheelers. I direct AI agents and approve what ships. Drag Q3 2025. 51 forms sent per 1,000 page views. 0.6% Q2 2024 2.4% Q1 2025 5.1% Q3 2025 Eight questions for a demo? I’m Squirro’s one-person web team. I removed the demo page’s menu, added a homepage form and A/B tested headlines. Tear off 8 required Dec 2024 First name Last name Email Phone number Company name Country What Date Works Best How did you hear about us? squirro.com View original The first form I replaced was mine. In Canada I replaced my van’s JotForm work orders with a Next.js app. Other mechanics and a fleet company adopted it. 2018–2023 Truck repair 2016–2018 Hazardous waste 2009–2014 Chemistry Reconstructed scenes. I write the specs. AI agents write most of the code. Print again Squirro Neo 33 pages Five weeks Zero broken links I led Squirro Neo’s web launch. We checked every page against the prototype to within 2px. See Squirro Neo Side project A check I added too late. My platform went down for 37 minutes. Now CI opens every page before release. 217 pull requests in ten weeks. One last form. Switzerland Your name Email Message Send message",
+      "links": [
+        "#main",
+        "#work",
+        "/lab/r3/cv/",
+        "#write",
+        "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+        "/lab/r4/nova/demo-2026-12-live.webp",
+        "https://www.squirro.com/demo-center",
+        "/lab/r3/workshop/",
+        "/lab/r3/hazmat/",
+        "/lab/r3/chemistry/",
+        "https://www.squirro.com/neo",
+        "/lab/r3/cv/",
+        "https://linkedin.com/in/dawood-kamar",
+        "/lab/r3/thoughts/",
+        "#top",
+        "/lab/r4/nova/home-2024-12-modal-demo-form.webp"
+      ],
+      "canonical": "https://dawoodkamar.com/lab/r5/sol/v7/",
+      "form": [
+        "contact",
+        "POST",
+        "true",
+        "bot-field",
+        "/lab/r5/sol/v7/thanks/",
+        [
+          "form-name",
+          "bot-field",
+          "name",
+          "email",
+          "message"
+        ]
+      ],
+      "ratios": [
+        [
+          ".masthead p",
+          16.74
+        ],
+        [
+          ".pitch",
+          16.74
+        ],
+        [
+          ".quarters button[aria-pressed=true]",
+          8.1
+        ],
+        [
+          ".dock a",
+          8.87
+        ],
+        [
+          ".case h2",
+          8.76
+        ],
+        [
+          ".case .inline",
+          7.45
+        ],
+        [
+          ".story h2",
+          16.74
+        ],
+        [
+          ".note",
+          16.74
+        ],
+        [
+          ".to-workshop .tab",
+          15.39
+        ],
+        [
+          ".to-hazmat .tab",
+          6.84
+        ],
+        [
+          ".to-chemistry .tab",
+          15.85
+        ],
+        [
+          ".lesson h2",
+          8.76
+        ],
+        [
+          ".flag",
+          15.39
+        ],
+        [
+          ".check-ink",
+          6.44
+        ],
+        [
+          ".letter label",
+          18.11
+        ],
+        [
+          ".letter button",
+          8.87
+        ],
+        [
+          ".stamp figcaption",
+          8.76
+        ],
+        [
+          ".foot a",
+          16.74
+        ]
+      ]
+    },
+    "vertical": [
+      206,
+      "24",
+      "Sample"
+    ],
+    "links390": {
+      "home": [
+        0,
+        "24",
+        "Sample"
+      ],
+      "work": 0,
+      "write": -0.421875
+    },
+    "meta1440": {
+      "name": "Dawood Kamar",
+      "role": "Website & Product-Led Growth Lead at Squirro",
+      "words": 216,
+      "withoutLabels": 212,
+      "text": "Dawood Kamar Website & Product-Led Growth Lead at Squirro I build and run squirro.com. I used to fix 18‑wheelers. I direct AI agents and approve what ships. Drag Q3 2025. 51 forms sent per 1,000 page views. 0.6% Q2 2024 2.4% Q1 2025 5.1% Q3 2025 Eight questions for a demo? I’m Squirro’s one-person web team. I removed the demo page’s menu, added a homepage form and A/B tested headlines. Tear off 8 required Dec 2024 First name Last name Email Phone number Company name Country What Date Works Best How did you hear about us? squirro.com View original The first form I replaced was mine. In Canada I replaced my van’s JotForm work orders with a Next.js app. Other mechanics and a fleet company adopted it. 2018–2023 Truck repair 2016–2018 Hazardous waste 2009–2014 Chemistry Reconstructed scenes. I write the specs. AI agents write most of the code. Print again Squirro Neo 33 pages Five weeks Zero broken links I led Squirro Neo’s web launch. We checked every page against the prototype to within 2px. See Squirro Neo Side project A check I added too late. My platform went down for 37 minutes. Now CI opens every page before release. 217 pull requests in ten weeks. One last form. Switzerland Your name Email Message Send message",
+      "links": [
+        "#main",
+        "#work",
+        "/lab/r3/cv/",
+        "#write",
+        "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+        "/lab/r4/nova/demo-2026-12-live.webp",
+        "https://www.squirro.com/demo-center",
+        "/lab/r3/workshop/",
+        "/lab/r3/hazmat/",
+        "/lab/r3/chemistry/",
+        "https://www.squirro.com/neo",
+        "/lab/r3/cv/",
+        "https://linkedin.com/in/dawood-kamar",
+        "/lab/r3/thoughts/",
+        "#top",
+        "/lab/r4/nova/home-2024-12-modal-demo-form.webp"
+      ],
+      "canonical": "https://dawoodkamar.com/lab/r5/sol/v7/",
+      "form": [
+        "contact",
+        "POST",
+        "true",
+        "bot-field",
+        "/lab/r5/sol/v7/thanks/",
+        [
+          "form-name",
+          "bot-field",
+          "name",
+          "email",
+          "message"
+        ]
+      ],
+      "ratios": [
+        [
+          ".masthead p",
+          16.74
+        ],
+        [
+          ".pitch",
+          16.74
+        ],
+        [
+          ".quarters button[aria-pressed=true]",
+          8.1
+        ],
+        [
+          ".dock a",
+          8.87
+        ],
+        [
+          ".case h2",
+          8.76
+        ],
+        [
+          ".case .inline",
+          7.45
+        ],
+        [
+          ".story h2",
+          16.74
+        ],
+        [
+          ".note",
+          16.74
+        ],
+        [
+          ".to-workshop .tab",
+          15.39
+        ],
+        [
+          ".to-hazmat .tab",
+          6.84
+        ],
+        [
+          ".to-chemistry .tab",
+          15.85
+        ],
+        [
+          ".lesson h2",
+          8.76
+        ],
+        [
+          ".flag",
+          15.39
+        ],
+        [
+          ".check-ink",
+          6.44
+        ],
+        [
+          ".letter label",
+          18.11
+        ],
+        [
+          ".letter button",
+          8.87
+        ],
+        [
+          ".stamp figcaption",
+          8.76
+        ],
+        [
+          ".foot a",
+          16.74
+        ]
+      ]
+    },
+    "links1440": {
+      "home": [
+        0,
+        "24",
+        "Sample"
+      ],
+      "work": 0,
+      "write": -0.359375
+    }
+  },
+  "issues": [],
+  "errors": []
+}

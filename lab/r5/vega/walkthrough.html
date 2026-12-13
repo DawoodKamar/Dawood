@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega v6 · Dawood Kamar</title>
+<style>
+*{box-sizing:border-box}
+body,figure{margin:0}
+body{font:14px/1.3 var(--font-sans,system-ui);color:var(--foreground,inherit)}
+main{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:14px;align-items:start}
+img{display:block;width:100%;height:auto;border-radius:var(--radius,8px);box-shadow:inset 0 0 0 1px var(--border,#ccc)}
+[hidden]{display:none}
+figcaption{display:flex;justify-content:space-between;margin:9px 0;color:var(--muted,#727476);font-size:13px}
+figcaption b{font-weight:560;color:var(--foreground,currentColor)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:18px}
+button{display:flex;justify-content:center;align-items:center;gap:5px 8px;flex-wrap:wrap;border:1px solid var(--border,#aaa);border-radius:var(--radius,8px);background:transparent;font:inherit;min-height:44px;padding:6px 4px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,#dfe5ec);border-color:var(--foreground,#222);color:var(--secondary-foreground,currentColor)}
+button:hover{border-color:var(--foreground,#222)}
+button:focus-visible{outline:2px solid var(--ring,#5799ef);outline-offset:2px}
+button span{font-size:13px}
+button{flex-direction:column;gap:3px}button span{color:inherit}
+@media(max-width:530px){
+ main{grid-template-columns:minmax(0,1fr);gap:8px}
+ .phone{width:min(100%,318px);justify-self:center}
+ nav{margin-top:0;grid-row:1}
+ .large{display:grid;gap:13px}
+}
+</style>
+</head><body>
+<main>
+ <figure class="phone"><img data-picture="0"  src="screens/v6/390.png" width="390" height="844" alt="Vega v6 at 390 by 844. First screen in Conversion."/>
+<img data-picture="1" hidden src="screens/v6/390-archive.png" width="390" height="844" alt="Vega v6 at 390 by 844. Homepage in December 2024."/>
+<img data-picture="2" hidden src="screens/v6/390-read-form.png" width="390" height="844" alt="Vega v6 at 390 by 844. Form in Enlargement."/>
+<img data-picture="3" hidden src="screens/v6/390-production.png" width="390" height="844" alt="Vega v6 at 390 by 844. Launch in 33 pages."/>
+<img data-picture="4" hidden src="screens/v6/390-checked.png" width="390" height="844" alt="Vega v6 at 390 by 844. Check in Five pages."/>
+<img data-picture="5" hidden src="screens/v6/390-past.png" width="390" height="844" alt="Vega v6 at 390 by 844. Portal in Three rooms."/><figcaption><b>Touch</b><span>390 × 844</span></figcaption></figure>
+ <div class="large">
+   <figure><img data-picture="0"  src="screens/v6/1440.png" width="1440" height="900" alt="Vega v6 at 1440 by 900. First screen in Conversion."/>
+<img data-picture="1" hidden src="screens/v6/1440-archive.png" width="1440" height="900" alt="Vega v6 at 1440 by 900. Homepage in December 2024."/>
+<img data-picture="2" hidden src="screens/v6/1440-read-form.png" width="1440" height="900" alt="Vega v6 at 1440 by 900. Form in Enlargement."/>
+<img data-picture="3" hidden src="screens/v6/1440-production.png" width="1440" height="900" alt="Vega v6 at 1440 by 900. Launch in 33 pages."/>
+<img data-picture="4" hidden src="screens/v6/1440-checked.png" width="1440" height="900" alt="Vega v6 at 1440 by 900. Check in Five pages."/>
+<img data-picture="5" hidden src="screens/v6/1440-past.png" width="1440" height="900" alt="Vega v6 at 1440 by 900. Portal in Three rooms."/><figcaption><b>Desktop</b><span>1440 × 900</span></figcaption></figure>
+   <nav aria-label="Compare phone and desktop screens"><button type="button" data-show="0" aria-pressed="true"><b>First screen</b><span>Conversion</span></button><button type="button" data-show="1" aria-pressed="false"><b>Homepage</b><span>December 2024</span></button><button type="button" data-show="2" aria-pressed="false"><b>Form</b><span>Enlargement</span></button><button type="button" data-show="3" aria-pressed="false"><b>Launch</b><span>33 pages</span></button><button type="button" data-show="4" aria-pressed="false"><b>Check</b><span>Five pages</span></button><button type="button" data-show="5" aria-pressed="false"><b>Portal</b><span>Three rooms</span></button></nav>
+ </div>
+</main>
+<script>
+const buttons=Array.from(document.querySelectorAll('[data-show]'));
+for(const button of buttons){
+ button.addEventListener('click',()=>{
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+   for(const image of document.querySelectorAll('[data-picture]'))image.hidden=image.dataset.picture!==button.dataset.show;
+ });
+}
+</script>
+</body>
+</html>

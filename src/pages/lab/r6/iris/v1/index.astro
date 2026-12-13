@@ -1,0 +1,177 @@
+---
+import Head from '../../../../../lab/r6/iris/Head.astro';
+import Contact from '../../../../../lab/r6/iris/Contact.astro';
+import ReleaseNotes from '../../../../../lab/r6/iris/ReleaseNotes.astro';
+import { BASE, TITLE, CV, LINKEDIN, RESULTS, OUTSIDE, HOW, ROOMS, getPosts, fmtDate } from '../../../../../lab/r6/iris/data';
+import '../../../../../lab/r6/iris/v1.css';
+
+const posts = await getPosts();
+const P = '/lab/r3/front';
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="I run the web at Squirro. What I do, what I've delivered, what I write, and how to reach me."
+    />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <link rel="preload" as="image" href={`${P}/portrait-graphite-600.webp`} imagesrcset={`${P}/portrait-graphite-600.webp 600w, ${P}/portrait-graphite.webp 864w`} imagesizes="(max-width: 767px) 80vw, 36vw" />
+  </head>
+  <body class="v1">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href={CV}>CV</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="hero-text">
+          <h1 id="name" class="display">Dawood Kamar</h1>
+          <p class="role">{TITLE}</p>
+          <p class="intro">
+            I run the web at Squirro, an enterprise AI company. I own squirro.com and the parts of it where buyers find,
+            explore and try the product on their own, before they talk to sales.
+          </p>
+          <p class="aside">I live in Switzerland. I direct AI agents, and I approve what ships.</p>
+        </div>
+        <figure class="hero-portrait">
+          <img
+            src={`${P}/portrait-graphite-600.webp`}
+            srcset={`${P}/portrait-graphite-600.webp 600w, ${P}/portrait-graphite.webp 864w`}
+            sizes="(max-width: 767px) 80vw, 36vw"
+            width="864"
+            height="1152"
+            alt="Ink-wash portrait of Dawood Kamar, smiling and looking to the side"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      </section>
+
+      <section class="sec" id="now" aria-labelledby="now-h">
+        <h2 id="now-h" class="sec-h">What I do now</h2>
+        <div class="sec-body">
+          <p>
+            I’m a one-person web team. squirro.com has about 590 live pages, the interactive product demos and the
+            Demo Center, and I look after all of it, including the design system, SEO and how AI answer engines read the site.
+          </p>
+          <p class="how">{HOW}</p>
+          <p>
+            Most of my code is written by AI agents under my direction. I specify it, direct it, test it and ship it.
+            I care about the numbers that say whether it worked: page weight, performance scores, accessibility errors and broken links.
+          </p>
+        </div>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-h">
+        <h2 id="results-h" class="sec-h">What changed</h2>
+        <div class="sec-body">
+          <p class="sec-note">A few results from Squirro, with the before struck through.</p>
+          <ul class="edits">
+            {RESULTS.map((r) => (
+              <li class="edit" data-edit>
+                <p class="edit-when">{r.whenISO ? <time datetime={r.whenISO}>{r.when}</time> : r.when}</p>
+                <p class="edit-text">
+                  {r.lead}{' '}{r.from && <><span class="sr">from</span><del>{r.from}</del>{' '}<span class="sr">to</span><ins>{r.to}</ins>{r.tail && !/^[.,]/.test(r.tail) ? ' ' : ''}</>}{r.tail}{r.href && <>{' '}<a href={r.href}>{r.hrefLabel}</a></>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="outside" aria-labelledby="outside-h">
+        <h2 id="outside-h" class="sec-h">Outside work</h2>
+        <div class="sec-body">
+          <p class="sec-note">Side projects and freelance sites, built in my own time with the same method.</p>
+          <ul class="plain">
+            {OUTSIDE.map((o) => (
+              <li>
+                <p class="plain-name">
+                  {o.href ? <a href={o.href}>{o.name}</a> : o.name}
+                  {o.when && <span class="plain-when">{o.when}</span>}
+                </p>
+                <p class="plain-line">{o.line}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="before" aria-labelledby="before-h">
+        <h2 id="before-h" class="sec-h">Before the web</h2>
+        <div class="sec-body">
+          <p>
+            I came the long way. A chemistry degree, hazardous waste field work across Ontario, then my own mobile truck
+            repair business in Canada, where I built the work-order app that replaced our JotForm setup, then made it available
+            to other mechanics. If you’re curious, each one has a room:
+            {ROOMS.map((r, i) => <>{i === ROOMS.length - 1 ? ' and ' : i ? ', ' : ' '}<a href={r.href}>{r.label}</a></>)}.
+          </p>
+        </div>
+      </section>
+
+      <section class="sec" id="writing" aria-labelledby="writing-h">
+        <h2 id="writing-h" class="sec-h">Writing</h2>
+        <div class="sec-body">
+          <p class="sec-note">Notes on AI and work, focus, place and writing plainly. I publish when I have something specific to say.</p>
+          {posts.length ? (
+            <ul class="posts">
+              {posts.map((p) => (
+                <li>
+                  <a class="post" href={`${BASE}/thoughts/${p.id}/`}>
+                    <span class="post-title">{p.data.title}</span>
+                    <span class="post-desc">{p.data.description}</span>
+                    <span class="post-meta">
+                      <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+                      {p.data.draft && <span class="draft">Draft</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Nothing published yet. The first notes are being written.</p>
+          )}
+          <p class="more"><a href={`${BASE}/thoughts/`}>All writing</a></p>
+        </div>
+      </section>
+
+      <section class="sec" id="contact" aria-labelledby="contact-h">
+        <div class="sec-side">
+          <h2 id="contact-h" class="sec-h">Get in touch</h2>
+          <p class="side-links"><a class="btn-line" href={CV}>Open my CV</a> <a href={LINKEDIN}>LinkedIn</a></p>
+        </div>
+        <div class="sec-body">
+          <p>Write to me here and I’ll reply by email.</p>
+          <Contact id="v1-form" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar, Switzerland</p>
+      <ReleaseNotes self="r6-iris-v1" />
+    </footer>
+
+    <script>
+      // Each struck number gets its line drawn once, the first time its row is on screen.
+      const rows = document.querySelectorAll<HTMLElement>('[data-edit]');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still || !('IntersectionObserver' in window)) rows.forEach((r) => r.classList.add('is-in'));
+      else {
+        const io = new IntersectionObserver(
+          (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+          { rootMargin: '0px 0px -18% 0px' },
+        );
+        rows.forEach((r) => io.observe(r));
+      }
+    </script>
+  </body>
+</html>

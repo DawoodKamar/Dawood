@@ -1,0 +1,142 @@
+---
+import Layout from '../../../../lab/r4/rogue/Layout.astro';
+import Arrow from '../../../../lab/r4/rogue/Arrow.astro';
+import { EXPERIENCES } from '../../../../lab/r3/shared/experiences';
+const readings = [
+  {date:'Q2 2024',rate:'0.6%',forms:6},
+  {date:'Q1 2025',rate:'2.4%',forms:24},
+  {date:'Q3 2025',rate:'5.1%',forms:51},
+];
+const rooms = ['Chemistry', 'Hazardous waste', 'Truck mechanic'];
+---
+<Layout>
+  <main id="main">
+    <section class="intro wrap" aria-labelledby="claim">
+      <div class="message">
+        <div class="who">
+          <span class="photo"><img src="/lab/r3/front-xray/now-s.webp" alt="Dawood Kamar" width="248" height="311" fetchpriority="high" /></span>
+          <p>Website &amp; Product-Led Growth Lead at Squirro</p>
+        </div>
+        <h1 id="claim">I build the site<br/>where buyers<br/>try Squirro’s AI<span class="dot">.</span></h1>
+        <p class="lead">I’m a one-person web team. I run <a class="inline" href="https://www.squirro.com" target="_blank" rel="noopener">squirro.com<Arrow/></a> and build interactive demos with AI agents.</p>
+        <div class="result">
+          <p class="number">0.6% <svg viewBox="0 0 90 58" aria-label="to" role="img"><path d="M1 29h82M56 3l27 26-27 26" stroke="currentColor" fill="none" stroke-width="6"/></svg> 5.1%</p>
+          <p>Page views leading to form submissions</p>
+          <p class="period">Q2 2024 to Q3 2025</p>
+        </div>
+      </div>
+
+      <div class="instrument">
+        <figure class="stage">
+          <img class="poster" src="/lab/r4/rogue/field.webp" alt="" width="1530" height="1170" decoding="async"/>
+          <canvas width="1020" height="780" aria-hidden="true"></canvas>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <span class="led"></span>
+            <span><strong data-count>51</strong> submissions <br/>per 1,000 views</span>
+          </figcaption>
+        </figure>
+        <div class="console" inert>
+          <fieldset aria-label="Submissions per 1,000 page views by quarter">
+            {readings.map(({date,rate,forms},i)=>(
+              <label>
+                <input type="radio" name="quarter" value={i} data-n={forms} checked={i===2} aria-label={date+', '+rate} />
+                <span>{date}</span>
+              </label>
+            ))}
+          </fieldset>
+          <button class="plan" type="button" aria-pressed="false" aria-label="Grid view">
+            <span class="grid-icon" aria-hidden="true">{Array.from({length:9},()=> <i></i>)}</span>
+            Grid
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work wrap pane">
+      <h2>What changed<span class="dot">.</span></h2>
+      <div class="blocks">
+        <article>
+          <h3><span class="pin"></span>Book a Demo</h3>
+          <p>In 2024 I removed the demo page menu and added homepage booking. I kept A/B testing forms, layouts and headlines.</p>
+        </article>
+        <article>
+          <h3><span class="pin"></span><a href="https://www.squirro.com/demo-center" class="inline" target="_blank" rel="noopener">Demo Center<Arrow/></a></h3>
+          <p>I built one React and TypeScript tour system. One fix updates 19 demos.</p>
+        </article>
+        <article>
+          <h3><span class="pin"></span><a href="https://www.squirro.com/neo" class="inline" target="_blank" rel="noopener">Squirro Neo<Arrow/></a></h3>
+          <p>2026 launch. 33 pages rebuilt with AI agents in five weeks. Zero broken links.</p>
+        </article>
+      </div>
+      <div class="readouts">
+        <p>58 <Arrow direction="right" label="to"/> 92 <span>Blog mobile performance</span></p>
+        <p>16 <Arrow direction="right" label="to"/> 0 <span>Critical accessibility errors</span></p>
+      </div>
+    </section>
+
+    <section class="checks">
+      <div class="wrap pane">
+        <div class="checks-top">
+          <h2>The AI proposes.<br/>A person applies<span class="dot">.</span></h2>
+          <p>My agents audit about 220 pages weekly. I approve what ships.</p>
+        </div>
+        <h3>Side projects</h3>
+        <div class="case">
+          <h4>Multi-tenant platform<small>Next.js, Postgres</small></h4>
+          <p>After a 37-minute outage, I made CI open every page before release.</p>
+          <div class="platform">
+            <p><b>217</b> PRs through CI</p>
+            <p><b>707 <Arrow direction="right" label="to"/> 1,628</b> passing tests</p>
+          </div>
+        </div>
+        <div class="case">
+          <h4>French AI phone agent</h4>
+          <p>Restaurant bookings, approved by text. 52/60 test calls passed at a median 1.3 seconds a turn.</p>
+          <div class="calls" aria-hidden="true">{Array.from({length:60},(_,i)=><i class:list={{passed:i<52}}></i>)}</div>
+        </div>
+        <div class="case freelance">
+          <h4>Freelance</h4>
+          <p><a class="inline" href="https://scggroupllc.com" target="_blank" rel="noopener">SCG homepage<Arrow/></a> built from a designer’s Figma.</p>
+          <div class="platform"><p><b>11.6 <Arrow direction="right" label="to"/> 0.8 MB</b> first visit</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="past" class="past wrap pane">
+      <h2>Before the web<span class="dot">.</span></h2>
+      <p>Shipping software since 2018. My first app handled work orders for my workshop, other mechanics and a fleet company.</p>
+      <ul>
+        {EXPERIENCES.map((room,i)=> (
+          <li id={room.row} data-door-row>
+            <a href={room.href} data-door={room.id} data-door-img={room.glimpse} data-door-ground={room.ground} data-door-tone={room.tone} aria-label={rooms[i]+', '+room.roomYears+'. Step inside, '+room.length}>
+              <span class="scene" data-door-glimpse>
+                <img src={room.glimpse} height="1200" width="900" fetchpriority="low" decoding="async" alt=""/>
+                <span class="screen"></span>
+              </span>
+              <span class="door-head">{rooms[i]} <Arrow direction="right"/></span>
+              <span class="door-foot">{room.roomYears}<span>Step inside</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="contact" class="contact wrap pane">
+      <div>
+        <h2>Write to me<span class="dot">.</span></h2>
+        <a class="inline" href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener">LinkedIn<Arrow/></a>
+      </div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/lab/r4/rogue/thanks/" data-astro-reload>
+        <input type="hidden" name="form-name" value="contact"/>
+        <label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"/></label>
+        <label>Name<input name="name" required autocomplete="name" pattern={'.*\\S.*'} title="Please enter your name"/></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"/></label>
+        <label class="wide">Message<textarea name="message" required rows="4"></textarea></label>
+        <button type="submit" class="key">Send message <Arrow direction="right"/></button>
+      </form>
+    </section>
+  </main>
+</Layout>
+<script>
+  import '../../../../lab/r4/rogue/main.js';
+</script>

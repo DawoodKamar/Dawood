@@ -1,0 +1,40 @@
+---
+import { labels, language, role, type Edition } from './site';
+import './base.css';
+
+interface Props {
+  home: Edition;
+  title?: string;
+  description?: string;
+  article?: boolean;
+}
+
+const { home, title = 'Dawood Kamar', description = `${role}. I live in Switzerland.`, article } = Astro.props;
+const lang = language(home);
+const edition = home.split('/')[0];
+const font = edition === 'v1' ? '/lab/r6/kite/font/manrope.woff2' :
+  edition === 'v2' ? '/lab/r6/kite/font/schibsted.woff2' :
+  '/lab/r3/shared/fonts/switzer-var.woff2';
+const image = new URL(edition === 'v3' ? '/lab/c/img/og.jpg' : '/lab/r3/shared/og.jpg', Astro.site);
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-edition={edition} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{labels[lang].skip}</a>
+    <slot />
+  </body>
+</html>

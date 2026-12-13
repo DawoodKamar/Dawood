@@ -1,0 +1,3491 @@
+[
+  {
+    "v": "v5",
+    "tag": "verify",
+    "kind": "phone",
+    "lap": 0,
+    "state": {
+      "size": [
+        390,
+        844,
+        3
+      ],
+      "paint": [
+        [
+          "first-paint",
+          164
+        ],
+        [
+          "first-contentful-paint",
+          164
+        ]
+      ],
+      "sample": [
+        79,
+        16.799999999999955,
+        33.30000000000001
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "180px flick",
+        "n": 62,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            1611,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            1927,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "0.6%",
+        "doc": "sol5"
+      },
+      {
+        "name": "slow drag",
+        "n": 104,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            3410,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            4443,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "2.4%",
+        "doc": "sol5"
+      },
+      {
+        "name": "continuous",
+        "n": 221,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 33.2,
+        "over34": 0,
+        "peaks": [
+          [
+            33.2,
+            9175,
+            0,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            5895,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7143,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7777,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            8810,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "taps",
+        "n": 275,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            9660,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            9661,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            10410,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            10410,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            11161,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            11161,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            11911,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            11911,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            12662,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            12662,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            13411,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            13411,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 0",
+        "n": 120,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            14226,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 609,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 1",
+        "n": 115,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            16976,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 608,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "tour",
+        "n": 335,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 5080,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "open workshop",
+        "n": 112,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 66.6,
+        "over34": 1,
+        "peaks": [
+          [
+            66.6,
+            26491,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            26541,
+            0,
+            "workshop"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            25980,
+            2506,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            25981,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            25989,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            26425,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            26447,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            26452,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-error",
+            26489,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            26494,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-finished",
+            26509,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            26553,
+            0,
+            "workshop"
+          ],
+          [
+            "r3:door-revealed",
+            27091,
+            0,
+            "workshop"
+          ]
+        ],
+        "longs": [
+          [
+            26447,
+            65
+          ]
+        ],
+        "y": 0,
+        "doc": "workshop"
+      },
+      {
+        "name": "return workshop",
+        "n": 86,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 33.3,
+        "over34": 0,
+        "peaks": [
+          [
+            33.3,
+            28491,
+            2506,
+            "sol5"
+          ],
+          [
+            33.3,
+            28908,
+            2506,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            27912,
+            0,
+            "workshop"
+          ],
+          [
+            "pointerup",
+            27912,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-preparation",
+            27916,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-preparation",
+            28458,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-swap",
+            28469,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-swap",
+            28488,
+            2506,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            28493,
+            2506,
+            null
+          ],
+          [
+            "r3:door-closed",
+            28499,
+            2506,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            28503,
+            2506,
+            null
+          ],
+          [
+            "astro:page-load",
+            28503,
+            2506,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2506,
+        "value": "5.1%",
+        "focus": "workshop",
+        "doc": "sol5"
+      },
+      {
+        "name": "open hazmat",
+        "n": 110,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 66.6,
+        "over34": 2,
+        "peaks": [
+          [
+            66.6,
+            30541,
+            0,
+            "hazmat"
+          ],
+          [
+            50,
+            30624,
+            0,
+            "hazmat"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            30060,
+            2753,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            30060,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            30063,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            30475,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            30498,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            30505,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-error",
+            30539,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            30549,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-finished",
+            30557,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            30601,
+            0,
+            "hazmat"
+          ],
+          [
+            "r3:door-revealed",
+            31158,
+            0,
+            "hazmat"
+          ]
+        ],
+        "longs": [
+          [
+            30498,
+            58
+          ]
+        ],
+        "y": 0,
+        "doc": "hazmat"
+      },
+      {
+        "name": "return hazmat",
+        "n": 81,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 50,
+        "over34": 1,
+        "peaks": [
+          [
+            33.3,
+            31957,
+            0,
+            "hazmat"
+          ],
+          [
+            50,
+            32541,
+            2753,
+            "sol5"
+          ],
+          [
+            33.3,
+            32957,
+            2753,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            31924,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-preparation",
+            32491,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:before-swap",
+            32506,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-swap",
+            32532,
+            2753,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            32535,
+            2753,
+            null
+          ],
+          [
+            "r3:door-closed",
+            32540,
+            2753,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            32544,
+            2753,
+            null
+          ],
+          [
+            "astro:page-load",
+            32544,
+            2753,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2753,
+        "value": "5.1%",
+        "focus": "hazmat",
+        "doc": "sol5"
+      },
+      {
+        "name": "open chemistry",
+        "n": 98,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 199.9,
+        "over34": 3,
+        "peaks": [
+          [
+            33.3,
+            34541,
+            0,
+            "chemistry"
+          ],
+          [
+            50,
+            35141,
+            0,
+            "chemistry"
+          ],
+          [
+            199.9,
+            35357,
+            0,
+            "chemistry"
+          ],
+          [
+            50.1,
+            35407,
+            0,
+            "chemistry"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            34076,
+            3000,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            34076,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            34079,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            34508,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            34523,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            34528,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-error",
+            34537,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            34539,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-finished",
+            34541,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            34561,
+            0,
+            "chemistry"
+          ],
+          [
+            "r3:door-revealed",
+            35091,
+            0,
+            "chemistry"
+          ]
+        ],
+        "longs": [
+          [
+            35091,
+            54
+          ],
+          [
+            35157,
+            216
+          ]
+        ],
+        "y": 0,
+        "doc": "chemistry"
+      },
+      {
+        "name": "return chemistry",
+        "n": 82,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 66.8,
+        "over34": 1,
+        "peaks": [
+          [
+            66.8,
+            36541,
+            3000,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            35948,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-preparation",
+            36475,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:before-swap",
+            36487,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-swap",
+            36535,
+            3000,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            36540,
+            3000,
+            null
+          ],
+          [
+            "r3:door-closed",
+            36550,
+            3000,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            36554,
+            3000,
+            null
+          ],
+          [
+            "astro:page-load",
+            36554,
+            3000,
+            "sol5"
+          ]
+        ],
+        "longs": [
+          [
+            36487,
+            74
+          ]
+        ],
+        "y": 3000,
+        "value": "5.1%",
+        "focus": "chemistry",
+        "doc": "sol5"
+      }
+    ]
+  },
+  {
+    "v": "v5",
+    "tag": "verify",
+    "kind": "desk",
+    "lap": 0,
+    "state": {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "paint": [
+        [
+          "first-paint",
+          48
+        ],
+        [
+          "first-contentful-paint",
+          48
+        ]
+      ],
+      "sample": [
+        87,
+        16.799999999999955,
+        33.39999999999998
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "mouse drag",
+        "n": 201,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 33.4,
+        "over34": 0,
+        "peaks": [
+          [
+            33.4,
+            3396,
+            0,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            1636,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            2551,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            3247,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            4134,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "taps",
+        "n": 268,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            5034,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            5034,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            5749,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            5750,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            6466,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            6466,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7191,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7193,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7917,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7917,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            8641,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            8642,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 0",
+        "n": 89,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 762,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 1",
+        "n": 89,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 762,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "tour",
+        "n": 336,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 5242,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "open workshop",
+        "n": 88,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 66.7,
+        "over34": 3,
+        "peaks": [
+          [
+            66.7,
+            20678,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            20745,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20812,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            20862,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20895,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20945,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            20978,
+            0,
+            "workshop"
+          ],
+          [
+            33.2,
+            21011,
+            0,
+            "workshop"
+          ],
+          [
+            50.1,
+            21078,
+            0,
+            "workshop"
+          ],
+          [
+            50,
+            21128,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21345,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21378,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21428,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21495,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            21562,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21628,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21695,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21728,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            21861,
+            0,
+            "workshop"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            20199,
+            2616,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            20199,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            20200,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            20612,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            20621,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            20629,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-error",
+            20669,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            20675,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-finished",
+            20688,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            20743,
+            0,
+            "workshop"
+          ],
+          [
+            "r3:door-revealed",
+            21305,
+            0,
+            "workshop"
+          ]
+        ],
+        "longs": [
+          [
+            20621,
+            73
+          ]
+        ],
+        "y": 0,
+        "doc": "workshop"
+      },
+      {
+        "name": "return workshop",
+        "n": 72,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 50,
+        "over34": 2,
+        "peaks": [
+          [
+            33.3,
+            21995,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22061,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            22095,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            22128,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22345,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22378,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22411,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            22445,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22478,
+            0,
+            "workshop"
+          ],
+          [
+            50,
+            22528,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22561,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            22595,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22628,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22661,
+            0,
+            "workshop"
+          ],
+          [
+            50,
+            22711,
+            2616,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            22108,
+            0,
+            "workshop"
+          ],
+          [
+            "pointerup",
+            22109,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-preparation",
+            22110,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-preparation",
+            22670,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-swap",
+            22681,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-swap",
+            22703,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            22708,
+            2616,
+            null
+          ],
+          [
+            "r3:door-closed",
+            22714,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            22721,
+            2616,
+            null
+          ],
+          [
+            "astro:page-load",
+            22721,
+            2616,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2616,
+        "value": "5.1%",
+        "focus": "workshop",
+        "doc": "sol5"
+      },
+      {
+        "name": "open hazmat",
+        "n": 99,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 66.5,
+        "over34": 3,
+        "peaks": [
+          [
+            50,
+            24695,
+            0,
+            "hazmat"
+          ],
+          [
+            66.5,
+            24795,
+            0,
+            "hazmat"
+          ],
+          [
+            33.4,
+            24928,
+            0,
+            "hazmat"
+          ],
+          [
+            33.3,
+            25011,
+            0,
+            "hazmat"
+          ],
+          [
+            33.4,
+            25045,
+            0,
+            "hazmat"
+          ],
+          [
+            50,
+            25095,
+            0,
+            "hazmat"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            24266,
+            2616,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            24266,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            24267,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            24645,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            24654,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            24657,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-error",
+            24689,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            24701,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-finished",
+            24711,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            24762,
+            0,
+            "hazmat"
+          ],
+          [
+            "r3:door-revealed",
+            25345,
+            0,
+            "hazmat"
+          ]
+        ],
+        "longs": [
+          [
+            24654,
+            57
+          ],
+          [
+            24724,
+            74
+          ]
+        ],
+        "y": 0,
+        "doc": "hazmat"
+      },
+      {
+        "name": "return hazmat",
+        "n": 76,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 66.6,
+        "over34": 1,
+        "peaks": [
+          [
+            33.4,
+            26411,
+            0,
+            "hazmat"
+          ],
+          [
+            33.4,
+            26478,
+            0,
+            "hazmat"
+          ],
+          [
+            33.2,
+            26511,
+            0,
+            "hazmat"
+          ],
+          [
+            33.4,
+            26561,
+            0,
+            "hazmat"
+          ],
+          [
+            33.3,
+            26595,
+            0,
+            "hazmat"
+          ],
+          [
+            33.3,
+            26628,
+            0,
+            "hazmat"
+          ],
+          [
+            66.6,
+            26711,
+            2616,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            26078,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-preparation",
+            26655,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:before-swap",
+            26670,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-swap",
+            26710,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            26714,
+            2616,
+            null
+          ],
+          [
+            "r3:door-closed",
+            26719,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            26724,
+            2616,
+            null
+          ],
+          [
+            "astro:page-load",
+            26724,
+            2616,
+            "sol5"
+          ]
+        ],
+        "longs": [
+          [
+            26670,
+            59
+          ]
+        ],
+        "y": 2616,
+        "value": "5.1%",
+        "focus": "hazmat",
+        "doc": "sol5"
+      },
+      {
+        "name": "open chemistry",
+        "n": 86,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 333.3,
+        "over34": 2,
+        "peaks": [
+          [
+            33.3,
+            28811,
+            0,
+            "chemistry"
+          ],
+          [
+            33.2,
+            28861,
+            0,
+            "chemistry"
+          ],
+          [
+            333.3,
+            29595,
+            0,
+            "chemistry"
+          ],
+          [
+            49.9,
+            29644,
+            0,
+            "chemistry"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            28232,
+            2616,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            28233,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            28233,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            28612,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            28621,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            28625,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-error",
+            28639,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            28641,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-finished",
+            28644,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            28673,
+            0,
+            "chemistry"
+          ],
+          [
+            "r3:door-revealed",
+            29228,
+            0,
+            "chemistry"
+          ]
+        ],
+        "longs": [
+          [
+            29262,
+            339
+          ],
+          [
+            29602,
+            57
+          ]
+        ],
+        "y": 0,
+        "doc": "chemistry"
+      },
+      {
+        "name": "return chemistry",
+        "n": 74,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 183.3,
+        "over34": 1,
+        "peaks": [
+          [
+            33.3,
+            30461,
+            0,
+            "chemistry"
+          ],
+          [
+            183.3,
+            30744,
+            2616,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            30031,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-preparation",
+            30574,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:before-swap",
+            30733,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-swap",
+            30746,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            30751,
+            2616,
+            null
+          ],
+          [
+            "r3:door-closed",
+            30756,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            30763,
+            2616,
+            null
+          ],
+          [
+            "astro:page-load",
+            30763,
+            2616,
+            "sol5"
+          ]
+        ],
+        "longs": [
+          [
+            30574,
+            159
+          ]
+        ],
+        "y": 2616,
+        "value": "5.1%",
+        "focus": "chemistry",
+        "doc": "sol5"
+      }
+    ]
+  },
+  {
+    "v": "v5",
+    "tag": "verify",
+    "kind": "phone",
+    "lap": 1,
+    "state": {
+      "size": [
+        390,
+        844,
+        3
+      ],
+      "paint": [
+        [
+          "first-paint",
+          76
+        ],
+        [
+          "first-contentful-paint",
+          76
+        ]
+      ],
+      "sample": [
+        86,
+        16.700000000000045,
+        16.80000000000001
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "180px flick",
+        "n": 65,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 33.3,
+        "over34": 0,
+        "peaks": [
+          [
+            33.3,
+            2351,
+            0,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            1603,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            1986,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "0.6%",
+        "doc": "sol5"
+      },
+      {
+        "name": "slow drag",
+        "n": 112,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            3452,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            4635,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "2.4%",
+        "doc": "sol5"
+      },
+      {
+        "name": "continuous",
+        "n": 234,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            6054,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7303,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7937,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            9153,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "taps",
+        "n": 272,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            10004,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            10004,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            10753,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            10753,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            11485,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            11485,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            12219,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            12219,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            12954,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            12954,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            13703,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            13704,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 0",
+        "n": 119,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            14536,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 608,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 1",
+        "n": 115,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            17270,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 609,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "tour",
+        "n": 336,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 5080,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "open workshop",
+        "n": 109,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 50,
+        "over34": 1,
+        "peaks": [
+          [
+            50,
+            26700,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            26734,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            27367,
+            0,
+            "workshop"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            26237,
+            2506,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            26237,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            26240,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            26651,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            26661,
+            2506,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            26668,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-error",
+            26705,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            26712,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-finished",
+            26726,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            26796,
+            0,
+            "workshop"
+          ],
+          [
+            "r3:door-revealed",
+            27371,
+            0,
+            "workshop"
+          ]
+        ],
+        "longs": [
+          [
+            26661,
+            68
+          ]
+        ],
+        "y": 0,
+        "doc": "workshop"
+      },
+      {
+        "name": "return workshop",
+        "n": 87,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 33.3,
+        "over34": 0,
+        "peaks": [
+          [
+            33.3,
+            28700,
+            2506,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            28120,
+            0,
+            "workshop"
+          ],
+          [
+            "pointerup",
+            28121,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-preparation",
+            28124,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-preparation",
+            28667,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-swap",
+            28676,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-swap",
+            28691,
+            2506,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            28695,
+            2506,
+            null
+          ],
+          [
+            "r3:door-closed",
+            28700,
+            2506,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            28706,
+            2506,
+            null
+          ],
+          [
+            "astro:page-load",
+            28706,
+            2506,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2506,
+        "value": "5.1%",
+        "focus": "workshop",
+        "doc": "sol5"
+      },
+      {
+        "name": "open hazmat",
+        "n": 109,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 50,
+        "over34": 2,
+        "peaks": [
+          [
+            50,
+            30717,
+            0,
+            "hazmat"
+          ],
+          [
+            50,
+            30817,
+            0,
+            "hazmat"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            30254,
+            2753,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            30255,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            30260,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            30667,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            30674,
+            2753,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            30677,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-error",
+            30711,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            30724,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-finished",
+            30743,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            30778,
+            0,
+            "hazmat"
+          ],
+          [
+            "r3:door-revealed",
+            31353,
+            0,
+            "hazmat"
+          ]
+        ],
+        "longs": [
+          [
+            30674,
+            69
+          ]
+        ],
+        "y": 0,
+        "doc": "hazmat"
+      },
+      {
+        "name": "return hazmat",
+        "n": 82,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 50,
+        "over34": 1,
+        "peaks": [
+          [
+            50,
+            32683,
+            2753,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            32084,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-preparation",
+            32634,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:before-swap",
+            32654,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-swap",
+            32683,
+            2753,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            32687,
+            2753,
+            null
+          ],
+          [
+            "r3:door-closed",
+            32692,
+            2753,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            32695,
+            2753,
+            null
+          ],
+          [
+            "astro:page-load",
+            32695,
+            2753,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2753,
+        "value": "5.1%",
+        "focus": "hazmat",
+        "doc": "sol5"
+      },
+      {
+        "name": "open chemistry",
+        "n": 97,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 283.3,
+        "over34": 2,
+        "peaks": [
+          [
+            50.1,
+            34700,
+            0,
+            "chemistry"
+          ],
+          [
+            283.3,
+            35567,
+            0,
+            "chemistry"
+          ],
+          [
+            33.3,
+            35600,
+            0,
+            "chemistry"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            34221,
+            3000,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            34221,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            34228,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            34651,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            34682,
+            3000,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            34689,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-error",
+            34697,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            34699,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-finished",
+            34701,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            34718,
+            0,
+            "chemistry"
+          ],
+          [
+            "r3:door-revealed",
+            35250,
+            0,
+            "chemistry"
+          ]
+        ],
+        "longs": [
+          [
+            35283,
+            284
+          ]
+        ],
+        "y": 0,
+        "doc": "chemistry"
+      },
+      {
+        "name": "return chemistry",
+        "n": 84,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 33.3,
+        "over34": 0,
+        "peaks": [
+          [
+            33.3,
+            36667,
+            3000,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            36109,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-preparation",
+            36634,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:before-swap",
+            36638,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-swap",
+            36653,
+            3000,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            36656,
+            3000,
+            null
+          ],
+          [
+            "r3:door-closed",
+            36662,
+            3000,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            36670,
+            3000,
+            null
+          ],
+          [
+            "astro:page-load",
+            36670,
+            3000,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 3000,
+        "value": "5.1%",
+        "focus": "chemistry",
+        "doc": "sol5"
+      }
+    ]
+  },
+  {
+    "v": "v5",
+    "tag": "verify",
+    "kind": "desk",
+    "lap": 1,
+    "state": {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "paint": [
+        [
+          "first-paint",
+          56
+        ],
+        [
+          "first-contentful-paint",
+          56
+        ]
+      ],
+      "sample": [
+        85,
+        16.799999999999955,
+        33.30000000000001
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "mouse drag",
+        "n": 201,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            1621,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            2544,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            3235,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            4123,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "taps",
+        "n": 267,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            5022,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            5022,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            5738,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            5739,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            6454,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            6454,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7180,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7181,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7922,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7922,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            8638,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            8638,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 0",
+        "n": 88,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 762,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 1",
+        "n": 88,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 762,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "tour",
+        "n": 337,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 5242,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "open workshop",
+        "n": 102,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 50,
+        "over34": 1,
+        "peaks": [
+          [
+            33.4,
+            20233,
+            2616,
+            "sol5"
+          ],
+          [
+            50,
+            20700,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20766,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            20850,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20883,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20933,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            20966,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            21000,
+            0,
+            "workshop"
+          ],
+          [
+            33.2,
+            21050,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            21083,
+            0,
+            "workshop"
+          ],
+          [
+            33.4,
+            21117,
+            0,
+            "workshop"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            20195,
+            2616,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            20197,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            20200,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            20651,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            20658,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            20663,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-error",
+            20695,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            20700,
+            0,
+            "workshop"
+          ],
+          [
+            "vt-finished",
+            20714,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            20768,
+            0,
+            "workshop"
+          ],
+          [
+            "r3:door-revealed",
+            21326,
+            0,
+            "workshop"
+          ]
+        ],
+        "longs": [
+          [
+            20658,
+            62
+          ]
+        ],
+        "y": 0,
+        "doc": "workshop"
+      },
+      {
+        "name": "return workshop",
+        "n": 81,
+        "p50": 16.7,
+        "p95": 33.3,
+        "max": 33.4,
+        "over34": 0,
+        "peaks": [
+          [
+            33.4,
+            22433,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22500,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22550,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22600,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22650,
+            0,
+            "workshop"
+          ],
+          [
+            33.3,
+            22716,
+            2616,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            22105,
+            0,
+            "workshop"
+          ],
+          [
+            "pointerup",
+            22105,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-preparation",
+            22106,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-preparation",
+            22697,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:before-swap",
+            22705,
+            0,
+            "workshop"
+          ],
+          [
+            "astro:after-swap",
+            22723,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            22726,
+            2616,
+            null
+          ],
+          [
+            "r3:door-closed",
+            22731,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            22737,
+            2616,
+            null
+          ],
+          [
+            "astro:page-load",
+            22737,
+            2616,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2616,
+        "value": "5.1%",
+        "focus": "workshop",
+        "doc": "sol5"
+      },
+      {
+        "name": "open hazmat",
+        "n": 106,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 50,
+        "over34": 1,
+        "peaks": [
+          [
+            50,
+            24733,
+            0,
+            "hazmat"
+          ],
+          [
+            33.3,
+            24800,
+            0,
+            "hazmat"
+          ],
+          [
+            33.4,
+            25050,
+            0,
+            "hazmat"
+          ],
+          [
+            33.3,
+            25366,
+            0,
+            "hazmat"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            24276,
+            2616,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            24277,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            24279,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            24684,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            24692,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            24696,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-error",
+            24728,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            24738,
+            0,
+            "hazmat"
+          ],
+          [
+            "vt-finished",
+            24749,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            24787,
+            0,
+            "hazmat"
+          ],
+          [
+            "r3:door-revealed",
+            25377,
+            0,
+            "hazmat"
+          ]
+        ],
+        "longs": [
+          [
+            24692,
+            56
+          ]
+        ],
+        "y": 0,
+        "doc": "hazmat"
+      },
+      {
+        "name": "return hazmat",
+        "n": 82,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 33.3,
+        "over34": 0,
+        "peaks": [
+          [
+            33.3,
+            26150,
+            0,
+            "hazmat"
+          ],
+          [
+            33.3,
+            26733,
+            2616,
+            "sol5"
+          ],
+          [
+            33.3,
+            26766,
+            2616,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            26117,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-preparation",
+            26701,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:before-swap",
+            26713,
+            0,
+            "hazmat"
+          ],
+          [
+            "astro:after-swap",
+            26737,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            26743,
+            2616,
+            null
+          ],
+          [
+            "r3:door-closed",
+            26749,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            26754,
+            2616,
+            null
+          ],
+          [
+            "astro:page-load",
+            26754,
+            2616,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 2616,
+        "value": "5.1%",
+        "focus": "hazmat",
+        "doc": "sol5"
+      },
+      {
+        "name": "open chemistry",
+        "n": 92,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 283.3,
+        "over34": 2,
+        "peaks": [
+          [
+            283.3,
+            29599,
+            0,
+            "chemistry"
+          ],
+          [
+            50,
+            29649,
+            0,
+            "chemistry"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            28291,
+            2616,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            28292,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-preparation",
+            28293,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-preparation",
+            28684,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:before-swap",
+            28692,
+            2616,
+            "sol5"
+          ],
+          [
+            "astro:after-swap",
+            28694,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-error",
+            28704,
+            0,
+            null
+          ],
+          [
+            "r3:door-reveal",
+            28706,
+            0,
+            "chemistry"
+          ],
+          [
+            "vt-finished",
+            28709,
+            0,
+            null
+          ],
+          [
+            "astro:page-load",
+            28726,
+            0,
+            "chemistry"
+          ],
+          [
+            "r3:door-revealed",
+            29283,
+            0,
+            "chemistry"
+          ]
+        ],
+        "longs": [
+          [
+            29316,
+            293
+          ]
+        ],
+        "y": 0,
+        "doc": "chemistry"
+      },
+      {
+        "name": "return chemistry",
+        "n": 76,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 116.6,
+        "over34": 2,
+        "peaks": [
+          [
+            116.6,
+            30733,
+            0,
+            "chemistry"
+          ],
+          [
+            66.7,
+            30799,
+            2616,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "astro:before-preparation",
+            30115,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-preparation",
+            30733,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:before-swap",
+            30792,
+            0,
+            "chemistry"
+          ],
+          [
+            "astro:after-swap",
+            30809,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-error",
+            30812,
+            2616,
+            null
+          ],
+          [
+            "r3:door-closed",
+            30817,
+            2616,
+            "sol5"
+          ],
+          [
+            "vt-finished",
+            30820,
+            2616,
+            null
+          ],
+          [
+            "astro:page-load",
+            30820,
+            2616,
+            "sol5"
+          ]
+        ],
+        "longs": [
+          [
+            30616,
+            116
+          ],
+          [
+            30733,
+            58
+          ]
+        ],
+        "y": 2616,
+        "value": "5.1%",
+        "focus": "chemistry",
+        "doc": "sol5"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1699 @@
+/* Studio tango: "Canada, on the road" — mobile 18-wheeler service van experience.
+   Works inside shared Shell.astro + tokens.css. Scoped cleanly with .wt- prefixes. */
+
+@font-face {
+  font-family: 'Big Shoulders';
+  src: url('/lab/r3/workshop-tango/fonts/big-shoulders-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/lab/r3/workshop-tango/fonts/JetBrainsMono-Variable-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wt-night: #0b1018;
+  --wt-night-deep: #080b11;
+  --wt-steel: #111722;
+  --wt-steel-2: #18202e;
+  --wt-dawn: #1b283b;
+  --wt-chalk: #f2efe9;
+  --wt-chalk-2: #b4bcc8;
+  --wt-chalk-3: #8a95a6;
+  --wt-line-dark: rgba(242, 239, 233, 0.14);
+  --wt-line-dark-2: rgba(242, 239, 233, 0.28);
+
+  --wt-paper: #ede8dc;
+  --wt-paper-2: #e2dccd;
+  --wt-ink: #111317;
+  --wt-ink-2: #42464f;
+  --wt-line-paper: rgba(17, 19, 23, 0.16);
+  --wt-line-paper-2: rgba(17, 19, 23, 0.34);
+
+  --wt-torque: #f3c418;
+  --wt-torque-soft: rgba(243, 196, 24, 0.14);
+  --wt-stamp: #c83a18;
+  --wt-stamp-bright: #ef5a35;
+
+  --wt-display: 'Big Shoulders', 'Arial Narrow', Impact, sans-serif;
+  --wt-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body[data-page='workshop-tango'] {
+  background: var(--wt-night);
+  color: var(--wt-chalk);
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+body[data-page='workshop-tango'] ::selection {
+  background: var(--wt-torque);
+  color: var(--wt-night);
+}
+
+/* Subtle cold film/steel grain tile (no expensive blend mode) */
+body[data-page='workshop-tango']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  background-image: var(--wt-grain, none);
+  background-size: 200px 200px;
+}
+
+/* Shared chrome fixes scoped strictly to this experience:
+   1) On light cab paper (#EDE8DC), keep Back & Sound pills light with dark ink (AAA contrast).
+   2) On narrow phones (390px), keep Back + Sound + CV cleanly inside the viewport without clipping. */
+body[data-page='workshop-tango'][data-chrome='light'] .r3-back,
+body[data-page='workshop-tango'][data-chrome='light'] .r3-btn {
+  background: rgba(237, 232, 220, 0.92);
+  color: var(--wt-ink);
+  border-color: rgba(17, 19, 23, 0.28);
+}
+body[data-page='workshop-tango'][data-chrome='light'] .r3-back:hover,
+body[data-page='workshop-tango'][data-chrome='light'] .r3-btn:hover {
+  border-color: var(--wt-ink);
+}
+body[data-page='workshop-tango'][data-chrome='light'] .r3-kbd {
+  color: var(--wt-ink-2);
+  border-color: rgba(17, 19, 23, 0.28);
+}
+
+@media (max-width: 767px) {
+  body[data-page='workshop-tango'] .r3-chrome {
+    left: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+  body[data-page='workshop-tango'] .r3-right {
+    gap: 6px;
+  }
+  body[data-page='workshop-tango'] .r3-kbd {
+    display: none !important;
+  }
+  body[data-page='workshop-tango'] .r3-back {
+    height: 36px;
+    padding: 0 11px 0 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  body[data-page='workshop-tango'] .r3-btn {
+    height: 36px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  body[data-page='workshop-tango'] .r3-cv {
+    height: 36px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}
+
+/* Fixed 3D WebGL canvas: sits ABOVE opaque section grounds (z:10) and BELOW fixed chrome (z:80).
+   pointer-events:none so it never blocks scrolling or interactions. */
+.wt-gl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 25;
+  pointer-events: none;
+  display: none;
+}
+html.wt-gl-on .wt-gl {
+  display: block;
+}
+
+/* Static photographic/SVG fallbacks hide cleanly once 3D WebGL takes over */
+html.wt-gl-on .wt-anchor-fallback {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease-quiet), visibility 0s linear 0.4s;
+}
+
+/* Custom precision reticle cursor (fine desktop pointers only, off in reduced motion) */
+.wt-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.25s var(--ease-quiet);
+  display: none;
+}
+html.wt-cursor-on .wt-cursor {
+  display: block;
+}
+.wt-cursor.is-visible {
+  opacity: 1;
+}
+.wt-cursor-ring {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1.5px solid var(--wt-torque);
+  transition:
+    transform 0.3s var(--ease-out),
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    background-color 0.25s;
+}
+.wt-cursor.is-active .wt-cursor-ring {
+  transform: scale(1.45);
+  background: rgba(243, 196, 24, 0.14);
+}
+.wt-cursor.is-down .wt-cursor-ring {
+  transform: scale(0.88);
+  background: rgba(243, 196, 24, 0.28);
+}
+.wt-cursor-tag {
+  position: absolute;
+  left: 20px;
+  top: -11px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--wt-torque);
+  color: var(--wt-night);
+  font: 600 12px/1 var(--wt-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.25s var(--ease-out);
+}
+.wt-cursor.is-active .wt-cursor-tag {
+  opacity: 1;
+  transform: none;
+}
+
+/* Quiet vertical chapter progress rail on wide desktop screens */
+.wt-rail {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+@media (min-width: 1200px) {
+  .wt-rail {
+    display: flex;
+  }
+}
+.wt-rail-track {
+  position: relative;
+  width: 2px;
+  height: 152px;
+  background: rgba(242, 239, 233, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: background-color 0.35s;
+}
+body[data-chrome='light'] .wt-rail-track {
+  background: rgba(17, 19, 23, 0.18);
+}
+.wt-rail-fill {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  background: var(--wt-torque);
+  transform-origin: top;
+  transform: scaleY(0.08);
+  transition: background-color 0.35s;
+}
+body[data-chrome='light'] .wt-rail-fill {
+  background: var(--wt-ink);
+}
+.wt-rail-step {
+  font: 600 12px/1 var(--wt-mono);
+  letter-spacing: 0.04em;
+  color: var(--wt-chalk-2);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  transition: color 0.35s;
+}
+body[data-chrome='light'] .wt-rail-step {
+  color: var(--wt-ink-2);
+}
+
+/* Shared section shell & 12-column Swiss editorial grid */
+.wt-main {
+  position: relative;
+  z-index: 10;
+}
+
+.wt-section {
+  position: relative;
+  padding: clamp(56px, 5.4vw, 84px) var(--m);
+  scroll-margin-top: 20px;
+}
+
+.wt-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: clamp(28px, 4vw, 52px);
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.wt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 550 12.5px/1.2 var(--wt-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--wt-torque);
+}
+.wt-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.wt-h2 {
+  font-family: var(--wt-display);
+  font-weight: 900;
+  font-size: clamp(46px, 6.2vw, 96px);
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.wt-lead {
+  font-size: clamp(17px, 1.32vw, 20px);
+  line-height: 1.56;
+  color: var(--wt-chalk);
+  max-width: 50ch;
+}
+
+.wt-body {
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: var(--wt-chalk-2);
+  max-width: 52ch;
+}
+
+/* SplitText reveal wrappers: keep generous vertical pad so no descender ever clips */
+.wt-line-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ============================================================================
+   BEAT 0 · ARRIVAL — COLD EARLY CANADIAN WINTER LIGHT & THE SERVICE VAN
+   ============================================================================ */
+.wt-hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--bar) + clamp(16px, 2.4vh, 32px)) var(--m) clamp(52px, 6.4vh, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Cold early winter dawn gradient + warm amber van work-lamp glow behind the fastener */
+  background:
+    radial-gradient(64% 58% at 74% 50%, rgba(243, 196, 24, 0.14) 0%, rgba(243, 196, 24, 0.03) 42%, transparent 74%),
+    radial-gradient(88% 72% at 14% 8%, rgba(114, 152, 198, 0.22) 0%, rgba(27, 40, 59, 0.45) 45%, transparent 82%),
+    linear-gradient(178deg, #121c2a 0%, #0b1018 46%, #080b11 100%);
+  border-bottom: 1px solid var(--wt-line-dark);
+  overflow: clip;
+}
+
+/* Subtle rear van door framing verticals at outer viewport edges */
+.wt-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(242, 239, 233, 0.035) 0, rgba(242, 239, 233, 0.035) 1px, transparent 1px) var(--m) 0 /
+      calc(100% - 2 * var(--m)) 100% no-repeat;
+  opacity: 0.55;
+}
+
+.wt-arrival-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1480px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: clamp(16px, 2.2vh, 28px);
+  border-bottom: 1px solid var(--wt-line-dark);
+}
+
+.wt-place-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1.2 var(--wt-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wt-chalk);
+}
+
+.wt-place-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wt-torque);
+  box-shadow: 0 0 12px rgba(243, 196, 24, 0.7);
+}
+
+.wt-arrival-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font: 500 13px/1.2 var(--wt-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-2);
+}
+
+.wt-hero-grid {
+  align-items: center;
+  margin-top: clamp(20px, 3vh, 42px);
+  margin-bottom: clamp(20px, 3vh, 40px);
+  width: 100%;
+}
+
+.wt-hero-copy {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vh, 28px);
+}
+
+.wt-hero-h1 {
+  font-family: var(--wt-display);
+  font-weight: 900;
+  font-size: clamp(56px, 8.2vw, 134px);
+  line-height: 0.86;
+  letter-spacing: -0.008em;
+  text-transform: uppercase;
+  color: var(--wt-chalk);
+}
+.wt-hero-h1 .wt-hl {
+  display: block;
+  white-space: nowrap;
+}
+.wt-hero-h1 .wt-hl--accent {
+  color: var(--wt-torque);
+}
+
+.wt-witness-rule {
+  height: 4px;
+  width: min(100%, 420px);
+  background: linear-gradient(90deg, var(--wt-torque) 0%, var(--wt-torque) 74%, rgba(243, 196, 24, 0) 100%);
+  transform-origin: left center;
+}
+
+.wt-hero-deck {
+  font-size: clamp(17px, 1.38vw, 21px);
+  line-height: 1.52;
+  color: var(--wt-chalk);
+  max-width: 44ch;
+  font-weight: 420;
+}
+
+.wt-hero-stage {
+  grid-column: 8 / -1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wt-fastener-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-width: 560px;
+  display: grid;
+  place-items: center;
+}
+
+/* Registration ticks around the 3D specimen mount */
+.wt-crosshair {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.wt-crosshair::before,
+.wt-crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--wt-chalk-2);
+}
+.wt-crosshair::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+.wt-crosshair::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+.wt-crosshair--tl {
+  top: 0;
+  left: 0;
+}
+.wt-crosshair--tr {
+  top: 0;
+  right: 0;
+}
+.wt-crosshair--bl {
+  bottom: 0;
+  left: 0;
+}
+.wt-crosshair--br {
+  bottom: 0;
+  right: 0;
+}
+
+.wt-anchor-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  -webkit-mask-image: radial-gradient(76% 74% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(76% 74% at 50% 50%, #000 58%, transparent 100%);
+}
+
+.wt-stage-caption {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 12.5px/1.3 var(--wt-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-3);
+}
+
+.wt-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1480px;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--wt-line-dark);
+}
+
+.wt-hero-note {
+  font: 500 13px/1.4 var(--wt-mono);
+  color: var(--wt-chalk-3);
+}
+
+.wt-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1 var(--wt-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wt-torque);
+  padding: 8px 0;
+  transition: transform 0.35s var(--ease-out);
+}
+.wt-scroll-cue:hover {
+  transform: translateY(2px);
+}
+.wt-scroll-arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out);
+}
+.wt-scroll-cue:hover .wt-scroll-arrow {
+  transform: translateY(3px);
+}
+
+/* ============================================================================
+   BEAT 1 · THE FITTED-OUT VAN — SHELVING, BINS & LAYOUT
+   ============================================================================ */
+.wt-van {
+  background:
+    radial-gradient(56% 52% at 80% 18%, rgba(243, 196, 24, 0.075) 0%, transparent 72%),
+    linear-gradient(180deg, #0d121a 0%, #101620 100%);
+  border-bottom: 1px solid var(--wt-line-dark);
+}
+
+.wt-van-intro {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wt-caliper-figure {
+  margin-top: 14px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--wt-line-dark);
+  border-radius: 3px;
+  background: #0a0d12;
+}
+.wt-caliper-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scale(1.06);
+  will-change: transform;
+}
+.wt-caliper-figure figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--wt-line-dark);
+  font: 500 12.5px/1.35 var(--wt-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-2);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Interactive Van Shelving Rack Blueprint */
+.wt-van-rack-wrap {
+  grid-column: 6 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wt-rack-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wt-line-dark-2);
+}
+.wt-rack-title {
+  font: 600 13px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-chalk);
+}
+.wt-rack-hint {
+  font: 500 12.5px/1.2 var(--wt-mono);
+  color: var(--wt-chalk-3);
+}
+
+.wt-rack-frame {
+  position: relative;
+  border: 1px solid var(--wt-line-dark-2);
+  border-radius: 4px;
+  background: #0b0f16;
+  padding: clamp(16px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Subtle rear-door bulkhead framing bar */
+.wt-rack-rail-label {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(242, 239, 233, 0.04);
+  border: 1px dashed rgba(242, 239, 233, 0.16);
+  border-radius: 2px;
+  font: 500 12px/1.2 var(--wt-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-3);
+}
+
+.wt-bin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--wt-line-dark);
+  border-radius: 3px;
+  background: #111824;
+  color: var(--wt-chalk);
+  min-height: 152px;
+  transition:
+    border-color 0.25s var(--ease-quiet),
+    background-color 0.25s var(--ease-quiet),
+    transform 0.35s var(--ease-out);
+}
+.wt-bin::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--wt-torque);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.wt-bin:hover {
+  border-color: rgba(243, 196, 24, 0.55);
+  background: #151e2d;
+}
+.wt-bin[aria-pressed='true'] {
+  border-color: var(--wt-torque);
+  background: #172131;
+}
+.wt-bin[aria-pressed='true']::before {
+  transform: scaleX(1);
+}
+
+.wt-bin-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wt-bin-code {
+  font: 600 12.5px/1 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-torque);
+}
+.wt-bin-zone {
+  font: 500 12px/1 var(--wt-mono);
+  color: var(--wt-chalk-3);
+}
+.wt-bin-name {
+  font-family: var(--wt-display);
+  font-weight: 850;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.wt-bin-short {
+  font-size: 14.5px;
+  line-height: 1.42;
+  color: var(--wt-chalk-2);
+}
+
+/* Live Compartment Readout Plate beneath the 4 bins */
+.wt-rack-readout {
+  border: 1px solid var(--wt-line-dark-2);
+  border-left: 4px solid var(--wt-torque);
+  border-radius: 3px;
+  background: #0b1018;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  align-items: center;
+}
+.wt-rack-readout-k {
+  font: 600 12.5px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-torque);
+}
+.wt-rack-readout-v {
+  grid-column: 1 / -1;
+  font-size: clamp(15.5px, 1.15vw, 17px);
+  line-height: 1.5;
+  color: var(--wt-chalk);
+}
+.wt-rack-readout-tag {
+  grid-row: 1;
+  grid-column: 2;
+  font: 500 12px/1 var(--wt-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-2);
+  padding: 5px 9px;
+  border: 1px solid var(--wt-line-dark);
+  border-radius: 2px;
+}
+
+/* ============================================================================
+   BEAT 2 · WINTER CALL — YARD OR HIGHWAY SHOULDER DIAGNOSIS
+   ============================================================================ */
+.wt-diagnose {
+  background:
+    radial-gradient(60% 60% at 72% 48%, rgba(126, 176, 232, 0.11) 0%, transparent 72%),
+    linear-gradient(180deg, #090d14 0%, #0a0f18 100%);
+  border-bottom: 1px solid var(--wt-line-dark);
+}
+
+.wt-diag-copy {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-self: center;
+}
+
+.wt-diag-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+.wt-diag-step {
+  padding: 14px 16px;
+  border: 1px solid var(--wt-line-dark);
+  border-radius: 3px;
+  background: rgba(242, 239, 233, 0.025);
+}
+.wt-diag-step dt {
+  font: 600 12.5px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-torque);
+}
+.wt-diag-step dd {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--wt-chalk);
+}
+
+.wt-diag-stage {
+  grid-column: 7 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.wt-diag-mount {
+  max-width: 520px;
+}
+
+.wt-slip-bar {
+  width: 100%;
+  max-width: 520px;
+  padding: 16px 18px;
+  border: 1px solid var(--wt-line-dark-2);
+  border-radius: 3px;
+  background: #0d131d;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wt-slip-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1.3 var(--wt-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wt-torque);
+}
+.wt-slip-status.is-broken {
+  color: var(--wt-stamp-bright);
+}
+.wt-slip-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.wt-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--wt-line-dark-2);
+  border-radius: 3px;
+  background: rgba(242, 239, 233, 0.05);
+  color: var(--wt-chalk);
+  font: 600 13.5px/1 var(--wt-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.15s;
+}
+.wt-btn-outline:hover {
+  border-color: var(--wt-torque);
+  background: rgba(243, 196, 24, 0.12);
+}
+.wt-btn-outline:active {
+  transform: scale(0.97);
+}
+.wt-btn-outline[aria-pressed='true'] {
+  border-color: var(--wt-stamp-bright);
+  background: rgba(239, 90, 53, 0.18);
+  color: #fff;
+}
+
+/* ============================================================================
+   BEAT 3 · HANDS-ON INTERACTION — TORQUE TO SPEC & WITNESS STRIPE
+   ============================================================================ */
+.wt-bench {
+  position: relative;
+  background:
+    radial-gradient(58% 58% at 38% 54%, rgba(243, 196, 24, 0.11) 0%, transparent 72%),
+    linear-gradient(180deg, #0b0e14 0%, #090c11 100%);
+  border-bottom: 1px solid var(--wt-line-dark);
+  overflow: clip;
+}
+
+/* Color-graded brushed dark machined steel backdrop plate */
+.wt-bench-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.26;
+  background: url('/lab/r3/workshop-tango/gen/steel-bay-surface.webp') center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(85% 80% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(85% 80% at 50% 50%, #000 40%, transparent 100%);
+}
+
+.wt-bench-header {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 16px;
+  align-items: end;
+}
+.wt-bench-header-left {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wt-bench-header-right {
+  grid-column: 8 / -1;
+}
+
+/* Left 7 cols: Live 3D Fastener inside precision SVG calibration arc */
+.wt-vise {
+  grid-column: 1 / span 7;
+  position: relative;
+  border: 1px solid var(--wt-line-dark-2);
+  border-radius: 4px;
+  background: rgba(9, 12, 18, 0.86);
+  padding: clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wt-vise-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+}
+
+.wt-gauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wt-gauge-track {
+  fill: none;
+  stroke: rgba(242, 239, 233, 0.14);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.wt-gauge-arc {
+  fill: none;
+  stroke: var(--wt-torque);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke 0.25s;
+}
+.wt-gauge-arc.is-locked {
+  filter: drop-shadow(0 0 8px rgba(243, 196, 24, 0.7));
+}
+.wt-gauge-ticks line {
+  stroke: rgba(242, 239, 233, 0.28);
+  stroke-width: 1.5;
+}
+.wt-gauge-ticks line.is-major {
+  stroke: rgba(242, 239, 233, 0.65);
+  stroke-width: 2;
+}
+.wt-gauge-ticks line.is-spec {
+  stroke: var(--wt-torque);
+  stroke-width: 3;
+}
+.wt-gauge-label {
+  fill: var(--wt-chalk-2);
+  font: 600 12px/1 var(--wt-mono);
+  letter-spacing: 0.08em;
+}
+.wt-gauge-label--spec {
+  fill: var(--wt-torque);
+}
+
+.wt-bench-anchor {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+}
+
+/* Reduced-motion / no-WebGL visual stripe overlay over fallback photo */
+.wt-fallback-state {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.wt-fallback-state img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  transition: filter 0.35s var(--ease-quiet);
+  -webkit-mask-image: radial-gradient(74% 72% at 50% 50%, #000 56%, transparent 100%);
+  mask-image: radial-gradient(74% 72% at 50% 50%, #000 56%, transparent 100%);
+}
+.wt-bench[data-phase='idle'] .wt-fallback-state img,
+.wt-bench[data-phase='torquing'] .wt-fallback-state img,
+.wt-bench[data-phase='seated'] .wt-fallback-state img {
+  filter: saturate(0.12) brightness(0.92);
+}
+.wt-bench[data-phase='striped'] .wt-fallback-state img {
+  filter: saturate(1.08) brightness(1.02);
+}
+
+.wt-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--wt-line-dark);
+}
+.wt-tel-cell dt {
+  font: 500 12px/1.2 var(--wt-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-3);
+}
+.wt-tel-cell dd {
+  margin-top: 4px;
+  font: 600 clamp(14px, 1.15vw, 16px)/1.2 var(--wt-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--wt-chalk);
+}
+.wt-tel-cell dd.is-gold {
+  color: var(--wt-torque);
+}
+
+/* Right 5 cols: Tactile Torque Lever Console */
+.wt-console {
+  grid-column: 8 / -1;
+  border: 1px solid var(--wt-line-dark-2);
+  border-radius: 4px;
+  background: rgba(14, 19, 28, 0.94);
+  padding: clamp(20px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wt-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wt-check-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border: 1px solid var(--wt-line-dark);
+  border-radius: 3px;
+  background: rgba(242, 239, 233, 0.02);
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.wt-check-item.is-active {
+  border-color: rgba(243, 196, 24, 0.65);
+  background: rgba(243, 196, 24, 0.07);
+}
+.wt-check-item.is-done {
+  border-color: rgba(243, 196, 24, 0.35);
+}
+.wt-check-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  border: 1.5px solid var(--wt-line-dark-2);
+  display: grid;
+  place-items: center;
+  font: 600 12px/1 var(--wt-mono);
+  color: var(--wt-chalk-2);
+}
+.wt-check-item.is-active .wt-check-num {
+  border-color: var(--wt-torque);
+  color: var(--wt-torque);
+}
+.wt-check-item.is-done .wt-check-num {
+  border-color: var(--wt-torque);
+  background: var(--wt-torque);
+  color: var(--wt-night);
+}
+.wt-check-title {
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.25;
+  color: var(--wt-chalk);
+}
+.wt-check-sub {
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--wt-chalk-2);
+}
+
+.wt-console-status {
+  padding: 12px 14px;
+  border-radius: 3px;
+  background: #090d14;
+  border-left: 3px solid var(--wt-chalk-3);
+  font: 550 13px/1.4 var(--wt-mono);
+  color: var(--wt-chalk);
+}
+.wt-console-status.is-spec,
+.wt-console-status.is-striped {
+  border-left-color: var(--wt-torque);
+  color: var(--wt-torque);
+}
+
+.wt-console-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Primary torque/paint lever: max 260px wide so never >50% width on phones;
+   touch-action: manipulation avoids scroll blocking while allowing press-and-hold! */
+.wt-lever {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 260px);
+  min-height: 54px;
+  padding: 0 22px;
+  border: 2px solid var(--wt-torque);
+  border-radius: 3px;
+  background: #141b27;
+  color: var(--wt-chalk);
+  font-family: var(--wt-display);
+  font-weight: 850;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.14s,
+    box-shadow 0.25s;
+}
+.wt-lever:hover {
+  background: #1b2434;
+  box-shadow: 0 0 24px -8px rgba(243, 196, 24, 0.55);
+}
+.wt-lever:active,
+.wt-lever.is-holding {
+  transform: scale(0.985);
+}
+
+.wt-lever-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--wt-torque);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.26;
+}
+.wt-lever-label {
+  position: relative;
+  z-index: 2;
+}
+
+.wt-lever[data-mode='paint'] {
+  background: var(--wt-torque);
+  color: var(--wt-night);
+}
+.wt-lever[data-mode='paint']:hover {
+  background: #ffd333;
+}
+.wt-lever[data-mode='paint'] .wt-lever-fill {
+  opacity: 0;
+}
+
+.wt-lever[data-mode='test'] {
+  background: rgba(243, 196, 24, 0.14);
+  color: var(--wt-torque);
+}
+.wt-lever[data-mode='test']:hover {
+  background: rgba(243, 196, 24, 0.24);
+}
+
+.wt-console-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.wt-key-hint {
+  font: 500 12.5px/1.35 var(--wt-mono);
+  color: var(--wt-chalk-2);
+}
+
+.wt-reset-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--wt-line-dark-2);
+  border-radius: 3px;
+  font: 600 12.5px/1 var(--wt-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.wt-reset-btn:hover {
+  border-color: var(--wt-chalk);
+  color: var(--wt-chalk);
+}
+
+/* ============================================================================
+   BEAT 4 · THE WORK ORDER — WARM CAB PAPER STOCK (#EDE8DC)
+   ============================================================================ */
+.wt-workorder {
+  background: var(--wt-paper);
+  color: var(--wt-ink);
+  color-scheme: light;
+  border-bottom: 1px solid var(--wt-line-paper-2);
+}
+
+.wt-workorder .wt-eyebrow {
+  color: var(--wt-stamp);
+}
+
+.wt-wo-topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 12px 0;
+  border-top: 2px solid var(--wt-ink);
+  border-bottom: 1px solid var(--wt-ink);
+  font: 600 12.5px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-ink);
+}
+
+.wt-wo-head {
+  grid-column: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.wt-wo-lead {
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.48;
+  color: var(--wt-ink);
+  max-width: 48ch;
+  font-weight: 450;
+}
+
+.wt-wo-weight {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wt-wo-anchor {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Minimal shop-stamp fallback on paper when WebGL is disabled or reduced-motion */
+.wt-paper-stamp {
+  width: 154px;
+  height: 154px;
+  border-radius: 999px;
+  border: 2.5px solid var(--wt-stamp);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--wt-stamp);
+  transform: rotate(-8deg);
+  font: 700 12px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wt-paper-stamp strong {
+  font-family: var(--wt-display);
+  font-size: 32px;
+  line-height: 0.9;
+  font-weight: 900;
+}
+
+/* Ruled work-order ledger rows */
+.wt-ledger {
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--wt-ink);
+}
+
+.wt-ledger-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3.2fr) minmax(0, 6fr) minmax(0, 2.8fr);
+  column-gap: var(--gutter);
+  row-gap: 16px;
+  padding: clamp(24px, 3vw, 38px) 16px;
+  border-bottom: 1px solid var(--wt-line-paper-2);
+  transition: background-color 0.25s var(--ease-quiet);
+}
+.wt-ledger-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--wt-ink);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s var(--ease-out);
+}
+.wt-ledger-row:hover,
+.wt-ledger-row:focus-within {
+  background: var(--wt-paper-2);
+}
+.wt-ledger-row:hover::before,
+.wt-ledger-row:focus-within::before {
+  transform: scaleY(1);
+}
+
+.wt-ledger-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wt-ledger-idx {
+  font: 600 12.5px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  color: var(--wt-stamp);
+}
+.wt-ledger-org {
+  font-family: var(--wt-display);
+  font-weight: 850;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--wt-ink);
+}
+.wt-ledger-sub {
+  font: 500 13px/1.35 var(--wt-mono);
+  color: var(--wt-ink-2);
+}
+
+.wt-ledger-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.56;
+  color: var(--wt-ink);
+}
+
+.wt-stamp-callout {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 7px 12px;
+  border: 1.5px solid var(--wt-stamp);
+  border-radius: 2px;
+  color: var(--wt-stamp);
+  font: 600 13.5px/1.3 var(--wt-mono);
+  background: rgba(200, 58, 24, 0.05);
+}
+
+.wt-ledger-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.wt-ledger-tags li {
+  padding: 6px 10px;
+  border: 1px solid var(--wt-line-paper-2);
+  border-radius: 2px;
+  font: 550 12.5px/1.1 var(--wt-mono);
+  letter-spacing: 0.03em;
+  color: var(--wt-ink);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ============================================================================
+   BEAT 5 · ROAD TEST (TORONTO APP) + CLOSING LINE + SHARED EXIT DOORS
+   ============================================================================ */
+.wt-road {
+  background:
+    radial-gradient(64% 55% at 78% 72%, rgba(243, 196, 24, 0.1) 0%, transparent 72%),
+    linear-gradient(180deg, #0b1018 0%, #080b11 100%);
+  color: var(--wt-chalk);
+}
+
+.wt-road-copy {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wt-road-card {
+  grid-column: 8 / -1;
+  border: 1px solid var(--wt-line-dark-2);
+  border-radius: 4px;
+  background: rgba(17, 23, 34, 0.92);
+  padding: clamp(20px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-self: center;
+}
+
+.wt-road-specs {
+  display: flex;
+  flex-direction: column;
+}
+.wt-road-spec {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--wt-line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wt-road-spec:first-child {
+  padding-top: 0;
+}
+.wt-road-spec:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.wt-road-spec dt {
+  font: 550 12px/1.2 var(--wt-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt-chalk-3);
+}
+.wt-road-spec dd {
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--wt-chalk);
+}
+
+.wt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 12px;
+  border-radius: 3px;
+  background: var(--wt-torque);
+  color: var(--wt-night);
+  font: 700 13px/1.1 var(--wt-mono);
+  letter-spacing: 0.03em;
+}
+
+/* Closing one-sentence bridge */
+.wt-closing {
+  margin-top: clamp(44px, 6vw, 80px);
+  padding-top: clamp(36px, 4.8vw, 64px);
+  border-top: 1px solid var(--wt-line-dark-2);
+  align-items: center;
+}
+
+.wt-closing-text {
+  grid-column: 1 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wt-closing-line {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+  color: var(--wt-chalk);
+  text-wrap: balance;
+}
+.wt-closing-line em {
+  font-style: italic;
+  color: var(--wt-torque);
+}
+
+.wt-closing-anchor-wrap {
+  grid-column: 9 / -1;
+  display: flex;
+  justify-content: center;
+}
+.wt-closing-anchor {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Shared ExitDoors styling refinement on dark winter ground */
+.wt-exit-wrap {
+  background: #080b11;
+  color: var(--wt-chalk);
+}
+
+/* ============================================================================
+   RESPONSIVE — PHONES & TABLETS (< 960px & < 768px)
+   Designed stacked read, zero horizontal scroll, >= 13px body/mono text!
+   ============================================================================ */
+@media (max-width: 960px) {
+  .wt-hero-copy,
+  .wt-hero-stage,
+  .wt-van-intro,
+  .wt-van-rack-wrap,
+  .wt-diag-copy,
+  .wt-diag-stage,
+  .wt-bench-header-left,
+  .wt-bench-header-right,
+  .wt-vise,
+  .wt-console,
+  .wt-wo-head,
+  .wt-wo-weight,
+  .wt-road-copy,
+  .wt-road-card,
+  .wt-closing-text,
+  .wt-closing-anchor-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .wt-ledger-row {
+    grid-template-columns: 1fr;
+    padding: 24px 12px;
+  }
+  .wt-ledger-tags {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .wt-wo-weight {
+    align-items: flex-start;
+  }
+  .wt-wo-anchor {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wt-section {
+    padding: 56px var(--m);
+  }
+  .wt-hero {
+    min-height: auto;
+    padding: calc(var(--bar) + 20px) var(--m) 32px;
+    gap: 24px;
+  }
+  .wt-hero-h1 {
+    font-size: clamp(48px, 14.2vw, 76px);
+  }
+  .wt-hero-h1 .wt-hl {
+    white-space: normal;
+  }
+  .wt-h2 {
+    font-size: clamp(40px, 11.5vw, 60px);
+  }
+  /* Guarantee >= 13px minimum text size on phones */
+  .wt-eyebrow,
+  .wt-place-stamp,
+  .wt-arrival-meta,
+  .wt-stage-caption,
+  .wt-hero-note,
+  .wt-scroll-cue,
+  .wt-caliper-figure figcaption,
+  .wt-rack-title,
+  .wt-rack-hint,
+  .wt-rack-rail-label,
+  .wt-bin-code,
+  .wt-bin-zone,
+  .wt-rack-readout-k,
+  .wt-rack-readout-tag,
+  .wt-diag-step dt,
+  .wt-slip-status,
+  .wt-btn-outline,
+  .wt-tel-cell dt,
+  .wt-console-status,
+  .wt-key-hint,
+  .wt-reset-btn,
+  .wt-wo-topbar,
+  .wt-ledger-idx,
+  .wt-ledger-sub,
+  .wt-ledger-tags li,
+  .wt-road-spec dt,
+  .wt-status-pill {
+    font-size: 13px;
+  }
+
+  .wt-rack-frame {
+    grid-template-columns: 1fr;
+  }
+  .wt-diag-steps {
+    grid-template-columns: 1fr;
+  }
+  .wt-telemetry {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .wt-rack-readout {
+    grid-template-columns: 1fr;
+  }
+  .wt-rack-readout-tag {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .wt-fastener-slot {
+    max-width: 340px;
+  }
+  .wt-bench-anchor {
+    width: 84%;
+  }
+  /* Strictly keep interactive press button under half screen width on 390px phones (<195px)
+     or keep touch-action: manipulation (never touch-action: none) so scroll never locks! */
+  .wt-lever {
+    width: 100%;
+    max-width: 240px;
+    font-size: 22px;
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION — COMPLETE, DESIGNED STATIC EXPERIENCE
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .wt-gl,
+  .wt-cursor {
+    display: none !important;
+  }
+  .wt-anchor-fallback {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .wt-caliper-figure img {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

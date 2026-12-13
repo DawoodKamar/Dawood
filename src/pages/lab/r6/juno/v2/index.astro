@@ -1,0 +1,276 @@
+---
+import Head from '../../../../../lab/r6/juno/Head.astro';
+import Contact from '../../../../../lab/r6/juno/Contact.astro';
+import { BASE, TITLE, LINKS, getPosts, fmtDate, versionNumber } from '../../../../../lab/r6/juno/shared';
+import '../../../../../lab/r6/juno/v2/v2.css';
+
+const posts = await getPosts();
+const ver = versionNumber('r6-juno-v2');
+
+// The paragraph. A plain string is text. An object is a phrase that opens: its `more` is added after the
+// sentence it sits in. Inside `more`, [text](url) marks a link.
+type Opens = { key: string; label: string; more: string };
+type Sentence = (string | Opens)[];
+
+const STORY: Sentence[][] = [
+  [
+    ['I’m Dawood Kamar, Website &amp; Product-Led Growth Lead at Squirro.'],
+    [
+      'I ',
+      {
+        key: 'site',
+        label: 'run squirro.com',
+        more: 'That is about 590 live pages, the interactive product demos and the Demo Center, SEO and AI search visibility, and the design system. I own the parts where buyers find, explore and try Squirro’s products on their own, before they talk to sales. I joined in May 2024 and took this role in November 2026.',
+      },
+      '.',
+    ],
+    [
+      'I ',
+      {
+        key: 'agents',
+        label: 'direct AI agents',
+        more: 'I manage them the way I would manage a team. I write the spec and decide the architecture. Then I set the gates: tests, a CI check that opens every page before a release, and evaluation sets for anything a model decides.',
+      },
+      ' that write most of the code, and I ',
+      {
+        key: 'approve',
+        label: 'approve what ships',
+        more: 'The rule is that the AI proposes and a person applies. Deploys stay manual.',
+      },
+      '.',
+    ],
+  ],
+  [
+    [
+      'I measure the work. Lately it has been ',
+      {
+        key: 'launch',
+        label: 'a product launch',
+        more: `The launch was Squirro Neo: 33 pages rebuilt in four release blocks over five weeks, from 6 November to 9 December 2026. Each page was staged, audited and compared with the prototype to within 2px. Zero broken links at launch. See [squirro.com/neo](${LINKS.neo}).`,
+      },
+      ', ',
+      {
+        key: 'demos',
+        label: 'a demo centre',
+        more: `The Squirro Demo Center runs guided product demos on sample data. I built it in React and TypeScript and moved 19 demos onto one shared tour system, so one fix ships to every demo. See [squirro.com/demo-center](${LINKS.demoCenter}).`,
+      },
+      ', ',
+      {
+        key: 'speed',
+        label: 'faster pages',
+        more: 'A lightweight template system took the blog’s mobile performance score from 58 to 92 and its Largest Contentful Paint from 6.0s to 2.7s. An audit-and-fix loop took launch pages from 16 critical accessibility errors to 0.',
+      },
+      ' and ',
+      {
+        key: 'rate',
+        label: 'a conversion rate',
+        more: 'On squirro.com, the share of page views that end in a form submission was 0.6% in Q2 2024, 2.4% in Q1 2025 and 5.1% in Q3 2025. I cut the site to one goal, took the demo form from eight required fields to one email address on its first step, and tested layouts, headlines, buttons and forms continuously.',
+      },
+      '.',
+    ],
+  ],
+  [
+    [
+      'On my own time I ',
+      {
+        key: 'tools',
+        label: 'build tools and products',
+        more: 'A multi-tenant web platform on Next.js and Postgres: 217 pull requests merged in ten weeks, each through a CI gate. An AI phone agent that takes restaurant reservations in French and passed 52 of a 60-call evaluation set. Mac tools that run fully on the device. I have used the dictation one every day since July 2026.',
+      },
+      ' and ',
+      {
+        key: 'sites',
+        label: 'launch websites as freelance work',
+        more: 'Three launched in 2026: scggroupllc.com on 25 August, skygroupofcompanies.ca in October and musubirestaurant.com on 9 November. On the first, the homepage’s first visit went from 11.6 MB to 0.8 MB. Outside designers designed the first two, and the third uses other people’s photos and illustrations. The build, the performance work and the process are mine.',
+      },
+      '.',
+    ],
+  ],
+];
+
+const count = STORY.flat(2).filter((s) => typeof s !== 'string').length;
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const countWord = NUMBER_WORDS[count] ?? String(count);
+
+// each word of an opened passage is its own span, so it can arrive in order
+function words(more: string) {
+  let i = 0;
+  const out: string[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)|(\S+)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(more))) {
+    if (m[1]) out.push(`<a class="w" style="--i:${i++}" href="${m[2]}" rel="noopener">${m[1]}</a>`);
+    else out.push(`<span class="w" style="--i:${i++}">${m[3]}</span>`);
+  }
+  return out.join(' ').replace(/<\/a> <span class="w" style="--i:(\d+)">\.<\/span>/g, '</a><span class="w" style="--i:$1">.</span>');
+}
+
+// the plus sign must never wrap away from its phrase, so it rides on the last word
+const lastWordKept = (label: string) => label.replace(/(\S+)$/, '<span class="x-last">$1</span>');
+
+const storyHtml = STORY.map((para) => {
+  const body = para
+    .map((sentence) => {
+      const opens = sentence.filter((s): s is Opens => typeof s !== 'string');
+      const text = sentence
+        .map((s) =>
+          typeof s === 'string'
+            ? s
+            : `<a class="x" role="button" href="#more-${s.key}" aria-expanded="false" aria-controls="more-${s.key}" data-x>${lastWordKept(s.label)}</a>`,
+        )
+        .join('');
+      const more = opens
+        .map((s) => `<span class="x-more" id="more-${s.key}" hidden> ${words(s.more.replace(/\)\.$/, ') .'))}</span>`)
+        .join('');
+      return text + more;
+    })
+    .join(' ');
+  return `<p>${body}</p>`;
+}).join('');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="Dawood Kamar runs squirro.com, directs the AI agents that write most of the code and approves what ships. Open any phrase to read the detail behind it."
+      fonts={['literata.woff2']}
+    />
+    <noscript><style>.x-more[hidden] { display: inline !important; } .story-tools, .x-last::after { display: none !important; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <div class="wrap">
+      <header class="top">
+        <a class="top-name" href={`${BASE}/v2/`}>Dawood Kamar</a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#writing">Writing</a></li>
+            <li><a href={LINKS.cv}>CV</a></li>
+            <li><a href="#contact">Write to me</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="lead" aria-label="About me">
+          <figure class="me">
+            <div class="me-frame">
+              <img src="/lab/c/img/portrait-560.webp" width="560" height="703" alt="Dawood Kamar, smiling, by a lake in the sun" fetchpriority="high" />
+            </div>
+          </figure>
+          <div class="story" data-story>
+            <h1 class="sr">Dawood Kamar, {TITLE}</h1>
+            <Fragment set:html={storyHtml} />
+            <div class="story-tools">
+              <button class="open-all" type="button" data-open-all data-count={countWord}>Open all {countWord}</button>
+              <span data-tally aria-live="polite">Each underlined phrase opens.</span>
+            </div>
+            <p class="story-end" data-story-end hidden>You opened every one by hand. The <a href={LINKS.cv}>CV</a> has the dates in order.</p>
+          </div>
+        </section>
+
+        <div class="rest">
+          <section id="writing" class="block" aria-labelledby="writing-h">
+            <h2 id="writing-h">Writing</h2>
+            {posts.length > 0 ? (
+              <>
+                <ul class="posts">
+                  {posts.map((p) => (
+                    <li>
+                      <h3 class="post-title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+                      <p class="post-desc">{p.description}</p>
+                      <p class="post-meta">
+                        {p.draft && <span class="draft">Draft</span>}
+                        <time datetime={p.date.toISOString()}>{fmtDate(p.date)}</time>
+                        {p.minutes && <span>{p.minutes}</span>}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <p class="posts-more"><a href={LINKS.thoughts}>All thoughts</a></p>
+              </>
+            ) : (
+              <p class="posts-empty">Nothing published yet. I post when I have something specific to say. <a href={LINKS.thoughts}>Thoughts</a> is where it will be.</p>
+            )}
+          </section>
+
+          <section id="contact" class="block" aria-labelledby="contact-h">
+            <h2 id="contact-h">Write to me</h2>
+            <p>There’s no public email address. This form is the way in.</p>
+            <Contact action={`${BASE}/v2/thanks/`} />
+            <ul class="elsewhere">
+              <li><a href={LINKS.cv}>Read the CV</a></li>
+              <li><a href={LINKS.linkedin} rel="noopener">LinkedIn</a></li>
+            </ul>
+          </section>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <p>Dawood Kamar, {TITLE}. Switzerland.</p>
+        <p><a href={LINKS.versions}>This is version {ver.n} of this page. The earlier ones are kept.</a></p>
+      </footer>
+    </div>
+
+    <script>
+      const story = document.querySelector<HTMLElement>('[data-story]');
+      if (story) {
+        const phrases = [...story.querySelectorAll<HTMLAnchorElement>('[data-x]')];
+        const allBtn = story.querySelector<HTMLButtonElement>('[data-open-all]');
+        const tally = story.querySelector<HTMLElement>('[data-tally]');
+        const end = story.querySelector<HTMLElement>('[data-story-end]');
+        const word = allBtn?.dataset.count ?? String(phrases.length);
+        let byHand = 0;
+        let usedAll = false;
+
+        const moreOf = (a: HTMLAnchorElement) => document.getElementById(a.getAttribute('aria-controls') ?? '');
+        const isOpen = (a: HTMLAnchorElement) => a.getAttribute('aria-expanded') === 'true';
+
+        const set = (a: HTMLAnchorElement, open: boolean) => {
+          const more = moreOf(a);
+          if (!more) return;
+          a.setAttribute('aria-expanded', String(open));
+          more.hidden = !open;
+          more.classList.remove('is-new');
+          if (open) {
+            void more.offsetWidth; // restart the arrival
+            more.classList.add('is-new');
+          }
+        };
+
+        const report = () => {
+          const n = phrases.filter(isOpen).length;
+          if (allBtn) allBtn.textContent = n === phrases.length ? 'Close them all' : `Open all ${word}`;
+          if (tally) tally.textContent = n === 0 ? 'Each underlined phrase opens.' : `${n} of ${phrases.length} open.`;
+          if (end) end.hidden = !(n === phrases.length && !usedAll && byHand >= phrases.length);
+        };
+
+        for (const a of phrases) {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            const open = !isOpen(a);
+            if (open) byHand++;
+            set(a, open);
+            report();
+          });
+          a.addEventListener('keydown', (e) => {
+            if (e.key === ' ') {
+              e.preventDefault();
+              a.click();
+            }
+          });
+        }
+
+        allBtn?.addEventListener('click', () => {
+          const open = phrases.some((a) => !isOpen(a));
+          usedAll = true;
+          for (const a of phrases) if (isOpen(a) !== open) set(a, open);
+          report();
+        });
+      }
+      console.info('You opened the console. No errors in here: a check opens every page before I ship it.');
+    </script>
+  </body>
+</html>

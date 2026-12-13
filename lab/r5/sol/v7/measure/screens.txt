@@ -1,0 +1,12 @@
+390 {
+  hero: 844,
+  page: 5903,
+  title: 'Dawood Kamar · Website & Product-Led Growth Lead at Squirro',
+  words: 216
+}
+1440 {
+  hero: 900,
+  page: 6144,
+  title: 'Dawood Kamar · Website & Product-Led Growth Lead at Squirro',
+  words: 216
+}

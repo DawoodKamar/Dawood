@@ -1,0 +1,792 @@
+{
+  "results": [
+    {
+      "w": 390,
+      "h": 844,
+      "quiet": false,
+      "noscript": false,
+      "start": {
+        "y": 0,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 1134,
+        "height": 5903,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "old": {
+        "y": 1072,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 86,
+        "height": 5903,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "after": {
+        "y": 1072,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 86,
+        "height": 5903,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "returned": {
+        "y": 1072,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 86,
+        "height": 5903,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "interrupted": {
+        "y": 1072,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 86,
+        "height": 5903,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "natural": {
+        "y": 1316,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 71,
+        "height": 5903,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "up": {
+        "y": 927,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 207,
+        "height": 5903,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "quiet": false,
+      "noscript": false,
+      "start": {
+        "y": 0,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 994,
+        "height": 6144,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "old": {
+        "y": 932,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 92,
+        "height": 6144,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "after": {
+        "y": 932,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 92,
+        "height": 6144,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "returned": {
+        "y": 932,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 92,
+        "height": 6144,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "interrupted": {
+        "y": 932,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 92,
+        "height": 6144,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "natural": {
+        "y": 1176,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 88,
+        "height": 6144,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "up": {
+        "y": 787,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 207,
+        "height": 6144,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "quiet": false,
+      "noscript": false,
+      "start": {
+        "y": 0,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 924,
+        "height": 5431,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "old": {
+        "y": 862,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 62,
+        "height": 5431,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "after": {
+        "y": 862,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 62,
+        "height": 5431,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "returned": {
+        "y": 862,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 62,
+        "height": 5431,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "interrupted": {
+        "y": 862,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 62,
+        "height": 5431,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "natural": {
+        "y": 1106,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 10,
+        "height": 5431,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "up": {
+        "y": 717,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 207,
+        "height": 5431,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "quiet": false,
+      "noscript": false,
+      "start": {
+        "y": 0,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 456,
+        "height": 3772,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "old": {
+        "y": 394,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 62,
+        "height": 3772,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "after": {
+        "y": 394,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 62,
+        "height": 3772,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "returned": {
+        "y": 394,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 62,
+        "height": 3772,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "interrupted": {
+        "y": 394,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "tear",
+        "bar": 62,
+        "height": 3772,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "natural": {
+        "y": 764,
+        "wordCount": 212,
+        "states": [
+          false,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": -168,
+        "height": 3772,
+        "heads": [
+          "",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      },
+      "up": {
+        "y": 249,
+        "wordCount": 212,
+        "states": [
+          true,
+          false
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 207,
+        "height": 3772,
+        "heads": [
+          "8 required",
+          ""
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "quiet": true,
+      "noscript": false,
+      "start": {
+        "y": 0,
+        "wordCount": 237,
+        "states": [
+          true,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 1134,
+        "height": 6088,
+        "heads": [
+          "8 required",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "quiet": true,
+      "noscript": false,
+      "start": {
+        "y": 0,
+        "wordCount": 237,
+        "states": [
+          true,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 994,
+        "height": 6329,
+        "heads": [
+          "8 required",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "quiet": false,
+      "noscript": true,
+      "start": {
+        "y": 0,
+        "wordCount": 234,
+        "states": [
+          true,
+          true
+        ],
+        "moving": false,
+        "focus": "",
+        "bar": 1134,
+        "height": 6088,
+        "heads": [
+          "8 required",
+          "1 field first"
+        ],
+        "originals": [
+          "/lab/r4/nova/home-2024-12-modal-demo-form.webp",
+          "/lab/r4/nova/demo-2026-12-live.webp"
+        ],
+        "n": [
+          8,
+          1
+        ]
+      }
+    }
+  ],
+  "issues": [],
+  "errors": []
+}

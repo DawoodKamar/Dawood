@@ -1,0 +1,42 @@
+/* This stylesheet lives in the transfer itself. It leaves with the paper,
+   including the view transition override. Other trips keep the rooms' split. */
+html[data-r3-trip],:root {view-transition-name:none!important;transition:none!important}
+#r3-door,.r3-grain,.r3-tint {display:none!important}
+#sol-transfer {
+  position:fixed;inset:0;z-index:2147483000;overflow:hidden;pointer-events:none;
+  isolation:isolate;contain:strict;user-select:none;
+  --white:#fffef5;--blue:#2035c4;--ink:#141512;
+  font-family:SolPaper,Sol,Arial,sans-serif;line-height:1.32;color:var(--ink);
+}
+#sol-transfer div {position:absolute;inset:0}
+#sol-transfer .copy {transform-origin:0 0;background:var(--blue)}
+#sol-transfer .carbon {background:#ff732e}
+#sol-transfer .stub {
+  inset:auto 0 100%;height:var(--cut);display:flex;align-items:center;gap:var(--pad);
+  background:#fff4d8;padding:0 var(--pad) 7px;
+}
+#sol-transfer .stub .sol-word {width:min(40vw,32vh);height:min(6vw,4.8vh);color:var(--blue);flex:none}
+#sol-transfer .punch {
+  height:18px;flex:1;background:radial-gradient(ellipse 6px 7px at center,#1f255c 72%,#131942 86%,transparent 100%) center/26px 100% repeat-x;
+}
+#sol-transfer .stub::after {
+  content:'';position:absolute;bottom:0;left:0;right:0;height:7px;background:var(--blue);
+}
+#sol-transfer .sheet {background:var(--white);transform-origin:right top}
+#sol-transfer .sheet::before {
+  content:'';position:absolute;bottom:100%;left:0;right:0;height:7px;margin-bottom:-1px;
+  background:radial-gradient(ellipse 6px 6px at 50% 0,transparent 88%,var(--white) 100%) 0 0/18px 100% repeat-x;
+}
+#sol-transfer .block,#sol-transfer .negative {overflow:hidden;transform-origin:0 0}
+#sol-transfer img {display:block;position:absolute;top:0;left:0;max-width:none;transform-origin:0 0}
+#sol-transfer .tab {
+  position:absolute;top:0;left:0;display:grid;align-items:center;grid-template-columns:1fr auto;
+  font-weight:650;transform-origin:left center;white-space:nowrap;
+  mask:radial-gradient(circle 3px at right center,transparent 91%,#000 110%) right center/100% 13px repeat-y;
+}
+#sol-transfer .tab strong {grid-column:1;font-weight:752;letter-spacing:-.052em;line-height:1}
+#sol-transfer .visit {display:flex;align-items:center;grid-column:2;grid-row:1/3;border-left:1px dashed;padding-inline:.65em 1.14em}
+#sol-transfer .crease {
+  inset:-2px 0 auto;height:clamp(35px,14vh,145px);transform-origin:top right;
+  background:linear-gradient(179deg,#fffef5 0%,#fffffacc 10%,#362d2235 65%,#2a241a00 96%);
+}

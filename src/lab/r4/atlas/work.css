@@ -1,0 +1,190 @@
+/* Below the selector the same pattern repeats: what changed, then its evidence. */
+.section {
+  border-top:1px solid var(--line);
+  padding-block:clamp(78px,7vw,132px);
+  --space:clamp(30px,3.6vw,80px);
+}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+.section h2,.thanks h1 {
+  font-size:clamp(44px,5.1vw,90px);
+  line-height:1.04;letter-spacing:-.063em;font-weight:625;
+  margin-left:-.04em;
+}
+.section h2 span, .thanks h1 span {color:var(--accent)}
+.explain, .measures p, .first-tour {
+  font-size:clamp(18px,1.55vw,26px);line-height:1.42;letter-spacing:-.024em;
+  font-weight:460;
+}
+.explain {max-width:23em;color:#373c46}
+h2 + .explain {margin-top:1.18em}
+:is(.explain,.measures,.contacts,.readings) a {display:inline-flex;align-items:center;gap:.22em;line-height:1.2;text-decoration:underline;text-underline-offset:.17em;text-decoration-color:var(--strong-line);text-decoration-thickness:1px;color:var(--ink);font-weight:570}
+:is(.explain,.measures,.contacts,.readings) a svg {width:.78em;height:.78em}
+:is(.explain,.measures,.contacts,.readings) a:hover {color:var(--accent);text-decoration-color:currentColor}
+.readings {display:flex;flex-direction:column;gap:18px;justify-content:center}
+.readings figcaption {font-weight:550;font-size:clamp(18px,1.41vw,25px)}
+.readings ol {display:flex;justify-content:space-between;position:relative}
+.readings ol::before {content:"";position:absolute;height:1px;left:0;right:0;top:32%;background:var(--strong-line)}
+.readings li {position:relative;display:grid;gap:6px;justify-items:center;background:var(--paper);padding-inline:4%}
+.readings li:first-child {padding-left:0}
+.readings li:last-child {padding-right:0;color:var(--accent)}
+.readings strong, .measures dd {font-weight:610;letter-spacing:-.055em;line-height:1.1;font-size:clamp(36px,3.3vw,56px)}
+.micro, .diff time {color:var(--muted);font-size:clamp(13px,1vw,16px)}
+.changes {margin-top:calc(1.15 * var(--space));align-items:stretch}
+.diff {display:grid;grid-template-rows:repeat(4,1fr)}
+.diff button {
+  display:grid;
+  grid-template-columns:1fr 2.5fr auto;
+  align-items:center;
+  gap:6%;
+  font-size:clamp(17px,1.42vw,25px);
+  letter-spacing:-.023em;
+  font-weight:520;
+  text-align:left;
+  border-top:1px solid var(--line);
+  padding:18px 4px 18px 0;
+  position:relative;
+}
+.diff button:last-child {border-bottom:1px solid var(--line)}
+.diff button::after {content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--snap)}
+.diff button[aria-pressed="true"]::after {transform:none}
+.diff button:is([aria-pressed="true"],:hover) :is(b,time,svg) {color:var(--accent)}
+.diff button:focus-visible {z-index:1}
+.diff button span {display:grid;gap:.2em}
+.diff time {white-space:nowrap}
+.diff s {color:var(--muted);font-size:max(.86em,15px);font-weight:490;text-decoration-thickness:1px}
+.diff b {font-weight:580}
+.diff button svg {width:1.12em;height:1.12em;color:var(--muted);transition:transform .4s var(--snap)}
+.diff button:is([aria-pressed="true"],:hover) svg {transform:translateX(4px)}
+.viewer {
+  border:1px solid var(--line);
+  padding:clamp(12px,1.45vw,30px);
+  border-radius:24px;
+  background:color-mix(in srgb,var(--paper),var(--ink) 5%);
+  align-self:center;
+}
+.glass {border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:1.6;box-shadow:0 1px 3px #10122021,0 8px 18px -8px #10122025}
+.capture, .capture img {display:block;position:relative;width:100%;height:100%}
+.glass:has(:focus-visible) {outline:3px solid var(--accent);outline-offset:3px}
+.capture span, .expand button {
+  position:absolute;right:12px;bottom:12px;display:grid;place-items:center;
+  width:42px;height:42px;border:1px solid #fff8;background:#131a2bec;color:white;
+  border-radius:10px;transition:background .3s;
+}
+.capture:hover span, .expand button:hover {background:var(--blue)}
+.viewer figcaption {display:flex;align-items:center;justify-content:space-between;margin-top:clamp(15px,1.6vw,28px)}
+.switch {display:flex;border:1px solid var(--strong-line);border-radius:11px;padding:3px;background:var(--paper)}
+.switch button {
+  font-size:clamp(15px,1.15vw,20px);
+  padding:0 1em;
+  height:36px;font-weight:560;letter-spacing:-.02em;
+  border-radius:7px;
+}
+.switch button:hover {color:var(--accent)}
+.switch button[aria-pressed="true"] {color:white;background:var(--ink)}
+.first-tour {margin-top:1.65em;display:flex;align-items:baseline;gap:2.5em;font-size:clamp(17px,1.38vw,24px)}
+.first-tour time {white-space:nowrap}
+.expand {padding:0;border:none;background:transparent;max-width:95vw;overflow:visible}
+.expand img {border-radius:14px;height:auto;max-height:85vh;object-fit:contain}
+.expand::backdrop {background:#040915cc}
+.expand button {right:0;bottom:calc(100% + 8px);background:white;color:var(--ink)}
+.expand button:hover {color:white}
+body:has(.expand[open]) {overflow:hidden}
+.checks h2 {font-size:clamp(38px,4.8vw,84px);text-wrap:initial}
+.measures h3 {font-size:clamp(28px,2.6vw,50px);font-weight:610;line-height:1.12;letter-spacing:-.045em}
+.measures h3 a {font-weight:inherit}
+.measures p {font-size:clamp(17px,1.42vw,24px);margin-top:.7em;color:#373c46}
+.measures > div:not(:first-child) {margin-top:clamp(44px,4.1vw,88px)}
+.measures dl {margin-top:1.4em}
+.measures dl div {
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding-block:clamp(17px,1.4vw,28px);
+  border-top:1px solid var(--line);
+}
+.measures dl div:last-child {border-bottom:1px solid var(--line)}
+.measures dt {font-size:clamp(17px,1.35vw,24px);font-weight:520}
+.measures dd {display:flex;align-items:center;gap:.25em;font-size:clamp(27px,2.65vw,48px);white-space:nowrap}
+.measures dd svg {width:.9em;height:.9em;color:var(--accent)}
+.measures dl + p {margin-top:1.1em}
+.past .pair {align-items:center}
+.past .explain {max-width:26em}
+.rooms {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2vw,48px);margin-top:var(--space)}
+.rooms a {display:block}
+.window {position:relative;aspect-ratio:1.35;overflow:hidden;background:var(--line);border-radius:18px;isolation:isolate}
+.window img {width:100%;height:100%;object-fit:cover;transition:transform .8s var(--snap)}
+[data-door="hazmat"] .window img {object-position:center 52%}
+[data-door="workshop"] .window img {object-position:center 18%}
+.rooms a:is(:focus-visible,:hover):not([data-landed]) img {transform:scale(1.055)}
+.room-label {padding-top:24px;display:grid;justify-items:start;gap:10px}
+.room-label h3 {font-size:clamp(26px,2.8vw,50px);font-weight:610;line-height:1.1;letter-spacing:-.04em}
+.open {display:inline-flex;align-items:center;gap:18px;padding:0 17px;height:44px;border:1px solid var(--strong-line);border-radius:10px;margin-top:12px;font-size:clamp(16px,1.2vw,21px);font-weight:560;transition:background .3s,color .3s}
+.rooms a:is(:focus-visible,:hover,[data-door-state]):not([data-landed]) .open {background:var(--ink);color:white;border-color:var(--ink)}
+.contacts {display:flex;gap:26px;font-size:clamp(18px,1.42vw,26px);margin-top:28px}
+.contact form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+.contact form label {font-size:clamp(16px,1.16vw,20px);font-weight:550}
+.contact :is(input,textarea) {display:block;margin-top:8px;box-sizing:border-box;border:1px solid #848995;background:#fff;color:#111620;border-radius:10px;min-height:50px;width:100%;padding:13px;font:460 17px/1.4 var(--sans);letter-spacing:-.012em;resize:vertical}
+.contact :is(input,textarea)[aria-invalid="true"] {border-color:#a32a00}
+.contact .error {display:block;color:#a32a00;margin-top:7px;font-size:15px}
+.message, .contact button {grid-column:1 / -1}
+.contact .primary {justify-self:start;gap:30px}
+.thanks {min-height:calc(100svh - var(--bar) - 94px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:26px}
+.thanks p {font-size:clamp(19px,2vw,32px)}
+@media (min-width:1000px) {
+  .checks .pair > div:first-child {position:sticky;align-self:start;top:104px}
+}
+@media (max-width:1099px) {
+  .diff button {padding:14px 2px 14px 0;gap:4%}
+  .switch button {padding-inline:.8em}
+  .viewer .micro {font-size:13px}
+  .measures dt {font-size:16px}
+}
+@media(max-width:920px) and (min-width:768px) {
+  .changes {grid-template-columns: .94fr 1.06fr;gap:20px}
+  .viewer {padding:10px}
+  .switch button {font-size:14px}
+  .diff button {font-size:16px;line-height:1.2}
+  .diff svg {display:none}
+  .viewer .micro {max-width:9ch;text-align:right}
+  .first-tour {gap:20px}
+  .rooms {gap:16px}
+}
+@media(max-width:767px) {
+  .section {padding-block:52px;--space:30px}
+  .pair {grid-template-columns:minmax(0,1fr)}
+  .section h2 {font-size:clamp(38px,10.65vw,58px)}
+  .explain {font-size:18px}
+  h2 + .explain {margin-top:18px}
+  .readings {gap:12px}
+  .readings figcaption {font-size:17px}
+  .readings li {padding-inline:3%}
+  .readings strong {font-size:clamp(32px,9vw,44px)}
+  .changes {margin-top:28px;gap:20px}
+  .diff button {gap:4%;padding-block:12px;font-size:16px;line-height:1.24}
+  .diff s {font-size:14px}
+  .diff button svg {transform:rotate(90deg)}
+  .diff button:is([aria-pressed="true"],:hover) svg {transform:translateY(3px) rotate(90deg)}
+  .viewer {border-radius:16px;padding:10px}
+  .glass {border-radius:8px}
+  .viewer figcaption {margin-top:10px}
+  .viewer .micro {text-align:right;line-height:1.35;max-width:10ch}
+  .capture span {bottom:6px;right:6px;width:36px;height:36px}
+  .switch button {font-size:14px}
+  .first-tour {display:block;line-height:1.45;margin-top:24px}
+  .first-tour time {display:block;margin-bottom:6px}
+  .checks h2 {font-size:clamp(37px,10.2vw,56px)}
+  .measures dt {max-width:11em}
+  .measures dd {font-size:clamp(24px,6.5vw,32px)}
+  .measures dl {margin-top:18px}
+  .measures dl div {padding-block:13px}
+  .measures > div:not(:first-child) {margin-top:36px}
+  .past .pair {gap:18px}
+  .rooms {grid-template-columns:1fr;gap:28px}
+  .rooms a {display:grid;grid-template-columns:34% 1fr;gap:20px;align-items:center}
+  .room-label {padding-top:0;gap:5px}
+  .room-label h3 {font-size:clamp(23px,6.5vw,36px)}
+  .window {aspect-ratio:1/1.13;border-radius:12px}
+  .open {font-size:15px;height:40px;gap:10px;padding-inline:14px;margin-top:7px}
+  .open svg {width:17px}
+  .contacts {margin-top:18px}
+  .contact form {grid-template-columns:1fr;gap:16px}
+  .contact .primary {width:100%}
+}

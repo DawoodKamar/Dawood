@@ -1,0 +1,52 @@
+v5 verify phone 0 [ 390, 844, 3 ] first [ 79, 16.8, 33.3 ] fcp [ 'first-contentful-paint', 164 ]
+180px flick 62 16.8 16.8 0 0 0.6% - 
+slow drag 104 16.7 16.8 0 0 2.4% - 
+continuous 221 16.7 33.2 0 0 5.1% - [[33.2,9175,0,"sol5"]]
+taps 275 16.8 16.8 0 0 5.1% - 
+first scroll 0 120 16.7 16.8 0 609 5.1% - 
+first scroll 1 115 16.8 16.8 0 608 5.1% - 
+tour 335 16.7 16.8 0 5080 5.1% - 
+open workshop 112 16.8 66.6 1 0 undefined - [[66.6,26491,0,"workshop"],[33.4,26541,0,"workshop"]]
+return workshop 86 16.7 33.3 0 2506 5.1% workshop [[33.3,28491,2506,"sol5"],[33.3,28908,2506,"sol5"]]
+open hazmat 110 16.7 66.6 2 0 undefined - [[66.6,30541,0,"hazmat"],[50,30624,0,"hazmat"]]
+return hazmat 81 16.8 50 1 2753 5.1% hazmat [[33.3,31957,0,"hazmat"],[50,32541,2753,"sol5"],[33.3,32957,2753,"sol5"]]
+open chemistry 98 16.8 199.9 3 0 undefined - [[33.3,34541,0,"chemistry"],[50,35141,0,"chemistry"],[199.9,35357,0,"chemistry"],[50.1,35407,0,"chemistry"]]
+return chemistry 82 16.8 66.8 1 3000 5.1% chemistry [[66.8,36541,3000,"sol5"]]
+v5 verify desk 0 [ 1440, 900, 1 ] first [ 87, 16.8, 33.4 ] fcp [ 'first-contentful-paint', 48 ]
+mouse drag 201 16.8 33.4 0 0 5.1% - [[33.4,3396,0,"sol5"]]
+taps 268 16.7 16.8 0 0 5.1% - 
+first scroll 0 89 16.7 16.8 0 762 5.1% - 
+first scroll 1 89 16.7 16.8 0 762 5.1% - 
+tour 336 16.7 16.8 0 5242 5.1% - 
+open workshop 88 33.4 66.7 3 0 undefined - [[66.7,20678,0,"workshop"],[33.4,20745,0,"workshop"],[33.3,20812,0,"workshop"],[33.4,20862,0,"workshop"]]
+return workshop 72 33.4 50 2 2616 5.1% workshop [[33.3,21995,0,"workshop"],[33.3,22061,0,"workshop"],[33.4,22095,0,"workshop"],[33.4,22128,0,"workshop"]]
+open hazmat 99 33.4 66.5 3 0 undefined - [[50,24695,0,"hazmat"],[66.5,24795,0,"hazmat"],[33.4,24928,0,"hazmat"],[33.3,25011,0,"hazmat"]]
+return hazmat 76 33.4 66.6 1 2616 5.1% hazmat [[33.4,26411,0,"hazmat"],[33.4,26478,0,"hazmat"],[33.2,26511,0,"hazmat"],[33.4,26561,0,"hazmat"]]
+open chemistry 86 16.8 333.3 2 0 undefined - [[33.3,28811,0,"chemistry"],[33.2,28861,0,"chemistry"],[333.3,29595,0,"chemistry"],[49.9,29644,0,"chemistry"]]
+return chemistry 74 16.8 183.3 1 2616 5.1% chemistry [[33.3,30461,0,"chemistry"],[183.3,30744,2616,"sol5"]]
+v5 verify phone 1 [ 390, 844, 3 ] first [ 86, 16.7, 16.8 ] fcp [ 'first-contentful-paint', 76 ]
+180px flick 65 16.7 33.3 0 0 0.6% - [[33.3,2351,0,"sol5"]]
+slow drag 112 16.7 16.8 0 0 2.4% - 
+continuous 234 16.8 16.8 0 0 5.1% - 
+taps 272 16.8 16.8 0 0 5.1% - 
+first scroll 0 119 16.8 16.8 0 608 5.1% - 
+first scroll 1 115 16.8 16.8 0 609 5.1% - 
+tour 336 16.7 16.8 0 5080 5.1% - 
+open workshop 109 16.8 50 1 0 undefined - [[50,26700,0,"workshop"],[33.3,26734,0,"workshop"],[33.3,27367,0,"workshop"]]
+return workshop 87 16.7 33.3 0 2506 5.1% workshop [[33.3,28700,2506,"sol5"]]
+open hazmat 109 16.8 50 2 0 undefined - [[50,30717,0,"hazmat"],[50,30817,0,"hazmat"]]
+return hazmat 82 16.8 50 1 2753 5.1% hazmat [[50,32683,2753,"sol5"]]
+open chemistry 97 16.8 283.3 2 0 undefined - [[50.1,34700,0,"chemistry"],[283.3,35567,0,"chemistry"],[33.3,35600,0,"chemistry"]]
+return chemistry 84 16.8 33.3 0 3000 5.1% chemistry [[33.3,36667,3000,"sol5"]]
+v5 verify desk 1 [ 1440, 900, 1 ] first [ 85, 16.8, 33.3 ] fcp [ 'first-contentful-paint', 56 ]
+mouse drag 201 16.8 16.8 0 0 5.1% - 
+taps 267 16.8 16.8 0 0 5.1% - 
+first scroll 0 88 16.8 16.8 0 762 5.1% - 
+first scroll 1 88 16.7 16.7 0 762 5.1% - 
+tour 337 16.8 16.8 0 5242 5.1% - 
+open workshop 102 33.4 50 1 0 undefined - [[33.4,20233,2616,"sol5"],[50,20700,0,"workshop"],[33.3,20766,0,"workshop"],[33.4,20850,0,"workshop"]]
+return workshop 81 33.3 33.4 0 2616 5.1% workshop [[33.4,22433,0,"workshop"],[33.3,22500,0,"workshop"],[33.3,22550,0,"workshop"],[33.3,22600,0,"workshop"]]
+open hazmat 106 16.8 50 1 0 undefined - [[50,24733,0,"hazmat"],[33.3,24800,0,"hazmat"],[33.4,25050,0,"hazmat"],[33.3,25366,0,"hazmat"]]
+return hazmat 82 16.7 33.3 0 2616 5.1% hazmat [[33.3,26150,0,"hazmat"],[33.3,26733,2616,"sol5"],[33.3,26766,2616,"sol5"]]
+open chemistry 92 16.8 283.3 2 0 undefined - [[283.3,29599,0,"chemistry"],[50,29649,0,"chemistry"]]
+return chemistry 76 16.8 116.6 2 2616 5.1% chemistry [[116.6,30733,0,"chemistry"],[66.7,30799,2616,"sol5"]]

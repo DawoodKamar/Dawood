@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Headline font test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Syne:wght@400..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Archivo:wdth,wght@62..125,400..900&family=Mona+Sans:wdth,wght@75..125,400..900&family=Space+Grotesk:wght@400..700&family=Unbounded:wght@400..800&family=Inter+Tight:wght@400..900&family=Geist:wght@400..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700,800&f[]=clash-display@600,700&f[]=satoshi@400,900&f[]=general-sans@400,700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0E1116; --mute:#5B6270; --bg:#F4F4F1; --rule:#D9DAD5; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #E7E7E3; color: var(--ink); font: 400 15px/1.5 'Switzer', system-ui, sans-serif; padding: 40px 24px 80px; }
+  header.top { max-width: 1240px; margin: 0 auto 28px; }
+  header.top h1 { font: 700 22px/1.2 'Switzer', sans-serif; }
+  header.top p { color: var(--mute); margin-top: 6px; max-width: 70ch; }
+  .spec { max-width: 1240px; margin: 0 auto 28px; background: var(--bg); border: 1px solid var(--rule); padding: 44px 56px 48px; position: relative; }
+  .tag { position: absolute; top: 14px; right: 18px; font: 500 12px/1 'Geist Mono', monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+  .tag b { color: var(--ink); font-weight: 600; }
+  .title { font: 500 13px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  .title span { color: var(--mute); margin-left: 14px; }
+  .h { margin-top: 26px; font-size: 76px; line-height: .96; letter-spacing: -0.03em; }
+  .num { margin-top: 22px; font-size: 112px; line-height: .9; letter-spacing: -0.04em; display: flex; align-items: baseline; gap: 22px; }
+  .num .a { color: transparent; -webkit-text-stroke: 1.6px var(--ink); }
+  .num .arrow { font-family: 'Switzer', sans-serif; font-weight: 400; font-size: 60px; letter-spacing: 0; }
+  .sub { margin-top: 24px; font-size: 19px; line-height: 1.4; max-width: 46ch; }
+  .sec { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 44px; line-height: 1; letter-spacing: -0.02em; }
+
+  /* A. original redesign pairing */
+  .A .h, .A .num, .A .sec { font-family: 'Audiowide', sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+  .A .h { font-size: 64px; line-height: 1.05; }
+  .A .sub { font-family: 'Syne', sans-serif; }
+  /* B. Syne bold */
+  .B .h, .B .num, .B .sec { font-family: 'Syne', sans-serif; font-weight: 800; }
+  .B .sub { font-family: 'Syne', sans-serif; }
+  /* C. current xray */
+  .C .h, .C .num, .C .sec { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 80%; letter-spacing: -0.035em; }
+  /* D. uniform */
+  .D .h, .D .num, .D .sec { font-family: 'Switzer', sans-serif; font-weight: 700; letter-spacing: -0.045em; }
+  /* E. victor */
+  .E .h, .E .num, .E .sec { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; }
+  .E .h { font-size: 68px; }
+  /* F. whiskey */
+  .F .h, .F .num, .F .sec { font-family: 'Mona Sans', sans-serif; font-weight: 800; font-stretch: 105%; letter-spacing: -0.035em; }
+  /* G */
+  .G .h, .G .num, .G .sec { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+  /* H */
+  .H .h, .H .num, .H .sec { font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+  .H .h { font-size: 60px; line-height: 1.02; }
+  /* I */
+  .I .h, .I .num, .I .sec { font-family: 'Inter Tight', sans-serif; font-weight: 800; letter-spacing: -0.04em; }
+  /* J */
+  .J .h, .J .num, .J .sec { font-family: 'Clash Display', sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  /* K */
+  .K .h, .K .num, .K .sec { font-family: 'Satoshi', sans-serif; font-weight: 900; letter-spacing: -0.04em; }
+  /* L */
+  .L .h, .L .num, .L .sec { font-family: 'Geist', sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+  /* M */
+  .M .h, .M .num, .M .sec { font-family: 'General Sans', sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+
+  @media (max-width: 760px) {
+    .spec { padding: 40px 22px 32px; }
+    .h { font-size: 40px !important; }
+    .num { font-size: 60px; gap: 12px; } .num .arrow { font-size: 34px; }
+    .sec { font-size: 30px; }
+    .title span { display: block; margin: 8px 0 0; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Headline font test</h1>
+  <p>The same hero in each face, on the light ground. Only the headline face changes; body text stays Switzer, except A and B, which use Syne as the original redesign did. A is the original pairing from the start of this branch (Audiowide headings, Syne body).</p>
+</header>
+
+<template id="t">
+  <div class="title">Website &amp; Product-Led Growth Lead at Squirro<span>Switzerland</span></div>
+  <div class="h">I build where buyers try the product. I own the number it moves.</div>
+  <div class="num"><span class="a">0.6%</span><span class="arrow">→</span><span>5.1%</span></div>
+  <p class="sub">A one-person web team. I specify, direct, test and ship squirro.com with AI agents.</p>
+  <div class="sec">What moved it</div>
+</template>
+
+<section class="spec A"><span class="tag"><b>A</b> · Audiowide + Syne (original redesign)</span></section>
+<section class="spec B"><span class="tag"><b>B</b> · Syne 800 (original body font, set bold)</span></section>
+<section class="spec C"><span class="tag"><b>C</b> · Bricolage Grotesque condensed (portal, current)</span></section>
+<section class="spec D"><span class="tag"><b>D</b> · Switzer 700 (uniform)</span></section>
+<section class="spec E"><span class="tag"><b>E</b> · Archivo wide (victor)</span></section>
+<section class="spec F"><span class="tag"><b>F</b> · Mona Sans (whiskey)</span></section>
+<section class="spec G"><span class="tag"><b>G</b> · Space Grotesk</span></section>
+<section class="spec H"><span class="tag"><b>H</b> · Unbounded</span></section>
+<section class="spec I"><span class="tag"><b>I</b> · Inter Tight</span></section>
+<section class="spec J"><span class="tag"><b>J</b> · Clash Display</span></section>
+<section class="spec K"><span class="tag"><b>K</b> · Satoshi Black</span></section>
+<section class="spec L"><span class="tag"><b>L</b> · Geist</span></section>
+<section class="spec M"><span class="tag"><b>M</b> · General Sans</span></section>
+
+<script>
+  const t = document.getElementById('t');
+  document.querySelectorAll('.spec').forEach(s => s.appendChild(t.content.cloneNode(true)));
+</script>
+</body>
+</html>

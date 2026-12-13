@@ -1,0 +1,24 @@
+insider 1512 [
+  'Hazardous waste: nothing moved unlabelled. Dawood Kamar',
+  [
+    [
+      null,
+      'hz-flood',
+      'hz-drop',
+      'sol-peel-four',
+      'sol-switch-four',
+      '::view-transition-old(r3-page)',
+      null,
+      null
+    ]
+  ]
+]
+out 3041 2598 [
+  2598,
+  [
+    ',hz-flood,hz-drop,sol-peel-four,sol-switch-four,::view-transition-old(r3-page),,',
+    ',,sol-peel-four,sol-switch-four,::view-transition-old(r3-page),::view-transition-old(r3-page)'
+  ],
+  'hazmat',
+  1440
+] []

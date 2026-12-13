@@ -1,0 +1,228 @@
+---
+import Layout from '../../../../../lab/r5/lyra/v3/Layout.astro'
+import Reels from '../../../../../lab/r5/lyra/v3/Reels.astro'
+import Name from '../../../../../lab/r5/lyra/v3/Name.astro'
+import Icon from '../../../../../lab/r5/lyra/v3/Icon.astro'
+import { experience } from '../../../../../lab/r3/shared/experiences'
+const A='/lab/r5/lyra'
+const readings = [
+  {rate:'0.6%', quarter:'Q2 2024', forms:6},
+  {rate:'2.4%', quarter:'Q1 2025', forms:24},
+  {rate:'5.1%', quarter:'Q3 2025', forms:51}
+]
+const archive = [
+  {photo:'may', date:'May 2024', text:'When I joined.', alt:'Squirro’s homepage in May 2024 with a separate Book a Demo link.'},
+  {photo:'december', date:'December 2024', text:'Book on the homepage.', alt:'In December 2024, visitors could fill out the booking form without leaving the page.'},
+  {photo:'tours', date:'December 2026', text:'Try it without a form.', alt:'The live Demo Center in December 2026 with self-guided product tours.'}
+]
+const doors = [
+  { ...experience('workshop')!, title:'Truck shop', src:'/lab/r3/workshop/photo/hero.webp', place:'Canada', action:'Torque a wheel'},
+  { ...experience('hazmat')!, title:'Hazardous waste', src:'/lab/r4/nova/gen/drums.webp', place:'Ontario', action:'Pick the placard'},
+  { ...experience('chemistry')!, title:'Chemistry', src:'/lab/r4/nova/gen/glass.webp', place:'Toronto', action:'Finish a titration'}
+]
+---
+<Layout>
+  <i aria-hidden="true" class="traveller"></i><i aria-hidden="true" class="exposure"></i>
+  <nav aria-label="Main" class="dock">
+    <button data-r3-sound type="button" aria-label="Sound" aria-pressed="false" class="sound">
+      <span class="bars" aria-hidden="true"><i/><i/><i/><i/><i/></span>
+    </button>
+    <a class="index" href="#work">Work <Icon type="down"/></a>
+    <a href="#rooms">My past <Icon type="door"/></a>
+    <a href="/lab/r3/cv/">CV <Icon/></a>
+    <a href="#contact">Write to me <Icon type="mail"/></a>
+  </nav>
+  <main id="main">
+    <section class="poster shell" aria-labelledby="who">
+      <div class="id">
+        <h1 id="who" aria-label="Dawood Kamar">
+          <span class="sr">Dawood Kamar</span>
+          <Name/>
+          <svg class="clasp" viewBox="0 0 456 106" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M350 0C372 0 384 11 384 33V73C384 95 372 106 350 106Q344 106 339 105V85H350Q356 85 356 76V30Q356 21 350 21Z"/>
+          </svg>
+        </h1>
+        <div class="byline">
+        <p class="role">Website &amp; Product-Led Growth Lead at Squirro</p>
+        <p class="lede"><span>I build <a href="https://www.squirro.com" target="_blank" rel="noopener">squirro.com</a> and own conversion.</span> <span>I’m a one‑person web team with AI agents.</span></p>
+        </div>
+      </div>
+      <figure class="meter" aria-labelledby="caption">
+        <div class="machine" role="button" tabindex="0" aria-label="Next conversion reading" aria-describedby="scrub-help" data-counter>
+          <svg aria-hidden="true" class="cutline" width="0" height="0">
+            <defs>
+              <clipPath id="lyra-counter-clip" clipPathUnits="objectBoundingBox">
+                <path clip-rule="evenodd" transform="scale(.0009765625)" d="M192 408C144 327 61 227 77 143Q88 85 154 117C207 141 237 203 271 333L439 302 431 280 478 263 491 291 729 243C808 228 853 343 881 457L911 447C939 441 973 593 927 600L902 604C915 739 901 838 832 851L358 915C285 924 232 832 197 670C188 657 184 642 192 621L166 544C163 490 170 443 192 408ZM200 386C151 300 94 230 98 165C100 127 119 116 162 145C207 175 230 246 254 337Q223 346 200 386Z"/>
+              </clipPath>
+              <clipPath id="lyra-cap-clip" clipPathUnits="objectBoundingBox">
+                <path transform="scale(.0009765625)" d="M329 223C329 191 507 167 523 199L526 226Q530 244 480 255L474 275Q474 280 465 280L425 285Q420 285 417 279L413 267Q339 274 332 254Z"/>
+              </clipPath>
+            </defs>
+          </svg>
+          <div class="lift" aria-hidden="true">
+            <div class="housing">
+              <img src={A+'/counter.webp'} width="1024" height="1024" fetchpriority="high" draggable="false" alt="" />
+              <span class="glint"></span>
+              <Reels digits={[0,5,1]}/>
+            </div>
+          </div>
+          <span class="under" aria-hidden="true"></span>
+        </div>
+        <figcaption id="caption">
+          <span class="tally"><span>6</span> <Icon type="right"/> <span>51</span></span>
+          <span class="units">Form submissions per 1,000 page views</span>
+        </figcaption>
+        <div class="dial" role="group" aria-label="Conversion rate by quarter">
+          <div class="scale" aria-hidden="true">
+            {Array.from({length:49},(_,i)=><i class:list={{major:i%6===0, mid:i%3===0}}/>)}
+            <i class="needle"/>
+          </div>
+          <div class="choices">
+            {readings.map((r,i)=>
+              <button type="button" aria-description={r.forms+" form submissions per 1,000 page views"} data-rate={r.forms} aria-pressed={i===2?'true':'false'}>
+                <strong>{r.rate}</strong>
+                <span>{r.quarter}</span>
+              </button>
+            )}
+          </div>
+        </div>
+        <span class="hint" id="scrub-help"><Icon type="drag"/> Drag the counter or tap a date</span>
+      </figure>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="work-inside shell">
+        <div class="work-head">
+          <a class="label" href="https://www.squirro.com" rel="noopener" target="_blank">squirro.com <Icon/></a>
+          <h2 id="work-heading" class="rate"><span>0.6%</span><Icon type="right"/><span>5.1%</span></h2>
+          <p class="legend">Form submissions per page view <span>Q2 2024 – Q3 2025</span></p>
+        </div>
+        <div class="archive">
+          <div class="window">
+            {archive.map((f,i)=>
+              <a href={A+'/'+f.photo+'.webp'} class="screen" draggable="false" data-view={i} aria-label={'Enlarge '+f.date+' capture'} target="_blank" rel="noopener">
+                <img src={A+'/'+f.photo+'.webp'} alt={f.alt} width="1440" height="900" loading="lazy" decoding="async"/>
+                <span class="zoom"><Icon type="open"/></span>
+              </a>
+            )}
+          </div>
+          <div class="transport">
+            <button type="button" aria-label="Previous capture" data-step="-1"><Icon type="left"/></button>
+            <p aria-live="polite">{archive.map((f,i)=><span data-legend={i}><strong>{f.date}</strong>{f.text}</span>)}</p>
+            <button type="button" aria-label="Next capture" data-step="1"><Icon type="right"/></button>
+          </div>
+        </div>
+        <div class="work-copy">
+          <h3>I moved the form.</h3>
+          <p>One goal, “Book a Demo”. Visitors could book on the homepage. I A/B tested layouts, headlines and forms.</p>
+          <p><strong>Now buyers can skip it.</strong> I built the <a href="https://www.squirro.com/demo-center" rel="noopener" target="_blank">Demo Center<Icon/></a>. One fix updates 19 guided tours.</p>
+        </div>
+      </div>
+    </section>
+    <section class="shipping" id="shipping" aria-labelledby="release-heading">
+      <div class="machinery">
+        <span class="bench-light" aria-hidden="true"></span>
+        <img src={A+'/mechanism.webp'} alt="" loading="lazy" decoding="async" width="1248" height="832"/>
+        <div class="shell">
+          <h2 id="release-heading">I keep the<br/><span>last click.</span></h2>
+          <p>I write the spec and choose the architecture. AI agents write most of the code. I test and deploy manually.</p>
+        </div>
+      </div>
+      <div class="launch shell">
+        <div>
+          <a class="label" href="https://www.squirro.com/neo" rel="noopener" target="_blank">Squirro Neo <Icon/></a>
+          <h3>33 pages.<br/>Five weeks.</h3>
+          <p>I led the web launch. Each page matched the prototype within 2px. Zero broken links.</p>
+        </div>
+        <div class="checks">
+          <button class="replay" type="button" aria-labelledby="lens-action" aria-describedby="inspect-help" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
+            <span class="photograph">
+              <img class="neo" src="/lab/r3/front/shots/neo-2000.webp" alt="The Squirro Neo launch page" loading="lazy" decoding="async" width="2000" height="1028" draggable="false"/>
+              <span class="lens" aria-hidden="true">
+                <span class="glass">
+                  <canvas width="480" height="480"></canvas>
+                  <span class="ruler"></span>
+                  <span class="size">2px</span>
+                </span>
+              </span>
+            </span>
+            <span class="command">
+              <span class="switch" aria-hidden="true">
+                <img src={A+'/press.webp'} width="1248" height="832" alt="" loading="lazy" draggable="false"/>
+                <span class="finger"><Icon type="open"/></span>
+              </span>
+              <span class="replay-label" id="lens-action">Inspect two pixels</span>
+            </span>
+          </button>
+          <span hidden id="inspect-help">Move the lens with a finger, pointer or the arrow keys. Press to measure two pixels on the screenshot.</span>
+          <span class="sr" role="status" data-result></span>
+        </div>
+      </div>
+      <div class="outage shell">
+        <div class="outage-heading">
+          <p class="label">Side project</p>
+          <h3>The missing test.</h3>
+          <p>After a 37-minute outage on my platform, I added a check that opens every page before release.</p>
+        </div>
+        <figure class="pulls" aria-label="217 pull requests through CI in ten weeks">
+          <div class="front-view" aria-hidden="true">
+            <img src={A+'/counter-flat.webp'} width="1248" height="832" alt="" loading="lazy"/>
+            <Reels digits={[2,1,7]}/>
+            <span class="under"></span>
+          </div>
+          <figcaption>Pull requests through CI in ten weeks</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="rooms" class="rooms" aria-labelledby="past">
+      <div class="shell path">
+        <h2 id="past">My first user<br/>was me.</h2>
+        <p>I built a work-order app for my van. Other mechanics and a fleet company adopted it.</p>
+      </div>
+      <div class="door-list">
+        {doors.map((door)=>
+          <div data-door-row id={door.row} class={'door-row '+door.id}>
+            <a href={door.href} data-door={door.id} data-door-img={door.src} data-door-ground={door.ground} data-door-tone={door.tone}>
+              <span class="plate" data-door-glimpse>
+                <img src={door.src} alt="" loading="lazy" decoding="async" width="1344" height="756" />
+                {door.id==='workshop'&&<i class="beacon"/>}
+              </span>
+              <span class="door-type">
+                <span class="date">{door.place}, {door.roomYears}</span>
+                <span class="room-title">{door.title}</span>
+                <span class="act">{door.action} <Icon type="right"/></span>
+              </span>
+            </a>
+          </div>
+        )}
+      </div>
+      <p class="disclosure shell">Generated scenes and instruments. Real screenshots.</p>
+    </section>
+    <section id="contact" class="contact shell" aria-labelledby="contact-title">
+      <div class="contact-head">
+        <img src={A+'/portrait.webp'} alt="Dawood Kamar" width="800" height="1004" loading="lazy" decoding="async"/>
+        <h2 id="contact-title">Write to me.</h2>
+        <div class="coordinates">
+          <div class="location"><span aria-hidden="true"></span> Switzerland</div>
+          <a class="label" href="https://linkedin.com/in/dawood-kamar" target="_blank" rel="noopener">LinkedIn <Icon/></a>
+        </div>
+      </div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/lab/r5/lyra/v3/thanks/" data-astro-reload>
+        <input type="hidden" name="form-name" value="contact"/>
+        <p hidden><label>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
+        <label>Name<input name="name" autocomplete="name" required maxlength="150" pattern=".*\S.*"/></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"/></label>
+        <label>Message<textarea name="message" required rows="4" maxlength="6000"></textarea></label>
+        <button type="submit" class="primary">Send message <Icon type="right"/></button>
+      </form>
+    </section>
+    <dialog class="enlarged" aria-label="Squirro website capture">
+      <div class="captured" tabindex="0" role="region" aria-label="Website capture. Use arrow keys to pan."></div>
+      <button type="button" class="close"><Icon type="close"/> Close</button>
+    </dialog>
+  </main>
+  <footer class="foot shell">
+    <a href="/lab/r3/thoughts/">Thoughts</a>
+    <a href="#top">Back to top <Icon type="up"/></a>
+    <a class="home" href="#top" aria-label="Dawood Kamar, back to top"><Name/></a>
+  </footer>
+</Layout>

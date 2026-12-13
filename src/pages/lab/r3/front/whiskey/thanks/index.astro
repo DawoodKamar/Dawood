@@ -1,0 +1,22 @@
+---
+import Shell from '../../../../../../lab/r3/shared/Shell.astro';
+import { SITE } from '../../../../../../lab/r3/shared/experiences';
+import { HOME } from '../../../../../../lab/r3/front-whiskey/data';
+import '../../../../../../lab/r3/front-whiskey/whiskey.css';
+
+const FONTS = '/lab/r3/front-whiskey/fonts';
+---
+<Shell title="Thanks. Dawood Kamar" description="Your message reached Dawood Kamar." page="front-whiskey-thanks" chrome="light" ground="#EFEFE9">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={`${FONTS}/mona-sans-var.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
+  <main id="main" class="wk w-thanks">
+    <h1 class="w-h2">Thanks. It’s with me.</h1>
+    <p class="w-contact-p">Your message came through the form and reached me. I’ll reply to the email address you gave.</p>
+    <div class="w-lede-act">
+      <a class="w-btn" href={`${HOME}/`}>Back to the front page</a>
+      <a class="w-ul" href={`${SITE}/cv/`}>Read the CV</a>
+    </div>
+  </main>
+</Shell>

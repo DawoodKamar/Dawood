@@ -1,0 +1,49 @@
+---
+import {windowEdge,tips} from './length.js';
+const data = [
+  { q:'Q2 2024', rate:'0.6%', n:6 },
+  { q:'Q1 2025', rate:'2.4%', n:24 },
+  { q:'Q3 2025', rate:'5.1%', n:51 }
+];
+---
+<figure class="instrument" aria-label="Conversion on squirro.com" data-instrument data-total="51">
+  <div class="wheel" data-wheel tabindex="0" role="slider" aria-label="Form submission rate by quarter"
+    aria-valuemin="0" aria-valuemax="2" aria-valuenow="2"
+    aria-valuetext="Q3 2025, 5.1%, 51 form submissions per 1,000 page views" aria-describedby="drag-hint">
+    <div class="housing" aria-hidden="true">
+      <svg class="cuts" width="0" height="0" focusable="false">
+        <defs>
+          <clipPath id="tape-start" clipPathUnits="objectBoundingBox">
+            <path d={windowEdge}/><path d={tips(6)}/>
+          </clipPath>
+          <clipPath id="tape-reading" clipPathUnits="objectBoundingBox">
+            <path d={windowEdge}/><path data-tips d={tips(51)}/>
+          </clipPath>
+        </defs>
+      </svg>
+      <img class="material" src="/lab/r5/vega/v4/band.webp" alt="" width="1155" height="1023" draggable="false" fetchpriority="high"/>
+      <canvas width="700" height="620"></canvas>
+      <div class="poster"></div>
+    </div>
+  </div>
+  <figcaption>
+    <p class="conversion"><b><span data-units>51</span> form submissions</b> per 1,000 page views</p>
+    <div class="dates" role="group" aria-label="Choose a quarter">
+      {data.map(({q,rate,n},i)=><button type="button" aria-pressed={i===2?"true":"false"} data-rate={rate} data-count={n} data-quarter={q}>
+        <b>{rate}</b><span>{q}</span>
+      </button>)}
+      <div class="track" aria-hidden="true"><b>
+        <svg width="30" height="15" viewBox="0 0 30 15" fill="none">
+          <path d="m7 3-5 4.5L7 12m16-9 5 4.5L23 12M2 7.5h9m17 0h-9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </b></div>
+    </div>
+    <span class="finger" id="drag-hint">
+      <svg width="28" height="16" viewBox="0 0 28 16" fill="none" aria-hidden="true">
+        <path d="m6 4-4 4 4 4m16-8 4 4-4 4M11 4v8m3-9v10m3-9v8" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Pull the tape to compare
+    </span>
+    <noscript><p>Q2 2024, 0.6% (6) · Q1 2025, 2.4% (24) · Q3 2025, 5.1% (51).</p></noscript>
+  </figcaption>
+</figure>

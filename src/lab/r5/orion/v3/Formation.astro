@@ -1,0 +1,17 @@
+---
+const { kind } = Astro.props;
+const phone = kind === 'phone';
+---
+<figure class={phone?'voice':'tester'}>
+  <div class={phone?'bank':'requests'} aria-hidden="true">
+    <img class="still" src={`/lab/r5/orion/v3/${kind}.webp`} alt="" width="960" height="670" loading="lazy" decoding="async"/>
+    <canvas width="960" height="670"></canvas>
+  </div>
+  <figcaption>
+    <span><b>{phone?'52/60':'217'}</b> {phone?'test calls passed':'pull requests passed CI'}</span>
+    <button type="button" class="formation" disabled aria-pressed="false">
+      <span class="matrix" aria-hidden="true">{Array.from({length:9},()=> <i></i>)}</span>
+      <span data-mode>Grid</span>
+    </button>
+  </figcaption>
+</figure>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyra · Phone and desktop comparisons</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font-family:var(--font-sans,system-ui); color:var(--foreground,CanvasText) }
+main { width:100%; max-width:1180px; margin:0 auto; display:grid; grid-template-columns:30.8% minmax(0,1fr); grid-template-areas:'phone desktop' 'phone versions' 'phone detail'; gap:10px 14px; align-content:start; align-items:start; }
+.phone { grid-area:phone }
+.desktop { grid-area:desktop }
+img { width:100%; height:auto; display:block; box-shadow:0 0 0 1px var(--border,ButtonBorder); }
+[hidden] { display:none }
+nav { grid-area:versions; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+button { cursor:pointer; min-height:44px; font:630 14px/1 var(--font-sans,system-ui); border:1px solid var(--border,ButtonBorder); color:var(--foreground,CanvasText); background:var(--secondary,ButtonFace); border-radius:var(--radius,7px); }
+button[aria-pressed=true] { color:var(--primary-foreground,HighlightText); background:var(--primary,Highlight); border-color:var(--primary,Highlight) }
+button:focus-visible { outline:2px solid var(--ring,Highlight); outline-offset:2px; }
+section { grid-area:detail }
+strong { font-size:16px; line-height:1.3; }
+p { color:var(--muted-foreground,CanvasText); margin:4px 0 0; font-size:14px; line-height:1.45; }
+@media (max-width:610px) { main { grid-template-columns:1fr; grid-template-areas:'versions' 'phone' 'desktop' 'detail'; gap:12px; } .phone { width:min(100%,390px); margin-inline:auto; } }
+</style>
+<main>
+  <nav aria-label="Compare passes">
+    <button aria-pressed="false" data-pass="5">v5</button>
+    <button aria-pressed="false" data-pass="6">v6</button>
+    <button aria-pressed="false" data-pass="7">v7</button>
+    <button aria-pressed="true" data-pass="8">v8</button>
+  </nav>
+  <div class="phone">
+    <img hidden width="390" height="844" data-shot="5" src="../../../public/lab/versions/shots/r5-lyra-v5-390.webp" alt="v5 on a phone. The introduction comes before the name.">
+    <img hidden width="390" height="844" data-shot="6" src="../../../public/lab/versions/shots/r5-lyra-v6-390.webp" alt="v6 on a phone. Dawood Kamar above the counter on one line.">
+    <img hidden width="390" height="844" data-shot="7" src="../../../public/lab/versions/shots/r5-lyra-v7-390.webp" alt="v7 on a phone. A longer wire threads a stacked name.">
+    <img width="390" height="844" data-shot="8" src="../../../public/lab/versions/shots/r5-lyra-v8-390.webp" alt="v8 on a phone. The cobalt counter hangs from Dawood Kamar’s name above the scale.">
+  </div>
+  <div class="desktop">
+    <img hidden width="1440" height="900" data-shot="5" src="../../../public/lab/versions/shots/r5-lyra-v5-1440.webp" alt="v5 on desktop, with five raised keys.">
+    <img hidden width="1440" height="900" data-shot="6" src="../../../public/lab/versions/shots/r5-lyra-v6-1440.webp" alt="v6 on desktop, with four flat keys and a wider signature.">
+    <img hidden width="1440" height="900" data-shot="7" src="../../../public/lab/versions/shots/r5-lyra-v7-1440.webp" alt="v7 on desktop, with the title and result below a shared rule.">
+    <img width="1440" height="900" data-shot="8" src="../../../public/lab/versions/shots/r5-lyra-v8-1440.webp" alt="v8 on desktop. The job title and change from 6 to 51 hang from the counter’s axle.">
+  </div>
+  <section aria-live="polite">
+    <strong>The calibrated scale</strong>
+    <p>The units follow the arc. After a pull, the same line shows the reading and links to the dated Squirro capture.</p>
+  </section>
+</main>
+<script>
+const copy = {
+  5:['The jury’s starting point','The introduction led on phones. A single line of condensed type carried the counter above five raised keys.'],
+  6:['The counter comes first','The name leads on a phone. The introduction follows the rates, and the four flat keys leave the contact section clear.'],
+  7:['The wire through the O','A wider, two-line signature gives the loop room on a phone. The job title and result share one line through the desktop counter.'],
+  8:['The calibrated scale','The units follow the arc. After a pull, the same line shows the reading and links to the dated Squirro capture.']
+}
+const buttons = Array.from(document.querySelectorAll('button'))
+function choose(button) {
+  const id=button.dataset.pass
+  for(const b of buttons)b.setAttribute('aria-pressed',String(button===b))
+  for(const img of document.images)img.hidden=img.dataset.shot!==id
+  document.querySelector('strong').textContent=copy[id][0]
+  document.querySelector('p').textContent=copy[id][1]
+}
+buttons.forEach((button,i)=>{
+  button.addEventListener('click',()=>choose(button))
+  button.addEventListener('keydown',e=>{
+    const n={ArrowRight:(i+1)%buttons.length,ArrowLeft:(i+buttons.length-1)%buttons.length,Home:0,End:buttons.length-1}[e.key]
+    if(n===undefined)return
+    e.preventDefault()
+    buttons[n].focus()
+    choose(buttons[n])
+  })
+})
+</script>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lyra versions 9 and 8</title>
+  <style>
+    * { box-sizing:border-box }
+    body { color:var(--foreground,CanvasText); margin:0; font:15px/1.42 var(--font-sans,system-ui,sans-serif) }
+    main { max-width:1050px; margin-inline:auto }
+    button { font:inherit; min-height:44px; min-width:44px; border:0; background:none; padding:0 12px; color:inherit; cursor:pointer; border-radius:var(--radius,7px); letter-spacing:-.025em }
+    button:is(:hover,:focus-visible) { background:var(--secondary,#e7edf7); color:var(--secondary-foreground,#161f2a) }
+    button[aria-pressed="true"] { font-weight:680; background:var(--foreground,#172239); color:var(--background,#fff) }
+    button:focus-visible { outline:2px solid var(--ring,#1350b1); outline-offset:2px }
+    header,nav,[role=group] { display:flex; align-items:center; justify-content:space-between; gap:3px }
+    header { margin-bottom:16px; flex-wrap:wrap; gap:8px 15px }
+    section { display:grid; grid-template-columns:minmax(0,30fr) minmax(0,70fr); gap:18px; align-items:start }
+    section>div { width:100%; min-width:0 }
+    figure { margin:0; min-width:0 }
+    img { width:100%; height:auto; display:block; outline:1px solid var(--border,#d8dce4); outline-offset:-1px }
+    [hidden] { display:none!important }
+    figcaption { margin-bottom:7px; font:12px/1.4 var(--font-mono,ui-monospace,monospace); color:var(--muted-foreground,#626976) }
+    p { margin:1.05em 0 0; max-width:44em; text-wrap:pretty; letter-spacing:-.012em }
+    p strong { font-weight:680 }
+    .timings { margin-top:18px; font-size:13px; line-height:1.3; font-variant-numeric:tabular-nums }
+    .timings figcaption { font:inherit; color:inherit; font-weight:620; text-wrap:balance; margin-bottom:10px }
+    .timings figcaption span { font-weight:420; color:var(--muted-foreground,#636d78) }
+    .chart { height:88px; display:grid; align-items:center; grid-template-columns:auto auto minmax(0,1fr) auto; gap:3px 10px }
+    .chart b { grid-row:span 2; font-weight:620; padding-right:4px }
+    .chart em { font-style:normal; color:var(--muted-foreground,#596472) }
+    .chart i { width:var(--bar); height:9px; background:var(--muted-foreground,#788394) }
+    .chart i.new { background:var(--chart-1,#003bcd) }
+    .chart span { text-align:right }
+    .devices { display:none }
+    @media(max-width:650px) {
+      header { align-items:stretch }
+      .devices { display:flex }
+      nav { width:100% }
+      nav button { padding:0 5px; font-size:14px }
+      section { display:flex; flex-direction:column; gap:0 }
+      main[data-screen="390"] .desktop, main[data-screen="1440"] .phone { display:none }
+      figure { width:100% }
+      .phone { max-width:390px; align-self:center }
+      p { margin:12px 0 0 }
+    }
+    @media(max-width:360px){ nav { flex-wrap:wrap; gap:0 } nav button { padding:0 3px; font-size:13px } }
+  </style>
+</head>
+<body>
+  <main data-screen="390">
+    <header>
+      <div role="group" aria-label="Version">
+        <button data-pass="9" aria-pressed="true">v9</button>
+        <button data-pass="8" aria-pressed="false">v8</button>
+      </div>
+      <div role="group" class="devices" aria-label="Screen">
+        <button data-device="390" aria-pressed="true">Phone</button>
+        <button data-device="1440" aria-pressed="false">Desktop</button>
+      </div>
+      <nav aria-label="Scene">
+        <button data-scene="hero" aria-pressed="true">Counter</button>
+        <button data-scene="proof" aria-pressed="false">Work</button>
+        <button data-scene="march" aria-pressed="false">March</button>
+        <button data-scene="launch" aria-pressed="false">Loupe</button>
+        <button data-scene="contact" aria-pressed="false">Form</button>
+        <button data-scene="footer" aria-pressed="false">Footer</button>
+      </nav>
+    </header>
+    <section aria-label="Screen comparison">
+      <figure class="phone">
+        <figcaption>390 × 844</figcaption>
+        <img data-frame="9-hero" src="screens/v9/v9-hero-390.webp" width="390" height="844" alt="Lyra v9, counter on phone">
+        <img data-frame="9-proof" hidden src="screens/v9/v9-proof-390.webp" width="390" height="844" alt="Lyra v9, work on phone">
+        <img data-frame="9-march" hidden src="screens/v9/v9-march-390.webp" width="390" height="844" alt="Lyra v9, march on phone">
+        <img data-frame="9-launch" hidden src="screens/v9/v9-launch-390.webp" width="390" height="844" alt="Lyra v9, loupe on phone">
+        <img data-frame="9-contact" hidden src="screens/v9/v9-contact-390.webp" width="390" height="844" alt="Lyra v9, form on phone">
+        <img data-frame="9-footer" hidden src="screens/v9/v9-footer-390.webp" width="390" height="844" alt="Lyra v9, footer on phone">
+        <img data-frame="8-hero" hidden src="screens/v9/v8-hero-390.webp" width="390" height="844" alt="Lyra v8, counter on phone">
+        <img data-frame="8-proof" hidden src="screens/v9/v8-proof-390.webp" width="390" height="844" alt="Lyra v8, work on phone">
+        <img data-frame="8-march" hidden src="screens/v9/v8-march-390.webp" width="390" height="844" alt="Lyra v8, march on phone">
+        <img data-frame="8-launch" hidden src="screens/v9/v8-launch-390.webp" width="390" height="844" alt="Lyra v8, loupe on phone">
+        <img data-frame="8-contact" hidden src="screens/v9/v8-contact-390.webp" width="390" height="844" alt="Lyra v8, form on phone">
+        <img data-frame="8-footer" hidden src="screens/v9/v8-footer-390.webp" width="390" height="844" alt="Lyra v8, footer on phone">
+      </figure>
+      <div>
+        <figure class="desktop">
+          <figcaption>1440 × 900</figcaption>
+        <img data-frame="9-hero" src="screens/v9/v9-hero-1440.webp" width="1440" height="900" alt="Lyra v9, counter on desktop">
+        <img data-frame="9-proof" hidden src="screens/v9/v9-proof-1440.webp" width="1440" height="900" alt="Lyra v9, work on desktop">
+        <img data-frame="9-march" hidden src="screens/v9/v9-march-1440.webp" width="1440" height="900" alt="Lyra v9, march on desktop">
+        <img data-frame="9-launch" hidden src="screens/v9/v9-launch-1440.webp" width="1440" height="900" alt="Lyra v9, loupe on desktop">
+        <img data-frame="9-contact" hidden src="screens/v9/v9-contact-1440.webp" width="1440" height="900" alt="Lyra v9, form on desktop">
+        <img data-frame="9-footer" hidden src="screens/v9/v9-footer-1440.webp" width="1440" height="900" alt="Lyra v9, footer on desktop">
+        <img data-frame="8-hero" hidden src="screens/v9/v8-hero-1440.webp" width="1440" height="900" alt="Lyra v8, counter on desktop">
+        <img data-frame="8-proof" hidden src="screens/v9/v8-proof-1440.webp" width="1440" height="900" alt="Lyra v8, work on desktop">
+        <img data-frame="8-march" hidden src="screens/v9/v8-march-1440.webp" width="1440" height="900" alt="Lyra v8, march on desktop">
+        <img data-frame="8-launch" hidden src="screens/v9/v8-launch-1440.webp" width="1440" height="900" alt="Lyra v8, loupe on desktop">
+        <img data-frame="8-contact" hidden src="screens/v9/v8-contact-1440.webp" width="1440" height="900" alt="Lyra v8, form on desktop">
+        <img data-frame="8-footer" hidden src="screens/v9/v8-footer-1440.webp" width="1440" height="900" alt="Lyra v8, footer on desktop">
+        </figure>
+        <p aria-live="polite"><strong>v9</strong> <span>The role sits directly under Kamar. The drag hint is beside the scale. The white strip keeps contact in reach.</span></p>
+        <figure class="timings">
+          <figcaption>Longest frame at a door swap <span>· Median of 12 Chromium swaps per size</span></figcaption>
+          <div class="chart" role="img" aria-label="Median longest frame on phone, 75.1 milliseconds in v8 and 33.4 in v9. On desktop, 83.3 milliseconds in v8 and 16.8 in v9. Shorter is better.">
+            <b>Phone</b>
+            <em>v8</em><i style="--bar:75.1%"></i><span>75.1 ms</span>
+            <em>v9</em><i class="new" style="--bar:33.4%"></i><span>33.4 ms</span>
+            <b>Desktop</b>
+            <em>v8</em><i style="--bar:83.3%"></i><span>83.3 ms</span>
+            <em>v9</em><i class="new" style="--bar:16.8%"></i><span>16.8 ms</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script>
+    const notes = {
+      9: {
+        hero:'The role sits directly under Kamar. The drag hint is beside the scale. The white strip keeps contact in reach.',
+        proof:'The original May homepage fills the width. Five dates take the place of the carousel arrows.',
+        march:'Choosing 2.4% turns the archive dial to March 2025. The booking page shows the missing menu.',
+        launch:'The text link opens the two-pixel inspection. On phones it comes before the loupe.',
+        contact:'Flat fields and a single red button sit on a matte blue case. The dock leaves when the portrait enters.',
+        footer:'The compressed name from the opening returns below Thoughts, sound and the link to the top.'
+      },
+      8: {
+        hero:'The role is under the introduction, with the rewind instruction directly below Kamar.',
+        proof:'The December 2024 homepage opens inside a small carousel. Its form fields are hard to read on a phone.',
+        march:'March 2025 fits the entire 1440-pixel booking page into 351 pixels on a phone.',
+        launch:'An instrument key opens the inspection below the loupe. The floating dock crosses it as the screen scrolls.',
+        contact:'The illuminated case repeats the counter bezel with a glossy red button and inset fields.',
+        footer:'The footer uses the same mixed-case type as the section headings.'
+      }
+    }
+    const main=document.querySelector('main')
+    const active={pass:'9',scene:'hero',device:'390'}
+    const refresh=()=>{
+      main.dataset.screen=active.device
+      for(const img of document.images)img.hidden=img.dataset.frame!==active.pass+'-'+active.scene
+      for(const [key,val] of Object.entries(active)){
+        for(const btn of document.querySelectorAll('[data-'+key+']'))btn.setAttribute('aria-pressed',String(btn.dataset[key]===val))
+      }
+      document.querySelector('strong').textContent='v'+active.pass
+      document.querySelector('p span').textContent=notes[active.pass][active.scene]
+    }
+    document.querySelectorAll('button').forEach(btn=>{
+      btn.addEventListener('click',()=>{Object.assign(active,btn.dataset);refresh()})
+      btn.addEventListener('keydown',event=>{
+        const options=Array.from(btn.parentElement.querySelectorAll('button'))
+        const i=options.indexOf(btn)
+        const next={Home:0,End:options.length-1,ArrowLeft:i-1,ArrowRight:i+1}[event.key]
+        if(next===undefined)return
+        event.preventDefault()
+        const key=options[(next+options.length)%options.length]
+        key.focus({preventScroll:true})
+        key.click()
+      })
+    })
+  </script>
+</body>
+</html>

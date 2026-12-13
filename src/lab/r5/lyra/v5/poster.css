@@ -1,0 +1,188 @@
+.poster::before {
+  content:""; pointer-events:none; position:absolute; z-index:-1; inset:0 calc((100% - 100vw)/2);
+  background:radial-gradient(ellipse at 48% 43%,#fff 16%,#f5f8fd 70%,#eff4fa 100%);
+}
+.poster { isolation:isolate; }
+/* The hook passes through the second O. The grip stays in the same
+   location in the name on portrait and landscape screens. */
+main { overflow:clip; }
+.signature { display:flex; width:100%; color:var(--blue); }
+.signature svg { display:block; width:100%; height:auto; aspect-ratio:4.08; }
+.poster {
+  --label-height:min(15vw,22svh,280px);
+  --thing:min(35vw,49svh,640px);
+  --rail:min(100vw - var(--edge) * 2,1620px);
+  --grip-x:calc(.38761 * var(--rail));
+  --grip-y:calc(.27 * var(--label-height));
+  --hang:calc(.11 * var(--thing) + var(--grip-y));
+  display:grid; position:relative; align-content:center; justify-items:center;
+  min-height:100svh;
+  grid-template-columns:1fr var(--thing) 1fr;
+  grid-template-rows:auto calc(var(--thing) - var(--hang)) auto auto;
+  column-gap:2.8vw; row-gap:0;
+  padding-block:clamp(28px,4.5svh,120px) calc(95px + var(--bottom));
+}
+.id,.meter { display:contents; }
+.id h1 { grid-area:1/1/2/-1; position:relative; width:100%; }
+.id .signature { gap:3.6%; }
+.id .signature svg { width:50.5%; height:var(--label-height); aspect-ratio:auto; }
+.id .signature svg+svg { width:45.9%; }
+.clasp { position:absolute; left:0; top:0; width:50.5%; height:100%; z-index:2; color:var(--blue); pointer-events:none; }
+.byline { grid-area:2/1; justify-self:start; align-self:center; width:min(98%,27vw); z-index:3; }
+.role { font:740 clamp(20px,2.15vw,39px)/1.11 var(--read); letter-spacing:-.047em; text-wrap:balance; }
+.lede { font-size:clamp(16px,1.42vw,26px); max-width:18em; font-weight:530; line-height:1.36; margin-top:1em; letter-spacing:-.025em; text-wrap:balance; }
+.machine {
+  display:block; grid-area:2/2; align-self:end; width:100%; position:relative;
+  left:calc(-.11239 * var(--rail) + .361 * var(--thing)); height:var(--thing);
+  outline-offset:-6px; touch-action:pan-y pinch-zoom; cursor:grab;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+.machine:focus-visible { border-radius:8px; outline-color:var(--blue); }
+.lift { transform-origin:13.9% 11%; rotate:calc(-2deg + var(--sweep,0deg) + var(--turn,0deg)); }
+.under { bottom:0; }
+.meter figcaption { grid-area:2/3; text-align:left; justify-self:end; align-self:center; z-index:3; }
+.tally { display:flex; gap:.15em; align-items:center; font:860 clamp(80px,8vw,158px)/.91 var(--bold); font-stretch:68%; letter-spacing:-.05em; }
+.tally .icon { width:.65em; height:.56em; margin-inline:.02em; stroke-width:2.2; }
+.units { font-size:clamp(18px,1.46vw,27px); max-width:12.4em; font-weight:570; line-height:1.21; display:block; margin-top:.7em; }
+.poster .dial { grid-area:3/1/4/-1; margin-top:6px; width:min(46vw,56svh,575px); }
+.choices strong { font-size:clamp(27px,2.2vw,39px); }
+.hint { grid-area:4/1/5/-1; margin-top:10px; }
+.poster .hint { position:relative; justify-content:center; width:min(100%,340px); height:1.45em; }
+#scrub-help:not([hidden]), .receipt:not([hidden]) { display:inline-flex; align-items:center; justify-content:center; gap:.45em; }
+.receipt {
+  min-height:44px; color:var(--blue); font-weight:700; padding-inline:5px;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.hint .receipt .icon { width:1em; height:1em; stroke-width:2.25; }
+.receipt:active { color:var(--ink); }
+@media(min-width:901px) and (max-height:735px) {
+  .poster { --thing:min(35vw,44svh); --label-height:min(14vw,21svh); padding-top:22px; padding-bottom:86px; }
+  .dock { bottom:10px; }
+  .choices button { min-height:49px; padding-block:3px; }
+  .poster .dial { margin-top:-4px; }
+  .hint { margin-top:7px; }
+}
+
+/* A rotated housing raises its free end into the empty space beside the O.
+   The dial and date controls stay below the same object. */
+@media(max-width:900px), (max-width:1120px) and (max-aspect-ratio:4/5) {
+  .poster {
+    --label-height:min(23vw,11.4svh,145px);
+    --thing:min(86.7vw,40.4svh,565px);
+    --rail:min(100vw - var(--edge) * 2,690px);
+    width:var(--rail); text-align:center;
+    grid-template-columns:100%;
+    grid-template-rows:auto auto auto calc(1.048 * var(--thing) - var(--grip-y)) auto auto auto;
+    padding-block:23px calc(78px + var(--bottom));
+  }
+  .byline { display:contents; }
+  .role { grid-area:2/1; width:100%; font-size:clamp(14px,3.6vw,24px); color:var(--tone); line-height:1.2; letter-spacing:-.03em; margin:8px 0 22px; font-weight:570; }
+  .id h1 { grid-area:3/1; }
+  .machine { grid-area:4/1; left:0; height:100%; }
+  .machine .lift { width:var(--thing); height:var(--thing); top:calc(-1 * var(--hang)); left:calc(var(--grip-x) - .139 * var(--thing)); rotate:calc(20deg + var(--sweep,0deg) + var(--turn,0deg)); }
+  .under { height:7%; width:75%; left:14%; bottom:-.8%; }
+  .meter figcaption { grid-area:6/1; display:flex; align-items:baseline; gap:.32em; justify-self:center; text-align:center; margin:18px 0 0; font:630 clamp(14px,4.1vw,23px)/1.2 var(--read); letter-spacing:-.03em; }
+  .tally { font:775 1.07em/1.2 var(--read); letter-spacing:-.03em; }
+  .tally .icon { width:1em; height:.9em; align-self:center; }
+  .units { font:inherit; max-width:none; margin:0; }
+  .poster .dial { grid-area:5/1; margin-top:-10px; width:min(100%,520px); }
+  .choices button { width:27%; min-height:54px; font-size:clamp(13px,3.35vw,16px); padding-block:6px 2px; gap:4px; }
+  .choices strong { font-size:clamp(28px,8.62vw,40px); letter-spacing:-.025em; }
+
+  .hint { grid-area:7/1; font-size:clamp(13px,3.5vw,16px); margin-top:9px; }
+  .lede { grid-area:1/1; margin:0 auto; max-width:24em; font-size:clamp(15px,4.42vw,28px); text-wrap:balance; font-weight:720; line-height:1.21; }
+  .lede span { display:block; }
+}
+@media(max-width:900px) and (max-height:760px) {
+  .poster { --thing:min(84vw,37svh); padding-block:16px 77px; }
+  .poster .dial { margin-top:-4px; }
+  .meter figcaption { margin-top:7px; }
+  .role { margin:6px 0 14px; }
+  .hint { margin-top:8px; }
+
+  .dock { bottom:max(env(safe-area-inset-bottom),8px); }
+}
+@media(max-width:900px) and (max-height:690px) {
+  .poster { --thing:min(79vw,34svh); --label-height:min(19vw,9svh); }
+  .role,.meter figcaption { font-size:14px; }
+  .lede { font-size:15px; }
+  .choices button { min-height:47px; gap:2px; }
+  .choices strong { font-size:25px; }
+  .hint { margin-top:4px; }
+}
+/* On small tablets the width is a poor proxy for available height. Keep
+   the type, arc and housing in proportion to the shorter side. */
+@media(max-width:900px) and (min-height:566px) and (max-height:950px) and (min-aspect-ratio:1/2) {
+  .poster { --label-height:min(21vw,9.5svh); --thing:min(84vw,38.4svh); padding-block:18px calc(74px + var(--bottom)); }
+  .poster .dial { width:min(100%,54svh); }
+  .choices strong { font-size:clamp(25px,min(8.1vw,4.05svh),38px); }
+  .role { font-size:clamp(14px,min(3.9vw,2.16svh),23px); margin:1svh 0 2.1svh; }
+  .lede { font-size:clamp(15px,min(4.4vw,2.4svh),25px); margin-bottom:0; }
+  .meter figcaption { margin-top:1.2svh; font-size:clamp(14px,min(3.98vw,2.13svh),21px); }
+  .hint { font-size:clamp(13px,1.8svh,16px); margin-top:1svh; }
+}
+@media(max-width:900px) and (min-height:566px) and (max-height:690px) {
+  .poster { --thing:min(82vw,34svh); padding-top:10px; }
+  .poster .dial { width:min(100%,55svh); }
+  .choices strong { font-size:25px; }
+}
+@media(min-width:535px) and (max-height:565px), (min-width:640px) and (max-width:900px) and (min-aspect-ratio:8/7) and (max-height:750px) {
+  .poster {
+    --frame:min(100vw - var(--edge) * 2,1150px);
+    --rail:calc(.45 * var(--frame));
+    --label-height:min(16.5svh,11vw);
+    --thing:min(34vw,60svh);
+    width:var(--frame); grid-template-columns:45% 51%;
+    column-gap:4%; padding-block:16px 77px;
+    grid-template-rows:var(--label-height) minmax(48px,auto) auto auto auto;
+    min-height:100svh; align-content:center; justify-items:center;
+    text-align:center;
+  }
+  .byline { display:contents; }
+  .role { color:var(--ink); grid-area:1/2; align-self:center; font-size:clamp(15px,2.28vw,21px); margin:0; }
+  .id h1 { grid-area:1/1; }
+  .machine {
+    grid-area:2/1/6/2; align-self:start; width:100%; height:calc(1.01 * var(--thing) - var(--grip-y));
+    left:0;
+  }
+  .machine .lift { width:var(--thing); height:var(--thing); top:calc(-1 * var(--hang)); left:calc(var(--grip-x) - .139 * var(--thing)); rotate:calc(20deg + var(--sweep,0deg) + var(--turn,0deg)); }
+  .lede { grid-area:2/2; font-size:clamp(14px,2vw,18px); margin:0; max-width:23em; line-height:1.2; }
+  .lede span { display:inline; }
+  .meter figcaption { grid-area:3/2; justify-self:center; text-align:center; margin-block:12px 0; font:620 clamp(13px,1.93vw,18px)/1.2 var(--read); letter-spacing:-.03em; }
+  .tally { display:none; }
+  .units { font:inherit; max-width:none; margin:0; }
+  .units::first-letter { text-transform:uppercase; }
+  .poster .dial { grid-area:4/2; width:min(94%,300px); margin-top:2px; }
+  .choices button { gap:3px; padding-block:4px 2px; min-height:46px; font-size:13px; }
+  .choices strong { font-size:23px; }
+  .hint { grid-area:5/2; font-size:13px; margin-top:5px; }
+  .dock { bottom:max(env(safe-area-inset-bottom),7px); }
+}
+@media(max-height:355px) and (min-width:535px) {
+  .poster { padding-top:8px; padding-bottom:69px; --label-height:14svh; --thing:55svh; }
+  .role { font-size:15px; }
+  .hint { display:none; }
+  .meter figcaption { margin-top:6px; }
+  .choices strong { font-size:21px; }
+}
+
+
+/* The bearing and these three positions share a single input. The red
+   pointer travels along the same arc as a hand moving the instrument. */
+.scale {
+  position:relative; height:auto; width:100%; aspect-ratio:350/51;
+  cursor:ew-resize; touch-action:pan-y pinch-zoom; color:#3a4254;
+}
+.arc { display:block; width:100%; height:auto; overflow:visible; }
+.needle { transform-origin:175px -292px; transform:rotate(var(--bearing,-22deg)); }
+.choices { align-items:flex-start; margin-top:-6.45%; }
+.choices button { width:27.6%; min-height:54px; font-size:clamp(13px,1.1vw,18px); }
+.choices button:nth-child(2) { margin-top:7.2%; }
+.choices button[aria-pressed=false] strong { color:var(--ink); }
+.under { translate:var(--spill,11%) 0; opacity:.78; }
+@media (max-height:565px) and (min-width:535px) {
+  .choices button { min-height:44px; }
+  .poster .dial { width:min(100%,325px); }
+  .meter figcaption { margin-top:5px; }
+  .hint { margin-top:1px; }
+}

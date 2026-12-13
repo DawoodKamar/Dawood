@@ -1,0 +1,15 @@
+---
+import Shell from '../../../../lab/r3/shared/Shell.astro';
+import { SITE } from '../../../../lab/r3/shared/experiences';
+import '../../../../lab/r3/front/site.css';
+---
+<Shell title="Thanks, Dawood Kamar" description="Your message reached Dawood Kamar." page="thanks" serif>
+  <main id="main" class="ty">
+    <h1 class="ty-title">Thanks. It’s with me.</h1>
+    <p class="ty-p">Your message came through the form and reached me. I’ll reply to the email address you gave.</p>
+    <div class="cv-actions">
+      <a class="btn btn--solid" href={`${SITE}/`}>Back to the front page</a>
+      <a class="btn btn--line" href={`${SITE}/cv/`}>Read the CV</a>
+    </div>
+  </main>
+</Shell>

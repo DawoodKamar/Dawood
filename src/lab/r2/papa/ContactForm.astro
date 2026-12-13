@@ -1,0 +1,41 @@
+---
+// The Netlify contract is fixed: form name, hidden form-name, honeypot, and the three field names.
+const action = '/lab/r2/papa/thanks/';
+---
+<form
+  class="label-form"
+  name="contact"
+  method="POST"
+  action={action}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-astro-reload
+  data-nodrop
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="lf-trap" hidden>
+    <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="lf-head" aria-hidden="true">
+    <span class="lf-tag">Sample label</span>
+    <span class="lf-hole"></span>
+  </div>
+  <div class="lf-row lf-row--2">
+    <div class="lf-field">
+      <label for="cf-name">From</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+    </div>
+    <div class="lf-field">
+      <label for="cf-email">Reply to</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+    </div>
+  </div>
+  <div class="lf-field">
+    <label for="cf-message">Contents</label>
+    <textarea id="cf-message" name="message" rows="5" required placeholder="What should I look at?"></textarea>
+  </div>
+  <div class="lf-foot">
+    <p class="lf-note">It goes to my inbox and nowhere else.</p>
+    <button class="lf-send" type="submit" data-cursor="link">Send it to me</button>
+  </div>
+</form>

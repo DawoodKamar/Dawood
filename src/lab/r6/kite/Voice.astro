@@ -1,0 +1,283 @@
+---
+import Shell from './Shell.astro';
+import PostList from './PostList.astro';
+import Contact from './Contact.astro';
+import { cv, labels, language, linkedin, role, root } from './site';
+import { voices } from './voice';
+
+interface Props { home: 'v2' | 'v2/fr' | 'v2/ar' }
+const { home } = Astro.props;
+const lang = language(home);
+const t = labels[lang];
+const v = voices[lang];
+const translations = [
+  { id: 'en', name: 'English', url: root('v2') },
+  { id: 'ar', name: 'العربية', url: root('v2/ar') },
+  { id: 'fr', name: 'Français', url: root('v2/fr') },
+] as const;
+---
+<Shell home={home} description={v.about}>
+  <Fragment slot="head">
+    {translations.map(({ id, url }) => <link rel="alternate" hreflang={id} href={new URL(url, Astro.site)} />)}
+  </Fragment>
+  <header>
+    <nav aria-label={t.nav}>
+      <a href="#work">{t.work}</a>
+      <a href="#thoughts">{t.thoughts}</a>
+      <a class="contact" href="#contact">{t.contact}</a>
+      <a href={cv} hreflang="en">{t.cv}</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="introduction" aria-labelledby="intro">
+      <div class="poster">
+        <div class="speech">
+          <svg class="tail" width="150" height="100" viewBox="0 0 150 100" aria-hidden="true">
+            <path d="M0 95C71 90 120 59 149 4C110 28 76 24 23 9Z" fill="currentColor" />
+          </svg>
+          <p class="visually-hidden">{v.hello}</p>
+          <div class="greetings" aria-hidden="true">
+            {translations.map(({ id }) => (
+              <span class:list={['greeting', { current: id === lang }]} lang={id}>{voices[id].hello}</span>
+            ))}
+          </div>
+          <nav class="languages" aria-label={t.languages} dir="ltr">
+            {translations.map(({ id, name, url }) =>
+              <a href={url} lang={id} hreflang={id} aria-current={id === lang ? 'page' : undefined}>{name}</a>
+            )}
+          </nav>
+        </div>
+        <img src="/portrait.webp" alt={v.photo} width="1434" height="1800" fetchpriority="high" />
+        <div class="caption">
+          <h1 id="intro">{v.intro} <bdi lang="en">Dawood Kamar</bdi>.</h1>
+          <p>{v.about}</p>
+        </div>
+      </div>
+    </section>
+    <div class="conversation">
+      <section id="work" aria-labelledby="team">
+        <h2 id="team">{v.team}</h2>
+        <div>
+          <p>{v.answer} <bdi lang="en">{role}</bdi>.</p>
+          <p>{v.agents}</p>
+        </div>
+      </section>
+      <section aria-labelledby="launch">
+        <h2 id="launch">{v.launch}</h2>
+        <div>
+          <p>{v.neo}</p>
+          <p>{v.checks}</p>
+          <a class="proof" href="https://www.squirro.com/neo">{v.neoLink}</a>
+        </div>
+      </section>
+      <section aria-labelledby="french">
+        <h2 id="french">{v.french}</h2>
+        <div>
+          <p>{v.musubi}</p>
+          <a class="proof" href="https://musubirestaurant.com">{v.musubiLink}</a>
+          <p>{v.phone}</p>
+        </div>
+      </section>
+      <section id="thoughts" aria-labelledby="notes">
+        <h2 id="notes"><a href={root(home) + 'thoughts/'}>{t.thoughts}</a></h2>
+        <div>
+          <p>{v.notes}</p>
+          <PostList home={home} />
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="write">
+        <div>
+          <h2 id="write">{v.write}</h2>
+          <p>{v.languages}</p>
+          <p>{v.alternative} <a href={linkedin} lang="en">LinkedIn</a>.</p>
+        </div>
+        <Contact home={home} />
+      </section>
+    </div>
+  </main>
+  <footer>
+    <a href="/lab/versions/" title={v.versions} aria-label={v.versions} lang="en">Dawood Kamar</a>
+    <a href="#top">{t.top}</a>
+  </footer>
+</Shell>
+
+<style>
+  header nav, footer {
+    width: min(100% - 2 * var(--gutter), 83rem);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.8rem, 4vw, 3.5rem);
+    padding-block: clamp(.75rem, 1.35vw, 1.25rem);
+    font-size: clamp(.95rem, 1.3vw, 1.125rem);
+    font-weight: 615;
+    letter-spacing: -.03em;
+  }
+  nav a, footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+  .contact { margin-inline-start: auto; }
+  header a:hover, footer a:hover, h2 a:hover { color: var(--accent); }
+  header, .introduction { background-color: var(--wash); }
+  .poster {
+    width: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(34vw, 72svh, 46%);
+    grid-template-rows: max-content auto;
+    align-items: center;
+    direction: ltr;
+    padding-left: max(var(--gutter), (100vw - 83rem) / 2);
+    padding-top: clamp(1.25rem, 2vw, 2rem);
+  }
+  .poster img { grid-area: 1 / 2 / span 2; align-self: end; width: 100%; }
+  .speech {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    container-type: inline-size;
+    width: min(94%, max(43vw, 85svh));
+    aspect-ratio: 1.92;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    transform: rotate(-5deg);
+    margin-block: 1.5% 5%;
+  }
+  .tail {
+    width: 28%;
+    height: auto;
+    position: absolute;
+    right: -12%;
+    bottom: 7%;
+    transform: rotate(12deg);
+    color: var(--accent);
+  }
+  .greetings { display: grid; place-items: center; }
+  .greeting {
+    grid-area: 1 / 1;
+    font-size: 29cqw;
+    line-height: 1.04;
+    letter-spacing: -.062em;
+    font-weight: 805;
+    padding-right: .07em;
+    position: relative;
+    visibility: hidden;
+  }
+  .greeting:lang(fr) { font-size: 19.5cqw; letter-spacing: -.056em; }
+  .greeting:lang(ar) { font-size: 21cqw; font-weight: 720; }
+  .greeting.current { visibility: visible; }
+  .speech:has(.languages a:is(:hover, :focus-visible)) .greeting { visibility: hidden; }
+  .speech:has(.languages [lang="en"]:focus-visible) .greeting[lang="en"],
+  .speech:has(.languages [lang="ar"]:focus-visible) .greeting[lang="ar"],
+  .speech:has(.languages [lang="fr"]:focus-visible) .greeting[lang="fr"],
+  .speech:not(:has(a:focus-visible)):has(.languages [lang="en"]:hover) .greeting[lang="en"],
+  .speech:not(:has(a:focus-visible)):has(.languages [lang="ar"]:hover) .greeting[lang="ar"],
+  .speech:not(:has(a:focus-visible)):has(.languages [lang="fr"]:hover) .greeting[lang="fr"] {
+    visibility: visible;
+    animation: speak .28s cubic-bezier(.2,.8,.4,1.4);
+  }
+  @keyframes speak { from { transform: scale(.91); } to { transform: scale(1); } }
+  .languages {
+    display: flex;
+    gap: 5.2cqw;
+    position: relative;
+    font-size: clamp(.875rem, 3.8cqw, 1.3125rem);
+    line-height: 1;
+    font-weight: 525;
+  }
+  .languages a { position: relative; }
+  .languages a[aria-current]::after, .languages a:hover::after {
+    content: '';
+    height: 2px;
+    background: currentColor;
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% + .74em);
+  }
+  .languages a:focus-visible { outline-color: white; outline-offset: 2px; }
+  .caption { max-width: 41rem; padding: 1.5rem 0 3rem; }
+  h1 {
+    font-size: clamp(2rem, 4.2vw, 4.15rem);
+    font-weight: 720;
+    line-height: 1.06;
+    letter-spacing: -.05em;
+    word-spacing: .02em;
+  }
+  .caption p {
+    max-width: 34ch;
+    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    letter-spacing: -.023em;
+    line-height: 1.32;
+    margin-top: 1rem;
+    font-weight: 470;
+  }
+  .conversation {
+    width: min(100% - 2 * var(--gutter), 70rem);
+    margin: clamp(5rem, 11vw, 10.75rem) auto;
+    display: grid;
+    gap: clamp(5rem, 10vw, 10rem);
+    --article-weight: 660;
+  }
+  .conversation section {
+    display: grid;
+    align-items: start;
+    gap: 7.5%;
+    grid-template-columns: minmax(0, 39.5fr) minmax(0, 53fr);
+    scroll-margin-top: 3.5rem;
+  }
+  .conversation section > div { display: grid; justify-items: start; gap: 1.35rem; }
+  h2 {
+    font-size: clamp(2.125rem, 3.7vw, 3.5rem);
+    letter-spacing: -.05em;
+    line-height: 1.035;
+    font-weight: 700;
+  }
+  h2 a { text-decoration: none; }
+  .proof { font-weight: 615; color: var(--accent); }
+  #contact p { max-width: 29ch; }
+  footer { justify-content: space-between; }
+  .caption:lang(ar), .greeting:lang(ar) { direction: rtl; }
+  :lang(ar) { letter-spacing: normal; }
+  h1:lang(ar), h2:lang(ar) { font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1.35; }
+  .caption p:lang(ar) { font-size: clamp(1.125rem, 1.68vw, 1.65rem); line-height: 1.65; }
+  @media (max-width: 54rem) {
+    .poster { grid-template-columns: 56% 44%; }
+    .speech { width: 95%; }
+    .caption { padding-block: .75rem 2.25rem; }
+    .conversation section { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .conversation { max-width: 36rem; }
+    h2 { max-width: 19ch; }
+    header nav, footer { gap: 1.5rem; }
+  }
+  @media (max-width: 42rem) {
+    .poster {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      padding-top: .25rem;
+    }
+    .speech { width: min(88%, 23rem); margin: .9rem 0 0; aspect-ratio: 1.78; }
+    .tail { width: 31%; right: 54%; bottom: -21%; transform: rotate(94deg); }
+    .poster img {
+      width: min(72vw, 22.5rem);
+      margin-top: 1.5%;
+      align-self: end;
+      position: relative;
+    }
+    .caption {
+      background: white;
+      margin-left: calc(-1 * var(--gutter));
+      padding: 2rem var(--gutter) 0;
+      width: calc(100% + var(--gutter));
+      max-width: none;
+    }
+    h1 { font-size: clamp(2rem, 9vw, 3.2rem); }
+    .caption p { font-size: clamp(1.25rem, 5.2vw, 1.6rem); margin-top: .8rem; }
+    header nav { padding-top: .6rem; gap: .65rem; justify-content: space-between; }
+    .contact { margin-inline-start: 0; }
+    header nav:lang(ar) { font-size: .9rem; }
+    .languages { gap: 5cqw; }
+    .conversation { margin-block: 4.75rem; }
+  }
+</style>

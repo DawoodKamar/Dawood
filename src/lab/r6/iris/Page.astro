@@ -1,0 +1,40 @@
+---
+// Quiet shell for the writing and thank-you pages. The front-page link follows ?from=v1|v2|v3.
+import Head from './Head.astro';
+import { BASE, CV } from './data';
+import './v1.css';
+import './page.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head><Head title={title} description={description} /></head>
+  <body class="v1 pg">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top-name" href={`${BASE}/v1/`} data-home>Dawood Kamar</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href={`${BASE}/thoughts/`} data-keep>Writing</a></li>
+          <li><a href={`${BASE}/v1/#contact`} data-home data-hash="#contact">Contact</a></li>
+          <li><a href={CV}>CV</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot"><p>Dawood Kamar, Switzerland</p><a href={`${BASE}/v1/`} data-home>Front page</a></footer>
+    <script>
+      const from = new URLSearchParams(location.search).get('from');
+      if (from && /^v[123]$/.test(from)) {
+        document.querySelectorAll<HTMLAnchorElement>('[data-home]').forEach((a) => {
+          a.href = `/lab/r6/iris/${from}/${a.dataset.hash ?? ''}`;
+        });
+        document.querySelectorAll<HTMLAnchorElement>('[data-keep], .pg-list a, [data-back]').forEach((a) => {
+          const u = new URL(a.href, location.href);
+          if (u.pathname.startsWith('/lab/r6/iris/')) { u.searchParams.set('from', from); a.href = u.toString(); }
+        });
+      }
+    </script>
+  </body>
+</html>

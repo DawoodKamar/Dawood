@@ -1,0 +1,665 @@
+---
+import Shell from '../../../../../lab/r3/shared/Shell.astro';
+import ExitDoors from '../../../../../lab/r3/shared/ExitDoors.astro';
+import '../../../../../lab/r3/workshop-tango/styles.css';
+
+const BASE = '/lab/r3/workshop-tango';
+
+const BINS = [
+  {
+    id: 'air',
+    code: 'BAY A',
+    zone: 'LEFT UPPER RACK',
+    name: 'Air & brakes',
+    short: 'Brass compression fittings, glad-hands, air lines, valves and pressure gauges sorted by size.',
+    detail:
+      'In a Canadian winter, moisture freezes inside air lines and valves fast. Keeping fittings and lines sorted by size meant fixing a pressure drop without digging through loose drawers in freezing wind.',
+  },
+  {
+    id: 'lights',
+    code: 'BAY B',
+    zone: 'REAR DOOR WALL',
+    name: 'Lights & electrical',
+    short: 'Sealed marker lamps, pigtails, heat-shrink crimps, fuses and circuit testers right inside the door.',
+    detail:
+      'Road salt eats trailer wiring and connectors. Putting lamps, connectors and test leads within reach of the rear doors saved trips back and forth in snow.',
+  },
+  {
+    id: 'torque',
+    code: 'BAY C',
+    zone: 'HEAVY DRAWER STACK',
+    name: 'Torque & fasteners',
+    short: 'Heavy sockets, grade hardware bins, calibrated torque wrench and tamper-evident yellow torque seal.',
+    detail:
+      'Every critical fastener gets tightened to spec and marked with a yellow torque stripe across the nut and threads. On the next walkaround, one glance proves nothing walked loose.',
+  },
+  {
+    id: 'orders',
+    code: 'BAY D',
+    zone: 'BULKHEAD CLIPBOARD',
+    name: 'Work orders',
+    short: 'My own job intake, parts tracking and work-order workflows built to get the most out of every hour.',
+    detail:
+      'Running my own mobile service through DK Services meant tracking every service call, part pulled and completed fix cleanly so nothing got lost between a highway shoulder and the next yard.',
+  },
+];
+
+// Precision SVG calibration ticks along a 240-degree semicircular arc (radius 185, center 240, 210)
+const TICKS = Array.from({ length: 21 }, (_, i) => {
+  const pct = i / 20;
+  const deg = -210 + pct * 240;
+  const rad = (deg * Math.PI) / 180;
+  const cx = 240;
+  const cy = 205;
+  const isMajor = i % 5 === 0;
+  const isSpec = i === 20;
+  const rOuter = 178;
+  const rInner = isSpec ? 150 : isMajor ? 156 : 165;
+  return {
+    x1: cx + Math.cos(rad) * rInner,
+    y1: cy + Math.sin(rad) * rInner,
+    x2: cx + Math.cos(rad) * rOuter,
+    y2: cy + Math.sin(rad) * rOuter,
+    isMajor,
+    isSpec,
+  };
+});
+---
+
+<Shell
+  title="Canada, 2018–2023. The mobile service van. Dawood Kamar"
+  description="From 2018 to the end of 2023, Dawood Kamar ran his own 18-wheeler mobile truck and trailer service in Canada through DK Services, built a work-order app to run it, and rolled it out to other mechanics."
+  og={`${BASE}/og.jpg`}
+  page="workshop-tango"
+  experience="workshop"
+  chrome="dark"
+  ground="#0B1018"
+  arrival={{ stamp: 'Canada, 2018–2023', tone: 'cold', grain: 0.65, settle: 0 }}
+>
+  <Fragment slot="head">
+    <link rel="preload" href={`${BASE}/fonts/big-shoulders-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${BASE}/fonts/JetBrainsMono-Variable-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <!-- Fixed 1:1 WebGL layer: 3D forged hex nut, threaded stud, witness stripe & winter snow drift -->
+  <canvas class="wt-gl" data-wt-gl aria-hidden="true"></canvas>
+
+  <!-- Desktop subtle chapter progress rail -->
+  <aside class="wt-rail" aria-hidden="true">
+    <span class="wt-rail-step" data-wt-rail-step>01 / ARRIVAL</span>
+    <span class="wt-rail-track"><span class="wt-rail-fill" data-wt-rail-fill></span></span>
+  </aside>
+
+  <!-- Custom fine-pointer precision reticle cursor -->
+  <div class="wt-cursor" data-wt-cursor aria-hidden="true">
+    <span class="wt-cursor-ring"></span>
+    <span class="wt-cursor-tag" data-wt-cursor-tag></span>
+  </div>
+
+  <main id="main" class="wt-main">
+    <!-- ================================================================
+         BEAT 0 · ARRIVAL — COLD EARLY CANADIAN WINTER LIGHT & THE VAN
+         ================================================================ -->
+    <section
+      class="wt-hero"
+      id="van-arrival"
+      data-wt-section
+      data-wt-chrome="dark"
+      data-wt-step="01 / ARRIVAL"
+      aria-labelledby="wt-hero-title"
+    >
+      <div class="wt-arrival-bar" data-wt-hero-in>
+        <p class="wt-place-stamp">
+          <span class="wt-place-dot" aria-hidden="true"></span>
+          <span>Canada, 2018–2023</span>
+        </p>
+        <p class="wt-arrival-meta">
+          <span>Licensed truck &amp; trailer mechanic</span>
+          <span aria-hidden="true">·</span>
+          <span>DK Services</span>
+          <span aria-hidden="true">·</span>
+          <span>About 75 seconds</span>
+        </p>
+      </div>
+
+      <div class="wt-grid wt-hero-grid">
+        <div class="wt-hero-copy">
+          <h1 id="wt-hero-title" class="wt-hero-h1" data-wt-hero-in>
+            <span class="wt-hl">Cold mornings.</span>
+            <span class="wt-hl wt-hl--accent">My own van.</span>
+          </h1>
+          <div class="wt-witness-rule" data-wt-rule aria-hidden="true"></div>
+          <p class="wt-hero-deck" data-wt-hero-in>
+            For five years in Canada I ran my own mobile truck and trailer service through DK Services, working on
+            18-wheelers in yards and on highway shoulders through winter snow. Everything I needed lived behind the rear
+            doors.
+          </p>
+        </div>
+
+        <div class="wt-hero-stage" data-wt-hero-in>
+          <div class="wt-fastener-slot" data-fastener-anchor data-fastener-mode="hero" data-arrive="0.52">
+            <span class="wt-crosshair wt-crosshair--tl" aria-hidden="true"></span>
+            <span class="wt-crosshair wt-crosshair--tr" aria-hidden="true"></span>
+            <span class="wt-crosshair wt-crosshair--bl" aria-hidden="true"></span>
+            <span class="wt-crosshair wt-crosshair--br" aria-hidden="true"></span>
+            <img
+              class="wt-anchor-fallback"
+              src={`${BASE}/gen/torque-nut.webp`}
+              width="1344"
+              height="756"
+              alt="Forged steel hex nut on a threaded bolt with a yellow torque-seal witness stripe painted across the nut flat and bolt threads."
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <p class="wt-stage-caption">
+            <span>Witness mark · hex nut &amp; stud</span>
+            <span>Rear work-lamp view</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="wt-hero-foot" data-wt-hero-in>
+        <p class="wt-hero-note">18-wheelers · yards &amp; highways · Canadian winters</p>
+        <a class="wt-scroll-cue" href="#beat-van" data-wt-scroll data-cursor="Step inside">
+          <span>01 · Open the rear doors</span>
+          <span class="wt-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BEAT 1 · THE FITTED-OUT VAN — SHELVING, BINS & LAYOUT
+         ================================================================ -->
+    <section
+      class="wt-section wt-van"
+      id="beat-van"
+      data-wt-section
+      data-wt-chrome="dark"
+      data-wt-step="02 / THE VAN"
+      aria-labelledby="wt-van-title"
+    >
+      <div class="wt-grid">
+        <div class="wt-van-intro">
+          <p class="wt-eyebrow">01 / Fitted-out service van</p>
+          <h2 id="wt-van-title" class="wt-h2" data-wt-reveal-lines>Built around the work.</h2>
+          <p class="wt-lead">
+            I loved owning the van, the tools and the workflow. I laid out every shelf and bin so I could pull an air
+            fitting, a lamp or a torque wrench in the dark without searching.
+          </p>
+          <p class="wt-body">
+            When you are working beside an 18-wheeler in sub-zero wind, wasted steps cost warmth and time. Setting the
+            van up properly was half the repair before the phone even rang.
+          </p>
+
+          <figure class="wt-caliper-figure" data-wt-fade>
+            <img
+              src={`${BASE}/gen/caliper-spec.webp`}
+              width="1152"
+              height="864"
+              alt="Precision steel vernier caliper jaws holding dark machined gauge blocks marked with a bright yellow witness stripe."
+              loading="lazy"
+              decoding="async"
+              data-wt-parallax
+            />
+            <figcaption>
+              <span>Tolerance &amp; witness seal</span>
+              <span>Check before you unbolt</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wt-van-rack-wrap" data-wt-fade>
+          <div class="wt-rack-head">
+            <p class="wt-rack-title">Service van interior layout</p>
+            <p class="wt-rack-hint">Select a shelf bay to inspect its role</p>
+          </div>
+
+          <div class="wt-rack-frame" role="group" aria-label="Mobile service van shelving bays">
+            <div class="wt-rack-rail-label" aria-hidden="true">
+              <span>Bulkhead · Cab work desk</span>
+              <span>Rear cargo doors ↓</span>
+            </div>
+
+            {
+              BINS.map((bin, idx) => (
+                <button
+                  type="button"
+                  class="wt-bin"
+                  data-wt-bin={bin.id}
+                  data-bin-title={`${bin.code} · ${bin.name}`}
+                  data-bin-detail={bin.detail}
+                  data-bin-zone={bin.zone}
+                  data-cursor="Inspect"
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  <span class="wt-bin-top">
+                    <span class="wt-bin-code">{bin.code}</span>
+                    <span class="wt-bin-zone">{bin.zone}</span>
+                  </span>
+                  <span class="wt-bin-name">{bin.name}</span>
+                  <span class="wt-bin-short">{bin.short}</span>
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="wt-rack-readout" aria-live="polite">
+            <p class="wt-rack-readout-k" data-wt-rack-k>{`${BINS[0].code} · ${BINS[0].name}`}</p>
+            <span class="wt-rack-readout-tag" data-wt-rack-tag>{BINS[0].zone}</span>
+            <p class="wt-rack-readout-v" data-wt-rack-v>{BINS[0].detail}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BEAT 2 · WINTER CALL — YARD OR HIGHWAY SHOULDER DIAGNOSIS
+         ================================================================ -->
+    <section
+      class="wt-section wt-diagnose"
+      id="beat-diagnose"
+      data-wt-section
+      data-wt-chrome="dark"
+      data-wt-step="03 / DIAGNOSE"
+      aria-labelledby="wt-diag-title"
+    >
+      <div class="wt-grid">
+        <div class="wt-diag-copy">
+          <p class="wt-eyebrow">02 / Yard &amp; highway · Winter call</p>
+          <h2 id="wt-diag-title" class="wt-h2" data-wt-reveal-lines>Calm in the snow.</h2>
+          <p class="wt-lead">
+            A call comes in from a freight yard or a highway shoulder in blowing snow. The driver needs the tractor and
+            trailer moving safely again, not a guess.
+          </p>
+          <p class="wt-body">
+            You follow the same order every time, regardless of the cold: inspect the obvious before tearing anything
+            apart, measure clearance and air pressure, trace the circuit, and prove what failed before turning a wrench.
+          </p>
+
+          <dl class="wt-diag-steps" data-wt-fade>
+            <div class="wt-diag-step">
+              <dt>01 / Air &amp; brakes</dt>
+              <dd>Listen for leaks, check line pressure and inspect chambers and hoses.</dd>
+            </div>
+            <div class="wt-diag-step">
+              <dt>02 / Lights &amp; wiring</dt>
+              <dd>Test markers, grounds and connectors exposed to road salt.</dd>
+            </div>
+            <div class="wt-diag-step">
+              <dt>03 / Walkaround</dt>
+              <dd>Check wear, play in joints and existing witness marks at a glance.</dd>
+            </div>
+            <div class="wt-diag-step">
+              <dt>04 / Isolate fault</dt>
+              <dd>Confirm the cause against spec so the fix holds on the highway.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="wt-diag-stage" data-wt-fade>
+          <div
+            class="wt-fastener-slot wt-diag-mount"
+            data-fastener-anchor
+            data-fastener-mode="diagnose"
+            data-arrive="0.56"
+          >
+            <span class="wt-crosshair wt-crosshair--tl" aria-hidden="true"></span>
+            <span class="wt-crosshair wt-crosshair--tr" aria-hidden="true"></span>
+            <span class="wt-crosshair wt-crosshair--bl" aria-hidden="true"></span>
+            <span class="wt-crosshair wt-crosshair--br" aria-hidden="true"></span>
+            <img
+              class="wt-anchor-fallback"
+              src={`${BASE}/gen/torque-nut.webp`}
+              width="1344"
+              height="756"
+              alt="Close view of a yellow torque-seal witness stripe showing alignment between a steel hex nut and bolt threads."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="wt-slip-bar">
+            <p class="wt-slip-status" data-wt-slip-status aria-live="polite">
+              <span class="wt-slip-indicator" aria-hidden="true"></span>
+              <span data-wt-slip-text>STRIPE ALIGNED · JOINT SEATED TO SPEC</span>
+            </p>
+            <button
+              type="button"
+              class="wt-btn-outline"
+              data-wt-slip-btn
+              aria-pressed="false"
+              data-cursor="Check"
+            >
+              Check vibration slip
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BEAT 3 · HANDS-ON INTERACTION — TORQUE TO SPEC & PAINT STRIPE
+         ================================================================ -->
+    <section
+      class="wt-section wt-bench"
+      id="beat-torque"
+      data-wt-section
+      data-wt-chrome="dark"
+      data-wt-step="04 / TORQUE"
+      data-wt-bench
+      data-phase="idle"
+      aria-labelledby="wt-torque-title"
+    >
+      <div class="wt-bench-bg" aria-hidden="true"></div>
+
+      <div class="wt-grid">
+        <div class="wt-bench-header">
+          <div class="wt-bench-header-left">
+            <p class="wt-eyebrow">03 / Hands-on · The fix &amp; the mark</p>
+            <h2 id="wt-torque-title" class="wt-h2" data-wt-reveal-lines>Torque it. Mark it.</h2>
+          </div>
+          <div class="wt-bench-header-right">
+            <p class="wt-lead">
+              Seat the fastener to spec until the torque wrench breaks with a click. Then paint a yellow torque stripe
+              across the nut and the threads so the next inspection takes one glance.
+            </p>
+          </div>
+        </div>
+
+        <div class="wt-vise" data-wt-fade>
+          <div class="wt-vise-stage">
+            <svg class="wt-gauge-svg" viewBox="0 0 480 360" aria-hidden="true">
+              <!-- Outer 240-degree calibration arc (center 240, 205, radius 168) -->
+              <path
+                class="wt-gauge-track"
+                d="M 94.5 289 A 168 168 0 1 1 385.5 289"
+              />
+              <path
+                class="wt-gauge-arc"
+                data-wt-gauge-arc
+                d="M 94.5 289 A 168 168 0 1 1 385.5 289"
+              />
+              <g class="wt-gauge-ticks">
+                {
+                  TICKS.map((t) => (
+                    <line
+                      x1={t.x1.toFixed(1)}
+                      y1={t.y1.toFixed(1)}
+                      x2={t.x2.toFixed(1)}
+                      y2={t.y2.toFixed(1)}
+                      class={t.isSpec ? 'is-spec' : t.isMajor ? 'is-major' : undefined}
+                    />
+                  ))
+                }
+              </g>
+              <text class="wt-gauge-label" x="70" y="315">0%</text>
+              <text class="wt-gauge-label" x="224" y="24">50%</text>
+              <text class="wt-gauge-label wt-gauge-label--spec" x="358" y="315">100% SPEC</text>
+            </svg>
+
+            <div class="wt-bench-anchor" data-fastener-anchor data-fastener-mode="bench" data-arrive="0.55">
+              <div class="wt-fallback-state wt-anchor-fallback">
+                <img
+                  src={`${BASE}/gen/torque-nut.webp`}
+                  width="1344"
+                  height="756"
+                  alt="Heavy steel hex nut and bolt assembly ready to be tightened to spec and marked with yellow torque seal."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <dl class="wt-telemetry" aria-live="polite">
+            <div class="wt-tel-cell">
+              <dt>Spec load</dt>
+              <dd data-wt-tel-load>000%</dd>
+            </div>
+            <div class="wt-tel-cell">
+              <dt>Nut travel</dt>
+              <dd data-wt-tel-turns>0.00 REV</dd>
+            </div>
+            <div class="wt-tel-cell">
+              <dt>Witness mark</dt>
+              <dd data-wt-tel-mark>UNMARKED</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="wt-console" data-wt-fade>
+          <ol class="wt-checklist">
+            <li class="wt-check-item is-active" data-wt-step-item>
+              <span class="wt-check-num" aria-hidden="true">01</span>
+              <div>
+                <p class="wt-check-title">Seat fastener to 100% spec</p>
+                <p class="wt-check-sub">Pull steady until the wrench breaks with a mechanical click.</p>
+              </div>
+            </li>
+            <li class="wt-check-item" data-wt-step-item>
+              <span class="wt-check-num" aria-hidden="true">02</span>
+              <div>
+                <p class="wt-check-title">Paint yellow witness stripe</p>
+                <p class="wt-check-sub">Bridge the hex nut flat onto the threads with torque seal.</p>
+              </div>
+            </li>
+            <li class="wt-check-item" data-wt-step-item>
+              <span class="wt-check-num" aria-hidden="true">03</span>
+              <div>
+                <p class="wt-check-title">Verify under highway vibration</p>
+                <p class="wt-check-sub">Run a load check and confirm the stripe stays dead straight.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="wt-console-status" data-wt-status role="status" aria-live="polite">
+            BARE THREADS · FASTENER HAND-STARTED AT 0%.
+          </p>
+
+          <div class="wt-console-actions">
+            <button
+              type="button"
+              id="wt-torque-btn"
+              class="wt-lever"
+              data-wt-lever
+              data-mode="torque"
+              data-cursor="Hold"
+            >
+              <span class="wt-lever-fill" data-wt-lever-fill aria-hidden="true"></span>
+              <span class="wt-lever-label" data-wt-lever-label>Hold to torque</span>
+            </button>
+
+            <div class="wt-console-subrow">
+              <p class="wt-key-hint" data-wt-hint>Hold lever or hold Space until the torque wrench clicks.</p>
+              <button type="button" class="wt-reset-btn" data-wt-reset hidden data-cursor="Reset">
+                Reset fastener
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BEAT 4 · THE WORK ORDER — ONE BUSINESS DOING BOTH AT ONCE
+         ================================================================ -->
+    <section
+      class="wt-section wt-workorder"
+      id="beat-workorder"
+      data-wt-section
+      data-wt-chrome="light"
+      data-wt-step="05 / WORK ORDER"
+      aria-labelledby="wt-wo-title"
+    >
+      <div class="wt-grid">
+        <div class="wt-wo-topbar">
+          <span>DK Services · Canada · 2018–2023</span>
+          <span>First mostly trucks · later mostly software</span>
+        </div>
+
+        <div class="wt-wo-head">
+          <p class="wt-eyebrow">04 / The work order</p>
+          <h2 id="wt-wo-title" class="wt-h2" data-wt-reveal-lines>From my own van to other mechanics.</h2>
+          <p class="wt-wo-lead">
+            DK Services started as trucks and tools. To get the most out of every hour on the road, I built a custom
+            work-order web app to run my own business, then rolled it out to other mechanics.
+          </p>
+        </div>
+
+        <div class="wt-wo-weight">
+          <div class="wt-wo-anchor" data-fastener-anchor data-fastener-mode="workorder" data-arrive="0.56">
+            <div class="wt-paper-stamp wt-anchor-fallback" aria-hidden="true">
+              <span>DK Services</span>
+              <strong>SPEC OK</strong>
+              <span>2018–2023</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wt-ledger" role="list">
+          <article class="wt-ledger-row" role="listitem" data-wt-fade>
+            <div class="wt-ledger-meta">
+              <span class="wt-ledger-idx">STAGE 01</span>
+              <h3 class="wt-ledger-org">The van and the trucks</h3>
+              <p class="wt-ledger-sub">DK Services · 2018 to end of 2023</p>
+            </div>
+            <div class="wt-ledger-body">
+              <p>
+                At first DK Services was mostly trucks: my fitted-out service van, my tools and winter calls on
+                18-wheelers in yards and on highways across Canada. To stay organised between calls, I started designing
+                my own workflows and work-order systems.
+              </p>
+            </div>
+            <ul class="wt-ledger-tags" aria-label="Details">
+              <li>18-wheeler mobile repair</li>
+              <li>Fitted-out service van</li>
+              <li>Own workflows</li>
+            </ul>
+          </article>
+
+          <article class="wt-ledger-row" role="listitem" data-wt-fade>
+            <div class="wt-ledger-meta">
+              <span class="wt-ledger-idx">STAGE 02</span>
+              <h3 class="wt-ledger-org">Software to run the business</h3>
+              <p class="wt-ledger-sub">DK Services · Sep 2018 to Jan 2024</p>
+            </div>
+            <div class="wt-ledger-body">
+              <p>
+                Inside the same business the software side took over. I built a custom work-order web app for fleet
+                maintenance, replacing its JotForm setup: React, Next.js, JavaScript, REST APIs, and a Prisma and MySQL
+                data layer on PlanetScale with role-based access control.
+              </p>
+              <p class="wt-stamp-callout">All its operational data moved across with zero downtime.</p>
+            </div>
+            <ul class="wt-ledger-tags" aria-label="Stack and delivery">
+              <li>Replaced JotForm</li>
+              <li>Role-based access control</li>
+              <li>Zero-downtime migration</li>
+            </ul>
+          </article>
+
+          <article class="wt-ledger-row" role="listitem" data-wt-fade>
+            <div class="wt-ledger-meta">
+              <span class="wt-ledger-idx">STAGE 03</span>
+              <h3 class="wt-ledger-org">Other mechanics ran on it</h3>
+              <p class="wt-ledger-sub">DK Services · Sharp Truck &amp; Trailer Repair (2023–2024)</p>
+            </div>
+            <div class="wt-ledger-body">
+              <p>
+                What started as a tool for my own operation rolled out to other mechanics running fleet service calls.
+                Alongside it, as a freelancer in Toronto (January 2023 to May 2024), I built the business website for
+                Sharp Truck and Trailer Repair in React, TypeScript and Tailwind, focused on technical SEO.
+              </p>
+            </div>
+            <ul class="wt-ledger-tags" aria-label="Details">
+              <li>Rolled out to mechanics</li>
+              <li>React &amp; TypeScript</li>
+              <li>Technical SEO</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BEAT 5 · STILL ON THE ROAD (TORONTO APP) + CLOSING BRIDGE
+         ================================================================ -->
+    <section
+      class="wt-section wt-road"
+      id="beat-road"
+      data-wt-section
+      data-wt-chrome="dark"
+      data-wt-step="06 / SIGN-OFF"
+      aria-labelledby="wt-road-title"
+    >
+      <div class="wt-grid">
+        <div class="wt-road-copy">
+          <p class="wt-eyebrow">05 / Still on the road · Independent project</p>
+          <h2 id="wt-road-title" class="wt-h2" data-wt-reveal-lines>Dispatch around Toronto.</h2>
+          <p class="wt-lead">
+            Running a mobile service van stays close to what I build on my own time. I built a marketplace app that
+            sends licensed mobile truck mechanics to drivers and dispatchers around Toronto.
+          </p>
+          <p class="wt-body">
+            Built with React Native on Expo, Supabase with PostGIS for dispatch coverage, and Stripe Connect for
+            payouts. Version 1 is code-complete, not launched, backed by 319 database security assertions.
+          </p>
+        </div>
+
+        <aside class="wt-road-card" aria-label="Mobile mechanics marketplace specifications" data-wt-fade>
+          <dl class="wt-road-specs">
+            <div class="wt-road-spec">
+              <dt>Coverage</dt>
+              <dd>Drivers and dispatchers around Toronto</dd>
+            </div>
+            <div class="wt-road-spec">
+              <dt>Architecture</dt>
+              <dd>React Native (Expo), Supabase with PostGIS, Stripe Connect</dd>
+            </div>
+            <div class="wt-road-spec">
+              <dt>Verification</dt>
+              <dd>319 database security assertions</dd>
+            </div>
+            <div class="wt-road-spec">
+              <dt>Status</dt>
+              <dd><span class="wt-status-pill">Code-complete, not launched</span></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- One closing sentence bridging to today (not a recap) -->
+      <div class="wt-grid wt-closing">
+        <div class="wt-closing-text">
+          <p class="wt-eyebrow">Sign-off</p>
+          <p class="wt-closing-line" data-wt-reveal-lines>
+            The mechanic became the developer inside the same business: <em>set the system up before the call comes in, prove what failed, and leave a mark anyone can check.</em>
+          </p>
+        </div>
+
+        <div class="wt-closing-anchor-wrap">
+          <div class="wt-closing-anchor" data-fastener-anchor data-fastener-mode="closing" data-arrive="0.62">
+            <img
+              class="wt-anchor-fallback"
+              src={`${BASE}/gen/torque-nut.webp`}
+              width="1344"
+              height="756"
+              alt="Forged steel hex nut with an intact yellow torque-seal witness stripe."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wt-exit-wrap">
+    <ExitDoors id="workshop" />
+  </div>
+</Shell>
+
+<script>
+  import '../../../../../lab/r3/workshop-tango/scripts/app.ts';
+</script>

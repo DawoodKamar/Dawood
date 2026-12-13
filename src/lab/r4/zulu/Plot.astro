@@ -1,0 +1,16 @@
+---
+// Distances in quarters. Q2 '24 to Q1 '25 is three, then two to Q3 '25.
+const points = [[0,0.6,'Q2 2024'],[3,2.4,'Q1 2025'],[5,5.1,'Q3 2025']] as const;
+const readings = points.map(([q,value,date]) => ({x: q*20, y:100*(1-value/6), value, date}));
+const line = readings.map(({x,y},i)=>(i?'L':'M')+x+' '+y).join(' ');
+---
+<figure class="z-plot" aria-label="Page view to form submission rate on squirro.com" data-draw>
+  <div class="plot-paper">
+    <svg preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+      <path class="plot-line" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1" d={line}/>
+    </svg>
+    {readings.map(({x,y,value,date},i)=><div class="reading" style={'left:'+x+'%;--y:'+y+'%;--i:'+i}>
+      <b>{value}%</b><span class="z-mono">{date}</span>
+    </div>)}
+  </div>
+</figure>

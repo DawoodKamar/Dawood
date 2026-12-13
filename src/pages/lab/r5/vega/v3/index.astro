@@ -1,0 +1,67 @@
+---
+import Shell from '../../../../../lab/r5/vega/v3/Shell.astro';
+import Arrow from '../../../../../lab/r5/vega/v3/Arrow.astro';
+import Wordmark from '../../../../../lab/r5/vega/v3/Wordmark.astro';
+import Change from '../../../../../lab/r5/vega/v3/Change.astro';
+import Archive from '../../../../../lab/r5/vega/v3/Archive.astro';
+import Launch from '../../../../../lab/r5/vega/v3/Launch.astro';
+import Release from '../../../../../lab/r5/vega/v3/Release.astro';
+import History from '../../../../../lab/r5/vega/v3/History.astro';
+---
+<Shell>
+  <header class="topline page-margin">
+    <a class="flag" href="#top" aria-label="Dawood Kamar, home"><img src="/lab/r5/vega/v3/mark.svg" alt="" width="34" height="34"/>Switzerland</a>
+    <nav aria-label="Main">
+      <a href="#work"><Arrow turn="down"/> What changed</a>
+      <a href="#past">Earlier years</a>
+      <a href="/lab/r3/thoughts/">Thoughts</a>
+    </nav>
+  </header>
+  <nav class="dock" aria-label="Shortcuts">
+    <a class="jump" href="#work"><Arrow turn="down"/> <span>The work</span></a>
+    <div class="pair">
+      <a href="/lab/r3/cv/">CV <Arrow turn="out"/></a>
+      <a href="#contact">Write to me <Arrow/></a>
+    </div>
+  </nav>
+  <main id="main">
+    <section class="hero page-margin" aria-labelledby="name">
+      <div class="identity">
+        <h1 id="name"><span class="sr">Dawood Kamar</span><Wordmark/></h1>
+        <p class="role">Website &amp; Product-Led Growth Lead at Squirro</p>
+      </div>
+      <div class="intro">
+        <p class="opening">I build <a href="https://www.squirro.com" target="_blank" rel="noopener">squirro.com</a>.<br/>I own its conversion rate.</p>
+        <p class="one">One-person web team with AI agents.</p>
+      </div>
+      <Change/>
+    </section>
+    <Archive/>
+    <Launch/>
+    <Release/>
+    <History/>
+    <section class="contact" id="contact" aria-labelledby="write">
+      <div class="spread">
+        <div class="invitation">
+          <h2 id="write">Write to me.</h2>
+          <figure><img src="/lab/r4/nova/portrait-640.webp" alt="Dawood Kamar" width="640" height="803" loading="lazy"/></figure>
+        </div>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/lab/r5/vega/v3/thanks/" data-astro-reload>
+          <input type="hidden" name="form-name" value="contact"/>
+          <label hidden>Leave empty<input name="bot-field" autocomplete="off" tabindex="-1"/></label>
+          <label>Name<input name="name" type="text" autocomplete="name" required/></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required/></label>
+          <label>Message<textarea name="message" rows="4" required></textarea></label>
+          <button class="action send" type="submit">Send message <Arrow/></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="foot page-margin">
+    <a class="flag" href="#top" aria-label="Dawood Kamar, back to top"><img src="/lab/r5/vega/v3/mark.svg" alt="" width="34" height="34"/>Dawood Kamar</a>
+    <a href="/lab/r3/cv/">CV <Arrow turn="out"/></a>
+    <a target="_blank" rel="noopener" href="https://linkedin.com/in/dawood-kamar">LinkedIn <Arrow turn="out"/></a>
+    <a href="/lab/r3/thoughts/">Thoughts</a>
+    <a href="#top">Top <Arrow turn="up"/></a>
+  </footer>
+</Shell>

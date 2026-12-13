@@ -1,0 +1,29 @@
+---
+/* The van lettering. The sidewall of the two O's is nearly solid.
+   Print the same dies again at the foot of the final sheet. */
+const alphabet: Record<string,[number,string]> = {
+  D: [58,'M0 2H29Q58 2 58 30V70Q58 98 29 98H0ZM24 22V78H27Q34 78 34 70V30Q34 22 27 22Z'],
+  A: [64,'M0 98 14 2H51L64 98H40L39 83H25L24 98ZM26 65H38L33 21H31Z'],
+  W: [83,'M0 2H23L26 62H28L33 2H51L55 62H57L60 2H83L72 98H46L42 48H41L37 98H11Z'],
+  O: [59,'M0 31C0 9 10 0 29.5 0C49 0 59 9 59 31V69C59 91 49 100 29.5 100C10 100 0 91 0 69ZM24 26V74Q24 81 29.5 81Q35 81 35 74V26Q35 19 29.5 19Q24 19 24 26Z'],
+  K: [63,'M0 2H24V40L37 2H62L44 44L63 98H37L27 64L24 71V98H0Z'],
+  M: [76,'M0 2H32L38 53L44 2H76V98H55L56 37L48 98H28L20 37L21 98H0Z'],
+  R: [60,'M0 2H32Q59 2 59 26V32Q59 49 46 51Q58 54 58 68V89Q58 95 60 98H35Q33 95 33 88V69Q33 61 26 61H24V98H0ZM24 21V43H27Q35 43 35 35V29Q35 21 27 21Z'],
+};
+interface Props { line?: 'DAWOOD' | 'KAMAR' }
+const { line } = Astro.props;
+let cursor = 0;
+const letters = [...(line ?? 'DAWOOD KAMAR')].map((letter,i,word)=>{
+  if(letter===' '){ cursor+=22;return null }
+  const [width,d] = alphabet[letter];
+  cursor += ({AW:-6,WO:-1,KA:-1,AR:0,AK:-1} as Record<string,number>)[word[i-1]+letter]||0;
+  const pos = cursor;
+  cursor+=width+4;
+  return { d, pos };
+});
+---
+<svg aria-hidden="true" class="sol-word" viewBox={`0 0 ${cursor+10} 100`} preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd">
+  <g transform="translate(14) skewX(-8)">
+    {letters.map(l=>l&&<path transform={`translate(${l.pos})`} d={l.d}/>)}
+  </g>
+</svg>

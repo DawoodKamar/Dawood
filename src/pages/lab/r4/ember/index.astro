@@ -1,0 +1,137 @@
+---
+import Layout from '../../../../lab/r4/ember/Layout.astro';
+import Arrow from '../../../../lab/r4/ember/Arrow.astro';
+import Doors from '../../../../lab/r4/ember/Doors.astro';
+import { EXPERIENCES } from '../../../../lab/r3/shared/experiences';
+
+const outside = { target: '_blank', rel: 'noopener' };
+const assets = '/lab/r4/ember/';
+const readings = [
+  ['0.6%', 'Q2 2024, when I joined'], ['2.4%', 'Q1 2025'], ['5.1%', 'Q3 2025'],
+];
+const captures = [
+  { label: 'Before', date: 'May 2024', image: 'home-2024-05', alt: 'The original Book a Demo link took visitors to a separate page.' },
+  { label: 'After', date: 'December 2024', image: 'home-2024-12-modal-demo-form', alt: 'The form opened directly over the homepage, with eight required fields.' },
+];
+---
+<Layout>
+  <main id="main">
+    <div class="frame">
+      <div class="identity">
+        <h1 class="name"><span>Daw<span class="oo">oo</span>d</span> <span>Kamar</span></h1>
+        <div class="portrait">
+          <img alt="" width="360" height="452" fetchpriority="high"
+          src={assets+'portrait-360.webp'}
+          srcset={[180,360,540].map(w=>assets+'portrait-'+w+'.webp '+w+'w').join(', ')}
+          sizes="(max-width: 767px) 30vw, (max-width: 1919px) 14vw, 280px"/>
+        </div>
+        <div class="role">
+          <p>Website &amp; Product-Led Growth Lead at Squirro</p>
+          <p class="place"><span aria-hidden="true"></span>Switzerland</p>
+        </div>
+      </div>
+
+      <section id="work" class="lead" aria-label="My work">
+        <div class="intro">
+          <h2>I build the site and demos buyers use to try Squirro.</h2>
+          <p>I’m a one-person web team directing AI agents.</p>
+          <a class="hint" href="#past">
+            <span class="hint-o" aria-hidden="true">
+              {EXPERIENCES.map(room => <span style={'background-image:url("'+room.glimpse+'")'}/>)}
+            </span>
+            <span class="hint-copy"><strong>Before the web:</strong> chemistry, hazardous waste, trucks.</span>
+            <Arrow down/>
+          </a>
+        </div>
+        <div class="conversion">
+          <p class="measure">Page-view-to-submission rate on <a class="proof" {...outside} href="https://www.squirro.com">squirro.com<Arrow up/></a></p>
+          <ol class="numbers">
+            {readings.map(([rate,period],i) => <li>
+              {i > 0 && <Arrow/>}
+              <span><strong>{rate}</strong><small>{period}</small></span>
+            </li>)}
+          </ol>
+          <p class="per-thousand" aria-label="6, 24, then 51 submissions per 1,000 page views"><b>6 <Arrow/> 24 <Arrow/> 51</b> submissions per 1,000 page views</p>
+        </div>
+      </section>
+
+      <figure class="evidence">
+        <figcaption>
+          <p><strong>September 2024:</strong> the demo form opens on the homepage.</p>
+          <p>A/B tests ran continuously on layout, headlines, buttons and forms.</p>
+        </figcaption>
+        <div class="captures">
+          {captures.map(({label,date,image,alt}) => (
+            <a {...outside} href={assets+image+'-1440.webp'} aria-label={label+'. Open full homepage capture from '+date+'. '+alt}>
+              <div class="print">
+                <img src={assets+image+'-1440.webp'} width="1440" height="900" alt={alt} loading="lazy" decoding="async"
+                  srcset={assets+image+'-720.webp 720w, '+assets+image+'-1440.webp 1440w'}
+                  sizes="(max-width: 767px) 90vw, 45vw"/>
+              </div>
+              <p><strong>{label}</strong> Captured {date}<Arrow up/></p>
+            </a>
+          ))}
+        </div>
+      </figure>
+
+      <section class="since" aria-labelledby="since-heading">
+        <h2 id="since-heading">Since the last reading</h2>
+        <div class="updates">
+          <p>The demo form today starts with email.</p>
+          <p><a class="proof" href="https://www.squirro.com/demo-center" {...outside}>Demo Center<Arrow up/></a> leads the homepage. One fix updates 19 tours.</p>
+          <p><a class="proof" href="https://www.squirro.com/neo" {...outside}>Squirro Neo<Arrow up/></a><br/>33 pages, five weeks, zero broken links.</p>
+        </div>
+      </section>
+    </div>
+    <section class="method" aria-labelledby="method-heading">
+      <div class="frame release">
+        <h2 id="method-heading"><span class="propose">The AI proposes.</span><br/><span class="apply">A person applies.</span></h2>
+        <ol class="checks" aria-label="Release checklist">
+          {['Tests', 'Build', 'My approval'].map(label => <li>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M3 12L9 18L21 5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>{label}
+          </li>)}
+        </ol>
+        <p>My agents audit about 220 Squirro pages weekly. Deploys wait for my approval.</p>
+        <p>After a 37-minute outage on my side-project platform, I made CI open every page.</p>
+      </div>
+    </section>
+    <section class="frame results" aria-label="More work">
+      <div>
+        <h2>Squirro</h2>
+        <div class="scores">
+          <p><b>58 <Arrow/> 92</b> Blog mobile performance</p>
+          <p><b>16 <Arrow/> 0</b> Critical launch-page accessibility errors</p>
+        </div>
+      </div>
+      <div>
+        <h2>Side projects</h2>
+        <p>Side-project platform. 217 PRs through CI.</p>
+        <p>French AI receptionist. 52/60 test calls passed.</p>
+      </div>
+      <div>
+        <h2>Freelance</h2>
+        <p>I built <a class="proof" href="https://scggroupllc.com" {...outside}>SCG’s site<Arrow up/></a> from a designer’s Figma. First visit went from 11.6 MB to 0.8 MB.</p>
+      </div>
+    </section>
+    <Doors/>
+    <section class="contact" id="contact" aria-labelledby="write">
+      <div class="frame talk">
+        <h2 id="write">Contact</h2>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/lab/r4/ember/thanks/" data-astro-reload>
+          <input type="hidden" name="form-name" value="contact"/>
+          <label hidden>Leave empty<input name="bot-field" tabindex="-1" autocomplete="off"/></label>
+          <label>Name<input name="name" type="text" required autocomplete="name"/></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"/></label>
+          <label class="wide">Message<textarea name="message" rows="4" required></textarea></label>
+          <button class="pill" type="submit">Send <Arrow/></button>
+        </form>
+        <div class="contact-links">
+          <a class="nav-link" href="https://linkedin.com/in/dawood-kamar" {...outside}>LinkedIn <Arrow up/></a>
+          <a class="nav-link" href="/lab/r3/cv/">CV <Arrow up/></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,52 @@
+v5 repeat phone 0 [ 390, 844, 3 ] first [ 81, 16.7, 33.4 ] fcp [ 'first-contentful-paint', 136 ]
+180px flick 67 16.7 16.8 0 0 0.6% - 
+slow drag 110 16.7 16.8 0 0 2.4% - 
+continuous 225 16.7 33.3 0 0 5.1% - [[33.3,9428,0,"sol5"]]
+taps 273 16.8 16.8 0 0 5.1% - 
+first scroll 0 121 16.7 16.8 0 608 5.1% - 
+first scroll 1 117 16.8 16.8 0 609 5.1% - 
+tour 336 16.7 16.8 0 5080 5.1% - 
+open workshop 110 16.8 50 1 0 undefined - [[50,26644,0,"workshop"],[33.4,26727,0,"workshop"]]
+return workshop 87 16.8 33.3 0 2506 5.1% workshop [[33.3,28577,0,"workshop"],[33.3,28660,2506,"sol5"]]
+open hazmat 109 16.8 50 1 0 undefined - [[50,30677,0,"hazmat"],[33.3,30744,0,"hazmat"],[33.3,31310,0,"hazmat"]]
+return hazmat 82 16.7 50 1 2753 5.1% hazmat [[33.4,32110,0,"hazmat"],[50,32677,2753,"sol5"]]
+open chemistry 98 16.7 233.3 2 0 undefined - [[49.9,34677,0,"chemistry"],[233.3,35510,0,"chemistry"],[33.4,35543,0,"chemistry"]]
+return chemistry 84 16.8 33.3 0 3000 5.1% chemistry [[33.3,36643,3000,"sol5"]]
+v5 repeat desk 0 [ 1440, 900, 1 ] first [ 85, 16.7, 33.3 ] fcp [ 'first-contentful-paint', 76 ]
+mouse drag 202 16.8 33.3 0 0 5.1% - [[33.3,2401,0,"sol5"]]
+taps 277 16.7 16.8 0 0 5.1% - 
+first scroll 0 89 16.8 16.8 0 762 5.1% - 
+first scroll 1 90 16.7 16.8 0 762 5.1% - 
+tour 337 16.7 16.8 0 5242 5.1% - 
+open workshop 99 33.4 49.9 1 0 undefined - [[49.9,20917,0,"workshop"],[33.4,20950,0,"workshop"],[33.4,21000,0,"workshop"],[33.2,21067,0,"workshop"]]
+return workshop 79 33.3 66.6 1 2616 5.1% workshop [[33.3,22617,0,"workshop"],[33.4,22667,0,"workshop"],[33.3,22717,0,"workshop"],[33.3,22784,0,"workshop"]]
+open hazmat 106 16.8 50.1 1 0 undefined - [[50.1,24917,0,"hazmat"],[33.4,24984,0,"hazmat"]]
+return hazmat 83 16.8 33.4 0 2616 5.1% hazmat [[33.4,26900,2616,"sol5"],[33.3,26933,2616,"sol5"]]
+open chemistry 89 16.8 300 2 0 undefined - [[33.3,28967,0,"chemistry"],[33.3,29483,0,"chemistry"],[300,29817,0,"chemistry"],[49.9,29867,0,"chemistry"]]
+return chemistry 75 16.8 100.1 2 2616 5.1% chemistry [[100,30917,0,"chemistry"],[100.1,31017,2616,"sol5"]]
+v5 repeat phone 1 [ 390, 844, 3 ] first [ 86, 16.8, 16.8 ] fcp [ 'first-contentful-paint', 76 ]
+180px flick 67 16.7 16.8 0 0 0.6% - 
+slow drag 107 16.8 16.8 0 0 2.4% - 
+continuous 221 16.8 16.8 0 0 5.1% - 
+taps 273 16.7 16.8 0 0 5.1% - 
+first scroll 0 121 16.7 16.8 0 609 5.1% - 
+first scroll 1 116 16.7 16.8 0 608 5.1% - 
+tour 336 16.8 16.8 0 5080 5.1% - 
+open workshop 111 16.7 66.7 1 0 undefined - [[66.7,26468,0,"workshop"],[33.3,26518,0,"workshop"]]
+return workshop 87 16.8 33.3 0 2506 5.1% workshop [[33.3,28484,2506,"sol5"]]
+open hazmat 112 16.8 66.7 1 0 undefined - [[66.7,30534,0,"hazmat"],[33.4,31167,0,"hazmat"]]
+return hazmat 82 16.8 50 1 2753 5.1% hazmat [[33.3,31967,0,"hazmat"],[50,32534,2753,"sol5"]]
+open chemistry 97 16.8 233.2 2 0 undefined - [[49.9,34517,0,"chemistry"],[33.3,35117,0,"chemistry"],[233.2,35384,0,"chemistry"]]
+return chemistry 85 16.8 33.3 0 3000 5.1% chemistry [[33.3,36501,3000,"sol5"]]
+v5 repeat desk 1 [ 1440, 900, 1 ] first [ 87, 16.8, 16.8 ] fcp [ 'first-contentful-paint', 48 ]
+mouse drag 200 16.7 33.3 0 0 5.1% - [[33.3,2781,0,"sol5"]]
+taps 281 16.7 16.8 0 0 5.1% - 
+first scroll 0 89 16.8 16.8 0 762 5.1% - 
+first scroll 1 90 16.7 16.8 0 762 5.1% - 
+tour 337 16.7 16.8 0 5242 5.1% - 
+open workshop 103 33.3 49.9 2 0 undefined - [[49.9,20980,0,"workshop"],[33.4,21097,0,"workshop"],[33.4,21163,0,"workshop"],[49.9,21213,0,"workshop"]]
+return workshop 82 33.3 33.4 0 2616 5.1% workshop [[33.3,22730,0,"workshop"],[33.3,22780,0,"workshop"],[33.3,22830,0,"workshop"],[33.3,22880,0,"workshop"]]
+open hazmat 106 16.8 33.3 0 0 undefined - [[33.3,24980,0,"hazmat"],[33.3,25046,0,"hazmat"],[33.3,25613,0,"hazmat"]]
+return hazmat 84 16.8 33.4 0 2616 5.1% hazmat [[33.4,26413,0,"hazmat"],[33.4,26996,2616,"sol5"]]
+open chemistry 90 16.8 300.1 2 0 undefined - [[33.4,28996,0,"chemistry"],[33.4,29063,0,"chemistry"],[300.1,29880,0,"chemistry"],[49.9,29929,0,"chemistry"]]
+return chemistry 76 16.8 100 2 2616 5.1% chemistry [[100,30979,0,"chemistry"],[83.3,31063,2616,"sol5"]]

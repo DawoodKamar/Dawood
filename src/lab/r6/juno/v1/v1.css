@@ -1,0 +1,224 @@
+/* juno v1, simple: white, the ink portrait, one reading column. */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('/lab/r6/juno/fonts/unbounded.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geologica';
+  src: url('/lab/r6/juno/fonts/geologica.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #ffffff;
+  --graphite: #1b1f26;
+  --wash: #5c636e;
+  --hair: #e3e6ea;
+  --lake: #1b5a9c;
+  --field: #f6f7f9;
+  --field-edge: #7b828d;
+  --display: 'Unbounded', 'Trebuchet MS', sans-serif;
+  --text: 'Geologica', system-ui, sans-serif;
+  --col: 40rem;
+  --gutter: 1.25rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--graphite);
+  font: 340 1.0625rem/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+a { color: var(--lake); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--graphite); color: #fff; padding: 0.6rem 0.9rem; border-radius: 6px; z-index: 10; }
+.skip:focus { top: 0.75rem; }
+
+/* ------------------------------------------------------------ top */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  padding: 1.25rem var(--gutter) 0;
+  font-size: 0.9375rem;
+}
+/* the narrowest phones: one size down keeps the clock and the links on one line */
+@media (max-width: 23.4rem) { .top { font-size: 0.875rem; } }
+.here { color: var(--wash); white-space: nowrap; }
+.here time { font-variant-numeric: tabular-nums; }
+.top nav ul { display: flex; gap: clamp(0.6rem, 3.2vw, 1.25rem); }
+.top nav a { color: var(--graphite); text-decoration: none; padding: 0.4rem 0; display: inline-block; white-space: nowrap; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* ------------------------------------------------------------ hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem var(--gutter) 0;
+}
+.hero-portrait { width: min(76vw, 22rem); aspect-ratio: 3 / 4; }
+.hero-name {
+  font-family: var(--display);
+  font-weight: 290;
+  font-size: clamp(2.125rem, 10vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  margin-top: -0.35em;
+  position: relative;
+}
+.hero-role { margin-top: 1rem; font-size: 1.0625rem; color: var(--wash); text-wrap: balance; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the one load moment: the hairline name takes on weight, like ink soaking into paper */
+  .hero-name { animation: soak 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes soak {
+    from { font-weight: 200; letter-spacing: -0.02em; opacity: 0.35; }
+    to { font-weight: 290; letter-spacing: -0.04em; opacity: 1; }
+  }
+}
+
+/* ------------------------------------------------------------ column */
+.col { max-width: calc(var(--col) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.block { margin-top: 5.5rem; }
+.block > h2 {
+  font-family: var(--display);
+  font-weight: 320;
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+.block > p + p { margin-top: 1rem; }
+
+.lede { margin-top: 3.5rem; }
+.lede-big { font-size: 1.4375rem; line-height: 1.4; font-weight: 300; letter-spacing: -0.01em; text-wrap: pretty; }
+.lede p + p { margin-top: 1.25rem; }
+
+/* delivered */
+.done li + li { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--hair); }
+.done h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.done li, .posts li { position: relative; }
+.done p { margin-top: 0.3rem; }
+.done b { font-weight: 600; }
+.done .proof { font-size: 0.9375rem; margin-top: 0.4rem; }
+.done .when { color: var(--wash); font-size: 0.9375rem; margin-top: 0.4rem; }
+
+/* how */
+.how-first { font-size: 1.25rem; line-height: 1.45; font-weight: 300; }
+
+/* writing */
+.posts li + li { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--hair); }
+.post-title { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.post-title a { color: var(--graphite); text-decoration-color: var(--hair); text-decoration-thickness: 1px; }
+.post-title a:hover { text-decoration-color: var(--graphite); }
+.post-desc { margin-top: 0.3rem; }
+.post-meta { margin-top: 0.4rem; color: var(--wash); font-size: 0.9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.draft { border: 1px solid var(--field-edge); color: var(--graphite); border-radius: 4px; padding: 0 0.4rem; font-size: 0.8125rem; line-height: 1.5; }
+.posts-more { margin-top: 2rem; }
+.posts-empty { color: var(--wash); }
+
+/* past */
+.rooms { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* contact */
+.cf { margin-top: 1.75rem; }
+.cf-pair { display: grid; gap: 0 1rem; }
+.cf-field { margin-bottom: 1rem; }
+.cf-field label { display: block; font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.35rem; }
+.cf-field input,
+.cf-field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--graphite);
+  background: var(--field);
+  border: 1px solid var(--field-edge);
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+}
+.cf-field textarea { resize: vertical; min-height: 8rem; display: block; }
+.cf-field input:focus-visible,
+.cf-field textarea:focus-visible { outline: 2px solid var(--lake); outline-offset: 1px; border-color: var(--lake); background: #fff; }
+.cf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+.cf-send {
+  font: 600 1rem/1 var(--text);
+  color: #fff;
+  background: var(--graphite);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.cf-send:hover { background: var(--lake); }
+.cf-note { color: var(--wash); font-size: 0.9375rem; }
+.elsewhere { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* footer */
+.foot { margin-top: 7rem; padding: 2rem var(--gutter) 2.5rem; border-top: 1px solid var(--hair); color: var(--wash); font-size: 0.9375rem; text-align: center; }
+.foot p + p { margin-top: 0.4rem; }
+.foot a { color: var(--wash); }
+.foot a:hover { color: var(--graphite); }
+
+/* thanks page */
+.ty { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem; }
+.ty h1 { font-family: var(--display); font-weight: 290; font-size: clamp(2rem, 7vw, 3.25rem); letter-spacing: -0.04em; line-height: 1.1; }
+.ty p { margin-top: 1.25rem; }
+
+/* ------------------------------------------------------------ wider screens */
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+  body { font-size: 1.125rem; }
+  .top { padding-top: 1.75rem; font-size: 1rem; gap: 0 1rem; }
+  .top nav ul { gap: 2.25rem; }
+  .hero { padding-top: 0.5rem; }
+  .hero-portrait { width: auto; height: min(56vh, 34rem); }
+  .hero-name { font-size: clamp(4rem, 6.5vw, 6.5rem); }
+  .hero-role { font-size: 1.125rem; margin-top: 1.25rem; }
+  .lede { margin-top: 6.5rem; }
+  .lede-big { font-size: 1.75rem; line-height: 1.38; }
+  .block { margin-top: 8rem; }
+  .block > h2 { font-size: 1.3125rem; margin-bottom: 2rem; }
+  .how-first { font-size: 1.4375rem; }
+  .cf-pair { grid-template-columns: 1fr 1fr; }
+  .foot { margin-top: 10rem; }
+}
+
+/* with room to spare, the dates move out into the left margin, level with what they date */
+@media (min-width: 72rem) {
+  .done .when,
+  .post-meta {
+    position: absolute;
+    right: calc(100% + 2.5rem);
+    top: 0.15rem;
+    width: 11rem;
+    margin: 0;
+    text-align: right;
+    line-height: 1.45;
+  }
+  .done li + li .when,
+  .posts li + li .post-meta { top: 1.9rem; }
+  .post-meta { flex-direction: column; align-items: flex-end; gap: 0.15rem; }
+  .post-meta .draft { order: 3; margin-top: 0.3rem; }
+}

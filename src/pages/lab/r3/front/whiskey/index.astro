@@ -1,0 +1,254 @@
+---
+// Front page sketch, lens "The builder", pass 3: an engineer who owns a business metric.
+// Order: the claim, the first proof (the stream draws it), what moved it, the agent system and its gate, shipping discipline, the path.
+import Shell from '../../../../../lab/r3/shared/Shell.astro';
+import { EXPERIENCES, SITE } from '../../../../../lab/r3/shared/experiences';
+import ContactForm from '../../../../../lab/r3/front-whiskey/ContactForm.astro';
+import Fig from '../../../../../lab/r3/front-whiskey/Fig.astro';
+import { TITLE, STREAM, TL_MONTHS, TL_LINE, PINS, BARS, PAIR, AT_WORK, ON_MY_OWN, DOOR_ROWS } from '../../../../../lab/r3/front-whiskey/data';
+import { RATE, tokenize, place } from '../../../../../lab/r3/front-whiskey/stream-core.js';
+import '../../../../../lab/r3/front-whiskey/whiskey.css';
+import '../../../../../lab/r3/front-whiskey/doors.css';
+
+const FONTS = '/lab/r3/front-whiskey/fonts';
+// the timeline's axes: months after May 2024 across, conversion from 0 to 6% up
+const tx = (m: number) => Math.round((m / TL_MONTHS) * 10000) / 100;
+const ty = (v: number) => Math.round((1 - v / 6) * 10000) / 100;
+const doorOf = (id: string) => EXPERIENCES.find((e) => e.id === id)!;
+
+// the stream, as the browser will replay it, and its finished state for the first paint
+const lines = STREAM.map((o) => JSON.stringify(o));
+const tokens = lines.reduce((n, l) => n + tokenize(l).length, 0) + lines.length - 1;
+const seconds = (tokens / RATE).toFixed(1);
+const chart = STREAM.find((o) => o.el === 'chart') as (typeof STREAM)[0] & { points: [string, number][]; y: number[]; unit: string; title: string; note: string };
+const pts = chart.points.map((p, i, a) => ({ ...place(chart, p), q: p[0], v: p[1], edge: i === 0 ? 'start' : i === a.length - 1 ? 'end' : 'mid', now: i === a.length - 1 }));
+const grid = [0, 2, 4].map((v) => ({ v, top: place(chart, [chart.points[0][0], v]).top }));
+const stats = STREAM.filter((o) => o.el === 'stat') as { value: string; label: string }[];
+
+// the hazmat window's placard leaf, fitted to that room's glimpse image (see the shared README)
+const LEAF: Record<string, { cx: number; cy: number; hw: number; hh: number; face: string; band: string }> = {
+  [`${SITE}/hazmat/glimpse.webp`]: { cx: 50, cy: 47.92, hw: 50.89, hh: 38.17, face: '#FDFDFD', band: '2.95,50 50,2.95 97.05,50 94.38,50 50,5.62 5.62,50' },
+};
+---
+<Shell
+  title="Dawood Kamar. I build where buyers try the product, and own the number it moves."
+  description="Website & Product-Led Growth Lead at Squirro, a one-person web team. Conversion on squirro.com from 0.6% to 5.1%, the Demo Center, an agent workflow gated by tests and CI, and what I ship on my own."
+  page="front-whiskey"
+  chrome="light"
+  ground="#EFEFE9"
+>
+  <Fragment slot="head">
+    <link rel="preload" href={`${FONTS}/mona-sans-var.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={`${FONTS}/geist-mono-var.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
+
+  <main id="main" class="wk">
+    <!-- ------------------------------------------------------------ hero -->
+    <section class="w-hero" aria-labelledby="w-name">
+      <div class="w-id">
+        <img class="w-id-face" src="/lab/r3/front-whiskey/avatar.webp" width="96" height="96" alt="" decoding="async" />
+        <h1 id="w-name" class="w-id-name">Dawood Kamar</h1>
+        <p class="w-id-role">{TITLE} at Squirro</p>
+        <p class="w-id-scope">One-person web team</p>
+        <p class="w-id-place">Switzerland</p>
+      </div>
+
+      <p class="w-claim" data-wide>
+        <span>I build where buyers try the product.</span>
+        <span>I own <mark>the number it moves.</mark></span>
+      </p>
+
+      <!-- the one moment: a stream of JSON, drawn while it arrives. Server-rendered in its finished state. -->
+      <div class="w-panel" id="stream" role="group" aria-label="A recorded stream of JSON, and the chart and figures it draws" data-stream={JSON.stringify(lines)} data-state="done">
+        <div class="w-panel-head">
+          <p class="w-status"><i aria-hidden="true"></i><span data-status>Done</span></p>
+          <p class="w-meter"><span data-tok>{tokens}</span> tokens<span class="w-meter-sep"></span><span data-secs>{seconds}</span> s</p>
+          <button class="w-replay" type="button" data-replay>
+            <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.2 7a4.8 4.8 0 1 0 1.5-3.5M2 1.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>Replay</span>
+          </button>
+        </div>
+        <div class="w-panel-body">
+          <div class="w-raw-wrap" aria-hidden="true">
+            <p class="w-pane-label">Stream</p>
+            <div class="w-raw">
+              <div class="w-raw-lines" data-raw>
+                {lines.map((l) => <span class="w-raw-line is-done">{l}</span>)}
+              </div>
+            </div>
+          </div>
+          <div class="w-out-wrap">
+            <p class="w-pane-label">Render</p>
+            <div class="w-out" data-out>
+              <div class="w-el w-chart" role="img" aria-label={`${chart.title}: ${chart.points.map((p) => `${p[1]}% in ${p[0]}`).join(', ')}. ${chart.note}.`}>
+                <p class="w-el-title">{chart.title}</p>
+                <p class="w-chart-read">
+                  <b class="w-chart-now">{pts[pts.length - 1].v}{chart.unit}</b>
+                  <span class="w-chart-from">from {pts[0].v}{chart.unit}</span>
+                  <span class="w-chart-note">{chart.note}</span>
+                </p>
+                <div class="w-plot">
+                  {grid.map((g) => <span class={`w-grid-l${g.v === 0 ? ' is-base' : ''}`} style={`top:${g.top}%`}><em>{g.v}{chart.unit}</em></span>)}
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    {pts.slice(1).map((p, i) => <line class="w-seg" x1={pts[i].left} y1={pts[i].top} x2={p.left} y2={p.top} />)}
+                  </svg>
+                  {pts.map((p) => (
+                    <>
+                      <i class={`w-pt${p.now ? ' is-now' : ''}`} style={`left:${p.left}%;top:${p.top}%`}></i>
+                      <span class="w-pt-v" data-edge={p.edge} style={`left:${p.left}%;top:${p.top}%`}>{p.v}{chart.unit}</span>
+                      <span class="w-pt-q" data-edge={p.edge} style={`left:${p.left}%`}>{p.q}</span>
+                    </>
+                  ))}
+                </div>
+              </div>
+              {stats.map((s) => (
+                <div class="w-el w-stat">
+                  <p class="w-stat-v">{s.value}</p>
+                  <p class="w-stat-l">{s.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ what moved the number: the dated changes, pinned along the conversion line -->
+    <section id="levers" class="w-levers" aria-labelledby="levers-h" data-scrub>
+      <h2 id="levers-h" class="w-levers-h" data-wide>What moved it</h2>
+      <div class="w-tl">
+        <div class="w-tl-plot" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline pathLength="1" points={TL_LINE.map(([m, v]) => `${tx(m)},${ty(v)}`).join(' ')} /></svg>
+          {TL_LINE.filter((_, i) => i !== 1).map(([m, v], i) => <b class={`w-tl-pt${i === 1 ? ' is-now' : ''}`} style={`left:${tx(m)}%;top:${ty(v)}%;--t:${m / TL_MONTHS}`}>{v}%</b>)}
+        </div>
+        <ol class="w-tl-pins">
+          {PINS.map((p, i) => (
+            <li class={p.m === TL_MONTHS ? 'is-end' : undefined} data-row={(i + 1) % 2} style={`--t:${(p.m / TL_MONTHS).toFixed(4)}`}>
+              <time datetime={p.date}>{p.date}</time>
+              <span>{p.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="w-tl-band">A/B tests throughout: layout, pictures, headlines, buttons, forms</p>
+        <p class="w-tl-bars"><span class="w-tl-ticks" aria-hidden="true">{BARS.map((m) => <i style={`left:${tx(m)}%`}></i>)}</span>22 campaign bars</p>
+      </div>
+      <div class="w-pair" data-in>
+        <figure><img src={PAIR.before.src} alt={PAIR.before.alt} width="1200" height="750" loading="lazy" decoding="async" /><figcaption>{PAIR.before.date}</figcaption></figure>
+        <svg viewBox="0 0 40 10" width="40" height="10" aria-hidden="true"><path d="M0 5h38M33 1 38 5l-5 4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        <figure><img src={PAIR.after.src} alt={PAIR.after.alt} width="1200" height="750" loading="lazy" decoding="async" /><figcaption>{PAIR.after.date}</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ the agent system, by what it produces, and its gate -->
+    <section id="method" class="w-sec" aria-labelledby="method-h">
+      <div class="w-sec-head">
+        <h2 id="method-h" class="w-h2" data-wide>Agents, gated</h2>
+      </div>
+      <div class="w-plate" data-scrub data-n="220">
+        <p class="w-plate-value">≈<span data-count data-from="0" data-to="220" data-dec="0">220</span></p>
+        <div class="w-plate-side">
+          <div class="w-sq" style="--cols:44" aria-hidden="true">{Array.from({ length: 220 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+          <p class="w-plate-cap">pages audited weekly by my agent workflow</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-band" aria-label="The gate">
+      <p class="w-quote" data-wide><span>The AI proposes.</span><span>A person applies.</span></p>
+      <div class="w-gate" data-scrub data-n="37">
+        <p class="w-gate-fig"><span data-count data-from="0" data-to="37" data-dec="0">37</span><small>min</small></p>
+        <div class="w-gate-side">
+          <div class="w-gate-run" aria-hidden="true">
+            {Array.from({ length: 37 }, (_, i) => <i style={`--i:${i}`}></i>)}
+            <b><svg viewBox="0 0 16 16" width="18" height="18"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></b>
+          </div>
+          <p class="w-gate-text">of outage on my platform. Then I added <b>the CI check that would have caught it</b>: it opens every page before release.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ shipped: shipping discipline, as a grid of small figures -->
+    <section id="work" class="w-sec" aria-labelledby="work-h">
+      <div class="w-sec-head">
+        <h2 id="work-h" class="w-h2" data-wide>Shipped</h2>
+      </div>
+      {[{ h: 'At Squirro', rows: AT_WORK, three: true }, { h: 'On my own', rows: ON_MY_OWN, three: false }].map((g) => (
+        <div class="w-group">
+          <h3 class="w-group-h">{g.h}</h3>
+          <ul class={`w-tiles${g.three ? ' w-tiles--3' : ''}`}>
+            {g.rows.map((t) => <Fig tile={t} />)}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <!-- ------------------------------------------------------------ path: the three doors -->
+    <section id="path" class="w-sec" aria-labelledby="path-h">
+      <div class="w-sec-head">
+        <h2 id="path-h" class="w-h2" data-wide>Before the web</h2>
+        <p class="w-sec-lede" data-in>Shipping software other businesses use since 2018. <span>First, a work-order app used by other mechanics and a fleet company.</span></p>
+      </div>
+
+      <ol class="w-doors">
+        {DOOR_ROWS.map((r) => {
+          const d = doorOf(r.door);
+          const leaf = LEAF[d.glimpse];
+          return (
+            <li id={r.id} class="w-door-row" data-door-row data-tone={d.tone} data-world={d.id}>
+              <i class="w-tint" aria-hidden="true"></i><i class="w-grain" aria-hidden="true"></i>
+              <div class="glimpse" data-door-glimpse data-in aria-hidden="true">
+                <div class="w-glimpse-in">
+                  <div class="glimpse-art">
+                    <img src={d.glimpse} alt="" width="600" height="800" loading="lazy" decoding="async" />
+                    {d.id === 'chemistry' && (
+                      <div class="w-sig w-sig--drop"><b class="w-sig-drop"></b><span class="w-sig-dip"></span><span class="w-sig-glint"></span><span class="w-sig-rings"><i></i><i></i><i></i></span></div>
+                    )}
+                    {d.id === 'hazmat' && leaf && (
+                      <div class="w-sig w-sig--leaf" style={`--cx:${leaf.cx};--cy:${leaf.cy};--hw:${leaf.hw};--hh:${leaf.hh}`}>
+                        <svg class="w-sig-leaf" viewBox="0 0 100 50" preserveAspectRatio="none">
+                          <polygon points="50,0 100,50 0,50" fill={leaf.face} />
+                          <polygon points={leaf.band} fill="#0A0A0A" />
+                        </svg>
+                      </div>
+                    )}
+                    {d.id === 'workshop' && <div class="w-sig w-sig--beacon"><b></b></div>}
+                  </div>
+                </div>
+              </div>
+              <div class="w-door-cap">
+                <h3 class="w-door-name"><span class="w-door-years">{d.years}</span> {d.name}</h3>
+                <a class="w-door" href={d.href} aria-label={`Step inside: ${d.name}, ${d.length}`} data-door={d.id} data-door-img={d.glimpse} data-door-ground={d.ground} data-door-tone={d.tone} data-door-through={d.through ? '' : undefined}>
+                  <svg class="w-door-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2.5 18.5V2.5h9v16" fill="none" stroke="currentColor" stroke-width="1.4" /><path class="w-door-leaf" d="M2.5 2.5l6 1.6v15.4l-6-1" fill="currentColor" /></svg>
+                  <span>Step inside</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    <!-- ------------------------------------------------------------ contact -->
+    <section id="contact" class="w-sec w-contact" aria-labelledby="contact-h">
+      <div class="w-contact-text">
+        <h2 id="contact-h" class="w-h2" data-wide>Write to me</h2>
+        <ul class="w-contact-links" data-in>
+          <li><a class="w-ul" href="https://linkedin.com/in/dawood-kamar" rel="noopener">LinkedIn</a></li>
+          <li><a class="w-ul" href={`${SITE}/cv/`}>CV</a></li>
+          <li><a class="w-ul" href={`${SITE}/thoughts/`}>Thoughts</a></li>
+        </ul>
+      </div>
+      <div class="w-contact-form" data-in><ContactForm /></div>
+    </section>
+  </main>
+
+  <footer class="w-foot">
+    <p class="w-foot-name">Dawood Kamar</p>
+    <p class="w-foot-role">{TITLE} at Squirro. Switzerland.</p>
+    <a class="w-ul" href="#main">Back to the top</a>
+  </footer>
+</Shell>
+
+<script>
+  import '../../../../../lab/r3/front-whiskey/whiskey.js';
+</script>

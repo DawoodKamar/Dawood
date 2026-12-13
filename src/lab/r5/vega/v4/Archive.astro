@@ -1,0 +1,39 @@
+---
+import Arrow from './Arrow.astro';
+const captures = [
+  {image:'/lab/r4/ember/home-2024-05', date:'May 2024', alt:'The May homepage with a link to the demo page.'},
+  {image:'/lab/r5/vega/v3/home-2024-12', date:'Dec 2024', alt:'The December homepage with the demo button.'},
+  {image:'/lab/r4/ember/home-2024-12-modal-demo-form', date:'Dec 2024', alt:'The archived booking form open on top of the December homepage.'}
+];
+---
+<section id="work" class="archive" aria-labelledby="archive-title" data-archive>
+  <div class="spread">
+    <div class="copy">
+      <h2 id="archive-title">I moved<br/>the form.</h2>
+      <p>Booking a demo used to mean leaving the homepage. I made the form open in place and kept A/B testing the layout, copy and fields.</p>
+    </div>
+    <figure class="captures">
+      <div class="print">
+        <div class="paper" data-paper role="slider" tabindex="0" aria-label="Compare the homepage captures" aria-valuemin="0" aria-valuemax="100"
+          aria-valuenow="100" aria-valuetext="December 2024" aria-describedby="compare-hint">
+          {captures.map((c,i)=><img class={['original','changed','example'][i]} src={c.image+'-720.webp'}
+            srcset={c.image+'-720.webp 720w, '+c.image+'-1440.webp 1440w'}
+            sizes="(max-width: 810px) 95vw, 54vw" alt={c.alt} height="900" width="1440" loading="lazy" draggable="false"/>)}
+          <span class="cursor" aria-hidden="true"><span><Arrow turn="back"/><Arrow/></span></span>
+        </div>
+        <button type="button" class="replay" data-hotspot aria-label="Replay the December demo button" aria-pressed="false"></button>
+      </div>
+      <figcaption>
+        <div class="compare-buttons">
+          {captures.slice(0,2).map((c,i)=><button data-edge={i} type="button" aria-pressed={i ? "true":"false"}>{c.date}</button>)}
+        </div>
+        <button type="button" class="show-form" data-demo aria-pressed="false"><span>Open form</span><Arrow/></button>
+        <a class="full-capture" target="_blank" rel="noopener" href={captures[1].image+'-1440.webp'}
+           aria-label="Enlarge December 2024 capture" data-files={captures.map(c=>c.image+'-1440.webp').join(' ')}><Arrow turn="out"/></a>
+        <span class="sr" id="compare-hint">Drag to compare. Use the demo button to replay the archived form.</span>
+        <span role="status" class="sr" data-demo-state></span>
+      </figcaption>
+    </figure>
+    <p class="later">Later, I built the <a class="inline-link" href="https://www.squirro.com/demo-center" rel="noopener" target="_blank">Demo Center<Arrow turn="out"/></a>. One fix now reaches all 19 demos.</p>
+  </div>
+</section>

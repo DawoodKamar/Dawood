@@ -1,0 +1,22 @@
+---
+// A condensed name cut to the same radii as the paper sculpture. Two independent
+// widths keep the short surname flush with the first line on a desktop.
+const shapes = {
+  D: 'M0 1H29C50 1 60 11 60 32V70C60 91 50 101 29 101H0ZM22 19V83H28C35 83 38 79 38 70V32C38 23 35 19 28 19Z',
+  A: 'M0 101L18 1H49L67 101H44L42 83H24L22 101ZM26 66H40L33 19Z',
+  W: 'M0 1H22L27 69L35 1H56L63 69L69 1H90L78 101H52L45 47L38 101H12Z',
+  O: 'M0 31Q0 0 31 0Q62 0 62 31V71Q62 102 31 102Q0 102 0 71ZM22 29V73Q22 84 31 84Q40 84 40 73V29Q40 18 31 18Q22 18 22 29Z',
+  K: 'M0 1H22V41L42 1H65L42 44L66 101H42L27 64L22 73V101H0Z',
+  M: 'M0 1H30L41 60L52 1H82V101H62V39L49 101H33L20 39V101H0Z',
+  R: 'M0 1H30Q60 1 60 29V38C60 50 56 58 49 62L64 101H40L28 67H22V101H0ZM22 19V50H28Q38 50 38 38V30Q38 19 28 19Z'
+};
+const words = [
+  {w:410, letters:['D','A','W','O','O','D'] as const, x:[0,64,125,218,285,350]},
+  {w:360, letters:['K','A','M','A','R'] as const, x:[0,69,139,226,296]}
+];
+---
+<span class="signature" aria-hidden="true">
+  {words.map(word=><svg viewBox={`0 0 ${word.w} 102`} preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" focusable="false">
+    {word.letters.map((letter,i)=><path transform={`translate(${word.x[i]} 0)`} d={shapes[letter]}/>)}
+  </svg>)}
+</span>

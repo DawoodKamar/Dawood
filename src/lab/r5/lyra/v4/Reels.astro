@@ -1,0 +1,17 @@
+---
+const { digits, counts } = Astro.props as {digits:number[],counts?:number[]}
+const rollers = digits.map((digit,column) => {
+  // The conversion register contains only the three dated observations.
+  const reels=counts?.map(n=>String(n).padStart(3,'0')[column])||Array.from({length:22},(_,k)=>k%10)
+  return {reels,position:counts?counts.length-1:10+digit}
+})
+---
+<span class="bezel" aria-hidden="true">
+  {rollers.map(({reels,position})=>
+    <span class="drum">
+      <span class="wheel" style={`--initial:-${100*position}%`}>
+        {reels.map(value=><span data-number={value}></span>)}
+      </span>
+    </span>
+  )}
+</span>

@@ -1,0 +1,30 @@
+---
+// Shared <head> for juno's versions: metadata, icon and font preloads. Each page brings its own CSS.
+interface Props {
+  title: string;
+  description: string;
+  fonts?: string[]; // file names in /lab/r6/juno/fonts/ to preload
+  theme?: string;
+}
+const { title, description, fonts = [], theme = '#ffffff' } = Astro.props;
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname, site);
+const image = new URL('/og-default.png', site).toString();
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content={theme} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{fonts.map((f) => <link rel="preload" href={`/lab/r6/juno/fonts/${f}`} as="font" type="font/woff2" crossorigin />)}
+<link rel="canonical" href={canonical} />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />

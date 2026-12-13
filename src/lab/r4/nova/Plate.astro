@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: 'glass' | 'drums' | 'forest' | 'ridge' | 'van'
+  priority?: boolean
+  class?: string
+}
+const { name, priority, class: cls } = Astro.props
+const base = '/lab/r4/nova/gen/' + name
+---
+<picture class={cls} aria-hidden="true">
+  {name !== 'van' && <source media="(max-width: 760px)" srcset={base + '-sm.webp'} />}
+  <img
+    src={name === 'van' ? '/lab/r3/workshop/photo/close.webp' : base + '.webp'}
+    loading={priority ? 'eager' : 'lazy'} decoding="async" alt="" width="1344" height="756"
+  />
+</picture>

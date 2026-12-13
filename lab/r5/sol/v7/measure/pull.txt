@@ -1,0 +1,3 @@
+base over 25 0 max 0 over 35 0 patch 0 []
+late over 25 0 max 0 over 35 0 patch 1 []
+retained over 25 1 max 50 over 35 1 patch 0 []

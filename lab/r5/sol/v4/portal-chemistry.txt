@@ -1,0 +1,30 @@
+insider 1518 [
+  'Chemistry, 2009–2014. Dawood Kamar',
+  [
+    [
+      'sol-peel-four',
+      'sol-switch-four',
+      '::view-transition-old(r3-page)',
+      null,
+      null
+    ]
+  ]
+]
+out 2973 3196 [
+  3196,
+  [
+    'sol-peel-four,sol-switch-four,::view-transition-old(r3-page),,',
+    ',sol-peel-four,sol-switch-four,::view-transition-old(r3-page),::view-transition-old(r3-page)'
+  ],
+  'chemistry',
+  390
+] [
+  [
+    'warning',
+    '[.WebGL-0x61400c5d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels'
+  ],
+  [
+    'warning',
+    '[.WebGL-0x61400c5d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels'
+  ]
+]

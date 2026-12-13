@@ -1,0 +1,70 @@
+/* A sliding loupe on an original launch capture. The glass always samples
+   the photograph beneath it. The second stop shows individual bitmap cells. */
+.launch { grid-template-columns:1fr 1.19fr; }
+.checks { width:min(100%,785px); justify-self:center; position:relative; }
+.replay {
+  display:grid; width:100%; gap:clamp(23px,2.4vw,44px); justify-items:center;
+  margin:0; padding:0; background:none; border:none;
+  user-select:none; -webkit-user-select:none;
+}
+.replay:focus-visible { outline-offset:10px; border-radius:6px; }
+.photograph {
+  display:block; position:relative; width:100%; height:auto; aspect-ratio:2000/1028; isolation:isolate;
+  box-shadow:0 14px 35px -16px #05154452,0 0 0 1px #15264357; border-radius:7px;
+  cursor:crosshair; touch-action:pan-y pinch-zoom;
+}
+.neo { display:block; width:100%; height:auto; border-radius:inherit; }
+.lens {
+  --rim:clamp(7px,.78vw,15px);
+  position:absolute; top:0; left:0; width:clamp(147px,17.5vw,306px); aspect-ratio:1;
+  display:block; padding:var(--rim); border-radius:50%;
+  background:
+    repeating-conic-gradient(#fff3 0deg .5deg,#181e3212 .9deg 1.4deg,#0003 1.6deg 2deg),
+    conic-gradient(#526579,#dceafb 11%,#627085 19%,#f2f6fa 25%,#394765 39%,#72839b 43%,#e5e8ef 56%,#414850 63%,#b8c8db 68%,#e1e8ef 80%,#627288 90%,#414f5c 95%,#526579);
+  box-shadow:inset 0 0 0 1px #2026359e,inset 0 1px 0 1px #fff9,0 1px 0 #435372,0 4px 0 #7b8693,0 5px 0 #252f43,0 12px 18px #01154455;
+  transform:translate(-50%,-50%);
+  pointer-events:none; touch-action:none;
+}
+.replay[data-ready] .lens { pointer-events:auto; cursor:grab; }
+.lens:active,.replay:active .lens { cursor:grabbing; }
+.glass {
+  display:block; width:100%; height:100%; position:relative; overflow:hidden; border-radius:50%;
+  background:#f7f7f6; box-shadow:0 0 0 1px #e8eff5,0 0 0 3px #091026,0 0 0 4px #fcfdfd99;
+}
+.glass::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(117deg,#fff3 1%,#fff5 18%,transparent 25%,transparent 70%,#fff5 88%,#fff1);
+  box-shadow:inset 0 1px 5px 4px #080f1c69,inset 0 0 21px #00206040;
+}
+.glass canvas { width:100%; height:100%; border-radius:inherit; }
+.ruler,.size { position:absolute; left:50%; opacity:0; transition:opacity var(--snap); }
+.ruler {
+  top:50%; width:10%; height:11%; transform:translate(-50%,-50%);
+  border-inline:2px solid #0428bf; background:linear-gradient(#0428bf,#0428bf) center/100% 2px no-repeat;
+  filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 0 2px #fff);
+}
+.size {
+  top:64%; transform:translateX(-50%); display:inline-block; padding:4px 7px;
+  font:710 clamp(14px,1.1vw,20px)/1 var(--read); background:var(--blue); color:white; border-radius:4px;
+}
+.replay[aria-pressed=true] :is(.ruler,.size) { opacity:1; }
+.command {
+  padding:0; display:inline-flex; align-items:center; gap:12px;
+  font:690 clamp(16px,1.23vw,23px)/1.18 var(--read); justify-content:center;
+  position:relative; isolation:isolate;
+}
+.switch { position:relative; width:clamp(93px,8.6vw,143px); aspect-ratio:1.49; display:block; }
+.switch img { position:absolute; width:160%; max-width:none; height:auto; left:-30%; top:-31%; pointer-events:none; mask-image:radial-gradient(ellipse 48% 54%,#000 65%,transparent 96%); }
+.finger { position:absolute; left:16%; top:19%; width:68%; height:37%; display:grid; place-items:center; color:#fff; transition:transform var(--snap); }
+.finger::before { position:absolute; inset:0; content:""; background:url(/lab/r5/lyra/press.webp) center 40% / 235% auto; clip-path:inset(0 round 7px); }
+.finger .icon { position:relative; width:auto; height:65%; filter:drop-shadow(0 1px 1px #822a11); }
+.replay:active .finger,.replay[aria-pressed=true] .finger { transform:translateY(17%); }
+.replay:hover .replay-label { color:var(--blue); }
+.replay-label { position:relative; transition:color var(--snap); }
+@media(max-width:790px) {
+  .checks { width:min(100%,565px); align-self:center; }
+  .lens { width:clamp(135px,39vw,225px); }
+  .launch .checks { margin-top:40px; }
+}
+.replay:not([data-ready]) .lens { visibility:hidden; }
+.replay[data-ready] .lens { visibility:visible; }

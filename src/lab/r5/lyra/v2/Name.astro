@@ -1,0 +1,21 @@
+---
+/* Condensed block lettering. The openings in D, O and R share the cross-section of a roller. */
+const D = 'M0 2H32Q67 2 67 35V71Q67 104 32 104H0ZM27 23V83H31C37 83 39 80 39 74V32C39 26 37 23 31 23Z'
+const O = 'M34 0C56 0 68 11 68 33V73C68 95 56 106 34 106S0 95 0 73V33C0 11 12 0 34 0ZM34 21Q28 21 28 30V76Q28 85 34 85T40 76V30Q40 21 34 21Z'
+const A = 'M0 104 17 2H58L75 104H47L45 86H29L27 104ZM31 66H43L37 20Z'
+const W = 'M0 2H27L31 72L39 2H64L72 72L76 2H102L90 104H58L51 47L44 104H12Z'
+const K = 'M0 2H27V43L44 2H73L49 48L74 104H43L27 62V104H0Z'
+const M = 'M0 2H36L46 58L56 2H92V104H67V43L56 104H36L25 43V104H0Z'
+const R = 'M0 2H36Q67 2 67 28V35Q67 50 53 54Q66 58 66 74V88Q66 99 69 104H41Q39 101 39 92V74Q39 65 31 65H27V104H0ZM27 22V45H31Q40 45 40 36V31Q40 22 31 22Z'
+const lines = [
+  {width:470, paths:[[0,D],[69,A],[136,W],[243,O],[316,O],[389,D]]},
+  {width:414, paths:[[0,K],[77,A],[156,M],[252,A],[331,R]]}
+]
+---
+<span class="signature" aria-hidden="true">
+  {lines.map(({width,paths})=>
+    <svg viewBox={`0 0 ${width-14} 106`} fill="currentColor" fill-rule="evenodd" preserveAspectRatio="none" focusable="false">
+      {paths.map(([x,d])=><path transform={`translate(${x},0)`} d={d as string}/>)}
+    </svg>
+  )}
+</span>

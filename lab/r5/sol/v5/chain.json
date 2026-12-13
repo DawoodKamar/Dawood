@@ -1,0 +1,368 @@
+{
+  "cases": [
+    {
+      "kind": "phone",
+      "tag": "back",
+      "focus": "hazmat",
+      "y": 2617,
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2617,
+        "hash": "",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/hazmat/",
+            "push",
+            true
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "phone",
+      "tag": "forward and own Back",
+      "focus": "hazmat",
+      "y": 2617,
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2617,
+        "hash": "",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/hazmat/",
+            "traverse",
+            true
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "phone",
+      "tag": "Next experience and own Back",
+      "focus": "hazmat",
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2752,
+        "hash": "#row-hazmat",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/chemistry/",
+            "push",
+            true
+          ],
+          [
+            "/lab/r3/chemistry/",
+            "/lab/r3/hazmat/",
+            "push",
+            false
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "push",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "phone",
+      "tag": "restore with a stale URL fragment",
+      "focus": "workshop",
+      "y": 2370,
+      "result": {
+        "focus": "workshop",
+        "visible": true,
+        "y": 2370,
+        "hash": "#row-hazmat",
+        "stamp": "workshop",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/workshop/",
+            "push",
+            true
+          ],
+          [
+            "/lab/r3/workshop/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "desktop",
+      "tag": "back",
+      "focus": "hazmat",
+      "y": 2609,
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2609,
+        "hash": "",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/hazmat/",
+            "push",
+            true
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "desktop",
+      "tag": "forward and own Back",
+      "focus": "hazmat",
+      "y": 2609,
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2609,
+        "hash": "",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/hazmat/",
+            "traverse",
+            true
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "desktop",
+      "tag": "Next experience and own Back",
+      "focus": "hazmat",
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2698,
+        "hash": "#row-hazmat",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/chemistry/",
+            "push",
+            true
+          ],
+          [
+            "/lab/r3/chemistry/",
+            "/lab/r3/hazmat/",
+            "push",
+            false
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "push",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "desktop",
+      "tag": "restore with a stale URL fragment",
+      "focus": "workshop",
+      "y": 2609,
+      "result": {
+        "focus": "workshop",
+        "visible": true,
+        "y": 2609,
+        "hash": "#row-hazmat",
+        "stamp": "workshop",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/workshop/",
+            "push",
+            true
+          ],
+          [
+            "/lab/r3/workshop/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "reduced",
+      "tag": "back",
+      "focus": "hazmat",
+      "y": 2617,
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2617,
+        "hash": "",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/hazmat/",
+            "push",
+            false
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "reduced",
+      "tag": "forward and own Back",
+      "focus": "hazmat",
+      "y": 2617,
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2617,
+        "hash": "",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/hazmat/",
+            "traverse",
+            false
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "reduced",
+      "tag": "Next experience and own Back",
+      "focus": "hazmat",
+      "result": {
+        "focus": "hazmat",
+        "visible": true,
+        "y": 2752,
+        "hash": "#row-hazmat",
+        "stamp": "hazmat",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/chemistry/",
+            "push",
+            false
+          ],
+          [
+            "/lab/r3/chemistry/",
+            "/lab/r3/hazmat/",
+            "push",
+            false
+          ],
+          [
+            "/lab/r3/hazmat/",
+            "/lab/r5/sol/v5/",
+            "push",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "reduced",
+      "tag": "restore with a stale URL fragment",
+      "focus": "workshop",
+      "y": 2370,
+      "result": {
+        "focus": "workshop",
+        "visible": true,
+        "y": 2370,
+        "hash": "#row-hazmat",
+        "stamp": "workshop",
+        "plate": "pile-24.webp",
+        "message": "Unsent draft",
+        "path": [
+          [
+            "/lab/r5/sol/v5/",
+            "/lab/r3/workshop/",
+            "push",
+            false
+          ],
+          [
+            "/lab/r3/workshop/",
+            "/lab/r5/sol/v5/",
+            "traverse",
+            false
+          ]
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

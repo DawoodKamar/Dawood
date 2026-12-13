@@ -1,0 +1,32 @@
+---
+import { EXPERIENCES } from '../../r3/shared/experiences';
+import Sign from './Sign.astro';
+import Icon from './Icon.astro';
+const records = [
+  { title:'Switzerland', years:'Today', img:'/portrait.webp' },
+  ...[...EXPERIENCES].reverse().map(e=>({
+    title: e.id==='workshop' ? 'Truck mechanic' : e.name, years:e.roomYears,
+    img:'/lab/r3/front-xray/past-'+e.id+'.webp',
+  })),
+];
+---
+<div class="z-records">
+  <button type="button" class="file-stack" aria-label="Flip record. Dawood Kamar in Switzerland today." data-deck>
+    <span class="sheets" aria-hidden="true">
+      {records.map(({img},i)=>
+        <span class="sheet" data-depth={i}>
+          <span class="photo">
+            <img src={img} class:list={{current:!i}} fetchpriority={i===0?'high':'low'} alt="" />
+            {i===0 && <Sign/>}
+          </span>
+        </span>
+      )}
+    </span>
+    <span class="record-label">
+      <span class="z-mono where" aria-hidden="true"><span data-locale>{records[0].title}</span> <span data-date>{records[0].years}</span></span>
+      <span class="flip-label"><Icon name="flip"/> Flip record</span>
+    </span>
+  </button>
+  
+  <template data-captions>{records.map(r=><span data-chapter={r.title} data-years={r.years}></span>)}</template>
+</div>

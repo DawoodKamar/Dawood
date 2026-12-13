@@ -1,0 +1,116 @@
+[
+  {
+    "reader exit": [
+      "http://127.0.0.1:4321/lab/r5/sol/v1/",
+      "capture c0",
+      987
+    ]
+  },
+  {
+    "submit": [
+      "POST",
+      "http://127.0.0.1:4321/lab/r5/sol/v1/thanks/",
+      {
+        "form-name": "contact",
+        "bot-field": "",
+        "name": "QA",
+        "email": "name@example.com",
+        "message": "Local test only"
+      }
+    ]
+  },
+  {
+    "return": [
+      [
+        390,
+        "chemistry",
+        2919,
+        2919,
+        "chemistry"
+      ],
+      [
+        390,
+        "hazmat",
+        2685,
+        2685,
+        "hazmat"
+      ],
+      [
+        390,
+        "workshop",
+        2451,
+        2451,
+        "workshop"
+      ],
+      [
+        1440,
+        "chemistry",
+        2608,
+        2608,
+        "chemistry"
+      ],
+      [
+        1440,
+        "hazmat",
+        2608,
+        2608,
+        "hazmat"
+      ],
+      [
+        1440,
+        "workshop",
+        2608,
+        2608,
+        "workshop"
+      ],
+      [
+        1024,
+        "chemistry",
+        2110,
+        2110,
+        "chemistry"
+      ],
+      [
+        1024,
+        "hazmat",
+        2110,
+        2110,
+        "hazmat"
+      ],
+      [
+        1024,
+        "workshop",
+        2110,
+        2110,
+        "workshop"
+      ]
+    ]
+  },
+  {
+    "frame sample": {
+      "frames": 120,
+      "p50": 16.700000000000045,
+      "p95": 50,
+      "max": 83.39999999999964,
+      "over34": 18
+    }
+  },
+  {
+    "no-script": [
+      390,
+      3,
+      "http://127.0.0.1:4321/lab/r5/sol/v1/thanks/"
+    ]
+  },
+  {
+    "issues": {
+      "issues": [],
+      "errors": [],
+      "warnings": [
+        "[.WebGL-0x1684001a3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x168400e1b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x168400e1b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ]
+    }
+  }
+]

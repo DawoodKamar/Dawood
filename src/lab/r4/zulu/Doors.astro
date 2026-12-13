@@ -1,0 +1,32 @@
+---
+import { EXPERIENCES } from '../../r3/shared/experiences';
+import Icon from './Icon.astro';
+import Sign from './Sign.astro';
+const files=['Lab notebook', 'Waste manifest', 'Work order'];
+const checks=['Results checked','Manifest signed','Torque checked'];
+---
+<div class="past-intro">
+  <h2>Knowing what to check<br/> is still the job.</h2>
+  <p class="z-body">Shipping software since 2018. Other mechanics and a fleet company used my first work-order app.</p>
+</div>
+<div class="z-doors">
+  {EXPERIENCES.map((e,i)=>{
+    const title = e.id==='workshop' ? 'Truck mechanic' : e.name;
+    return <article class="z-record" data-door-row id={e.row}>
+      <a href={e.href} data-door={e.id} data-door-img={e.glimpse} data-door-ground={e.ground} data-door-tone={e.tone} aria-label={title+', '+e.roomYears+'. Open '+files[i].toLowerCase()+', '+e.length}>
+        <span class="z-mono file-kind"><Icon name="stack"/>{files[i]} <span>{e.roomYears}</span></span>
+        <span data-door-glimpse><img src={e.glimpse} loading="lazy" alt="" width="900" height="1200"/></span>
+        <span class="file-name">{title} <span><Icon name="door"/></span></span>
+      </a>
+      <template>
+        <div class="portal-back">
+          <div class="z-mono"><Icon name="stack"/>{e.roomYears}</div>
+          <strong>{files[i]}</strong>
+          <img src={'/lab/r3/front-xray/past-'+e.id+'.webp'} alt=""/>
+          <span class="seal z-mono"><Icon name="check"/>{checks[i]}</span>
+          <Sign/>
+        </div>
+      </template>
+    </article>;
+  })}
+</div>

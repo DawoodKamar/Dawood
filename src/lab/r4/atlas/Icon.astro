@@ -1,0 +1,18 @@
+---
+const shapes = {
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  out: 'M5 19 19 5M6 5h13v13',
+  back: 'M20 12H4m7-7-7 7 7 7',
+  down: 'M12 4v16m-7-7 7 7 7-7',
+  close: 'M5 5l14 14M5 19 19 5',
+  zoom: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+  rewind: 'M3 5v6h6M4 10a8.5 8.5 0 1 1 1.2 7M12 7v5l3 2',
+  drag: 'M8 6l-6 6 6 6M16 6l6 6-6 6M3 12h18',
+  tick: 'M3 12l6 6L21 6',
+};
+interface Props { icon?: keyof typeof shapes }
+const {icon = 'arrow'} = Astro.props;
+---
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={shapes[icon]} />
+</svg>

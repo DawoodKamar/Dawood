@@ -1,0 +1,74 @@
+---
+import Shell from './Shell.astro';
+import { cv, labels, language, root, type Edition } from './site';
+interface Props { home: Edition; title: string; description?: string; article?: boolean }
+const { home, article } = Astro.props;
+const lang = language(home);
+const text = labels[lang];
+const href = root(home);
+---
+<Shell {...Astro.props}>
+  <nav aria-label={text.nav}>
+    <a href={href} class="name" lang="en">Dawood Kamar</a>
+    <a href={href + '#contact'}>{text.contact}</a>
+    <a href={cv} hreflang="en">{text.cv}</a>
+  </nav>
+  <main id="main">
+    <slot />
+  </main>
+  <footer>
+    <a href={article ? href + 'thoughts/' : href}>{article ? text.all : text.home}</a>
+    <a href={href + '#contact'}>{text.contact}</a>
+  </footer>
+</Shell>
+<style>
+  nav, footer {
+    display: flex;
+    gap: clamp(1rem, 3.7vw, 2.375rem);
+    align-items: baseline;
+    width: min(100% - 2 * var(--gutter), 62rem);
+    margin: auto;
+    padding-block: 1.15rem;
+    font-size: clamp(.9rem, 2vw, 1rem);
+    font-weight: 600;
+  }
+  .name { margin-inline-end: auto; font-weight: 750; }
+  nav a, footer a { display: inline-block; padding-block: .6rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { justify-content: space-between; color: var(--accent); }
+  main {
+    width: min(100% - 2 * var(--gutter), 42rem);
+    min-height: 60svh;
+    margin: clamp(3.25rem, 9vw, 8.25rem) auto;
+    font-size: clamp(1.0625rem, 1rem + .27vw, 1.25rem);
+    line-height: 1.7;
+  }
+  main :global(h1) {
+    font-size: clamp(2.375rem, 5.7vw, 4.375rem);
+    line-height: 1.06;
+    letter-spacing: -.055em;
+    margin-block-end: 2.25rem;
+  }
+  main :global(h1:lang(ar)) { line-height: 1.45; letter-spacing: 0; }
+  main :global(.prose h2) {
+    margin-block: 2em .8em;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    letter-spacing: -.04em;
+  }
+  main :global(.prose p + p) { margin-block-start: 1.2em; }
+  main :global(.prose a), main :global(.back) { color: var(--accent); }
+  main :global(.prose) { overflow-wrap: anywhere; }
+  main :global(.prose table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    margin-block: 1.75rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+  main :global(td), main :global(th) { border-block-end: 1px solid #bfc8d1; padding: .65rem .45rem; }
+  main :global(th) { font-weight: 690; }
+  main :global(.meta) { display: flex; gap: .5rem 1rem; flex-wrap: wrap; color: var(--muted); font-size: 1rem; margin-block-end: 1.25rem; }
+  main :global(.meta strong) { color: var(--accent); }
+  main :global(.back) { display: inline-block; margin-top: 2rem; }
+</style>

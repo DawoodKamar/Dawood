@@ -1,0 +1,7 @@
+---
+const { id, number, label } = Astro.props;
+---
+<section class="z-section z-wrap" id={id}>
+  <div class="divider z-mono"><span>{number}</span> {label}<i aria-hidden="true"></i></div>
+  <slot/>
+</section>

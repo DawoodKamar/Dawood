@@ -1,0 +1,23 @@
+---
+// One figure in the Shipped grid, drawn to scale and tied to the scroll. With `from` it is a before and an after
+// on one scale; with `units` it is one square for each real thing. Server-rendered in its finished state;
+// whiskey.js counts it in as the tile crosses the screen.
+import type { Tile } from './data';
+
+interface Props { tile: Tile }
+const { tile: t } = Astro.props;
+const fmt = (v: number) => (t.dec ? v.toFixed(t.dec) : Math.round(v).toLocaleString('en-US'));
+const max = Math.max(t.from ?? 0, t.to) || 1;
+const k = (v: number) => Math.round((v / max) * 1000) / 1000;
+const sq = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+<li class={`w-tile${t.tone ? ` w-tile--${t.tone}` : ''}${t.units && t.units <= 60 ? ' w-tile--few' : ''}`} data-scrub data-n={t.units}>
+  <p class="w-tile-was">{t.from !== undefined ? `${fmt(t.from)}→` : ''}</p>
+  <p class="w-tile-value"><span data-count data-from={t.from ?? 0} data-to={t.to} data-dec={t.dec ?? 0}>{fmt(t.to)}</span>{t.of ? <span class="w-tile-of">/{t.of}</span> : null}{t.unit ? <span class="w-tile-unit"> {t.unit}</span> : null}</p>
+  <div class="w-tile-draw" aria-hidden="true">
+    {t.units
+      ? <div class="w-sq" style={`--cols:${t.cols}`}>{sq(t.units).map((i) => <i class={t.of && i >= t.to ? 'is-dim' : undefined} style={`--i:${i}`}></i>)}</div>
+      : <><i class="w-bar" style={`--k:${k(t.from!)}`}></i><i class="w-bar w-bar--now" style={`--k0:${k(t.from!)};--k:${k(t.to)}`}></i></>}
+  </div>
+  <p class="w-tile-cap">{t.cap}</p>
+</li>

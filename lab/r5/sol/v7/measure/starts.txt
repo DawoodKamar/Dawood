@@ -1,0 +1,29 @@
+intro [
+  [
+    [ 11, '5.1%', undefined, 'pile' ],
+    [ 44, '5.1%', undefined, 'pile' ],
+    [ 60, '5.1%', undefined, 'pile' ],
+    [ 77, '5.1%', undefined, 'pile' ],
+    [ 94, '0.6%', undefined, 'pile live' ],
+    [ 110, '0.6%', undefined, 'pile live' ],
+    [ 177, '0.6%', undefined, 'pile live' ],
+    [ 244, '0.6%', '7', 'pile live' ],
+    [ 311, '0.6%', '11', 'pile live' ],
+    [ 377, '2.4%', '18', 'pile live' ],
+    [ 444, '2.4%', '23', 'pile live' ],
+    [ 511, '2.4%', '24', 'pile live' ],
+    [ 577, '2.4%', '25', 'pile live' ],
+    [ 644, '2.4%', '27', 'pile live' ],
+    [ 710, '2.4%', '33', 'pile live' ],
+    [ 777, '5.1%', '39', 'pile live' ],
+    [ 844, '5.1%', '46', 'pile live' ],
+    [ 911, '5.1%', '50', 'pile live' ],
+    [ 977, '5.1%', '51', 'pile live' ],
+    [ 1044, '5.1%', '51', 'pile live' ],
+    [ 1110, '5.1%', '51', 'pile live' ],
+    [ 1177, '5.1%', '51', 'pile live' ],
+    [ 1244, '5.1%', '51', 'pile live' ],
+    [ 1310, '5.1%', '51', 'pile live' ]
+  ],
+  [ [ 'first-paint', 56 ], [ 'first-contentful-paint', 56 ] ]
+]

@@ -1,0 +1,83 @@
+---
+// The door out at the end of an experience: back to the same row on the front page, or on to the next experience.
+// Colours follow currentColor, so it sits on a light or a dark ground.
+import { experience, nextExperience, FRONT } from './experiences';
+
+interface Props {
+  /** This experience's id from experiences.ts */
+  id: string;
+}
+const { id } = Astro.props;
+const exp = experience(id)!;
+const next = nextExperience(id);
+---
+<nav class="r3-exit" aria-label="Leave this experience">
+  <a
+    class="r3-exit-back"
+    href={`${FRONT}#${exp.row}`}
+    data-back={exp.id}
+    data-row={exp.row}
+    data-door-img={exp.glimpse}
+    data-door-ground={exp.ground}
+    data-door-tone={exp.tone}
+  >
+    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    Back to Dawood Kamar
+  </a>
+  <a class="r3-exit-next" href={next.href} data-door={next.id} data-door-img={next.glimpse} data-door-ground={next.ground} data-door-tone={next.tone}>
+    <span class="r3-exit-text">
+      <span class="r3-exit-label">Next experience</span>
+      <span class="r3-exit-name">{next.name}</span>
+      <span class="r3-exit-meta">{next.roomYears}, {next.length}</span>
+    </span>
+    <span class="r3-exit-glimpse" data-door-glimpse><img src={next.glimpse} alt="" width="300" height="400" loading="lazy" decoding="async" /></span>
+  </a>
+</nav>
+
+<style>
+  .r3-exit {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 48px var(--m) 40px;
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .r3-exit-back {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 48px; padding: 0 20px 0 14px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    font: 600 15px/1 var(--sans);
+    transition: border-color 0.35s var(--ease-quiet), transform 0.5s var(--ease-out);
+  }
+  .r3-exit-back svg { transition: transform 0.45s var(--ease-out); }
+  .r3-exit-back:hover { border-color: currentColor; }
+  .r3-exit-back:hover svg { transform: translateX(-3px); }
+  .r3-exit-back:active { transform: scale(0.97); }
+  .r3-exit-next {
+    display: flex; align-items: flex-end; gap: 20px;
+    text-align: right;
+  }
+  .r3-exit-text { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .r3-exit-label { font: 500 14px/1.2 var(--sans); opacity: 0.8; }
+  .r3-exit-name { font: 400 clamp(30px, 3.4vw, 48px)/1 var(--serif); letter-spacing: -0.02em; }
+  .r3-exit-meta { font: 500 14px/1.2 var(--sans); font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .r3-exit-glimpse {
+    display: block; width: 96px; aspect-ratio: 3 / 4;
+    overflow: hidden; border-radius: 2px;
+    background: var(--ground);
+  }
+  .r3-exit-glimpse img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
+  .r3-exit-next:hover .r3-exit-glimpse img { transform: scale(1.06); }
+  .r3-exit-next:hover .r3-exit-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+  @media (max-width: 767px) {
+    .r3-exit { flex-direction: column-reverse; align-items: stretch; }
+    .r3-exit-next { justify-content: space-between; }
+    .r3-exit-back { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .r3-exit-glimpse img, .r3-exit-back, .r3-exit-back svg { transition: none; }
+  }
+</style>

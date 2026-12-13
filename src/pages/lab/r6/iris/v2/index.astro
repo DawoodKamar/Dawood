@@ -1,0 +1,193 @@
+---
+import Head from '../../../../../lab/r6/iris/Head.astro';
+import Contact from '../../../../../lab/r6/iris/Contact.astro';
+import ReleaseNotes from '../../../../../lab/r6/iris/ReleaseNotes.astro';
+import Ref from '../../../../../lab/r6/iris/Ref.astro';
+import { BASE, TITLE, CV, LINKEDIN, getPosts, fmtDate } from '../../../../../lab/r6/iris/data';
+import '../../../../../lab/r6/iris/v2.css';
+
+const posts = await getPosts();
+const IMG = '/lab/r6/iris';
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="A short letter from Dawood Kamar: what I do at Squirro, how I work with AI agents, what I've delivered and how to reach me."
+      fonts="family=Syne:wght@400..800"
+    />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body class="v2">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <p class="top-name">Dawood Kamar</p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href={CV}>CV</a></li>
+          <li><a href="#write">Write to me</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="letter" aria-labelledby="hello">
+        <figure class="photo">
+          <img
+            src={`${IMG}/photo-300.webp`}
+            srcset={`${IMG}/photo-300.webp 300w, ${IMG}/photo-520.webp 520w`}
+            sizes="(max-width: 959px) 112px, 220px"
+            width="520"
+            height="653"
+            alt="Dawood Kamar outdoors in the sun, smiling, in a black T-shirt"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <h1 id="hello" class="hello">Hi, I’m Dawood.</h1>
+        <p class="lead">
+          I’m the {TITLE}, an enterprise AI company. I live in Switzerland.
+        </p>
+
+        <p>
+          I own <Ref n={1} text="squirro.com">About 590 live pages. I joined in May 2024 to lead the overhaul, and took this role in November 2026.</Ref>
+          and the parts of it where buyers find, explore and try the products on their own, before they talk to sales.
+          That means the interactive demos and <Ref n={2} text="the Demo Center" p=",">19 guided demos run on one shared tour system, so one fix ships to every demo. <a href="https://www.squirro.com/demo-center">squirro.com/demo-center</a></Ref>
+          SEO, how <Ref n={3} text="AI answer engines read the site" p=",">Structured data on 31 templates. Visibility in AI answers rose from 8.2% to 10.8% in a month.</Ref>
+          and the design system every new page starts from.
+        </p>
+
+        <p>
+          When I joined, the site converted poorly and loaded slowly. I cut it to one goal, shortened the forms, moved toward proof and
+          self-serve demos, and <Ref n={4} text="kept testing" p=".">Page views ending in a form submission: 0.6% in Q2 2024, 2.4% in Q1 2025, 5.1% by Q3 2025.</Ref>
+          The pages got lighter too, on <Ref n={5} text="the blog">Mobile performance score from 58 to 92. Largest Contentful Paint from 6.0s to 2.7s.</Ref>
+          and on <Ref n={6} text="the homepage" p=".">From 13,080px to 8,309px, with no claims lost.</Ref>
+        </p>
+
+        <p>
+          Most recently I led the website side of <Ref n={7} text="the Squirro Neo launch" p=":">6 November to 9 December 2026. Every page was checked against a 38-page prototype to within 2px. <a href="https://www.squirro.com/neo">squirro.com/neo</a></Ref>
+          33 pages in five weeks, and not one broken link at launch.
+        </p>
+
+        <p>
+          I’m a one-person web team. I manage AI agents the way I would manage a team. I write the spec and decide the architecture,
+          then I <Ref n={8} text="set the gates" p=".">Tests, a CI check that opens every page, and evaluation sets for anything a model decides. Deploys stay manual.</Ref>
+          The AI proposes, a person applies, and I approve what ships.
+        </p>
+
+        <p>
+          Outside work I build with the same method. A web platform where <Ref n={9} text="217 pull requests went through one gate" p=".">Merged in ten weeks. Passing tests grew from 707 to 1,628 in four weeks.</Ref>
+          <Ref n={10} text="Freelance websites that load light" p=".">scggroupllc.com: first visit cut from 11.6 MB to 0.8 MB. musubirestaurant.com: live four weeks after the brief.</Ref>
+          A <Ref n={11} text="phone agent that books tables in French" p=".">It says it is an AI in its first sentence. It passed 52 of a 60-call evaluation set.</Ref>
+          And <Ref n={12} text="tools on my Mac that never send my voice anywhere" p=".">Dictation in daily use since July 2026, a meeting transcriber and read-aloud. The speech models are other people’s. The apps are mine.</Ref>
+        </p>
+
+        <p>
+          I write plainly and I trust numbers more than adjectives. If any of this is useful to you, write to me. My <a href={CV}>CV</a> has the rest.
+        </p>
+        <p class="sign" aria-hidden="true">Dawood</p>
+      </article>
+
+      <section class="block" id="writing" aria-labelledby="writing-h">
+        <h2 id="writing-h">Writing</h2>
+        <p class="block-note">Notes on AI and work, focus, place and writing plainly.</p>
+        {posts.length ? (
+          <ul class="posts">
+            {posts.map((p) => (
+              <li>
+                <a class="post" href={`${BASE}/thoughts/${p.id}/?from=v2`}>
+                  <span class="post-meta">
+                    <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+                    {p.data.draft && <span class="draft">Draft</span>}
+                  </span>
+                  <span class="post-title">{p.data.title}</span>
+                  <span class="post-desc">{p.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Nothing published yet. The first notes are being written.</p>
+        )}
+        <p class="more"><a href={`${BASE}/thoughts/?from=v2`}>All writing</a></p>
+      </section>
+
+      <section class="block" id="write" aria-labelledby="write-h">
+        <h2 id="write-h">Write to me</h2>
+        <p class="block-note">I’ll reply by email. You can also find me on <a href={LINKEDIN}>LinkedIn</a>, or <a href={CV}>open my CV</a>.</p>
+        <Contact id="v2-form" />
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar, Switzerland</p>
+      <p class="foot-eggs">
+        <button class="grid-toggle" type="button" aria-pressed="false" data-grid-toggle>Show the grid</button>
+        <ReleaseNotes self="r6-iris-v2" />
+      </p>
+    </footer>
+
+    <div class="grid-overlay" aria-hidden="true" data-grid>
+      <div class="grid-cols">{Array.from({ length: 12 }, () => <span />)}</div>
+      <p class="grid-cap">The grid under this page. On the Neo launch, every page was checked against its prototype to within 2px. Press G to hide it.</p>
+    </div>
+
+    <script>
+      // Margin notes: always visible on a wide screen; on a narrow one, each phrase opens its note in place.
+      const wide = matchMedia('(min-width: 960px)');
+      const refs = [...document.querySelectorAll<HTMLAnchorElement>('[data-ref]')];
+      const noteOf = (r: HTMLElement) => document.getElementById(`note-${r.dataset.ref}`)!;
+      const setMode = () => {
+        refs.forEach((r) => {
+          const n = noteOf(r);
+          if (wide.matches) {
+            ['role', 'aria-expanded', 'aria-controls'].forEach((a) => r.removeAttribute(a));
+            r.setAttribute('aria-describedby', n.id);
+            n.classList.remove('is-open');
+          } else {
+            r.removeAttribute('aria-describedby');
+            r.setAttribute('role', 'button');
+            r.setAttribute('aria-controls', n.id);
+            r.setAttribute('aria-expanded', String(n.classList.contains('is-open')));
+          }
+        });
+      };
+      setMode();
+      wide.addEventListener('change', setMode);
+      refs.forEach((r) => {
+        const n = noteOf(r);
+        const act = (e: Event) => {
+          e.preventDefault();
+          if (wide.matches) { n.classList.remove('is-lit'); void n.offsetWidth; n.classList.add('is-lit'); return; }
+          const open = !n.classList.contains('is-open');
+          n.classList.toggle('is-open', open);
+          r.setAttribute('aria-expanded', String(open));
+        };
+        r.addEventListener('click', act);
+        r.addEventListener('keydown', (e) => { if (e.key === ' ' && !wide.matches) act(e); });
+        r.addEventListener('pointerenter', () => n.classList.add('is-hover'));
+        r.addEventListener('pointerleave', () => n.classList.remove('is-hover'));
+        n.addEventListener('pointerenter', () => r.classList.add('is-hover'));
+        n.addEventListener('pointerleave', () => r.classList.remove('is-hover'));
+      });
+
+      // Easter egg: the grid, on G or from the footer.
+      const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-grid-toggle]')!;
+      const setGrid = (on: boolean) => {
+        grid.classList.toggle('is-on', on);
+        toggle.setAttribute('aria-pressed', String(on));
+        toggle.textContent = on ? 'Hide the grid' : 'Show the grid';
+      };
+      toggle.addEventListener('click', () => setGrid(!grid.classList.contains('is-on')));
+      addEventListener('keydown', (e) => {
+        const t = e.target as HTMLElement;
+        if (e.key.toLowerCase() !== 'g' || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (t.closest('input, textarea, select, [contenteditable], dialog')) return;
+        setGrid(!grid.classList.contains('is-on'));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+// Two lines share a right edge. The spare space after the R holds
+// six heads, the number of submissions in the first reading.
+const glyphs = {
+ D: [52,'M0 1H25Q52 1 52 28V68Q52 95 25 95H0ZM21 19V77H24Q31 77 31 68V28Q31 19 24 19Z'],
+ A: [56,'M0 95L13 1H43L56 95H35L33.6 79H22.4L21 95ZM23.7 62H32.3L28 17Z'],
+ W: [74,'M0 1H20L23 62L29 1H45L51 62L54 1H74L65 95H43L37 43L31 95H9Z'],
+ O: [52,'M0 27Q0 0 26 0T52 27V69Q52 96 26 96T0 69ZM21 24V72Q21 78.5 26 78.5T31 72V24Q31 17.5 26 17.5T21 24Z'],
+ K: [55,'M0 1H21V39L33 1H54L38 45L55 95H33L21 54V95H0Z'],
+ M: [70,'M0 1H26L35 51L44 1H70V95H51V40L41 95H29L19 40V95H0Z'],
+ R: [53,'M0 1H27Q52 1 52 26V32Q52 48 40 51Q52 53 52 70V84L53 95H32L31 85V68Q31 60 24 60H21V95H0ZM21 18V43H24Q31 43 31 35V26Q31 18 24 18Z']
+} as const;
+function line(text:string,gap:number) {
+ let x=0;
+ const shapes = Array.from(text,c=>{
+   const [w,d]=glyphs[c as keyof typeof glyphs];
+   const item={x,d};
+   x+=w+gap;
+   return item;
+ });
+ return {shapes,width:x-gap};
+}
+const top=line('DAWOOD',3.5), bottom=line('KAMAR',3.5);
+const mark = top.width-bottom.width;
+---
+<svg class="nameplate" viewBox={`0 0 ${top.width} 195`} width={top.width} height="195" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+  {top.shapes.map(({x,d})=><path transform={`translate(${x})`} d={d}/>)}
+  {bottom.shapes.map(({x,d})=><path transform={`translate(${x} 99)`} d={d}/>)}
+  {Array.from({length:6},(_,i)=>
+   <circle class="stud" style={`--n:${i}`} cx={bottom.width+mark*.295+(i%2)*mark*.485} cy={115+Math.floor(i/2)*31.5} r="10.95"/>
+  )}
+</svg>

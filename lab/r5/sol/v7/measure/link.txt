@@ -1,0 +1,8 @@
+v7 phone own 2334 2334 workshop true
+v7 phone hash 2334 2334 workshop true
+v7 phone reload 2334 2334 workshop true
+v7 phone reload-hash 2334 2334 workshop true
+v7 desktop own 2392 2392 workshop true
+v7 desktop hash 2392 2392 workshop true
+v7 desktop reload 2392 2392 workshop true
+v7 desktop reload-hash 2392 2392 workshop true

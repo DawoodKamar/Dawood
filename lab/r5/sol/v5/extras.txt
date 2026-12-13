@@ -1,0 +1,60 @@
+print 390 [
+  [ 1, 33, 'true' ],
+  [ 0.5091066952760952, 4, 'true' ],
+  [ 0.000312662671312422, 0, 'true' ],
+  [ 0.18455233164640006, 0, 'true' ],
+  [ 0.5879449348168038, 8, 'true' ],
+  [ 0.9172526334435436, 29, 'true' ],
+  [ 1, 33, null ],
+  [ 0.9261242252186592, 30, 'true' ],
+  [ 1, 33, null ],
+  [ 0.9007547499999988, 28, 'true' ],
+  [ 1, 33, null ]
+]
+print 1440 [
+  [ 1, 33, 'true' ],
+  [ 1, 33, 'true' ],
+  [ 1, 33, null ],
+  [ 1, 33, null ],
+  [ 1, 33, null ],
+  [ 1, 33, null ],
+  [ 1, 33, null ],
+  [ 1, 33, 'true' ],
+  [ 1, 33, null ],
+  [ 1, 33, 'true' ],
+  [ 1, 33, null ]
+]
+return from workshop {
+  y: 2460,
+  state: {
+    y: 2460,
+    name: 'QA',
+    message: 'Test draft',
+    quarter: '2.4%',
+    focus: '/lab/r3/workshop/'
+  }
+}
+return from cv {
+  y: 0,
+  state: {
+    y: 0,
+    name: 'QA',
+    message: 'Test draft',
+    quarter: '2.4%',
+    focus: '/lab/r3/cv/'
+  }
+}
+return from thoughts {
+  y: 5080,
+  state: {
+    y: 5080,
+    name: 'QA',
+    message: 'Test draft',
+    quarter: '2.4%',
+    focus: '/lab/r3/thoughts/'
+  }
+}
+track [ [ 0, '6' ], [ 0, '24' ], [ 0, '51' ], [ 0, '24' ] ]
+pan zoomed 0 { before: 511, after: 471 }
+pan zoomed 1 { before: 343, after: 303 }
+issues { issues: [], errors: [] }

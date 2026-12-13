@@ -1,0 +1,128 @@
+---
+// Easter egg: the site's own release notes, read from src/lab/versions.ts.
+// Colours come from the host page: --rn-bg, --rn-ink, --rn-soft, --rn-line, --rn-accent, --rn-font.
+import { releaseNotes } from './data';
+interface Props { self: string }
+const { self } = Astro.props;
+const { rounds, total, number } = releaseNotes(self);
+---
+<button class="rn-open" type="button" aria-haspopup="dialog" data-rn-open>Release notes</button>
+<dialog class="rn" aria-labelledby="rn-title" data-rn>
+  <div class="rn-inner">
+    <div class="rn-head">
+      <h2 id="rn-title" class="rn-title">Release notes</h2>
+      <button class="rn-close" type="button" data-rn-close>Close</button>
+    </div>
+    <p class="rn-lead">
+      This front page has been rebuilt {total - 1} times since the first redesign. You are reading version {number} of {total}.
+      Here is every version, oldest first, with one plain line on each.
+    </p>
+    <p class="rn-lead"><a href="/lab/versions/">See every version side by side</a></p>
+    {rounds.map((r) => (
+      <section class="rn-round">
+        <h3>{r.round}</h3>
+        <ul>
+          {r.items.map((v) => (
+            <li class:list={[{ 'is-self': v.id === self }]}>
+              <a href={v.route}>{v.name}</a>
+              <span>{v.angle}</span>
+              {v.id === self && <em class="rn-here">You are here</em>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</dialog>
+
+<style>
+  .rn-open {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0.25em 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .rn {
+    --pad: clamp(20px, 4vw, 40px);
+    width: min(680px, calc(100vw - 24px));
+    max-height: min(84vh, 900px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--rn-line, #ddd);
+    border-radius: 6px;
+    background: var(--rn-bg, #fff);
+    color: var(--rn-ink, #1d2024);
+    font-family: var(--rn-font, inherit);
+    box-shadow: 0 30px 80px -30px rgb(20 30 40 / 0.35);
+  }
+  .rn::backdrop { background: rgb(20 26 32 / 0.35); }
+  .rn[open] { animation: rn-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes rn-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .rn[open] { animation: none; } }
+  .rn-inner { padding: var(--pad); }
+  .rn-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    position: sticky;
+    top: calc(var(--pad) * -1);
+    margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+    padding: var(--pad) var(--pad) 12px;
+    background: var(--rn-bg, #fff);
+  }
+  .rn-title { font-size: 1.35rem; margin: 0; font-weight: 700; }
+  .rn-close {
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--rn-ink, #1d2024);
+    background: transparent;
+    border: 1px solid var(--rn-line, #ccc);
+    border-radius: 4px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .rn-close:hover { border-color: currentColor; }
+  .rn-lead { margin: 0 0 12px; color: var(--rn-soft, #555); line-height: 1.55; max-width: 56ch; }
+  .rn-lead a, .rn-round a { color: var(--rn-accent, #2a5b88); text-underline-offset: 0.2em; }
+  .rn-round { margin-top: 28px; }
+  .rn-round h3 { font-size: 1rem; margin: 0 0 8px; font-weight: 700; }
+  .rn-round ul { list-style: none; margin: 0; padding: 0; }
+  .rn-round li {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, auto) 1fr;
+    gap: 2px 16px;
+    padding: 9px 0;
+    border-top: 1px solid var(--rn-line, #e5e5e5);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .rn-round li span { color: var(--rn-soft, #555); }
+  .rn-round li.is-self { font-weight: 600; }
+  .rn-here { grid-column: 2; font-style: normal; color: var(--rn-accent, #2a5b88); font-size: 0.875rem; }
+  @media (max-width: 560px) {
+    .rn-round li { grid-template-columns: 1fr; }
+    .rn-here { grid-column: 1; }
+  }
+</style>
+
+<script>
+  const open = document.querySelector<HTMLButtonElement>('[data-rn-open]');
+  const dlg = document.querySelector<HTMLDialogElement>('[data-rn]');
+  const close = document.querySelector<HTMLButtonElement>('[data-rn-close]');
+  if (open && dlg && close) {
+    open.addEventListener('click', () => {
+      dlg.showModal();
+      dlg.querySelector<HTMLElement>('.is-self a')?.scrollIntoView({ block: 'center' });
+      close.focus();
+    });
+    close.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => open.focus());
+  }
+</script>

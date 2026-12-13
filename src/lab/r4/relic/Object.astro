@@ -1,0 +1,21 @@
+---
+import { FRONT } from './shared/experiences';
+interface Props {
+  name: string;
+  hero?: boolean;
+}
+const { name, hero = false } = Astro.props;
+---
+<span class="still" data-object={name} data-door-glimpse>
+  <img width="1024" height="1024" alt="" src={FRONT + name + '.webp'}
+    srcset={FRONT + name + '-s.webp 576w, ' + FRONT + name + '.webp 1024w'}
+    sizes={hero ? '(max-width: 767px) 92vw, 48vw' : '(max-width: 767px) 43vw, 22vw'}
+    fetchpriority={hero ? 'high' : 'auto'} loading={hero ? 'eager' : 'lazy'} decoding="async" />
+  {name === 'switch' && (
+    <svg class="legend" viewBox="0 0 1024 1024" aria-hidden="true">
+      <g transform="matrix(1 -.343 .79 .51 509 331)" stroke="#261b11" stroke-width="19" fill="none" stroke-linejoin="round">
+        <path d="M110 -53V14Q110 26 98 26H-109M-63 -20L-109 26L-63 72" />
+      </g>
+    </svg>
+  )}
+</span>

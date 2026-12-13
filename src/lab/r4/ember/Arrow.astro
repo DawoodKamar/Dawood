@@ -1,0 +1,7 @@
+---
+interface Props { up?: boolean; top?: boolean; down?: boolean }
+const { up, top, down } = Astro.props;
+---
+<svg class:list={['arr', { up, top, down }]} viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+  <path d="M1 12h20M12 2.5l9.5 9.5-9.5 9.5" stroke="currentColor" stroke-width="2.35"/>
+</svg>

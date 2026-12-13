@@ -1,0 +1,15 @@
+v7 redecode phone 0 [ 390, 844, 3 ] first [ 78, 16.8, 33.3 ] fcp [ 'first-contentful-paint', 224 ]
+180px flick 57 16.7 16.7 0 0 0.6% -  
+slow drag 72 106 16.7 16.8 0 0 2.4% -  
+continuous 207 16.8 16.8 0 0 5.1% -  
+taps 273 16.7 16.8 0 0 5.1% -  
+v7 redecode phone 1 [ 390, 844, 3 ] first [ 86, 16.7, 16.8 ] fcp [ 'first-contentful-paint', 72 ]
+180px flick 58 16.7 16.8 0 0 0.6% -  
+slow drag 72 108 16.7 16.8 0 0 2.4% -  
+continuous 206 16.7 16.8 0 0 5.1% -  
+taps 271 16.8 16.8 0 0 5.1% -  
+v7 redecode phone 2 [ 390, 844, 3 ] first [ 85, 16.8, 50 ] fcp [ 'first-contentful-paint', 48 ]
+180px flick 58 16.8 16.8 0 0 0.6% -  
+slow drag 72 106 16.8 16.8 0 0 2.4% -  
+continuous 227 16.7 16.8 0 0 5.1% -  
+taps 274 16.8 16.8 0 0 5.1% -  

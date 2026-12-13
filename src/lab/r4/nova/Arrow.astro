@@ -1,0 +1,7 @@
+---
+interface Props { dir?: 'next' | 'up' | 'down' | 'out' }
+const { dir = 'next' } = Astro.props
+---
+<svg class={`arrow ${dir}`} aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85">
+  <path d="M2 12h19m-8-8 8 8-8 8" />
+</svg>

@@ -1,0 +1,188 @@
+---
+import Head from '../../../../../lab/r6/iris/Head.astro';
+import Contact from '../../../../../lab/r6/iris/Contact.astro';
+import ReleaseNotes from '../../../../../lab/r6/iris/ReleaseNotes.astro';
+import { BASE, TITLE, CV, LINKEDIN, OUTSIDE, HOW, ROOMS, getPosts, fmtDate } from '../../../../../lab/r6/iris/data';
+import '../../../../../lab/r6/iris/v3.css';
+
+const posts = await getPosts();
+const IMG = '/lab/r6/iris';
+
+const DELIVERED = [
+  { big: '33 pages', text: 'rebuilt for the Squirro Neo launch in five weeks, with zero broken links.', when: '6 November to 9 December 2026', href: 'https://www.squirro.com/neo', label: 'squirro.com/neo' },
+  { big: '5.1%', text: 'of page views on squirro.com ended in a form submission by Q3 2025, up from 0.6% in Q2 2024.', when: 'Q2 2024 to Q3 2025' },
+  { big: '19 demos', text: 'on one shared guided-tour system, so one fix ships to every one of them.', when: 'Squirro Demo Center', href: 'https://www.squirro.com/demo-center', label: 'squirro.com/demo-center' },
+  { big: '92', text: 'mobile performance score on the Squirro blog, up from 58. Largest Contentful Paint went from 6.0s to 2.7s.', when: 'Blog templates' },
+  { big: '0', text: 'critical accessibility errors on launch pages, down from 16. The accessibility score went from 92 to 97.', when: 'Audit-and-fix loop' },
+  { big: '217', text: 'pull requests merged in ten weeks on a web platform I built and run, each one through a CI gate.', when: 'Side project' },
+];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="I run the web at Squirro. I direct AI agents and approve what ships. Results, writing and how to reach me."
+    />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <link rel="preload" as="image" href={`${IMG}/water-1540.webp`} />
+  </head>
+  <body class="v3">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <p class="top-place">Switzerland</p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href={CV}>CV</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="paper">
+          <p class="role">{TITLE}</p>
+          <p class="intro">I run the web at Squirro. I direct AI agents, and I approve what ships.</p>
+        </div>
+        <h1 id="name" class="name" data-name>
+          <span class="w" data-word="Dawood">Dawood<i data-bl></i></span>
+          <span class="w" data-word="Kamar">Kamar<i data-bl></i></span>
+        </h1>
+        <div class="water" data-band tabindex="0" role="button" aria-label="The lake. Touch the water, or press Enter, to make a ripple." aria-describedby="water-cap">
+          <img
+            src={`${IMG}/water-1540.webp`}
+            srcset={`${IMG}/water-800.webp 800w, ${IMG}/water-1540.webp 1540w`}
+            sizes="100vw"
+            width="1540"
+            height="310"
+            alt=""
+            fetchpriority="high"
+            data-water-img
+          />
+          <canvas aria-hidden="true" data-water></canvas>
+        </div>
+        <p class="water-cap" id="water-cap" data-cap hidden aria-live="polite">
+          This water is a small WebGL shader. I once rebuilt a Figma water effect as a 2 KB shader, for
+          <a href="https://scggroupllc.com">scggroupllc.com</a>.
+        </p>
+      </section>
+
+      <section class="now" aria-labelledby="now-h">
+        <h2 id="now-h" class="sr">What I do now</h2>
+        <p class="now-big">
+          I own squirro.com and the parts of it where buyers find, explore and try the products on their own, before they talk to sales.
+        </p>
+        <div class="now-cols">
+          <p>
+            That covers about 590 live pages, the interactive product demos and the Demo Center, SEO and AI search visibility,
+            and the design system every new page starts from. I joined Squirro in May 2024 to lead the overhaul of the site.
+          </p>
+          <p>{HOW}</p>
+        </div>
+      </section>
+
+      <section class="delivered" aria-labelledby="del-h">
+        <div class="wrap">
+          <h2 id="del-h" class="h2">Delivered</h2>
+          <ul class="del">
+            {DELIVERED.map((d) => (
+              <li>
+                <p class="del-big">{d.big}</p>
+                <p class="del-text">{d.text}</p>
+                <p class="del-when">
+                  {d.when}
+                  {d.href && <> <a href={d.href}>{d.label}</a></>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap sec" aria-labelledby="out-h">
+        <h2 id="out-h" class="h2">Outside work</h2>
+        <ul class="out">
+          {OUTSIDE.slice(1).map((o) => (
+            <li>
+              <p class="out-name">{o.href ? <a href={o.href}>{o.name}</a> : o.name}</p>
+              <p class="out-line">{o.line}{o.when && <span class="out-when"> {o.when}.</span>}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap sec" id="writing" aria-labelledby="writing-h">
+        <h2 id="writing-h" class="h2">Writing</h2>
+        {posts.length ? (
+          <ul class="posts">
+            {posts.map((p) => (
+              <li>
+                <a class="post" href={`${BASE}/thoughts/${p.id}/?from=v3`}>
+                  <span class="post-title">{p.data.title}</span>
+                  <span class="post-desc">{p.data.description}</span>
+                  <span class="post-meta">
+                    <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+                    {p.data.draft && <span class="draft">Draft</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Nothing published yet. The first notes are being written.</p>
+        )}
+        <p class="more"><a href={`${BASE}/thoughts/?from=v3`}>All writing</a></p>
+      </section>
+
+      <section class="wrap sec contact" id="contact" aria-labelledby="contact-h">
+        <div>
+          <h2 id="contact-h" class="h2">Get in touch</h2>
+          <p class="contact-note">Write to me and I’ll reply by email.</p>
+          <p class="contact-links"><a class="btn" href={CV}>Open my CV</a> <a href={LINKEDIN}>LinkedIn</a></p>
+        </div>
+        <Contact id="v3-form" />
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p class="foot-before">
+        Before the web I studied chemistry, handled hazardous waste and ran a mobile truck repair business in Canada.
+        Each has a room:{ROOMS.map((r, i) => <>{i === ROOMS.length - 1 ? ' and ' : i ? ', ' : ' '}<a href={r.href}>{r.label}</a></>)}.
+      </p>
+      <p class="foot-row"><span>Dawood Kamar</span><ReleaseNotes self="r6-iris-v3" /></p>
+    </footer>
+
+    <script>
+      import { startWater } from '../../../../../lab/r6/iris/water';
+      const name = document.querySelector<HTMLElement>('[data-name]')!;
+      const band = document.querySelector<HTMLElement>('[data-band]')!;
+      const img = document.querySelector<HTMLImageElement>('[data-water-img]')!;
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-water]')!;
+      const cap = document.querySelector<HTMLElement>('[data-cap]')!;
+
+      // Seat the name: its last baseline sits exactly on the waterline.
+      const seat = () => {
+        name.style.marginBottom = '';
+        const bls = [...name.querySelectorAll<HTMLElement>('[data-bl]')].map((b) => b.getBoundingClientRect().top);
+        const gap = band.getBoundingClientRect().top - Math.max(...bls);
+        const mb = parseFloat(getComputedStyle(name).marginBottom) || 0;
+        name.style.marginBottom = `${mb - gap + 1}px`;
+      };
+      addEventListener('resize', seat);
+
+      Promise.all([document.fonts.load('1em Audiowide'), img.decode().catch(() => undefined)]).then(() => {
+        seat();
+        try {
+          startWater({
+            band, canvas, img, name,
+            onFirstRipple: () => { window.setTimeout(() => { cap.hidden = false; requestAnimationFrame(() => cap.classList.add('is-in')); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900); },
+          });
+        } catch (e) {
+          canvas.remove();
+        }
+      });
+    </script>
+  </body>
+</html>

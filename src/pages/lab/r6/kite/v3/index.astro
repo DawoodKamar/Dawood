@@ -1,0 +1,133 @@
+---
+import Shell from '../../../../../lab/r6/kite/Shell.astro';
+import Lake from '../../../../../lab/r6/kite/Lake.astro';
+import PostList from '../../../../../lab/r6/kite/PostList.astro';
+import Contact from '../../../../../lab/r6/kite/Contact.astro';
+import { cv, linkedin, role } from '../../../../../lab/r6/kite/site';
+---
+<Shell home="v3">
+  <link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href="/lab/r6/kite/font/audiowide.woff2" />
+  <main id="main">
+    <Lake />
+
+    <div id="work">
+      <section data-day class="intro" aria-labelledby="intro-title">
+        <img src="/lab/r3/front/portrait-graphite-600.webp" alt="Ink portrait of Dawood Kamar" width="600" height="800" loading="lazy" />
+        <div>
+          <h2 id="intro-title">Most of my work happens before you talk to anyone at Squirro.</h2>
+          <p>I look after the pages you find in search, the site you land on and the demos you can try on your own. I joined in May 2024 to rebuild <a href="https://www.squirro.com">squirro.com</a>. I’ve been in my current role since November 2026.</p>
+          <a href={cv}>Read my CV</a>
+        </div>
+      </section>
+      <figure data-day>
+        <a href="https://www.squirro.com/neo">
+          <img src="/lab/r3/front/shots/neo-1100.webp" width="1100" height="565"
+            srcset="/lab/r3/front/shots/neo-1100.webp 1100w, /lab/r3/front/shots/neo-2000.webp 2000w"
+            sizes="(max-width: 1100px) 92vw, 1100px" loading="lazy" alt="The Squirro Neo launch page, with an invitation to try a demo" />
+        </a>
+        <figcaption>
+          <a href="https://www.squirro.com/demo-center">Try the Demo Center</a>
+          <p>The Neo page links to the Demo Center I built in React and TypeScript. Nineteen tours share one system, so one fix reaches them all.</p>
+        </figcaption>
+      </figure>
+      <section data-day class="reading" aria-labelledby="change">
+        <h2 id="change">What changed on the site</h2>
+        <p>In June 2024, we gave people one clear way to book a demo. We moved the form up the page. Later, you could open it right on the homepage.</p>
+        <p>I kept testing the layouts, headlines, buttons and forms. In Q2 2024, 0.6% of page views led to a submission. By Q3 2025 it was 5.1%.</p>
+        <p>We also worked on speed. The main content on the blog used to take 6 seconds to appear on a phone. With lighter templates, it took 2.7 seconds.</p>
+        <h2>What I check</h2>
+        <p>I direct AI agents that write most of the code. I specify the work, decide the architecture, test the result and approve what ships.</p>
+        <p>For the <a href="https://www.squirro.com/neo">Squirro Neo launch</a>, that meant checking 33 rebuilt pages against the prototype to within two pixels. The work ran from 6 November to 9 December 2026. We launched with no broken links.</p>
+      </section>
+      <section data-night class="reading" aria-labelledby="outside">
+        <h2 id="outside">The key I use every day</h2>
+        <p>I’m {role}. On my own time I build small apps for my Mac. The one I use every day is a dictation tool.</p>
+        <p>I hold a key, speak and let go. The words appear where I’m typing. The speech model runs on my Mac. I built the app around it and I’ve used it daily since July 2026.</p>
+        <h2>Then I tried a whole room</h2>
+        <p>For meetings I wanted to know who said what. In a normal room my note-taker got the speaker right 90 to 95% of the time. In a glass-walled room, accuracy could fall to 64%.</p>
+        <p>I direct the AI agents that write most of the code. I write the spec, design the tests, review the result and approve what ships. In this case, the most useful thing I built was the test.</p>
+        <h2>A plan that changes</h2>
+        <p>Another side project reads Apple Watch data and adjusts a 28-week marathon training plan. A local model answers questions by calling tools, without seeing the database.</p>
+        <a href={cv}>Read my CV</a>
+      </section>
+    </div>
+
+    <section class="reading" id="thoughts" aria-labelledby="writing">
+      <h2 id="writing"><a href="./thoughts/">Thoughts</a></h2>
+      <PostList home="v3" />
+    </section>
+
+    <section class="reading" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Send me a message here or find me on <a href={linkedin}>LinkedIn</a>.</p>
+      <Contact home="v3" />
+    </section>
+  </main>
+  <footer>
+    <a href="/lab/versions/" title="Other versions of this site" aria-label="Dawood Kamar, other versions of this site">Dawood Kamar</a>
+    <a href="#top">Back to the lake</a>
+  </footer>
+</Shell>
+
+<style>
+  :global(body.after-dark) {
+    --ink: #f7fbff;
+    --accent: #b3deff;
+    --muted: #c2d7eb;
+    --button-ink: #092a46;
+    --field-ink: #092a46;
+    background: #08223c;
+  }
+  :global(body.after-dark) :global(::selection) { color: #092a46; }
+  #work { display: flow-root; scroll-margin-top: 0; }
+  #work .reading:last-of-type, #work .reading[data-day] { margin-bottom: 0; }
+  .intro, figure, figcaption, .reading, footer {
+    width: min(100% - 2 * var(--gutter), 68rem);
+    margin: clamp(5rem, 10vw, 10rem) auto;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 8%;
+    scroll-margin-top: clamp(2rem, 10vh, 6rem);
+  }
+  .intro img { width: 100%; }
+  .intro div, .reading { display: grid; justify-items: start; gap: 1.25rem; }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.375rem);
+    font-weight: 495;
+    line-height: 1.08;
+    letter-spacing: -.05em;
+  }
+  .intro p, .reading { font-size: clamp(1.125rem, 1rem + .45vw, 1.375rem); line-height: 1.55; }
+  .intro p { max-width: 53ch; }
+  .intro a, .reading p a, figcaption a { color: var(--accent); }
+  figure > a { display: block; box-shadow: 0 1rem 3.5rem rgba(9,42,70,.14), 0 0 0 1px rgba(9,42,70,.1); }
+  figure img { width: 100%; }
+  figcaption {
+    margin-block: 2.5rem 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  figcaption p { max-width: 45ch; color: var(--muted); }
+  figcaption a { font-weight: 560; }
+  .reading { max-width: 40rem; scroll-margin-top: 4rem; }
+  .reading h2 { margin-bottom: 1.125rem; }
+  .reading h2:not(:first-child) { margin-top: 2.875rem; }
+  .reading h2 a { text-decoration: none; }
+  .reading h2 a:hover { color: var(--accent); }
+  .reading :global(form) { width: 100%; margin-top: 1rem; }
+  footer { display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 1rem; }
+  footer a { padding-block: .75rem; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 44rem) {
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-top: 3rem; }
+    .intro img { width: 45%; }
+    figcaption { flex-direction: column; margin-top: 1.75rem; gap: .75rem; }
+    .reading h2 { margin-bottom: .5rem; }
+  }
+</style>

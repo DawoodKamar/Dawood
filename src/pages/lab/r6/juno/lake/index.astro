@@ -1,0 +1,177 @@
+---
+import Head from '../../../../../lab/r6/juno/Head.astro';
+import Contact from '../../../../../lab/r6/juno/Contact.astro';
+import { BASE, TITLE, LINKS, getPosts, fmtDate } from '../../../../../lab/r6/juno/shared';
+import '../../../../../lab/r6/juno/lake/lake.css';
+
+const posts = await getPosts();
+const SHOTS = '/lab/r3/front/shots';
+
+const PIECES = [
+  {
+    name: 'The Squirro Neo launch',
+    when: '6 November to 9 December 2026',
+    text: 'I led the website side. 33 pages rebuilt in four release blocks over five weeks, each one staged, audited and compared with the prototype to within 2px. Zero broken links at launch.',
+    href: LINKS.neo,
+    link: 'squirro.com/neo',
+    img: 'neo',
+    w: 2000,
+    h: 1028,
+    alt: 'The Squirro Neo product page: a headline, two buttons and the product’s chat workspace',
+  },
+  {
+    name: 'The Demo Center',
+    when: 'Built in React and TypeScript',
+    text: 'Guided product demos that buyers run on sample data, before they talk to sales. I moved 19 of them onto one shared tour system, so one fix ships to every demo.',
+    href: LINKS.demoCenter,
+    link: 'squirro.com/demo-center',
+    img: 'demo',
+    w: 2000,
+    h: 1056,
+    alt: 'The Squirro Demo Center: a sidebar of products, industries and teams, the Squirro Neo tour, and three guided demos',
+  },
+];
+
+const ALSO = [
+  'On squirro.com, the share of page views that end in a form submission went from <b>0.6%</b> in Q2 2024 to <b>2.4%</b> in Q1 2025 and <b>5.1%</b> in Q3 2025.',
+  'A lightweight template system took the blog’s mobile performance score from <b>58 to 92</b> and its Largest Contentful Paint from <b>6.0s to 2.7s</b>.',
+  'An audit-and-fix loop took launch pages from <b>16 critical accessibility errors to 0</b>.',
+  'On my own time I built and run a multi-tenant web platform: <b>217 pull requests</b> merged in ten weeks, each through a CI gate.',
+  'Three websites launched in 2026 as freelance work. On one, the homepage’s first visit went from <b>11.6 MB to 0.8 MB</b>.',
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="Dawood Kamar runs squirro.com, directs the AI agents that build it and approves what ships. The work, the results, his writing and a way to reach him."
+      fonts={['audiowide.woff2', 'geologica.woff2']}
+    />
+    <link rel="preload" as="image" href="/lab/r6/juno/img/water.webp" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <div class="hero">
+      <nav class="top" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href={LINKS.cv}>CV</a></li>
+          <li><a href="#contact">Write to me</a></li>
+        </ul>
+      </nav>
+      <p class="say-role">{TITLE}</p>
+      <div class="shore">
+        <p class="say-line">I run squirro.com, direct the AI agents that build it, and approve what ships.</p>
+        <h1 class="name" data-name><span>Dawood</span> <span>Kamar</span></h1>
+        <div class="water" data-water aria-hidden="true">
+          <video muted loop playsinline preload="metadata" poster="/lab/r6/juno/img/water.webp" tabindex="-1" data-water-video>
+            <source src="/lab/r6/juno/img/water.mp4" type="video/mp4" />
+          </video>
+          <p class="name name-still"><span>Dawood</span> <span>Kamar</span></p>
+          <canvas data-water-canvas></canvas>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <div class="page">
+        <section class="block narrow" aria-label="What I do">
+          <p class="now-big">squirro.com is about 590 live pages, the product demos buyers try on their own, and the Demo Center. I’ve run it end to end since May 2024.</p>
+          <p>I work as a one-person web team. AI agents write most of the code. I write the spec, set the gates and approve what ships. I live in Switzerland.</p>
+        </section>
+
+        <section id="work" class="block" aria-labelledby="work-h">
+          <h2 id="work-h">Delivered</h2>
+          {PIECES.map((p) => (
+            <article class="piece">
+              <a class="piece-shot" href={p.href} rel="noopener" tabindex="-1" aria-hidden="true">
+                <img
+                  src={`${SHOTS}/${p.img}-1100.webp`}
+                  srcset={`${SHOTS}/${p.img}-1100.webp 1100w, ${SHOTS}/${p.img}-2000.webp 2000w`}
+                  sizes="(max-width: 1023px) 92vw, 44rem"
+                  width={p.w}
+                  height={p.h}
+                  alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="piece-text">
+                <h3>{p.name}</h3>
+                <p class="piece-when">{p.when}</p>
+                <p>{p.text}</p>
+                <p><a href={p.href} rel="noopener">{p.link}</a></p>
+              </div>
+            </article>
+          ))}
+          <ul class="also">
+            {ALSO.map((t) => <li set:html={t} />)}
+          </ul>
+        </section>
+
+        <section class="block narrow" aria-labelledby="how-h">
+          <h2 id="how-h">How I work</h2>
+          <p class="how-first">I manage AI agents the way I would manage a team.</p>
+          <p>I write the spec and decide the architecture. Then I set the gates: tests, a CI check that opens every page before a release, evaluation sets for anything a model decides, and a rule that the AI proposes and a person applies.</p>
+          <p>I care about what can be measured: performance scores, page weight, accessibility errors, broken links. After a 37-minute outage on one project, I added the check that would have caught it.</p>
+        </section>
+
+        <section id="writing" class="block narrow" aria-labelledby="writing-h">
+          <h2 id="writing-h">Writing</h2>
+          {posts.length > 0 ? (
+            <>
+              <ul class="posts">
+                {posts.map((p) => (
+                  <li>
+                    <h3 class="post-title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+                    <p class="post-desc">{p.description}</p>
+                    <p class="post-meta">
+                      {p.draft && <span class="draft">Draft</span>}
+                      <time datetime={p.date.toISOString()}>{fmtDate(p.date)}</time>
+                      {p.minutes && <span>{p.minutes}</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p class="posts-more"><a href={LINKS.thoughts}>All thoughts</a></p>
+            </>
+          ) : (
+            <p class="posts-empty">Nothing published yet. I post when I have something specific to say. <a href={LINKS.thoughts}>Thoughts</a> is where it will be.</p>
+          )}
+        </section>
+
+        <section id="contact" class="block narrow" aria-labelledby="contact-h">
+          <h2 id="contact-h">Write to me</h2>
+          <p>There’s no public email address. This form is the way in.</p>
+          <Contact action={`${BASE}/lake/thanks/`} />
+          <ul class="elsewhere">
+            <li><a href={LINKS.cv}>Read the CV</a></li>
+            <li><a href={LINKS.linkedin} rel="noopener">LinkedIn</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <figure class="lakeside">
+        <img src="/lab/c/img/portrait-960.webp" srcset="/lab/c/img/portrait-560.webp 560w, /lab/c/img/portrait-960.webp 960w" sizes="(max-width: 767px) 80vw, 34rem" width="960" height="1205" alt="Dawood Kamar, smiling, by a lake in the sun" loading="lazy" decoding="async" />
+      </figure>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar, {TITLE}. Switzerland.</p>
+      <p><a href={LINKS.versions}>Every earlier version of this page is kept.</a></p>
+    </footer>
+
+    <script>
+      import { startWater } from '../../../../../lab/r6/juno/lake/water';
+      const water = document.querySelector<HTMLElement>('[data-water]');
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-water-canvas]');
+      const name = document.querySelector<HTMLElement>('[data-name]');
+      const video = document.querySelector<HTMLVideoElement>('[data-water-video]');
+      if (water && canvas && name) startWater({ water, canvas, name, video });
+      console.info('You opened the console. No errors in here: a check opens every page before I ship it.');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,455 @@
+[
+  {
+    "v": "v6",
+    "tag": "compare",
+    "kind": "phone",
+    "lap": 0,
+    "state": {
+      "size": [
+        390,
+        844,
+        3
+      ],
+      "paint": [
+        [
+          "first-paint",
+          152
+        ],
+        [
+          "first-contentful-paint",
+          152
+        ]
+      ],
+      "sample": [
+        81,
+        16.700000000000045,
+        16.800000000000068
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "180px flick",
+        "n": 67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            1602,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            2000,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "0.6%",
+        "doc": "sol5"
+      },
+      {
+        "name": "slow drag",
+        "n": 104,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            3516,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            4549,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "2.4%",
+        "doc": "sol5"
+      },
+      {
+        "name": "continuous",
+        "n": 246,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            6000,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7396,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            8032,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            9306,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "taps",
+        "n": 274,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            10167,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            10167,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            10916,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            10917,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            11666,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            11667,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            12414,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            12415,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            13150,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            13150,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            13900,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            13900,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 0",
+        "n": 121,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            14733,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 608,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 1",
+        "n": 117,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            17499,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 609,
+        "value": "5.1%",
+        "doc": "sol5"
+      }
+    ]
+  },
+  {
+    "v": "v6",
+    "tag": "compare",
+    "kind": "desk",
+    "lap": 0,
+    "state": {
+      "size": [
+        1440,
+        900,
+        1
+      ],
+      "paint": [
+        [
+          "first-paint",
+          48
+        ],
+        [
+          "first-contentful-paint",
+          48
+        ]
+      ],
+      "sample": [
+        87,
+        16.799999999999997,
+        33.30000000000001
+      ],
+      "intro": "Q3 2025, 5.1%, 51 forms sent per 1,000 page views"
+    },
+    "err": [],
+    "samples": [
+      {
+        "name": "mouse drag",
+        "n": 202,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 50,
+        "over34": 1,
+        "peaks": [
+          [
+            50,
+            2237,
+            0,
+            "sol5"
+          ],
+          [
+            33.3,
+            3704,
+            0,
+            "sol5"
+          ]
+        ],
+        "labels": [
+          [
+            "pointerdown",
+            1611,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            2559,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            3259,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            4176,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "taps",
+        "n": 278,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [
+          [
+            "pointerdown",
+            5076,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            5076,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            5817,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            5818,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            6584,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            6585,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            7350,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            7351,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            8098,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            8098,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerdown",
+            8834,
+            0,
+            "sol5"
+          ],
+          [
+            "pointerup",
+            8835,
+            0,
+            "sol5"
+          ]
+        ],
+        "longs": [],
+        "y": 0,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 0",
+        "n": 88,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 762,
+        "value": "5.1%",
+        "doc": "sol5"
+      },
+      {
+        "name": "first scroll 1",
+        "n": 89,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over34": 0,
+        "peaks": [],
+        "labels": [],
+        "longs": [],
+        "y": 762,
+        "value": "5.1%",
+        "doc": "sol5"
+      }
+    ]
+  }
+]

@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "ver": "v7",
+      "kind": "phone",
+      "how": "own",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2334,
+      "result": {
+        "y": 2334,
+        "focus": "workshop",
+        "hash": "",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2334,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "phone",
+      "how": "hash",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2334,
+      "result": {
+        "y": 2334,
+        "focus": "workshop",
+        "hash": "#row-workshop",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2334,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "phone",
+      "how": "reload",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2334,
+      "result": {
+        "y": 2334,
+        "focus": "workshop",
+        "hash": "",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2334,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "phone",
+      "how": "reload-hash",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2334,
+      "result": {
+        "y": 2334,
+        "focus": "workshop",
+        "hash": "#row-workshop",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2334,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "desktop",
+      "how": "own",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2392,
+      "result": {
+        "y": 2392,
+        "focus": "workshop",
+        "hash": "",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2392,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "desktop",
+      "how": "hash",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2392,
+      "result": {
+        "y": 2392,
+        "focus": "workshop",
+        "hash": "#row-workshop",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2392,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "desktop",
+      "how": "reload",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2392,
+      "result": {
+        "y": 2392,
+        "focus": "workshop",
+        "hash": "",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2392,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    },
+    {
+      "ver": "v7",
+      "kind": "desktop",
+      "how": "reload-hash",
+      "href": "/lab/r5/sol/v7/#row-workshop",
+      "startY": 2392,
+      "result": {
+        "y": 2392,
+        "focus": "workshop",
+        "hash": "#row-workshop",
+        "record": {
+          "id": "workshop",
+          "row": "row-workshop",
+          "index": 0,
+          "y": 2392,
+          "from": "/lab/r5/sol/v7/"
+        }
+      },
+      "pass": true
+    }
+  ],
+  "errors": []
+}

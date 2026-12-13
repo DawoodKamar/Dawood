@@ -1,0 +1,25 @@
+---
+/* Two blocks share a cap height. The second O has enough space for the wire.
+   The front-right section of that O is painted again above the moving housing. */
+const D = 'M0 2H31C55 2 67 14 67 38V68C67 92 55 104 31 104H0ZM22 22V84H30Q44 84 44 68V38Q44 22 30 22Z'
+const O = 'M34 0C56 0 68 13 68 36V70C68 93 56 106 34 106S0 93 0 70V36C0 13 12 0 34 0ZM34 20Q22 20 22 35V71Q22 86 34 86T46 71V35Q46 20 34 20Z'
+const A = 'M0 104 21 2H54L75 104H51L48 85H26L23 104ZM29 66H45L37 21Z'
+const W = 'M0 2H23L29 70L40 2H62L73 70L79 2H102L88 104H61L51 45L41 104H14Z'
+const K = 'M0 2H22V45L46 2H72L46 47L73 104H47L31 68L22 81V104H0Z'
+const M = 'M0 2H30L46 62L62 2H92V104H71V41L55 104H37L21 41V104H0Z'
+const R = 'M0 2H33Q66 2 66 33V37Q66 56 52 63L70 104H45L30 68H22V104H0ZM22 22V49H31Q44 49 44 36V34Q44 22 31 22Z'
+const words = [
+  {width:463, paths:[[0,D],[69,A],[137,W],[245,O],[320,O],[396,D]]},
+  {width:404, paths:[[0,K],[75,A],[157,M],[254,A],[334,R]]}
+]
+---
+<span class="signature" aria-hidden="true">
+  {words.map(({width,paths})=>
+    <svg viewBox={`0 0 ${width} 106`} fill="currentColor" fill-rule="evenodd" preserveAspectRatio="none" focusable="false">
+      {paths.map(([x,d])=><path transform={`translate(${x},0)`} d={d as string}/>)}
+    </svg>
+  )}
+</span>
+{!Astro.props.footer&&<svg class="clasp" viewBox="0 0 463 106" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path fill="currentColor" d="M388 39V70C388 93 376 106 354 106L354 86Q366 86 366 71V39Z"/>
+</svg>}

@@ -1,0 +1,4 @@
+# Juror: ember, round 2. Score 8.4/10, blocking no. Ready: yes. Certain HM, real SOTD contender.
+R1 all fixed (portrait, columns, band half height, baselines, stamp, aperture text).
+New: [should] trip O drawn as 4 concentric rings reads as a target; use one rim at the O's stroke weight. [should] phone never sees the photo in the O; show it on coarse pointers when a row crosses mid-viewport; cap zoom so TRANSPORT clears its arrow by 12px. [should] crop the archive captures to the changed region (~60% height). nits: lone "I A/B tested throughout."; return stamp aligned to no column; focus ring double rules; morph letters overlap mid-frame (fade non-shared letters early); portrait faces away from the name; phone menu sheet drops the mark.
+Biggest lever: let the small O in the first-screen "Before the web" hint preview the past photo on hover/focus/tap, so the portal is met in the first five seconds.

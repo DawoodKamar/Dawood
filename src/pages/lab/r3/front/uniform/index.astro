@@ -1,0 +1,286 @@
+---
+// uniform, pass 3: "The system", with the messaging rebuilt from the hiring research. An engineer who owns a business
+// metric: the builder verb leads, the conversion number is the proof, then the system shows how the work ships
+// (three real projects run down five bands as units), and the Path and Contact run as two more bands of the same system.
+import Shell from '../../../../../lab/r3/shared/Shell.astro';
+import { EXPERIENCES, SITE } from '../../../../../lab/r3/shared/experiences';
+import ContactForm from '../../../../../lab/r3/front-uniform/ContactForm.astro';
+import Fig from '../../../../../lab/r3/front-uniform/Fig.astro';
+import { TITLE, CONVERSION, PINS, AB, PAIR, LANES, BANDS, STORY, FLOW, ALSO, PATH_LINE, PATH, FACE, INK } from '../../../../../lab/r3/front-uniform/data';
+import '../../../../../lab/r3/front-uniform/uniform.css';
+
+const doorOf = (id?: string) => EXPERIENCES.find((e) => e.id === id);
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const fmt = (n: number) => n.toLocaleString('en-US');
+// a unit grid's box, wide and phone: columns × pitch, rows × pitch (the canvas draws the units into it)
+const gridStyle = (n: number, cols: [number, number], p: [number, number]) =>
+  `--w1:${r2(cols[0] * p[0])}px;--h1:${r2(Math.ceil(n / cols[0]) * p[0])}px;--w2:${r2(cols[1] * p[1])}px;--h2:${r2(Math.ceil(n / cols[1]) * p[1])}px`;
+
+// the conversion curve as a true chart, in percent of its box: x is time (years), y is the rate. The pins sit on the line
+// at their dates (between two readings the line is straight, so a pin's height is read off it).
+const T0 = 2024.3, T1 = 2025.7;
+const X = (t: number) => r2(((t - T0) / (T1 - T0)) * 100);
+const Y = (v: number) => r2(6 + (1 - v / 5.1) * 88);
+const P = CONVERSION.points;
+const vAt = (t: number) => {
+  for (let i = 1; i < P.length; i++) if (t <= P[i].t) { const f = (t - P[i - 1].t) / (P[i].t - P[i - 1].t); return P[i - 1].v + f * (P[i].v - P[i - 1].v); }
+  return P[P.length - 1].v;
+};
+const cpts = P.map((p) => ({ ...p, x: X(p.t), y: Y(p.v) }));
+const cline = cpts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+const pins = PINS.map((p) => ({ ...p, x: X(p.t), y: Y(vAt(p.t)) }));
+
+const rows = PATH.map((r) => ({ ...r, d: doorOf(r.door) }));
+
+// the hazmat glimpse's placard leaf (same table as /lab/r3/)
+type Leaf = { cx: number; cy: number; hw: number; hh: number; face: string; band?: string; line?: string };
+const LEAF: Record<string, Leaf> = {
+  [`${SITE}/hazmat/glimpse.webp`]: { cx: 50, cy: 47.92, hw: 50.89, hh: 38.17, face: '#FDFDFD', band: '2.95,50 50,2.95 97.05,50 94.38,50 50,5.62 5.62,50' },
+  [`${SITE}/shared/doors/hazmat-placard.webp`]: { cx: 49.84, cy: 42.31, hw: 33.55, hh: 25.5, face: '#F2F2EE', line: '50,7 91,47 9,47' },
+};
+---
+<Shell
+  title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+  description="I build where buyers find and try the product, and own the number it moves: conversion on squirro.com from 0.6% to 5.1%. A one-person web team that ships with AI agents, through tests and evals."
+  page="front-uniform"
+  ground="#F3F4F5"
+>
+  <link slot="head" rel="preload" href={`${SITE}/front-uniform/fonts/fragment-mono-latin.woff2`} as="font" type="font/woff2" crossorigin="anonymous" />
+
+  <header class="u-top">
+    <div class="hero-id">
+      <img class="hero-face" src={FACE} width="96" height="96" alt="" fetchpriority="high" decoding="async" />
+      <div>
+        <h1 class="hero-name">Dawood Kamar</h1>
+        <p class="hero-role">Switzerland</p>
+      </div>
+    </div>
+    <nav class="u-nav" aria-label="Main">
+      <a href="#system">How I ship</a>
+      <a href="#path">Path</a>
+      <a href={`${SITE}/thoughts/`}>Thoughts</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="u">
+    <!-- ------------------------------------------------------------ hero: the builder, then the number it moves -->
+    <section class="hero" aria-label="Introduction">
+      <p class="hero-kicker"><span>{TITLE} at Squirro.</span> <span>One-person web team.</span></p>
+      <p class="hero-claim">
+        <span class="w" data-wipe="load"><span class="w-in">I build where</span></span>
+        <span class="w" data-wipe="load" style="--d:0.06s"><span class="w-in">buyers find and</span></span>
+        <span class="w" data-wipe="load" style="--d:0.12s"><span class="w-in">try the product,</span></span>
+        <span class="w" data-wipe="load" style="--d:0.18s"><span class="w-in">and own the</span></span>
+        <span class="w" data-wipe="load" style="--d:0.24s"><span class="w-in">number it moves.</span></span>
+      </p>
+
+      <div class="proof">
+        <p class="proof-fig w" data-wipe="load" style="--d:0.32s"><span class="w-in"><Fig text={`${CONVERSION.from} → ${CONVERSION.to}`} /></span></p>
+        <p class="proof-cap">{CONVERSION.label}</p>
+      </div>
+
+      <!-- The work behind the 8x: his dated changes pinned on the curve (lab/r3/research/squirro-wayback/EVIDENCE.md),
+           A/B testing as a practice along the whole of it, and the demo page before he started and today at either end. -->
+      <figure class="trail" aria-label="Conversion on squirro.com rose from 0.6% in Q2 2024 to 2.4% in Q1 2025 and 5.1% in Q3 2025. Pinned on the line by date: the changes I made.">
+        <div class="shot shot--before">
+          <p class="shot-lab">{PAIR.before.label}</p>
+          <img src={PAIR.before.src} width="640" height="400" alt={PAIR.before.alt} decoding="async" />
+        </div>
+        <div class="trail-mid">
+          <div class="trail-area" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line x1="0" x2="100" y1="100" y2="100" class="trail-axis" />
+              <path d={cline} class="trail-line" />
+            </svg>
+            {pins.map((p, i) => <i class="pm" data-n={i + 1} style={`--x:${p.x};--y:${p.y};--i:${i}`}></i>)}
+            {cpts.map((p, i) => <span class={`tp${i === cpts.length - 1 ? ' tp--now' : ''}`} style={`--x:${p.x};--y:${p.y};--i:${i}`}><b>{p.label}</b></span>)}
+          </div>
+          <ol class="pins">
+            {pins.map((p, i) => (
+              <li style={`--x:${p.x};--room:${r2((pins[i + 1]?.x ?? 100) - p.x)};--i:${i}`}><span class="pin-date">{p.date}</span> <span class="pin-t">{p.text}</span></li>
+            ))}
+          </ol>
+          <p class="ab">{AB}</p>
+        </div>
+        <div class="shot shot--after">
+          <p class="shot-lab">{PAIR.after.label}</p>
+          <img src={PAIR.after.src} width="640" height="400" alt={PAIR.after.alt} decoding="async" />
+        </div>
+      </figure>
+    </section>
+
+    <!-- ------------------------------------------------------------ the system: how the work ships -->
+    <section id="system" class="sys" aria-label="How I ship" data-flow={JSON.stringify(FLOW)}>
+      <canvas class="flow" aria-hidden="true"></canvas>
+      <div class="lanes-head">
+        <ol class="lanes-names">
+          {LANES.map((l) => <li data-lane={l.id}>{l.name}</li>)}
+        </ol>
+      </div>
+
+      {BANDS.map((b) => (
+        <section id={b.id === 'ship' ? 'shipped' : undefined} class={`band band--${b.id}`} data-band={b.id} aria-labelledby={`band-${b.id}`}>
+          <div class="band-head">
+            <div class="band-sticky">
+              <h2 id={`band-${b.id}`} class="band-word w" data-w={b.word}><span class="w-in">{b.word}</span></h2>
+              {b.line && <p class="band-line">{b.line}</p>}
+              {b.id === 'person' && (
+                <>
+                  <p class="story"><i class="story-mark" aria-hidden="true"></i>{STORY}</p>
+                  <figure class="ink">
+                    <span class="ink-block" aria-hidden="true"></span>
+                    <img src={INK} width="720" height="960" alt="Ink drawing of Dawood, smiling" loading="lazy" decoding="async" />
+                  </figure>
+                </>
+              )}
+              {b.id === 'ship' && (
+                <>
+                  <button class="again" type="button" data-run-again hidden>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 8.4A5.2 5.2 0 1 1 11.6 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /><path d="M12.4 1.6v3.2H9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    <span>Run again</span>
+                  </button>
+                  <div class="also">
+                    <ul class="also-list rl" aria-label="Also shipped">
+                      {ALSO.map((a, i) => (
+                        <li class="rl-it also-it" style={`--i:${i}`}>
+                          <p class="also-fig"><Fig text={a.fig} /></p>
+                          <p class="also-t">{a.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <div class="band-lanes">
+            {b.cells.map((c, li) => (
+              <div class={`cell cell--${c.kind}`} data-lane={LANES[li].id} role="group" aria-label={LANES[li].name}>
+                <i class="node" data-node={b.id} aria-hidden="true"></i>
+                {c.kind === 'text' && <p class="cell-t">{c.text}</p>}
+                {c.kind === 'checks' && (
+                  <ul class="checks">
+                    {c.checks.map((k) => (
+                      <li class={`ck${k.story ? ' ck--story' : ''}`} data-from={k.from} data-to={k.to}>
+                        <svg class="ck-box" viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" rx="1.5" /><path d="M3 6.2l2 2 4-4.4" /></svg>
+                        <span class="ck-l">{k.label}</span>
+                        {k.to !== undefined && <span class="ck-n"><Fig text={`${fmt(k.from ?? 0)} → ${fmt(k.to)}`} class="ck-fig" /></span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {c.kind === 'eval' && (
+                  <>
+                    <div class="grid" data-grid="eval" data-n={c.n} data-cols={c.cols.join(',')} style={gridStyle(c.n, c.cols, c.pitch)}></div>
+                    <p class="ev"><b class="fig" data-count={c.pass}>{c.pass}</b> {c.text}</p>
+                  </>
+                )}
+                {c.kind === 'person' && <p class="cell-t"><mark class="hl">{c.text}</mark></p>}
+                {c.kind === 'ship' && (
+                  <>
+                    <p class="big"><b class="fig" data-count={c.n}>{fmt(c.n)}</b></p>
+                    <p class="cell-t cell-t--ship">{c.text}</p>
+                    <div class="grid" data-grid="ship" data-n={c.n} data-cols={c.cols.join(',')} style={gridStyle(c.n, c.cols, c.pitch)}></div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <!-- ------------------------------------------------------------ the path: one more lane, 2009 to now -->
+    <section id="path" class="band band--path" data-band="path" aria-labelledby="band-path">
+      <div class="band-head">
+        <div class="band-sticky">
+          <h2 id="band-path" class="band-word w" data-w="Path"><span class="w-in">Path</span></h2>
+          <p class="band-line">{PATH_LINE}</p>
+        </div>
+      </div>
+      <div class="plane" data-prail>
+        <i class="prail-track" aria-hidden="true"><i class="prail-fill"></i><i class="prail-unit"></i></i>
+        <ol class="prail">
+          {rows.map((r) => (
+            <li
+              id={r.id}
+              class={`srow${r.d ? ' srow--door' : ''}`}
+              data-door-row={r.d ? '' : undefined}
+              data-tone={r.d?.tone}
+              data-world={r.d?.id}
+              data-shipping={r.shipping ? '' : undefined}
+            >
+              <i class="node pnode" aria-hidden="true"></i>
+              {r.d && (
+                <><i class="srow-tint" aria-hidden="true"></i><i class="srow-grain" aria-hidden="true"></i></>
+              )}
+              <div class="srow-cap">
+                <p class="srow-years">{r.years}</p>
+                <h3 class="srow-name">{r.name}</h3>
+                {r.sub && <p class="srow-sub">{r.sub}</p>}
+                {r.d && (
+                  <a class="door" href={r.d.href} aria-label={`Step inside: ${r.d.name}, ${r.d.length}`} data-door={r.d.id} data-door-img={r.d.glimpse} data-door-ground={r.d.ground} data-door-tone={r.d.tone} data-door-through={r.d.through ? '' : undefined}>
+                    <svg class="door-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true"><path d="M2.5 18.5V2.5h9v16" fill="none" stroke="currentColor" stroke-width="1.4" /><path class="door-leaf" d="M2.5 2.5l6 1.6v15.4l-6-1" fill="currentColor" /></svg>
+                    <span>Step inside</span>
+                  </a>
+                )}
+              </div>
+              {r.d && (
+                <div class="glimpse" data-door-glimpse data-reveal aria-hidden="true">
+                  <div class="glimpse-in">
+                    <div class="glimpse-art">
+                      <img src={r.d.glimpse} alt="" width="600" height="800" loading="lazy" decoding="async" />
+                      {r.d.id === 'chemistry' && (
+                        <div class="sig sig--drop"><b class="sig-drop"></b><span class="sig-dip"></span><span class="sig-glint"></span><span class="sig-rings"><i></i><i></i><i></i></span></div>
+                      )}
+                      {r.d.id === 'hazmat' && LEAF[r.d.glimpse] && (
+                        <div class="sig sig--leaf" style={`--cx:${LEAF[r.d.glimpse].cx};--cy:${LEAF[r.d.glimpse].cy};--hw:${LEAF[r.d.glimpse].hw};--hh:${LEAF[r.d.glimpse].hh}`}>
+                          <svg class="sig-leaf" viewBox="0 0 100 50" preserveAspectRatio="none">
+                            <polygon points="50,0 100,50 0,50" fill={LEAF[r.d.glimpse].face} />
+                            {LEAF[r.d.glimpse].band && <polygon points={LEAF[r.d.glimpse].band} fill="#0A0A0A" />}
+                            {LEAF[r.d.glimpse].line && <polygon points={LEAF[r.d.glimpse].line} fill="none" stroke="#111" stroke-width="1.3" vector-effect="non-scaling-stroke" />}
+                          </svg>
+                        </div>
+                      )}
+                      {r.d.id === 'workshop' && <div class="sig sig--beacon"><b></b></div>}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ contact: the last band; a message is the next unit -->
+    <section id="contact" class="band band--contact" data-band="contact" aria-labelledby="band-contact">
+      <div class="band-head">
+        <div class="band-sticky">
+          <h2 id="band-contact" class="band-word w" data-w="Contact"><span class="w-in">Contact</span></h2>
+          <p class="band-line">Write to me.</p>
+          <ul class="contact-links">
+            <li><a class="ul" href="https://linkedin.com/in/dawood-kamar" rel="noopener">LinkedIn</a></li>
+            <li><a class="ul" href={`${SITE}/cv/`}>CV</a></li>
+            <li><a class="ul" href={`${SITE}/thoughts/`}>Thoughts</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="clane">
+        <i class="node cnode" aria-hidden="true"></i>
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Dawood Kamar</p>
+    <p class="foot-role">{TITLE} at Squirro. Switzerland.</p>
+    <a class="foot-top ul" href="#main">Back to the top</a>
+  </footer>
+</Shell>
+
+<script>
+  import '../../../../../lab/r3/front-uniform/uniform.js';
+</script>

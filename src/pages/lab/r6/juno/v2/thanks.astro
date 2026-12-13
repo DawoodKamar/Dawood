@@ -1,0 +1,20 @@
+---
+import Head from '../../../../../lab/r6/juno/Head.astro';
+import { BASE, LINKS } from '../../../../../lab/r6/juno/shared';
+import '../../../../../lab/r6/juno/v2/v2.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="Message sent, Dawood Kamar" description="Your message reached Dawood Kamar." fonts={['literata.woff2']} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main id="main" class="wrap ty">
+      <h1>Message sent.</h1>
+      <p>It’s with me now. I’ll reply to the email address you gave.</p>
+      <p><a href={`${BASE}/v2/`}>Back to the front page</a></p>
+      <p><a href={LINKS.cv}>Read the CV</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+---
+import Shell from '../../../../lab/r4/yankee/Shell.astro';
+import Portrait from '../../../../lab/r4/yankee/Portrait.astro';
+import Arrow from '../../../../lab/r4/yankee/Arrow.astro';
+import { chapters } from '../../../../lab/r4/yankee/chapters';
+
+const proof = [
+  ['Jun 2024', 'One goal, “Book a Demo”.'],
+  ['Sep 2024', 'Form opens in place.'],
+  ['Q1 2025', 'Conversion reaches 2.4%.'],
+  ['May 2025', 'First ungated tour.'],
+];
+const metrics = [
+  ['Blog mobile performance','58','92'],
+  ['Critical accessibility errors','16','0'],
+  ['PRs through CI','217'],
+  ['Passing tests','707','1,628'],
+];
+---
+<Shell title="Dawood Kamar · Website & Product-Led Growth Lead at Squirro"
+  description="I build the demos buyers try before talking to sales. How conversion on squirro.com grew from 0.6% to 5.1%, what I ship with AI agents, and where I started.">
+  <main id="main" class="y-wrap">
+    <section class="hero" aria-label="Introduction">
+      <div class="pitch">
+        <p class="role">Website &amp; Product-Led Growth Lead at <a class="underline" href="https://www.squirro.com">Squirro<Arrow dir="out"/></a></p>
+        <h1>I build the demos<br/> buyers try before<br/> talking to sales.</h1>
+        <div class="result">
+          <p class="rate" aria-label="Conversion rose from 0.6% in Q2 2024 to 5.1% in Q3 2025"><span>0.6%<small class="date">Q2 2024</small></span>
+            <svg aria-hidden="true" width="94" height="54" viewBox="0 0 94 54" fill="none" stroke="currentColor" stroke-width="5"><path d="M1 27h89M65 2l25 25-25 25"/></svg>
+            <strong>5.1%<small class="date">Q3 2025</small></strong>
+          </p>
+          <a href="#work" class="metric-link">squirro.com · Page views to form submissions <Arrow dir="down" /></a>
+        </div>
+      </div>
+      <p class="intro">I’m a one-person web team. I direct AI agents and approve what ships.</p>
+      <Portrait />
+    </section>
+
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="section-grid">
+        <div>
+          <h2 id="work-title">Behind the 8×</h2>
+          <p>I kept A/B testing headlines, layouts and forms.</p>
+          <ol class="history">
+            {proof.map(([date,text])=><li><span class="date">{date}</span><p>{text}</p></li>)}
+          </ol>
+        </div>
+        <div class="today-work">
+          <figure class="evidence">
+            <div class="captures">
+              <a href="/lab/r4/yankee/demo-2024.webp" target="_blank" rel="noopener">
+                <img src="/lab/r4/yankee/demo-2024.webp" width="1440" height="900" alt="The single-step demo form on the homepage." loading="lazy"/>
+                <span>Dec 2024 · 8 fields <Arrow dir="out"/></span>
+              </a>
+              <a href="/lab/r4/yankee/demo-2026.webp" target="_blank" rel="noopener">
+                <img src="/lab/r4/yankee/demo-2026.webp" width="1440" height="900" alt="The new demo form asks for an email address on step one." loading="lazy"/>
+                <span>Dec 2026 · Email first <Arrow dir="out"/></span>
+              </a>
+            </div>
+          </figure>
+          <p>The form now takes two steps. I built the <a class="underline" href="https://www.squirro.com/demo-center">Demo Center<Arrow dir="out"/></a>. One tour system runs 19&nbsp;demos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="method section" aria-labelledby="method-title">
+      <div class="section-grid">
+        <div>
+          <h2 id="method-title">The AI proposes.<br/> A person applies.</h2>
+          <p>After my platform’s 37-minute outage, I added a CI check that opens every page.</p>
+        </div>
+        <div class="outcomes">
+          {['Squirro','My multi-tenant Next.js platform'].map((name,i)=>
+            <div>
+              <h3>{name}</h3>
+              {metrics.slice(2*i,2*i+2).map(([label,from,to])=><div class="outcome">
+                <span>{label}</span><b>{from}{to && <><Arrow /><strong>{to}</strong></>}</b>
+              </div>)}
+            </div>
+          )}
+        </div>
+      </div>
+      <div class="projects">
+        <p><a class="underline" href="https://www.squirro.com/neo">Squirro Neo<Arrow dir="out"/></a><span>33 pages with AI agents in five weeks. Zero broken links.</span></p>
+        <p><b>Side project</b><span>My French phone agent passed 52/60 test calls at a median 1.3&nbsp;s a turn.</span></p>
+        <p><a class="underline" href="https://scggroupllc.com">Freelance<Arrow dir="out"/></a><span>I built SCG from supplied designs. First visit 11.6&nbsp;MB to 0.8&nbsp;MB.</span></p>
+      </div>
+    </section>
+
+    <section id="path" class="path section" aria-labelledby="path-title">
+      <div class="section-grid">
+        <h2 id="path-title">Before the web</h2>
+        <p>Shipping software other businesses use since 2018. My first app ran work orders for mechanics and a fleet company.</p>
+      </div>
+      <ol class="chapters">
+        {chapters.map((c) => <li id={c.row} data-door-row>
+          <a href={c.href} data-door={c.id} data-door-img={c.glimpse} data-door-ground={c.ground} data-door-tone={c.tone}
+            aria-label={c.name + ', '+c.roomYears+'. Enter, '+c.length}>
+            <div class="window glass" data-door-glimpse data-subject={c.center} style={'--subject:'+(c.center*100)+'%'}>
+              <img src={c.glimpse} alt="" width="900" height="1200" loading="lazy" decoding="async" />
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <div class="room">
+              <span class="date">{c.roomYears}</span>
+              <h3>{c.name}</h3>
+              <span class="enter">Enter <Arrow /></span>
+            </div>
+          </a>
+        </li>)}
+      </ol>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-grid">
+        <h2 id="contact-title">Say hello.</h2>
+        <form name="contact" method="POST" action="/lab/r4/yankee/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-astro-reload>
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <label>Name<input type="text" name="name" required autocomplete="name" pattern={String.raw`.*\S.*`} /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Message<textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="y-button">Send message <Arrow /></button>
+        </form>
+      </div>
+    </section>
+  </main>
+</Shell>
+<script>
+  import '../../../../lab/r4/yankee/page.js';
+</script>

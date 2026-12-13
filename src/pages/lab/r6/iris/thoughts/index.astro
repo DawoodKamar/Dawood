@@ -1,0 +1,30 @@
+---
+import Page from '../../../../../lab/r6/iris/Page.astro';
+import { BASE, getPosts, fmtDate } from '../../../../../lab/r6/iris/data';
+const posts = await getPosts();
+---
+<Page title="Writing, Dawood Kamar" description="Notes from Dawood Kamar on AI and work, focus, place and writing plainly.">
+  <header class="pg-head">
+    <h1 class="pg-title">Writing</h1>
+    <p class="pg-lead">Notes on AI and work, focus, place and writing plainly. I publish when I have something specific to say.</p>
+  </header>
+  {posts.length ? (
+    <ul class="posts pg-list">
+      {posts.map((p) => (
+        <li>
+          <a class="post" href={`${BASE}/thoughts/${p.id}/`}>
+            <span class="post-title">{p.data.title}</span>
+            <span class="post-desc">{p.data.description}</span>
+            <span class="post-meta">
+              <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+              <span>{p.data.category}</span>
+              {p.data.draft && <span class="draft">Draft</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="pg-list">Nothing published yet. The first notes are being written.</p>
+  )}
+</Page>

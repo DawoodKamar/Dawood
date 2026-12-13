@@ -1,0 +1,12 @@
+v6 compare phone 0 [ 390, 844, 3 ] first [ 81, 16.7, 16.8 ] fcp [ 'first-contentful-paint', 152 ]
+180px flick 67 16.7 16.7 0 0 0.6% - 
+slow drag 104 16.7 16.8 0 0 2.4% - 
+continuous 246 16.7 16.8 0 0 5.1% - 
+taps 274 16.8 16.8 0 0 5.1% - 
+first scroll 0 121 16.8 16.8 0 608 5.1% - 
+first scroll 1 117 16.8 16.8 0 609 5.1% - 
+v6 compare desk 0 [ 1440, 900, 1 ] first [ 87, 16.8, 33.3 ] fcp [ 'first-contentful-paint', 48 ]
+mouse drag 202 16.8 50 1 0 5.1% - [[50,2237,0,"sol5"],[33.3,3704,0,"sol5"]]
+taps 278 16.7 16.8 0 0 5.1% - 
+first scroll 0 88 16.7 16.8 0 762 5.1% - 
+first scroll 1 89 16.8 16.8 0 762 5.1% - 

@@ -1,0 +1,57 @@
+---
+import { VERSIONS } from '../../../lab/versions';
+const rounds = [...new Set(VERSIONS.map(v => v.round))];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Every version</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #f4f4f1; color: #111; }
+    header { padding: 28px 20px 8px; max-width: 1400px; margin: auto; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    header p { margin: 0; color: #555; }
+    section { max-width: 1400px; margin: auto; padding: 16px 20px; }
+    h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #555; margin: 24px 0 10px; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+    article { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+    .shots { display: grid; grid-template-columns: 1fr 2.2fr; gap: 8px; align-items: start; }
+    .shots img { width: 100%; height: auto; border: 1px solid #e3e3e3; border-radius: 6px; display: block; }
+    h3 { margin: 10px 0 2px; font-size: 17px; }
+    h3 a { color: inherit; }
+    .angle { margin: 0; color: #444; }
+    .note { margin: 4px 0 0; color: #a33; font-size: 13px; }
+    .links { margin-top: 6px; font-size: 13px; }
+    .links a { color: #2a3bdc; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Every version</h1>
+    <p>All front pages built so far, newest rounds last. Phone and desktop first screens; tap a name to open it.</p>
+  </header>
+  {rounds.map(r => (
+    <section>
+      <h2>{r}</h2>
+      <div class="grid">
+        {VERSIONS.filter(v => v.round === r).map(v => (
+          <article id={v.id}>
+            <div class="shots">
+              <a href={v.route}><img src={`/lab/versions/shots/${v.id}-390.webp`} width="390" height="844" alt={`${v.name} on a phone`} loading="lazy" /></a>
+              <a href={v.route}><img src={`/lab/versions/shots/${v.id}-1440.webp`} width="1440" height="900" alt={`${v.name} on a desktop`} loading="lazy" /></a>
+            </div>
+            <h3><a href={v.route}>{v.name}</a></h3>
+            <p class="angle">{v.angle}</p>
+            {v.note && <p class="note">{v.note}</p>}
+            <div class="links"><a href={v.route}>Open</a><a href={`/lab/versions/shots/${v.id}-390-full.webp`}>Full phone page</a></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</body>
+</html>

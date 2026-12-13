@@ -1,0 +1,80 @@
+[
+  {
+    "dpr": 1.13,
+    "shadow": 2,
+    "mods": [
+      true
+    ],
+    "width": 440,
+    "frames": 126,
+    "p50": 17,
+    "p95": 17,
+    "max": 50,
+    "over34": 1
+  },
+  {
+    "dpr": 1.13,
+    "shadow": 0,
+    "mods": [
+      true
+    ],
+    "width": 440,
+    "frames": 126,
+    "p50": 17,
+    "p95": 17,
+    "max": 33,
+    "over34": 0
+  },
+  {
+    "dpr": 0.94,
+    "shadow": 0,
+    "mods": [
+      true
+    ],
+    "width": 366,
+    "frames": 126,
+    "p50": 17,
+    "p95": 17,
+    "max": 17,
+    "over34": 0
+  },
+  {
+    "dpr": 1.05,
+    "shadow": 1,
+    "mods": [
+      true
+    ],
+    "width": 409,
+    "frames": 126,
+    "p50": 17,
+    "p95": 17,
+    "max": 17,
+    "over34": 0
+  },
+  {
+    "dpr": 1.05,
+    "shadow": 0,
+    "mods": [
+      true
+    ],
+    "width": 409,
+    "frames": 126,
+    "p50": 17,
+    "p95": 17,
+    "max": 33,
+    "over34": 0
+  },
+  {
+    "dpr": 1.13,
+    "shadow": 2,
+    "mods": [
+      true
+    ],
+    "width": 440,
+    "frames": 126,
+    "p50": 17,
+    "p95": 17,
+    "max": 50,
+    "over34": 1
+  }
+]

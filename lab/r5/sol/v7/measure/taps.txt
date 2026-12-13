@@ -1,0 +1,7 @@
+base over 25 0 max 0 over 35 0 patch 0 []
+refresh over 25 0 max 0 over 35 0 patch 1 []
+late over 25 0 max 0 over 35 0 patch 1 []
+async over 25 0 max 0 over 35 0 patch 1 []
+stage over 25 0 max 0 over 35 0 patch 1 []
+retained over 25 0 max 0 over 35 0 patch 0 []
+v5 over 25 1 max 33 over 35 0 patch 0 []

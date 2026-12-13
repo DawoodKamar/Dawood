@@ -1,0 +1,6 @@
+desktop chemistry [ '5/0011', '21/1111', '59/1111 exposed', '514/1111 exposed' ]
+desktop workshop [ '5/0100', '22/1111', '59/1111 exposed', '499/1111 exposed' ]
+desktop hazmat [ '7/0011', '34/1111', '81/1111 exposed', '472/1111 exposed' ]
+phone chemistry [ '5/0001', '23/1111', '92/1111 exposed', '526/1111 exposed' ]
+phone workshop [ '5/0100', '22/1111', '73/1111 exposed', '456/1111 exposed' ]
+phone hazmat [ '6/0010', '24/1111', '95/1111 exposed', '461/1111 exposed' ]

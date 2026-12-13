@@ -1,0 +1,570 @@
+{
+  "report": [
+    {
+      "w": 360,
+      "h": 640,
+      "sections": {
+        ".story": {
+          "y": 1761,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"workshop\"]": {
+          "y": 2259,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"hazmat\"]": {
+          "y": 2492,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"chemistry\"]": {
+          "y": 2725,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".test-left h2": {
+          "y": 3022,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".check": {
+          "y": 3404,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".lesson h2": {
+          "y": 4048,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".contact h2": {
+          "y": 4407,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "#body": {
+          "y": 4833,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "footer": {
+          "y": 4870,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        }
+      },
+      "line": [
+        {
+          "y": 490,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.999996,
+          "arrow": "hidden"
+        },
+        {
+          "y": 586,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.843208,
+          "arrow": "hidden"
+        },
+        {
+          "y": 722,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.334689,
+          "arrow": "hidden"
+        },
+        {
+          "y": 778,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.131048,
+          "arrow": "hidden"
+        },
+        {
+          "y": 810,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.0372405,
+          "arrow": "hidden"
+        },
+        {
+          "y": 850,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        {
+          "y": 890,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        }
+      ],
+      "ink": {
+        "endMs": 460,
+        "tipMs": 460
+      },
+      "start": {
+        "y": 0,
+        "focus": "top",
+        "away": false,
+        "visible": true,
+        "remaining": 1,
+        "arrow": "hidden"
+      },
+      "firstScroll": {
+        "y": 100,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 1,
+        "arrow": "hidden"
+      },
+      "work": {
+        "y": 640,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      },
+      "write": {
+        "y": 4600,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      },
+      "message": {
+        "y": 4600,
+        "focus": "body",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      }
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "sections": {
+        ".story": {
+          "y": 1937,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"workshop\"]": {
+          "y": 2460,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"hazmat\"]": {
+          "y": 2707,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"chemistry\"]": {
+          "y": 2954,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".test-left h2": {
+          "y": 3261,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".check": {
+          "y": 3665,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".lesson h2": {
+          "y": 4332,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".contact h2": {
+          "y": 4693,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "#body": {
+          "y": 5080,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "footer": {
+          "y": 5080,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        }
+      },
+      "line": [
+        {
+          "y": 546,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 1,
+          "arrow": "hidden"
+        },
+        {
+          "y": 651,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.843744,
+          "arrow": "hidden"
+        },
+        {
+          "y": 799,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.335187,
+          "arrow": "hidden"
+        },
+        {
+          "y": 860,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.131211,
+          "arrow": "hidden"
+        },
+        {
+          "y": 895,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.0369175,
+          "arrow": "hidden"
+        },
+        {
+          "y": 939,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        {
+          "y": 982,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        }
+      ],
+      "ink": {
+        "endMs": 460,
+        "tipMs": 460
+      },
+      "start": {
+        "y": 0,
+        "focus": "top",
+        "away": false,
+        "visible": true,
+        "remaining": 1,
+        "arrow": "hidden"
+      },
+      "firstScroll": {
+        "y": 100,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 1,
+        "arrow": "hidden"
+      },
+      "work": {
+        "y": 844,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      },
+      "write": {
+        "y": 4965,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      },
+      "message": {
+        "y": 4965,
+        "focus": "body",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      }
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "sections": {
+        ".story": {
+          "y": 1924,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"workshop\"]": {
+          "y": 2609,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"hazmat\"]": {
+          "y": 2609,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "[data-door=\"chemistry\"]": {
+          "y": 2609,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".test-left h2": {
+          "y": 3414,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".check": {
+          "y": 3514,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".lesson h2": {
+          "y": 4311,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        ".contact h2": {
+          "y": 4766,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "#body": {
+          "y": 5064,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        "footer": {
+          "y": 5242,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        }
+      },
+      "line": [
+        {
+          "y": 398,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 1,
+          "arrow": "hidden"
+        },
+        {
+          "y": 549,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.843418,
+          "arrow": "hidden"
+        },
+        {
+          "y": 762,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.334969,
+          "arrow": "hidden"
+        },
+        {
+          "y": 850,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.130671,
+          "arrow": "hidden"
+        },
+        {
+          "y": 900,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0.0371343,
+          "arrow": "hidden"
+        },
+        {
+          "y": 963,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        },
+        {
+          "y": 1026,
+          "focus": "top",
+          "away": true,
+          "visible": false,
+          "remaining": 0,
+          "arrow": "visible"
+        }
+      ],
+      "ink": {
+        "endMs": 460,
+        "tipMs": 460
+      },
+      "start": {
+        "y": 0,
+        "focus": "top",
+        "away": false,
+        "visible": true,
+        "remaining": 1,
+        "arrow": "hidden"
+      },
+      "firstScroll": {
+        "y": 100,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 1,
+        "arrow": "hidden"
+      },
+      "work": {
+        "y": 900,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      },
+      "write": {
+        "y": 4953,
+        "focus": "top",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      },
+      "message": {
+        "y": 4672,
+        "focus": "body",
+        "away": true,
+        "visible": false,
+        "remaining": 0,
+        "arrow": "visible"
+      }
+    }
+  ],
+  "issues": [],
+  "errors": []
+}

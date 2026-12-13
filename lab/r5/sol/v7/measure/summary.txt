@@ -1,0 +1,32 @@
+v5 phone {"visits":2,"errors":[],"fcp":{"n":2,"min":52,"median":108,"max":164},"drag":{"n":6,"p95":16.8,"maximum":16.8},"tap":{"n":2,"p95":16.7,"maximum":16.8},"first":{"n":4,"p95":16.8,"maximum":16.8},"tour":{"n":2,"p95":16.7,"maximum":16.8},"trip":{"n":12,"min":929,"median":990.5,"max":1076},"entry":{"n":6,"p95":16.8,"maximum":250},"exit":{"n":6,"p95":16.8,"maximum":50}}
+v5 desk {"visits":2,"errors":[],"fcp":{"n":2,"min":44,"median":46,"max":48},"drag":{"n":2,"p95":16.8,"maximum":33.4},"tap":{"n":2,"p95":16.8,"maximum":33.3},"first":{"n":4,"p95":16.7,"maximum":16.8},"tour":{"n":2,"p95":16.8,"maximum":16.8},"trip":{"n":12,"min":968,"median":1041.5,"max":1112},"entry":{"n":6,"p95":33.4,"maximum":333.3},"exit":{"n":6,"p95":33.4,"maximum":116.7}}
+v7 phone {"visits":2,"errors":[],"fcp":{"n":2,"min":72,"median":108,"max":144},"drag":{"n":6,"p95":16.7,"maximum":16.8},"tap":{"n":2,"p95":16.8,"maximum":66.7},"first":{"n":4,"p95":16.8,"maximum":16.8},"tour":{"n":2,"p95":16.8,"maximum":16.8},"trip":{"n":12,"min":795,"median":822,"max":831},"entry":{"n":6,"p95":16.8,"maximum":250},"exit":{"n":6,"p95":16.8,"maximum":66.7}}
+inner legs [
+  [ 'open workshop', 830, 83.4, 0 ],
+  [ 'return workshop', 820, 33.3, 33.3 ],
+  [ 'open hazmat', 795, 83.4, 50.1 ],
+  [ 'return hazmat', 820, 66.7, 0 ],
+  [ 'open chemistry', 822, 33.3, 216.7 ],
+  [ 'return chemistry', 828, 33.3, 0 ],
+  [ 'open workshop', 822, 50, 33.4 ],
+  [ 'return workshop', 830, 33.4, 33.3 ],
+  [ 'open hazmat', 804, 66.6, 33.3 ],
+  [ 'return hazmat', 820, 66.6, 0 ],
+  [ 'open chemistry', 831, 33.3, 250 ],
+  [ 'return chemistry', 827, 33.4, 0 ]
+]
+v7 desk {"visits":2,"errors":[],"fcp":{"n":2,"min":48,"median":48,"max":48},"drag":{"n":2,"p95":16.8,"maximum":33.3},"tap":{"n":2,"p95":16.8,"maximum":33.3},"first":{"n":4,"p95":16.8,"maximum":16.8},"tour":{"n":2,"p95":16.8,"maximum":33.3},"trip":{"n":12,"min":792,"median":812,"max":836},"entry":{"n":6,"p95":33.4,"maximum":316.7},"exit":{"n":6,"p95":33.3,"maximum":66.6}}
+inner legs [
+  [ 'open workshop', 836, 50, 33.4 ],
+  [ 'return workshop', 826, 50, 0 ],
+  [ 'open hazmat', 822, 33.3, 33.3 ],
+  [ 'return hazmat', 799, 33.4, 0 ],
+  [ 'open chemistry', 830, 33.3, 300 ],
+  [ 'return chemistry', 797, 33.4, 0 ],
+  [ 'open workshop', 813, 50, 33.4 ],
+  [ 'return workshop', 811, 66.6, 0 ],
+  [ 'open hazmat', 792, 33.4, 33.3 ],
+  [ 'return hazmat', 794, 50, 0 ],
+  [ 'open chemistry', 831, 33.3, 316.7 ],
+  [ 'return chemistry', 796, 33.4, 0 ]
+]

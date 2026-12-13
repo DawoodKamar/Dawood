@@ -1,0 +1,96 @@
+{
+  "samples": [
+    {
+      "a": 280,
+      "bx": 100,
+      "duration": 191,
+      "hold": 0,
+      "start": 280,
+      "end": 100,
+      "travel": -180,
+      "actualPause": 10,
+      "choice": 6,
+      "y": 0,
+      "target": 6
+    },
+    {
+      "a": 280,
+      "bx": 100,
+      "duration": 195,
+      "hold": 80,
+      "start": 280,
+      "end": 100,
+      "travel": -180,
+      "actualPause": 95,
+      "choice": 6,
+      "y": 0,
+      "target": 6
+    },
+    {
+      "a": 280,
+      "bx": 100,
+      "duration": 202,
+      "hold": 101,
+      "start": 280,
+      "end": 100,
+      "travel": -180,
+      "actualPause": 132,
+      "choice": 24,
+      "y": 0,
+      "target": 24
+    },
+    {
+      "a": 100,
+      "bx": 280,
+      "duration": 195,
+      "hold": 103,
+      "start": 100,
+      "end": 280,
+      "travel": 180,
+      "actualPause": 124,
+      "choice": 24,
+      "y": 0,
+      "target": 24
+    },
+    {
+      "a": 280,
+      "bx": 100,
+      "duration": 196,
+      "hold": 170,
+      "start": 280,
+      "end": 100,
+      "travel": -180,
+      "actualPause": 201,
+      "choice": 24,
+      "y": 0,
+      "target": 24
+    },
+    {
+      "a": 280,
+      "bx": 100,
+      "duration": 829,
+      "hold": 0,
+      "start": 280,
+      "end": 100,
+      "travel": -180,
+      "actualPause": 32,
+      "choice": 24,
+      "y": 0,
+      "target": 24
+    },
+    {
+      "a": 100,
+      "bx": 280,
+      "duration": 776,
+      "hold": 160,
+      "start": 100,
+      "end": 280,
+      "travel": 180,
+      "actualPause": 178,
+      "choice": 24,
+      "y": 0,
+      "target": 24
+    }
+  ],
+  "issues": 0
+}

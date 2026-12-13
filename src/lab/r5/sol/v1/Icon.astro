@@ -1,0 +1,19 @@
+---
+interface Props { name?: 'down'|'up'|'open'|'drag'|'fan'|'send'|'diagonal'|'close'|'expand'|'tick' }
+const { name='open' }=Astro.props;
+const paths = {
+  down:'M12 3v17M4 12l8 8 8-8',
+  up:'M12 21V4M4 12l8-8 8 8',
+  open:'M2.5 12H21m-8-8 8 8-8 8',
+  drag:'M2 12H22M7 7l-5 5 5 5M17 7l5 5-5 5',
+  fan:'M9 5H18V20H9ZM6 18 4 5 7 4.5M20 7l2 1-2 10',
+  send:'M3 4 21 12 3 20 6 12ZM6 12H21',
+  diagonal:'M5 19 19 5M6 5h13v13',
+  close:'M5 5 19 19M19 5 5 19',
+  expand:'M3 10V3h7m4 0h7v7M3 14v7h7m4 0h7v-7',
+  tick:'M3 13l6 6L21 5',
+};
+---
+<svg class={`ic ic-${name}`} width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+  <path d={paths[name]} stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

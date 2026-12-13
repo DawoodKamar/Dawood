@@ -1,0 +1,274 @@
+/* juno v3, free: a page you can take a tour of, the way buyers tour Squirro's products. */
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('/lab/r6/juno/fonts/funnel-display.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/lab/r6/juno/fonts/funnel-sans.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  --white: #ffffff;
+  --deep: #0e2740;
+  --lake: #1b5a9c;
+  --mist: #55657a;
+  --glint: #eef4fa;
+  --line: #d9e2ec;
+  --field-edge: #7f8ea0;
+  --display: 'Funnel Display', 'Trebuchet MS', sans-serif;
+  --text: 'Funnel Sans', system-ui, sans-serif;
+  --gutter: 1.25rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--deep);
+  font: 400 1.0625rem/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+b, strong { font-weight: 650; }
+button { font: inherit; }
+
+a { color: var(--lake); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 3px; }
+::selection { background: #cfe1f3; }
+
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--deep); color: #fff; padding: 0.6rem 0.9rem; border-radius: 6px; z-index: 60; }
+.skip:focus { top: 0.75rem; }
+
+.page { max-width: 74rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ------------------------------------------------------------ top */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1.15rem; }
+.top-name { font: 650 1.0625rem/1.2 var(--display); letter-spacing: -0.01em; color: var(--deep); text-decoration: none; white-space: nowrap; }
+.top ul { display: flex; gap: 1.1rem; font-size: 1rem; }
+.top nav a { color: var(--deep); text-decoration: none; display: inline-block; padding: 0.4rem 0; white-space: nowrap; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* ------------------------------------------------------------ first screen */
+.hero { display: grid; gap: 2.25rem; padding-top: 2.5rem; }
+.hero-role { color: var(--mist); font-size: 1rem; text-wrap: balance; }
+.hero h1 {
+  margin-top: 0.9rem;
+  font: 450 2.0625rem/1.12 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hero-next { margin-top: 1.1rem; font-size: 1.125rem; line-height: 1.5; max-width: 30em; }
+.hero-go { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; }
+/* the button is the lens at rest: the same ring, the same corners. The tour's lens leaves from here. */
+.go {
+  font: 600 1.0625rem/1 var(--text);
+  color: var(--deep);
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--lake);
+  padding: 1rem 1.35rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.go:hover { background: var(--lake); color: #fff; }
+.go-note { color: var(--mist); font-size: 1rem; }
+
+/* him by the lake: the image his own site opened with */
+.shot-me { position: relative; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; background: #6f93b8 url('/lab/c/img/lake-800.webp') 34% 50% / cover no-repeat; }
+.shot-me img { position: absolute; right: -2%; bottom: 0; height: 92%; width: auto; max-width: none; }
+
+/* ------------------------------------------------------------ sections */
+.block { padding-top: 5.5rem; }
+.block > h2 { font: 500 1.5rem/1.2 var(--display); letter-spacing: -0.02em; margin-bottom: 1.75rem; }
+.narrow { max-width: 41rem; }
+.narrow > p + p { margin-top: 1rem; }
+
+.piece + .piece { margin-top: 3.5rem; }
+.piece-shot { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--glint); }
+.piece-shot img { width: 100%; }
+/* on a stop, the capture enlarges around the detail the lens is framing */
+.piece-zoom { position: relative; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(var(--z, 1)); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.piece-text { margin-top: 1.25rem; max-width: 41rem; }
+.piece-text h3 { font: 600 1.1875rem/1.3 var(--display); letter-spacing: -0.01em; }
+.piece-text p { margin-top: 0.5rem; }
+.piece-when { color: var(--mist); font-size: 0.9375rem; }
+.notes { margin-top: 0.6rem; }
+.notes li { position: relative; padding-left: 2.1rem; }
+.notes li + li { margin-top: 0.6rem; }
+.notes-n { position: absolute; left: 0; top: 0.2em; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font: 700 0.8125rem/1 var(--text); color: #fff; background: var(--lake); border-radius: 50%; }
+
+/* a stop on a capture: the region the lens frames, and the numbered dot that starts the tour there */
+.spot { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); pointer-events: none; }
+.dot {
+  position: absolute;
+  left: clamp(1.1rem, calc(var(--dx) * 1%), calc(100% - 1.1rem));
+  top: clamp(1.1rem, calc(var(--dy) * 1%), calc(100% - 1.1rem));
+  transform: translate(-50%, -50%);
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  font: 700 0.875rem/1 var(--text);
+  color: #fff;
+  background: var(--lake);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgba(14, 39, 64, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.dot::before { content: ''; position: absolute; inset: -0.6rem; }
+.dot:hover { background: var(--deep); transform: translate(-50%, -50%) scale(1.12); }
+.is-touring .dot { opacity: 0; pointer-events: none; }
+
+.also { margin-top: 4rem; max-width: 41rem; }
+.also li { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.also li:last-child { border-bottom: 1px solid var(--line); }
+
+.how-first { font: 450 1.375rem/1.35 var(--display); letter-spacing: -0.015em; }
+
+.posts li + li { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.post-title { font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.01em; }
+.post-title a { color: var(--deep); text-decoration-color: var(--line); }
+.post-title a:hover { text-decoration-color: var(--deep); }
+.post-desc { margin-top: 0.3rem; }
+.post-meta { margin-top: 0.45rem; color: var(--mist); font-size: 0.9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.draft { border: 1px solid var(--field-edge); color: var(--deep); border-radius: 4px; padding: 0 0.4rem; font-size: 0.8125rem; line-height: 1.55; }
+.posts-more { margin-top: 2rem; }
+.posts-empty { color: var(--mist); }
+
+.cf { margin-top: 1.75rem; }
+.cf-pair { display: grid; gap: 0 1rem; }
+.cf-field { margin-bottom: 1rem; }
+.cf-field label { display: block; font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.35rem; }
+.cf-field input,
+.cf-field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--deep);
+  background: var(--glint);
+  border: 1px solid var(--field-edge);
+  border-radius: 6px;
+  padding: 0.7rem 0.8rem;
+}
+.cf-field textarea { resize: vertical; min-height: 8rem; display: block; }
+.cf-field input:focus-visible,
+.cf-field textarea:focus-visible { outline: 2px solid var(--lake); outline-offset: 1px; border-color: var(--lake); background: #fff; }
+.cf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+.cf-send {
+  font: 600 1rem/1 var(--text);
+  color: #fff;
+  background: var(--deep);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.cf-send:hover { background: var(--lake); }
+.cf-note { color: var(--mist); font-size: 0.9375rem; }
+.elsewhere { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+.foot { margin-top: 7rem; padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); color: var(--mist); font-size: 0.9375rem; }
+.foot p + p { margin-top: 0.4rem; }
+.foot a { color: var(--mist); }
+.foot a:hover { color: var(--deep); }
+
+.ty { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem; }
+.ty h1 { font: 450 clamp(2rem, 7vw, 3.25rem) / 1.1 var(--display); letter-spacing: -0.025em; }
+.ty p { margin-top: 1.25rem; }
+
+/* ------------------------------------------------------------ the tour */
+/* The lens is a clear window. Everything outside it goes quiet under white, not dark. */
+.lens {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--lake), 0 0 0 200vmax rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  will-change: transform, width, height;
+}
+.lens.is-in { opacity: 1; }
+.lens[hidden],
+.cap[hidden] { display: none; }
+
+.cap {
+  position: fixed;
+  z-index: 50;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  background: var(--deep);
+  color: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.1rem 0.9rem;
+  box-shadow: 0 10px 40px rgba(14, 39, 64, 0.28);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.cap.is-in { opacity: 1; }
+.cap-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.875rem; color: #b9cbe0; }
+.cap-say { margin-top: 0.4rem; font-size: 1.0625rem; line-height: 1.5; min-height: 4.5em; }
+.cap-acts { margin-top: 0.8rem; display: flex; gap: 0.6rem; }
+.cap button { cursor: pointer; border-radius: 6px; font: 600 1rem/1 var(--text); }
+.cap-end { background: none; border: 0; color: #b9cbe0; padding: 0.4rem 0.2rem; font-weight: 500; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.cap-end:hover { color: #fff; }
+.cap-back { background: none; color: #fff; border: 1px solid #6f89a6; padding: 0.7rem 1rem; }
+.cap-back:disabled { opacity: 0.4; cursor: default; }
+.cap-next { background: #fff; color: var(--deep); border: 1px solid #fff; padding: 0.7rem 1.2rem; }
+.cap-next:hover { background: var(--glint); }
+.cap :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ------------------------------------------------------------ wider screens */
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+  body { font-size: 1.125rem; }
+  .top { padding-top: 1.6rem; }
+  .top-name { font-size: 1.1875rem; }
+  .top ul { gap: 2.25rem; font-size: inherit; }
+  .hero { padding-top: 4.5rem; }
+  .hero-role { font-size: 1.0625rem; }
+  .hero h1 { font-size: clamp(2.5rem, 4.3vw, 3.75rem); line-height: 1.08; margin-top: 1.1rem; }
+  .hero-next { font-size: 1.25rem; margin-top: 1.4rem; }
+  .hero-go { margin-top: 2.25rem; }
+  .block { padding-top: 8.5rem; }
+  .block > h2 { font-size: 1.875rem; margin-bottom: 2.25rem; }
+  .how-first { font-size: 1.625rem; }
+  .cf-pair { grid-template-columns: 1fr 1fr; }
+  .foot { margin-top: 10rem; }
+  .dot { width: 1.875rem; height: 1.875rem; }
+  .cap { left: 0; top: 0; right: auto; bottom: auto; width: 23rem; will-change: transform; }
+  .cap-say { min-height: 0; }
+}
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: center; padding-top: 3.5rem; min-height: calc(100vh - 5rem); min-height: calc(100svh - 5rem); padding-bottom: 3rem; }
+  .shot-me { aspect-ratio: 4 / 5; max-height: 74vh; justify-self: end; width: 100%; background-position: 22% 50%; }
+  .shot-me img { right: -8%; height: 88%; }
+  .piece { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem; align-items: start; }
+  .piece + .piece { margin-top: 5rem; }
+  .piece-text { margin-top: -0.3rem; }
+  .also { margin-top: 6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens, .cap, .dot, .go, .cf-send, .piece-zoom { transition: none; }
+}

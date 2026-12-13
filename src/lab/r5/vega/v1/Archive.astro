@@ -1,0 +1,35 @@
+---
+import Arrow from './Arrow.astro';
+const captures = [
+  {image:'home-2024-05', date:'May 2024', alt:'The original Book a Demo link took people to another page.'},
+  {image:'home-2024-12-modal-demo-form', date:'Dec 2024', alt:'The booking form opened over the new homepage.'}
+];
+const folder = '/lab/r4/ember/';
+---
+<section id="work" class="archive" aria-labelledby="archive-title" data-archive>
+  <div class="spread">
+    <div class="copy">
+      <h2 id="archive-title">One less<br/>click.</h2>
+      <p>Booking a demo meant leaving the homepage. I made the form open right there.</p>
+      <p>I kept A/B testing layouts, headlines, buttons and forms.</p>
+    </div>
+    <figure class="captures">
+      <div class="paper" data-paper role="slider" tabindex="0" aria-label="Compare the homepage captures" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="100" aria-valuetext="December 2024" aria-describedby="compare-hint">
+        {captures.map((c,i)=><img class={i?'changed':''} src={folder+c.image+'-720.webp'}
+          srcset={folder+c.image+'-720.webp 720w, '+folder+c.image+'-1440.webp 1440w'}
+          sizes="(max-width: 810px) 92vw, 52vw" alt={c.alt} height="900" width="1440" loading="lazy" draggable="false"/>)}
+        <span class="cursor" aria-hidden="true"><span><Arrow turn="back"/><Arrow/></span></span>
+      </div>
+      <figcaption>
+        <div class="compare-buttons">
+          {captures.map((c,i)=><button data-edge={i} type="button" aria-pressed={i ? "true":"false"}>{c.date}</button>)}
+        </div>
+        <span id="compare-hint">Drag to compare</span>
+        <a class="full-capture" target="_blank" rel="noopener" href={folder+captures[1].image+'-1440.webp'}
+           aria-label="Open December 2024 capture" data-files={captures.map(c=>folder+c.image+'-1440.webp').join(' ')}>Enlarge <Arrow turn="out"/></a>
+      </figcaption>
+    </figure>
+    <p class="later">Today you can try Squirro first. I built the <a class="inline-link" href="https://www.squirro.com/demo-center" rel="noopener" target="_blank">Demo Center<Arrow turn="out"/></a> and moved 19 demos onto one tour system.</p>
+  </div>
+</section>

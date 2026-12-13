@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lyra · Five passes</title><style>
+:root{color-scheme:light dark;--foreground:CanvasText;--muted-foreground:color-mix(in srgb, CanvasText 80%, Canvas);--secondary:color-mix(in srgb, Canvas 97%, CanvasText);--border:color-mix(in srgb, Canvas 80%, CanvasText);--primary:light-dark(#0838ca,#8bafff);--primary-foreground:light-dark(white,#091333);--ring:var(--primary);--font-sans:system-ui,sans-serif;--radius:7px}
+html{padding:8px}
+main{max-width:1100px;margin-inline:auto}</style><style>
+*{box-sizing:border-box}
+body{margin:0}
+main{display:grid;grid-template-columns:30.4% minmax(0,1fr);grid-template-areas:"phone desk" "phone choices" "phone details";gap:12px 15px;align-items:start;grid-template-rows:auto auto 1fr}
+.phone{grid-area:phone}.desk{grid-area:desk}
+img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--border)}
+[hidden]{display:none!important}
+nav{grid-area:choices;display:grid;gap:5px;grid-template-columns:repeat(5,minmax(0,1fr));}
+button{color:var(--foreground);background:var(--secondary);height:40px;padding:0 2px;border-radius:var(--radius);border:1px solid var(--border);font:600 13px/1.3 var(--font-sans);cursor:pointer}
+button:hover{border-color:var(--primary)}
+button[aria-pressed=true]{color:var(--primary-foreground);background:var(--primary);border-color:var(--primary)}
+button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+section{grid-area:details}
+strong{font:650 16px/1.4 var(--font-sans);color:var(--foreground)}
+p{font:400 14px/1.48 var(--font-sans);color:var(--muted-foreground);margin:4px 0 0}
+@media(max-width:590px){main{display:flex;flex-direction:column;gap:12px}main>*{width:100%}nav{order:-2}button{min-height:44px;font-size:12px}section{order:-1} .phone{max-width:320px;align-self:center}}
+</style></head><body><main><div class="phone"><img width="390" height="844" data-id="1" hidden src="../../../public/lab/versions/shots/r5-lyra-v1-390.webp" alt="Pass 1 at 390 CSS pixels wide"><img width="390" height="844" data-id="2" hidden src="../../../public/lab/versions/shots/r5-lyra-v2-390.webp" alt="Pass 2 at 390 CSS pixels wide"><img width="390" height="844" data-id="3" hidden src="../../../public/lab/versions/shots/r5-lyra-v3-390.webp" alt="Pass 3 at 390 CSS pixels wide"><img width="390" height="844" data-id="4" hidden src="../../../public/lab/versions/shots/r5-lyra-v4-390.webp" alt="Pass 4 at 390 CSS pixels wide"><img width="390" height="844" data-id="5"  src="screens/v5/first-390.png" alt="Pass 5 at 390 CSS pixels wide"></div><div class="desk"><img width="1440" height="900" data-id="1" hidden src="../../../public/lab/versions/shots/r5-lyra-v1-1440.webp" alt="Pass 1 at 1440 CSS pixels wide"><img width="1440" height="900" data-id="2" hidden src="../../../public/lab/versions/shots/r5-lyra-v2-1440.webp" alt="Pass 2 at 1440 CSS pixels wide"><img width="1440" height="900" data-id="3" hidden src="../../../public/lab/versions/shots/r5-lyra-v3-1440.webp" alt="Pass 3 at 1440 CSS pixels wide"><img width="1440" height="900" data-id="4" hidden src="../../../public/lab/versions/shots/r5-lyra-v4-1440.webp" alt="Pass 4 at 1440 CSS pixels wide"><img width="1440" height="900" data-id="5"  src="screens/v5/first-1440.png" alt="Pass 5 at 1440 CSS pixels wide"></div><nav aria-label="Choose a version"><button type="button" data-p="1" aria-pressed="false">Pass 1</button><button type="button" data-p="2" aria-pressed="false">Pass 2</button><button type="button" data-p="3" aria-pressed="false">Pass 3</button><button type="button" data-p="4" aria-pressed="false">Pass 4</button><button type="button" data-p="5" aria-pressed="true">Pass 5</button></nav><section aria-live="polite"><strong>The last click</strong><p>The title sits with the opening lines. Each quarter opens a real capture from that time.</p></section></main>
+<script>
+const titles=["The counter","Through the O","A phone poster","The pendulum","The last click"],descriptions=["A chrome tally counter and a straight scale put the three readings in thumb reach.","The desktop counter hangs from the name. The keys stay with you as you scroll.","The loop threads through the O on the phone, and the opening lines lead with Dawood’s job.","The counter swings above a curved dial. Hold it to rewind, then release to replay.","The title sits with the opening lines. Each quarter opens a real capture from that time."];
+const choose=i=>{
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===i)))
+ document.querySelectorAll('img').forEach(el=>el.hidden=+el.dataset.id!==i)
+ document.querySelector('strong').textContent=titles[i-1]
+ document.querySelector('p').textContent=descriptions[i-1]
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.p)))
+</script></body></html>

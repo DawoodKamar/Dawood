@@ -1,0 +1,33 @@
+---
+import Shell from '../../r3/shared/Shell.astro'
+import Arrow from './Arrow.astro'
+import './time.css'
+interface Props { thanks?: boolean }
+const { thanks = false } = Astro.props
+const home = thanks ? '/lab/r4/nova/' : ''
+---
+<Shell
+  page={thanks ? 'nova-thanks' : 'nova'}
+  title={thanks ? 'Message sent | Dawood Kamar' : 'Dawood Kamar | Website & Product-Led Growth Lead at Squirro'}
+  description={thanks ? 'Thanks for writing to Dawood Kamar.' : 'I build the site where buyers try Squirro’s AI. Page views to form submissions went from 0.6% to 5.1%. See the changes and how I work.'}
+  ground="#f4f7fa"
+>
+  <Fragment slot="head">
+    <link rel="preload" href="/lab/r3/shared/fonts/martian-mono-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
+  <header class="top">
+    <a class="name" href={home + '#main'}>
+      <svg width="41" height="35" viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+        {Array.from({length: 4}, (_, i) => <ellipse cx={12 + i*6.4} cy="18" rx="8.25" ry="16.2" transform={`rotate(23 ${12+i*6.4} 18)`} />)}
+      </svg>
+      Dawood Kamar
+    </a>
+    <nav aria-label="Main">
+      <a class="wide" href={home + '#work'}>Work</a>
+      <a class="wide" href={home + '#row-workshop'}>Before the web</a>
+      <a href={home + '#contact'}>Contact</a>
+      <a class="pill" href="/lab/r3/cv/">CV <Arrow dir="out" /></a>
+    </nav>
+  </header>
+  <slot />
+</Shell>

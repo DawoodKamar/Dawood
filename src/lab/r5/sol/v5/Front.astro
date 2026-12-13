@@ -1,0 +1,182 @@
+---
+import Drag from './Drag.astro';
+import Shell from './Shell.astro';
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { experience } from '../../../r3/shared/experiences';
+interface Props { version: 'v5' | 'v6' }
+const { version } = Astro.props;
+const readings = [
+  ['Q2 2024','0.6%',6],
+  ['Q1 2025','2.4%',24],
+  ['Q3 2025','5.1%',51],
+] as const;
+const archive = [
+  { date:'Dec 2024', desc:'8 required', url:'/lab/r4/nova/home-2024-12-modal-demo-form.webp', alt:'First name, last name, email and phone in the eight-field demo request. Open the original to see all the fields.' },
+  { date:'Dec 2026', desc:'Step 1 of 2', url:'/lab/r4/nova/demo-2026-12-live.webp',alt:'The first step of the newer demo request asks only for email.' },
+];
+const rooms = [
+  { id:'workshop',name:'Truck repair', picture:'forest', alt:'A white service van on a snow-covered Canadian road.' },
+  { id:'hazmat',name:'Hazardous waste', picture:'drums',alt:'An orange steel drum and its silver cap.' },
+  { id:'chemistry',name:'Chemistry',picture:'glass',alt:'Daylight through a flask of clear liquid.' },
+].map(item=>({...experience(item.id)!,...item,src:item.id==='workshop'?'/lab/r3/workshop/photo/hero.webp':'/lab/r4/nova/gen/'+item.picture+'.webp'}));
+---
+<Shell version={version}>
+  <main id="main">
+    <section class="poster" aria-labelledby="name">
+      <header class="masthead">
+        <h1 id="name"><span class="sr">Dawood Kamar</span><Mark/><span class="stacked"><Mark line="DAWOOD"/><Mark line="KAMAR"/></span></h1>
+        <p>Website &amp; Product-Led Growth Lead at Squirro</p>
+      </header>
+      <p class="pitch">I build and run squirro.com. <span>I used to fix 18‑wheelers.</span></p>
+      <figure class="fan">
+        <div class="pile" data-drag>
+          <div class="leaves" aria-hidden="true">
+            <picture class="rest">
+              <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="/lab/r5/sol/v5/pile-6.webp"/>
+              <img src="/lab/r5/sol/v5/pile-51.webp" width="1600" height="1479" fetchpriority="high" alt="" />
+            </picture>
+            <canvas width="352" height="325"></canvas>
+            <div class="printed"></div>
+          </div>
+          <Drag/>
+        </div>
+        <figcaption class="sr" role="status" aria-live="polite">Q3 2025. 51 forms sent per 1,000 page views.</figcaption>
+      </figure>
+      <div class="scale">
+        <noscript><span class="sr">Submissions per 1,000 page views on squirro.com were 6 in Q2 2024, 24 in Q1 2025 and 51 in Q3 2025.</span></noscript>
+        <div class="quarters" inert role="group" aria-label="Form submissions per page view on squirro.com">
+          <span class="sled" aria-hidden="true">
+            <svg viewBox="0 0 125 74" preserveAspectRatio="none">
+              <path pathLength="1" d="M92 5C70 0 24 7 9 28C-13 60 35 78 81 66C111 59 133 31 112 15C94 1 69 4 53 8"/>
+            </svg>
+          </span>
+          {readings.map(([date,amount,n],i) => (
+            <button type="button" aria-pressed={String(i===2) as 'true'|'false'}
+              aria-label={`${date}, ${amount}, ${n} forms sent per 1,000 page views`}>
+              <span>{amount}</span><time>{date}</time>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="work" aria-labelledby="case-title">
+      <div class="archive-sheet">
+      <div class="carrier" aria-hidden="true"></div>
+      <div class="half">
+        <h2 id="case-title"><span class="ring">Eight<svg viewBox="0 0 246 116" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" d="M145 4C76 0 12 16 7 55C-2 119 108 119 185 102C267 84 247 2 147 5C113 5 77 8 62 16"/></svg></span> questions for a demo?</h2>
+        <p>I’m Squirro’s one-person web team. In 2024 I removed the demo page’s menu and added a homepage form. I kept A/B testing headlines, layouts and forms.</p>
+      </div>
+      <div class="proof">
+        {archive.map((item,i)=>(
+          <a class={`capture c${i}`} href={item.url} data-source={i}>
+            <span class="cap"><strong>{item.desc}</strong> {item.date} <Icon name="expand"/></span>
+            <span class="film"><img src={item.url} width="1440" height="900" loading="lazy" alt={item.alt}/></span>
+          </a>
+        ))}
+        <svg class="trace" aria-hidden="true">
+          <path class="trail" pathLength="1" d="M0 0"/>
+          <path class="point" pathLength="1" d="M0 0"/>
+        </svg>
+      </div>
+      <div class="after">
+        <p>Now we ask for email first. The Demo Center skips the form entirely. I built one React and TypeScript system for 19 tours. One fix reaches them all.</p>
+        <a class="inline" href="https://www.squirro.com/demo-center">Try a demo <Icon name="diagonal"/></a>
+      </div>
+      </div>
+    </section>
+
+    <section id="history" class="past" aria-labelledby="history-title">
+      <div class="story">
+        <div>
+          <h2 id="history-title">The first form I replaced was mine.</h2>
+          <p>I fixed trucks out of a van in Canada. I built a Next.js app to replace my JotForm work orders. Other mechanics and a fleet company used it too.</p>
+        </div>
+        <figure class="order">
+          <img src="/lab/r3/workshop/order.webp" width="864" height="1152" loading="lazy" alt="Reconstruction of a clipboard and work order on a van dashboard."/>
+        </figure>
+      </div>
+      <div class="chapters">
+        {rooms.map(x=>(
+          <div id={x.row} data-door-row>
+            <a class={`door to-${x.id}`} data-door={x.id} href={x.href} data-door-ground={x.ground}
+              data-door-tone={x.tone} data-door-img={x.src} aria-label={x.name + ", " + x.roomYears + ". Open this chapter."}>
+              <span data-door-glimpse><img src={x.src} srcset={x.id==='workshop'?undefined:`${x.src.replace('.webp','-sm.webp')} 760w, ${x.src} 1344w`} sizes="(max-width: 799px) 100vw, 36vw" loading="lazy" width="1344" height="756" alt={x.alt}/></span>
+              <span class="tab"><span>{x.roomYears}</span><strong>{x.name}</strong><span class="visit"><Icon name="diagonal"/></span></span>
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="note">Reconstructed scenes.</p>
+    </section>
+
+    <section class="testing" aria-labelledby="test-title">
+      <div class="test-left">
+        <h2 id="test-title">I approve what ships.</h2>
+        <p>I write the specs. AI agents write most of the code.</p>
+      </div>
+      <figure class="check">
+        <div class="printer">
+          <div class="printhead" aria-hidden="true"><i></i></div>
+          <button class="repeat" type="button" hidden><span aria-hidden="true"></span> Print again <Icon name="repeat"/></button>
+        </div>
+        <div class="output">
+        <div class="check-ink">
+          <b>Squirro Neo</b>
+          <div class="strike">{Array.from({length:33},(_,i)=><i style={`--i:${i}`}><Icon name="tick"/></i>)}</div>
+          <strong>33 pages</strong>
+          <em>Five weeks</em>
+          <span>Zero broken links</span>
+        </div>
+        </div>
+      </figure>
+      <div class="test-right">
+        <p>I led Squirro Neo’s web launch. We checked every page against the prototype to within 2px.</p>
+        <a class="inline" href="https://www.squirro.com/neo">See Squirro Neo <Icon name="diagonal"/></a>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="lesson-title">
+      <div>
+        <span class="flag">Side project</span>
+        <h2 id="lesson-title">A check I added too late.</h2>
+      </div>
+      <p>My web platform went down for <span class="minutes">37 minutes.<svg viewBox="0 0 181 11" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" d="M3 7Q66 0 178 5Q100 4 52 9"/></svg></span> Now CI opens every page before release. It checked 217 pull requests in ten weeks.</p>
+    </section>
+
+    <section class="contact" id="write" aria-labelledby="write-title">
+      <div class="sender">
+        <h2 id="write-title">One last form.</h2>
+        <figure class="stamp">
+          <div><img src="/portrait.webp" alt="Dawood Kamar" width="1433" height="1799" loading="lazy"/></div>
+          <figcaption>Switzerland</figcaption>
+        </figure>
+      </div>
+      <form class="letter" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action={`/lab/r5/sol/${version}/thanks/`} data-astro-reload>
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
+        <div class="line"><label for="from-name">Your name</label><input id="from-name" name="name" autocomplete="name" required/><Icon name="tick"/></div>
+        <div class="line"><label for="from-email">Email</label><input id="from-email" type="email" name="email" autocomplete="email" required/><Icon name="tick"/></div>
+        <div class="line"><label for="body">Message</label><textarea id="body" name="message" rows="4" required></textarea><Icon name="tick"/></div>
+        <button type="submit">Send message <Icon name="send"/></button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <div class="foot">
+      <a href="/lab/r3/cv/">CV <Icon name="diagonal"/></a>
+      <a href="https://linkedin.com/in/dawood-kamar">LinkedIn <Icon name="diagonal"/></a>
+      <a href="/lab/r3/thoughts/">Thoughts</a>
+    </div>
+    <a href="#top" aria-label="Dawood Kamar, back to top"><Mark/></a>
+  </footer>
+  <dialog class="reader" aria-label="Dated captures from squirro.com">
+    <div class="reader-head"><a class="reader-label" href={archive[0].url} target="_blank" rel="noopener noreferrer" title="Open the original capture in a new tab"><span></span> <Icon name="diagonal"/></a><button type="button" class="exit">Close <Icon name="close"/></button></div>
+    <div class="reader-body" tabindex="0" role="region" aria-label="Capture"><img width="1440" height="900" alt="" /></div>
+    <div class="reader-actions">
+      {archive.map((item,i)=><button type="button" data-source={i}>{item.date}</button>)}
+      <button class="zoom" type="button"><span>Zoom</span> <Icon name="expand"/></button>
+    </div>
+  </dialog>
+</Shell>

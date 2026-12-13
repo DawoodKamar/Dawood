@@ -1,0 +1,39 @@
+---
+import Arrow from './Arrow.astro';
+const stages = [
+  ['Prototype', '38 pages. 79 review rounds.'],
+  ['Rebuild', '33 pages in four release blocks.'],
+  ['Audit', 'Within 2px of the prototype.'],
+  ['Launch', 'Zero broken links at launch.'],
+];
+---
+<section class="production" aria-labelledby="method">
+  <div class="spread">
+    <div class="copy">
+      <h2 id="method">33 pages.<br/>Five weeks.</h2>
+      <p>I wrote the spec for the <a class="inline-link" href="https://www.squirro.com/neo" target="_blank" rel="noopener">Squirro Neo<Arrow turn="out"/></a> rebuild and directed AI agents. Each page was staged, audited and matched to my prototype within 2px.</p>
+    </div>
+    <figure class="proof" aria-label="The Squirro Neo launch">
+      <div class="stack">
+        <div class="launch-page">
+          <img src="/lab/r3/front/shots/neo-1100.webp" alt="The Squirro Neo launch page" width="1100" height="565" draggable="false" loading="lazy"
+             srcset="/lab/r3/front/shots/neo-1100.webp 1100w, /lab/r3/front/shots/neo-2000.webp 2000w"
+             sizes="(max-width: 810px) 92vw, 47vw"/>
+          <div class="sweep" aria-hidden="true"></div>
+        </div>
+        <div class="measure-edge">
+          <div class="measured-tape" aria-hidden="true">
+            {Array.from({length:33},()=> <i class="scale-mark"/>)}
+          </div>
+          <span data-stage-readout>{stages[3][1]}</span>
+        </div>
+      </div>
+      <figcaption role="group" aria-label="Inspect a release stage">
+        {stages.map(([name,fact],i)=>
+          <button type="button" data-stage={fact} aria-pressed={i===3?"true":"false"} aria-label={name+', '+fact}>{name}</button>
+        )}
+      </figcaption>
+      <noscript><p>38 prototype pages. 79 recorded review rounds. Four release blocks.</p></noscript>
+    </figure>
+  </div>
+</section>

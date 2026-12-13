@@ -1,0 +1,31 @@
+---
+// Netlify form. The contract is fixed: name="contact", form-name, the bot-field honeypot, fields name/email/message.
+interface Props {
+  action: string;
+}
+const { action } = Astro.props;
+---
+<form class="cf" name="contact" method="POST" action={action} data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="cf-hp" hidden>
+    <label>Leave this one empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="cf-pair">
+    <p class="cf-field">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" type="text" required autocomplete="name" />
+    </p>
+    <p class="cf-field">
+      <label for="cf-email">Your email</label>
+      <input id="cf-email" name="email" type="email" required autocomplete="email" inputmode="email" />
+    </p>
+  </div>
+  <p class="cf-field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="5" required></textarea>
+  </p>
+  <p class="cf-foot">
+    <button class="cf-send" type="submit">Send message</button>
+    <span class="cf-note">It comes straight to me. I reply by email.</span>
+  </p>
+</form>

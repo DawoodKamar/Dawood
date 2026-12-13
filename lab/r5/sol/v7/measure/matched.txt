@@ -1,0 +1,52 @@
+v7 matched phone 0 [ 390, 844, 3 ] first [ 81, 16.7, 16.8 ] fcp [ 'first-contentful-paint', 152 ]
+180px flick 59 16.8 16.8 0 0 0.6% -  
+slow drag 72 109 16.7 16.8 0 0 2.4% -  
+continuous 246 16.7 16.8 0 0 5.1% -  
+taps 265 16.8 50 2 0 5.1% -  [[49.9,11883,0,"sol7"],[50,12617,0,"sol7"],[33.4,14067,0,"sol7"]]
+first scroll 0 112 16.8 16.8 0 608 5.1% -  
+first scroll 1 99 16.7 16.8 0 609 5.1% -  
+tour 336 16.7 16.8 0 5059 5.1% -  
+open workshop 104 16.7 50 1 0 undefined - trip 808ms [[50,26166,0,"workshop"],[33.4,26250,0,"workshop"]]
+return workshop 89 16.8 33.4 0 2491 5.1% workshop trip 804ms [[33.4,28166,2491,"sol7"]]
+open hazmat 103 16.7 33.4 0 0 undefined - trip 814ms [[33.3,30083,0,"hazmat"],[33.4,30149,0,"hazmat"]]
+return hazmat 82 16.8 50 1 2734 5.1% hazmat trip 799ms [[50,32049,2734,"sol7"]]
+open chemistry 89 16.8 250 1 0 undefined - trip 830ms [[33.3,33916,0,"chemistry"],[250,34733,0,"chemistry"],[33.4,34766,0,"chemistry"]]
+return chemistry 84 16.7 16.8 0 2978 5.1% chemistry trip 815ms 
+v7 matched desk 0 [ 1440, 900, 1 ] first [ 88, 16.7, 16.8 ] fcp [ 'first-contentful-paint', 48 ]
+mouse drag 202 16.7 33.3 0 0 5.1% -  [[33.2,1915,0,"sol7"],[33.3,4032,0,"sol7"]]
+taps 278 16.8 16.8 0 0 5.1% -  
+first scroll 0 89 16.7 16.8 0 762 5.1% -  
+first scroll 1 90 16.7 16.8 0 762 5.1% -  
+tour 336 16.8 16.8 0 5244 5.1% -  
+open workshop 99 33.3 50.1 1 0 undefined - trip 823ms [[33.3,20481,2652,"sol7"],[50.1,20831,0,"workshop"],[33.4,20948,0,"workshop"],[33.4,20981,0,"workshop"]]
+return workshop 76 33.4 50 2 2652 5.1% workshop trip 805ms [[49.9,22214,0,"workshop"],[33.3,22364,0,"workshop"],[33.3,22414,0,"workshop"],[33.4,22464,0,"workshop"]]
+open hazmat 100 16.8 33.4 0 0 undefined - trip 795ms [[33.4,24748,0,"hazmat"],[33.3,24814,0,"hazmat"],[33.4,25264,0,"hazmat"]]
+return hazmat 83 16.8 33.3 0 2652 5.1% hazmat trip 804ms [[33.3,26181,0,"hazmat"],[33.3,26681,2652,"sol7"]]
+open chemistry 83 16.8 300 2 0 undefined - trip 830ms [[33.4,28714,0,"chemistry"],[300,29514,0,"chemistry"],[50,29564,0,"chemistry"]]
+return chemistry 75 16.8 116.6 2 2652 5.1% chemistry trip 823ms [[116.6,30631,0,"chemistry"],[83.4,30714,2652,"sol7"]]
+v7 matched phone 1 [ 390, 844, 3 ] first [ 87, 16.8, 16.8 ] fcp [ 'first-contentful-paint', 44 ]
+180px flick 67 16.7 16.8 0 0 0.6% -  
+slow drag 72 109 16.7 16.8 0 0 2.4% -  
+continuous 213 16.7 16.8 0 0 5.1% -  
+taps 275 16.7 16.8 0 0 5.1% -  
+first scroll 0 113 16.7 16.8 0 608 5.1% -  
+first scroll 1 100 16.8 16.8 0 609 5.1% -  
+tour 336 16.7 16.8 0 5059 5.1% -  
+open workshop 105 16.8 66.7 1 0 undefined - trip 824ms [[66.7,25974,0,"workshop"],[33.3,26457,0,"workshop"]]
+return workshop 89 16.8 33.4 0 2491 5.1% workshop trip 823ms [[33.3,28007,2491,"sol7"],[33.4,28291,2491,"sol7"]]
+open hazmat 103 16.8 66.6 1 0 undefined - trip 800ms [[66.6,29974,0,"hazmat"],[33.4,30040,0,"hazmat"],[33.2,30440,0,"hazmat"]]
+return hazmat 83 16.8 50 1 2734 5.1% hazmat trip 824ms [[50,31957,2734,"sol7"]]
+open chemistry 95 16.8 233.3 1 0 undefined - trip 838ms [[33.3,33874,0,"chemistry"],[233.3,34640,0,"chemistry"]]
+return chemistry 85 16.8 16.8 0 2978 5.1% chemistry trip 822ms 
+v7 matched desk 1 [ 1440, 900, 1 ] first [ 88, 16.8, 33.4 ] fcp [ 'first-contentful-paint', 64 ]
+mouse drag 200 16.7 16.8 0 0 5.1% -  
+taps 273 16.8 16.8 0 0 5.1% -  
+first scroll 0 88 16.8 16.8 0 762 5.1% -  
+first scroll 1 90 16.7 16.8 0 762 5.1% -  
+tour 335 16.8 16.8 0 5244 5.1% -  
+open workshop 100 33.3 49.9 1 0 undefined - trip 836ms [[33.3,20353,2652,"sol7"],[49.9,20703,0,"workshop"],[33.4,20770,0,"workshop"],[33.4,20836,0,"workshop"]]
+return workshop 78 33.3 66.6 1 2652 5.1% workshop trip 825ms [[33.4,22253,0,"workshop"],[33.3,22303,0,"workshop"],[33.3,22353,0,"workshop"],[33.3,22420,0,"workshop"]]
+open hazmat 100 16.8 33.3 0 0 undefined - trip 781ms [[33.3,24603,0,"hazmat"],[33.3,24669,0,"hazmat"],[33.3,25103,0,"hazmat"]]
+return hazmat 80 16.8 66.6 1 2652 5.1% hazmat trip 822ms [[33.3,26036,0,"hazmat"],[33.3,26386,0,"hazmat"],[66.6,26569,2652,"sol7"]]
+open chemistry 82 16.8 333.3 2 0 undefined - trip 837ms [[33.3,28219,2652,"sol7"],[333.3,29403,0,"chemistry"],[49.9,29453,0,"chemistry"]]
+return chemistry 73 33.3 116.6 2 2652 5.1% chemistry trip 818ms [[33.3,29936,0,"chemistry"],[33.3,29986,0,"chemistry"],[116.6,30486,0,"chemistry"],[83.4,30569,2652,"sol7"]]

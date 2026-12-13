@@ -1,0 +1,5 @@
+0 {"size":[390,844,3],"fcp":168,"start":242,"end":1059,"duration":817,"p95":16.7,"max":16.8,"long":[[1093,50]],"cls":0,"early":[[242,33.3,6,true]],"slow":[],"value":"5.1%"}
+1 {"size":[390,844,3],"fcp":40,"start":174,"end":1007,"duration":833,"p95":16.7,"max":33.4,"long":[],"cls":0,"early":[],"slow":[[324,33.4,13,true]],"value":"5.1%"}
+2 {"size":[390,844,3],"fcp":40,"start":168,"end":1002,"duration":834,"p95":16.7,"max":33.4,"long":[[1035.5999999940395,50]],"cls":0,"early":[],"slow":[[318,33.4,13,true]],"value":"5.1%"}
+3 {"size":[390,844,3],"fcp":40,"start":160,"end":994,"duration":834,"p95":16.8,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}
+4 {"size":[390,844,3],"fcp":44,"start":177,"end":1011,"duration":834,"p95":16.7,"max":16.8,"long":[],"cls":0,"early":[],"slow":[],"value":"5.1%"}

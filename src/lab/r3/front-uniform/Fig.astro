@@ -1,0 +1,9 @@
+---
+// A figure like "8.2% → 10.8%": neither face has an arrow, so it's drawn, and read as "to".
+interface Props { text: string; class?: string }
+const { text, class: cls } = Astro.props;
+const parts = text.split('→').map((s) => s.trim());
+---
+<span class={cls}>{parts.map((p, i) => (
+  <>{i > 0 && <><svg class="arr" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" /></svg><span class="sr"> to </span></>}<span class="fig-part">{p}</span></>
+))}</span>

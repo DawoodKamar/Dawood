@@ -1,0 +1,34 @@
+---
+import { EXPERIENCES } from '../../r3/shared/experiences';
+import Arrow from './Arrow.astro';
+
+const words = [
+  { now:'TEST', past:'TITRATION', label:'Chemistry B.Sc.', story:'I measure how form changes affect submissions.' },
+  { now:'SHIP', past:'TRANSPORT', label:'Hazardous waste', story:'I documented hazardous waste. Now I document releases.' },
+  { now:'SPEC', past:'TORQUE', label:'Truck mechanic', story:'I followed torque specs. Now I write specs.', app:'Shipping software other businesses use since 2018. My work-order app replaced a fleet maintenance company’s JotForm setup.' },
+];
+---
+<section class="past frame" id="past" aria-labelledby="past-head">
+  <h2 id="past-head">Before the web</h2>
+  <ul>
+    {EXPERIENCES.map((room,i)=>{
+      const {now,past,label,story,app}=words[i];
+      return <li id={room.row} data-door-row>
+        <a class="door" href={room.href} data-door={room.id} data-door-img={room.glimpse}
+           data-door-ground={room.ground} data-door-tone={room.tone}
+           aria-label={`${now} to ${past}. ${label}, ${room.roomYears}. ${story} ${app || ''} Open ${room.name}, ${room.length}.`}>
+          <span class="verbs" aria-hidden="true" style={`--photo:url("${room.glimpse}")`}>
+            <span class="now">{[...now].map(c=><span>{c}</span>)}</span>
+            <span class="dot"></span>
+            <span class="then">{[...past].map(c=>c==='O'
+              ? <span class="portal" data-counter>O<span data-door-glimpse></span></span>
+              : <span>{c}</span>)}</span>
+          </span>
+          <span class="chapter"><strong>{label}</strong><span>{room.roomYears}</span></span>
+          <span class="bridge">{story}{app && <span>{app}</span>}</span>
+          <span class="enter"><Arrow/></span>
+        </a>
+      </li>
+    })}
+  </ul>
+</section>

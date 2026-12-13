@@ -1,0 +1,87 @@
+---
+import Layout from '../../../../lab/r4/zulu/Layout.astro';
+import Section from '../../../../lab/r4/zulu/Section.astro';
+import Records from '../../../../lab/r4/zulu/Records.astro';
+import Icon from '../../../../lab/r4/zulu/Icon.astro';
+import Changes from '../../../../lab/r4/zulu/Changes.astro';
+import Sign from '../../../../lab/r4/zulu/Sign.astro';
+import Doors from '../../../../lab/r4/zulu/Doors.astro';
+
+const title = 'Dawood Kamar, Website & Product-Led Growth Lead at Squirro';
+const description = 'I build the site where buyers try Squirro. Page-view-to-submission conversion went from 0.6% to 5.1%. See the changes and the checks behind my work.';
+const deltas = [
+  ['Blog mobile performance','58','92'],
+  ['Critical accessibility errors','16','0'],
+  ['PRs through CI','','217'],
+  ['Passing tests','707','1,628'],
+];
+---
+<Layout {title} {description}>
+  <main id="main">
+    <section class="z-hero z-wrap" aria-label="Introduction">
+      <div class="hero-copy">
+        <p class="role">Website &amp; Product-Led Growth Lead at Squirro</p>
+        <h1>I build the site<br/> where buyers<br/> try Squirro.</h1>
+        <p class="z-body bio">I’m a one-person web team. I write specs, direct AI agents and approve what ships.</p>
+      </div>
+      <Records/>
+      <div class="result">
+        <p class="rise" role="img" aria-label="0.6% to 5.1%">
+          0.6%<svg aria-hidden="true" viewBox="0 0 110 76" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M3 39H102M69 6l33 33-33 33"/></svg>
+          <strong>5.1%<svg class="ink-loop" aria-hidden="true" viewBox="0 0 275 152" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M209 13C150 -1 17 14 9 81C0 167 244 149 264 76C286 0 107 -4 49 38" pathLength="1" stroke-width="4"/></svg></strong>
+        </p>
+        <p class="caption">Page views to form submissions on <a class="z-link" href="https://www.squirro.com" target="_blank" rel="noopener">squirro.com<Icon name="out"/></a></p>
+      </div>
+    </section>
+    <Section number="01" label="Conversion" id="work"><Changes/></Section>
+    <Section number="02" label="Release checks" id="process">
+      <div class="z-split method">
+        <div>
+          <h2>The AI proposes.<br/><span>A person applies.</span></h2>
+          <p class="z-body">After a 37-minute outage on my platform, I made CI open every page before release.</p>
+        </div>
+        <div class="approval" data-draw>
+          {['Automated tests', 'Every page opens', 'Model evaluations', 'My approval'].map((gate,i)=>
+            <div class="gate" style={'--i:'+i}><span><svg viewBox="0 0 38 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 19Q9 22 14 30Q25 11 36 3"/></svg></span>{gate}{i===3 && <Sign/>}</div>)}
+        </div>
+      </div>
+      <div class="ship">
+        <div class="launch">
+          <h3><a class="z-link" href="https://www.squirro.com/neo" target="_blank" rel="noopener">Squirro Neo<Icon name="out"/></a></h3>
+          <p>33 pages with AI agents. Five weeks. Zero broken links.</p>
+        </div>
+        <div class="figures">
+          {['squirro.com', 'My multi-tenant platform'].map((name,n)=>
+            <div class="fig-group">
+              <h3>{name}</h3>
+              {deltas.slice(n*2,n*2+2).map(([label,before,after])=>
+                <div class="diff"><p>{label}</p><strong role="img" aria-label={before ? before + " to " + after : after}>{before && <>{before}<Icon name="next"/></>}<b>{after}</b></strong></div>)}
+            </div>)}
+        </div>
+      </div>
+      <div class="extra">
+        <div><h3>Side project</h3><p>French AI receptionist. 52/60 test calls passed, median 1.3s per turn.</p></div>
+        <div><h3>Freelance</h3><p>I built <a class="z-link" href="https://scggroupllc.com" target="_blank" rel="noopener">SCG<Icon name="out"/></a> from an outside designer’s Figma. First visit, <span class="weight">11.6 <Icon name="next"/> 0.8 MB</span>.</p></div>
+      </div>
+    </Section>
+    <Section number="03" label="Earlier records" id="past">
+      <Doors/>
+    </Section>
+    <Section number="04" label="Contact" id="contact">
+      <div class="z-split contact-layout">
+        <div><h2>Write to me.</h2><Sign/></div>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-astro-reload action="/lab/r4/zulu/thanks/">
+          <input type="hidden" name="form-name" value="contact"/>
+          <input hidden type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-label="Leave empty"/>
+          <label>Name<Icon name="check"/><input name="name" autocomplete="name" required/></label>
+          <label>Email<Icon name="check"/><input name="email" type="email" autocomplete="email" required/></label>
+          <label>Message<Icon name="check"/><textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="z-button">Send message <Icon name="next"/></button>
+        </form>
+      </div>
+    </Section>
+  </main>
+</Layout>
+<script>
+  import '../../../../lab/r4/zulu/records.js';
+</script>

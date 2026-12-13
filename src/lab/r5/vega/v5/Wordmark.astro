@@ -1,0 +1,23 @@
+---
+// A set of lettering for two lines. The paired counters in the middle
+// of Dawood are drawn as a single, continuous strip.
+const paths={
+  D:'M1 1H46C86 1 106 20 106 56S86 111 46 111H1ZM31 27V85H45C66 85 76 76 76 56S66 27 45 27Z',
+  a:'M62 40V30H89V111H62V101Q54 114 37 114C14 114 0 96 0 71C0 45 15 27 37 27Q54 27 62 40ZM27 71C27 83 34 91 45 91C55 91 63 83 63 71C63 59 55 51 45 51C34 51 27 59 27 71Z',
+  w:'M0 30H29L40 77L53 30H76L89 77L100 30H129L105 111H77L64 68L52 111H24Z',
+  oo:'M0 71C0 45 18 27 46 27C61 27 71 32 80 42C89 32 99 27 114 27C142 27 160 45 160 71C160 97 142 114 114 114C99 114 88 109 80 99C72 109 61 114 46 114C18 114 0 97 0 71ZM27 71C27 84 34 91 45 91C56 91 65 83 71 71C65 59 56 51 45 51C34 51 27 58 27 71ZM89 71C95 83 104 91 115 91C126 91 133 84 133 71C133 58 126 51 115 51C104 51 95 59 89 71Z',
+  d:'M62 40V1H89V111H62V101Q54 114 37 114C14 114 0 96 0 71C0 45 15 27 37 27Q54 27 62 40ZM27 71C27 83 34 91 45 91C55 91 63 83 63 71C63 59 55 51 45 51C34 51 27 59 27 71Z',
+  K:'M0 1H30V48L67 1H103L60 52L107 111H69L40 72L30 84V111H0Z',
+  m:'M0 30H27V40Q35 27 52 27Q69 27 76 41Q86 27 104 27C124 27 135 40 135 62V111H108V66Q108 51 95 51Q81 51 81 69V111H54V66Q54 51 41 51Q27 51 27 69V111H0Z',
+  r:'M0 30H27V46Q33 28 52 28H58V55H49C35 55 27 62 27 80V111H0Z',
+};
+const words=[
+  {w:576,letters:['D','a','w','oo','d'] as const,x:[0,109,199,324,487]},
+  {w:492,letters:['K','a','m','a','r'] as const,x:[0,103,199,339,434]}
+];
+---
+<span class="signature" aria-hidden="true">
+  {words.map(word=><svg viewBox={`0 0 ${word.w} 115`} preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" focusable="false">
+    {word.letters.map((letter,i)=><path transform={`translate(${word.x[i]} 0)`} d={paths[letter]}/>)}
+  </svg>)}
+</span>

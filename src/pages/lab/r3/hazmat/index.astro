@@ -1,0 +1,405 @@
+---
+import Shell from '../../../../lab/r3/shared/Shell.astro';
+import ExitDoors from '../../../../lab/r3/shared/ExitDoors.astro';
+import { experience } from '../../../../lab/r3/shared/experiences';
+import Faces from '../../../../lab/r3/hazmat/Faces.astro';
+import Placard from '../../../../lab/r3/hazmat/Placard.astro';
+import '../../../../lab/r3/hazmat/styles.css';
+
+const A = '/lab/r3/hazmat';
+// how long the piece takes is said in one place, the shared registry
+const length = experience('hazmat')?.length ?? 'about a minute';
+const Length = length.charAt(0).toUpperCase() + length.slice(1);
+const years = experience('hazmat')?.roomYears ?? '2016–2018';
+
+const paper = [
+  { k: 'What it is', v: 'Named and classed' },
+  { k: 'How much', v: 'Counted, container by container' },
+  { k: 'From', v: 'The site it left' },
+  { k: 'To', v: 'The plant that recycles it' },
+];
+const hands = [
+  { who: 'The site', d: 'M6 34c10-22 18-26 22-10s8 14 16-2 14-18 18-2 10 12 20-4 16-12 22 2 12 8 26-6 20-6 34 4' },
+  { who: 'The carrier', d: 'M8 30c14-18 26-20 30-6s-14 22-18 8 22-30 34-12 6 18 22 6 22-18 34-8 14 10 40 2' },
+  { who: 'The receiver', d: 'M6 28c18 6 20-20 32-16s2 26 16 18 12-26 26-18 4 20 20 14 18-14 30-10 16 8 36 0' },
+];
+const faces = [
+  { id: 'class3', label: 'Class 3' },
+  { id: 'class8', label: 'Class 8' },
+  { id: 'class9', label: 'Class 9' },
+];
+
+// small deterministic random, so the wear is the same on every build
+const rng = (seed: number) => () => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+};
+const rd = rng(31);
+const between = (a: number, b: number) => a + rd() * (b - a);
+const f1 = (n: number) => n.toFixed(1);
+// the drum: scrapes run mostly round it, a few run down it; dust has settled low; the hoops are rubbed to bare steel
+const drumScuffs = Array.from({ length: 34 }, () => {
+  const x = between(74, 322), y = between(104, 470), len = between(5, 30);
+  const a = rd() > 0.75 ? between(1.2, 1.9) : between(-0.3, 0.3);
+  return { d: `M${f1(x)} ${f1(y)}l${f1(Math.cos(a) * len)} ${f1(Math.sin(a) * len)}`, w: between(0.5, 1.5).toFixed(2), light: rd() > 0.4 };
+});
+const drumSpecks = Array.from({ length: 130 }, () => ({ x: f1(between(68, 332)), y: f1(between(96, 488)), r: between(0.4, 1.4).toFixed(2), light: rd() > 0.45 }));
+const drumDust = Array.from({ length: 80 }, () => ({ x: f1(between(68, 332)), y: f1(424 + 66 * Math.sqrt(rd())), r: between(0.5, 1.6).toFixed(2) }));
+const crest = (x: number, y0: number) => y0 + 30 * Math.sqrt(Math.max(0, 1 - ((x - 200) / 140) ** 2));
+const hoopChips = [196, 340].flatMap((y0) => Array.from({ length: 8 }, () => {
+  const x = between(78, 306), len = between(5, 19), dy = between(2.5, 9);
+  return `M${f1(x)} ${f1(crest(x, y0) + dy)}L${f1(x + len)} ${f1(crest(x + len, y0) + dy)}`;
+}));
+// the spill: grit on the sock, in one repeating tile
+const grime = Array.from({ length: 44 }, () => ({ x: f1(between(3, 117)), y: f1(between(3, 117)), r: between(0.5, 1.7).toFixed(2), light: rd() > 0.72 }));
+
+// The spill, drawn from above and then laid flat in the markup. The sock is one length laid round the pool
+// with its ends overlapping; the pool has run up against it on one side.
+const sock = 'M318 64C392 92 432 176 408 262C384 346 292 398 196 384C106 370 44 300 54 214C64 132 136 70 228 62C276 58 322 74 352 104';
+const pool = 'M236 118C290 110 346 142 368 196C388 246 366 300 318 328C266 358 192 356 144 324C104 298 90 250 106 206C116 178 142 166 160 146C180 126 204 122 236 118Z';
+---
+<Shell
+  title="Hazardous waste: nothing moved unlabelled. Dawood Kamar"
+  description={`${Length} on two years of packing, transporting and documenting hazardous waste for recycling across Ontario, with a placard to choose yourself.`}
+  og={`${A}/og.jpg`}
+  page="hazmat"
+  experience="hazmat"
+  chrome="light"
+  ground="#FF6A00"
+  arrival={{ stamp: `Ontario, ${years}`, tone: 'warm', grain: 0.6, settle: 0 }}
+>
+  <link slot="head" rel="preload" href={`${A}/fonts/big-shoulders-latin.woff2`} as="font" type="font/woff2" crossorigin />
+
+  <div class="hz" data-hz>
+    <Faces />
+    <main id="main" class="hz-main">
+      <!-- ============ arrival: everything is on screen at first paint; only the orange and the placard move.
+           Through a door the room is already orange and the placard already up: only the title sets in ============ -->
+      <section class="hz-open" aria-labelledby="hz-title" data-scrim="#FF6A00">
+        <div class="hz-flood" aria-hidden="true"></div>
+        <div class="hz-head">
+          <h1 class="hz-title" id="hz-title">
+            <span class="hz-l hz-l--a" data-door-title>I moved hazardous</span>
+            <span class="hz-l hz-l--b" data-door-title style="--set-i:1">waste.</span>
+          </h1>
+          <Placard face="class9" class="plc--open" />
+        </div>
+        <div class="hz-open-foot">
+          <p class="hz-lede">For two years I packed it, transported it and documented it, for recycling across Ontario. Nothing moved until the label, the placard and the paper agreed.</p>
+          <dl class="hz-what">
+            <div><dt>The job</dt><dd>Chemical and environmental field service technician, Aevitas Inc.</dd></div>
+            <div><dt>The years</dt><dd>{years.replace('–', ' to ')}</dd></div>
+            <div><dt>This piece</dt><dd>{Length}</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ 1. pack: the label ============ -->
+      <section class="hz-beat hz-beat--pack" aria-labelledby="hz-pack" data-beat data-scrim="#FFD100">
+        <div class="hz-copy">
+          <p class="hz-n" aria-hidden="true">1</p>
+          <h2 class="hz-verb hz-verb--pack" id="hz-pack"><span class="hz-l"><span>Pack.</span></span></h2>
+          <p class="hz-p">First I packed it: the right container for what was inside, sealed, with a label that told the next person what they were holding.</p>
+        </div>
+        <div class="hz-art hz-art--drum" aria-hidden="true">
+          <svg viewBox="0 0 400 540" focusable="false">
+            <defs>
+              <linearGradient id="hz-drum-body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#050607"></stop>
+                <stop offset=".1" stop-color="#1B1E23"></stop>
+                <stop offset=".27" stop-color="#4E555F"></stop>
+                <stop offset=".36" stop-color="#2A2E35"></stop>
+                <stop offset=".7" stop-color="#101216"></stop>
+                <stop offset=".93" stop-color="#22262C"></stop>
+                <stop offset="1" stop-color="#060708"></stop>
+              </linearGradient>
+              <linearGradient id="hz-drum-hoop" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0A0B0D"></stop>
+                <stop offset=".26" stop-color="#7C858F"></stop>
+                <stop offset=".4" stop-color="#3A3F47"></stop>
+                <stop offset=".8" stop-color="#16181C"></stop>
+                <stop offset="1" stop-color="#08090A"></stop>
+              </linearGradient>
+              <linearGradient id="hz-drum-rim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5E666F"></stop>
+                <stop offset=".22" stop-color="#F4F6F8"></stop>
+                <stop offset=".4" stop-color="#A3ACB6"></stop>
+                <stop offset=".78" stop-color="#4C525A"></stop>
+                <stop offset="1" stop-color="#25282D"></stop>
+              </linearGradient>
+              <radialGradient id="hz-drum-lid" cx=".34" cy=".26" r=".95">
+                <stop offset="0" stop-color="#6A727C"></stop>
+                <stop offset=".45" stop-color="#2E3239"></stop>
+                <stop offset="1" stop-color="#0C0D0F"></stop>
+              </radialGradient>
+              <linearGradient id="hz-drum-sheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".17"></stop>
+                <stop offset=".4" stop-color="#fff" stop-opacity=".02"></stop>
+                <stop offset=".62" stop-color="#000" stop-opacity="0"></stop>
+                <stop offset="1" stop-color="#000" stop-opacity=".3"></stop>
+              </linearGradient>
+              <linearGradient id="hz-drum-glint" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".15"></stop>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+              </linearGradient>
+              <!-- the yellow floor, thrown back up the gloss paint -->
+              <linearGradient id="hz-drum-bounce" gradientUnits="userSpaceOnUse" x1="0" y1="384" x2="0" y2="492">
+                <stop offset="0" stop-color="#FFD100" stop-opacity="0"></stop>
+                <stop offset="1" stop-color="#FFD100" stop-opacity=".3"></stop>
+              </linearGradient>
+              <linearGradient id="hz-drum-wrap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity=".1"></stop>
+                <stop offset=".35" stop-color="#fff" stop-opacity="0"></stop>
+                <stop offset="1" stop-color="#000" stop-opacity=".2"></stop>
+              </linearGradient>
+              <linearGradient id="hz-drum-paper" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FBFBF8"></stop>
+                <stop offset=".6" stop-color="#ECEDE8"></stop>
+                <stop offset="1" stop-color="#C9CBC4"></stop>
+              </linearGradient>
+              <filter id="hz-soft-a" x="-30%" y="-120%" width="160%" height="340%"><feGaussianBlur stdDeviation="10"></feGaussianBlur></filter>
+              <filter id="hz-soft-b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.500"></feGaussianBlur></filter>
+              <clipPath id="hz-drum-clip"><path d="M66 66v396a134 30 0 0 0 268 0V66z"></path></clipPath>
+            </defs>
+            <!-- the drum's shadow on the floor: a long soft one thrown away from the light, and a tight one where it stands -->
+            <ellipse cx="246" cy="486" rx="184" ry="27" fill="#000" fill-opacity=".34" filter="url(#hz-soft-a)"></ellipse>
+            <ellipse cx="208" cy="472" rx="138" ry="29" fill="#000" fill-opacity=".5" filter="url(#hz-soft-b)"></ellipse>
+            <!-- body -->
+            <path d="M66 66v396a134 30 0 0 0 268 0V66z" fill="url(#hz-drum-body)"></path>
+            <g clip-path="url(#hz-drum-clip)">
+              <rect x="60" y="40" width="280" height="460" fill="url(#hz-drum-sheen)"></rect>
+              <rect x="60" y="380" width="280" height="120" fill="url(#hz-drum-bounce)"></rect>
+              <!-- the long highlight, soft and then sharp, and the weld seam on the dark side -->
+              <rect x="100" y="60" width="62" height="440" fill="url(#hz-drum-glint)"></rect>
+              <rect x="125" y="60" width="6" height="440" fill="#fff" fill-opacity=".1"></rect>
+              <path d="M286 70v420" stroke="#000" stroke-opacity=".5" stroke-width="2.200"></path>
+              <path d="M288.500 70v420" stroke="#fff" stroke-opacity=".07" stroke-width="1"></path>
+              <!-- wear: scrapes, grit, and dust low down -->
+              {drumScuffs.map((c) => <path d={c.d} fill="none" stroke={c.light ? '#fff' : '#000'} stroke-opacity={c.light ? 0.15 : 0.45} stroke-width={c.w} stroke-linecap="round" />)}
+              {drumSpecks.map((c) => <circle cx={c.x} cy={c.y} r={c.r} fill={c.light ? '#fff' : '#000'} fill-opacity={c.light ? 0.14 : 0.4} />)}
+              {drumDust.map((c) => <circle cx={c.x} cy={c.y} r={c.r} fill="#E9D58A" fill-opacity=".17" />)}
+              <!-- the bottom chime -->
+              <path d="M66 446a134 30 0 0 0 268 0v16a134 30 0 0 1 -268 0z" fill="url(#hz-drum-hoop)"></path>
+              <path d="M66 446a134 30 0 0 0 268 0" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.400"></path>
+              <path d="M66 440a134 30 0 0 0 268 0" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="5"></path>
+            </g>
+            <!-- rolling hoops stand proud of the body, with a shadow under each -->
+            <path d="M66 213a134 30 0 0 0 268 0" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="6"></path>
+            <path d="M66 357a134 30 0 0 0 268 0" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="6"></path>
+            <path d="M61 196a139 30 0 0 0 278 0v13a139 30 0 0 1 -278 0z" fill="url(#hz-drum-hoop)"></path>
+            <path d="M61 340a139 30 0 0 0 278 0v13a139 30 0 0 1 -278 0z" fill="url(#hz-drum-hoop)"></path>
+            <path d="M61 196.800a139 30 0 0 0 278 0M61 340.800a139 30 0 0 0 278 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.300"></path>
+            {hoopChips.map((d) => <path d={d} fill="none" stroke="#C3CAD2" stroke-opacity=".5" stroke-width="1.300" stroke-linecap="round" />)}
+            <!-- lid, closure ring with its bolt, and bungs -->
+            <path d="M63 64a137 31 0 0 0 274 0v13a137 31 0 0 1 -274 0z" fill="url(#hz-drum-hoop)"></path>
+            <path d="M63 77a137 31 0 0 0 274 0" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"></path>
+            <ellipse cx="200" cy="66" rx="134" ry="30" fill="url(#hz-drum-lid)"></ellipse>
+            <path d="M92 60a112 22 0 0 1 150 -15" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="7" stroke-linecap="round"></path>
+            <ellipse cx="200" cy="66" rx="134" ry="30" fill="none" stroke="url(#hz-drum-rim)" stroke-width="5"></ellipse>
+            <ellipse cx="200" cy="64.500" rx="135.500" ry="30.500" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".9"></ellipse>
+            <ellipse cx="200" cy="68" rx="118" ry="24.500" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"></ellipse>
+            <ellipse cx="200" cy="69" rx="118" ry="24.500" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1"></ellipse>
+            <g>
+              <ellipse cx="258" cy="63" rx="20" ry="6" fill="#050607" fill-opacity=".7"></ellipse>
+              <ellipse cx="258" cy="61" rx="19" ry="5.500" fill="url(#hz-drum-hoop)" stroke="url(#hz-drum-rim)" stroke-width="1.800"></ellipse>
+              <path d="M247 61h22M258 57.600v6.800" stroke="#000" stroke-opacity=".5" stroke-width="1.600"></path>
+              <ellipse cx="148" cy="74.500" rx="10" ry="3.400" fill="#050607" fill-opacity=".7"></ellipse>
+              <ellipse cx="148" cy="73.500" rx="9" ry="3" fill="url(#hz-drum-hoop)" stroke="url(#hz-drum-rim)" stroke-width="1.400"></ellipse>
+            </g>
+            <g>
+              <rect x="262" y="84.500" width="30" height="13" rx="2" fill="#2B3037" stroke="#000" stroke-opacity=".6" stroke-width="1"></rect>
+              <path d="M263 86h28" stroke="#fff" stroke-opacity=".3" stroke-width="1"></path>
+              <circle cx="270" cy="91.500" r="3.200" fill="#AEB6BF" stroke="#000" stroke-opacity=".5" stroke-width=".8"></circle>
+              <circle cx="284" cy="91.500" r="3.200" fill="#8B939C" stroke="#000" stroke-opacity=".5" stroke-width=".8"></circle>
+              <path d="M268.600 90.300l2.800 2.400M282.600 90.300l2.800 2.400" stroke="#000" stroke-opacity=".5" stroke-width=".8"></path>
+            </g>
+            <!-- the Class 9 label, and the written label under it -->
+            <g class="hz-drum-label">
+              <path d="M200 216L258 274L200 332L142 274Z" fill="#000" fill-opacity=".45" transform="translate(2.500 3.500)"></path>
+              <use href="#hzf-class9" transform="translate(200 274) scale(.58)"></use>
+              <path d="M200 216L258 274L200 332L142 274Z" fill="url(#hz-drum-wrap)"></path>
+            </g>
+            <g class="hz-drum-tag">
+              <rect x="138.500" y="375.500" width="128" height="58" fill="#000" fill-opacity=".45"></rect>
+              <path d="M136 372h128v46l-12 12H136z" fill="url(#hz-drum-paper)" stroke="#000" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M264 418l-12 12v-9a3 3 0 0 1 3 -3z" fill="#A9ABA4" stroke="#000" stroke-width="1.400" stroke-linejoin="round"></path>
+              <path d="M146 388h108M146 401h108M146 414h70" stroke="#000" stroke-width="1.600" stroke-opacity=".5"></path>
+              <path d="M150 384c10-8 16 6 24 0s12-6 20 2" fill="none" stroke="#0B2A8C" stroke-width="2.200" stroke-linecap="round"></path>
+              <path d="M150 398c7-6 11 4 17-1s9-5 15 0 9-6 15-1" fill="none" stroke="#0B2A8C" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M136 372h128v46l-12 12H136z" fill="url(#hz-drum-wrap)"></path>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============ 2. placard: the hands-on part ============ -->
+      <section class="hz-beat hz-beat--placard" aria-labelledby="hz-placard" data-beat data-scrim="#FF6A00">
+        <div class="hz-copy">
+          <p class="hz-n" aria-hidden="true">2</p>
+          <h2 class="hz-verb hz-verb--placard" id="hz-placard"><span class="hz-l"><span>Placard.</span></span></h2>
+          <p class="hz-p">Then the truck had to say what it carried. The placard on the outside had to match the load on the inside.</p>
+        </div>
+        <!-- Without script this shows the finished state. The script leaves the last load's placard up and turns the choices on. -->
+        <Placard face="class8" class="plc--beat plc--hand" />
+        <div class="hz-match" data-match>
+          <dl class="hz-slip" data-slip>
+            <div><dt>The load</dt><dd><span class="hz-load" data-load>Corrosives</span></dd></div>
+            <div><dt>The placard</dt><dd><span data-shows>Corrosives</span> <strong class="hz-ok" data-ok>Matches</strong><strong class="hz-ok hz-ok--no" data-no hidden>No match</strong></dd></div>
+          </dl>
+          <div class="hz-pick" role="group" aria-labelledby="hz-pick-l" data-pick>
+            <p class="hz-pick-l" id="hz-pick-l">Put up the placard that matches the load.</p>
+            <div class="hz-faces">
+              {faces.map((f) => (
+                <button class="hz-face" type="button" data-face-btn={f.id} aria-pressed="false" aria-describedby="hz-status">
+                  <svg viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><use href={`#hzf-${f.id}`}></use></svg>
+                  <span>{f.label}</span>
+                </button>
+              ))}
+            </div>
+            <div class="hz-row">
+              <p class="hz-status" id="hz-status" role="status" data-status>The placard still shows the last load.</p>
+              <button class="hz-next" type="button" data-next hidden>Next load</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. document: the paper ============ -->
+      <section class="hz-beat hz-beat--doc" aria-labelledby="hz-doc" data-beat data-scrim="#F1F2EE">
+        <div class="hz-copy">
+          <p class="hz-n" aria-hidden="true">3</p>
+          <h2 class="hz-verb hz-verb--doc" id="hz-doc"><span class="hz-l"><span>Document.</span></span></h2>
+          <p class="hz-p">Every load travelled with its paper: what it was, how much, where from, where to. Each handover got a signature, so there was always a name next to the load.</p>
+        </div>
+        <div class="hz-paper" data-paper>
+          <p class="hz-paper-t">Manifest</p>
+          <dl class="hz-paper-rows">
+            {paper.map((r) => <div><dt>{r.k}</dt><dd>{r.v}</dd></div>)}
+          </dl>
+          <ul class="hz-signs">
+            {hands.map((h, i) => (
+              <li style={`--i:${i}`}>
+                <svg viewBox="0 0 240 46" aria-hidden="true" focusable="false"><path d={h.d} pathLength="1" /></svg>
+                <span>{h.who}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 4. respond: the spill, held ============ -->
+      <section class="hz-beat hz-beat--respond" aria-labelledby="hz-respond" data-beat data-scrim="#C8102E">
+        <div class="hz-copy">
+          <p class="hz-n" aria-hidden="true">4</p>
+          <h2 class="hz-verb hz-verb--respond" id="hz-respond"><span class="hz-l"><span>Respond.</span></span></h2>
+          <p class="hz-p">And when something spilled, there was a procedure. Stop it spreading, clean it up, write it down. Spill response and site safety inspections were part of the job.</p>
+        </div>
+        <div class="hz-art hz-art--spill" aria-hidden="true">
+          <svg viewBox="0 0 460 330" focusable="false">
+            <defs>
+              <radialGradient id="hz-pool" cx=".36" cy=".3" r=".85">
+                <stop offset="0" stop-color="#30333A"></stop>
+                <stop offset=".34" stop-color="#0C0D10"></stop>
+                <stop offset="1" stop-color="#000"></stop>
+              </radialGradient>
+              <!-- light caught along the near edge of the liquid -->
+              <linearGradient id="hz-pool-rim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".55"></stop>
+                <stop offset=".42" stop-color="#fff" stop-opacity="0"></stop>
+                <stop offset=".8" stop-color="#fff" stop-opacity="0"></stop>
+                <stop offset="1" stop-color="#fff" stop-opacity=".16"></stop>
+              </linearGradient>
+              <linearGradient id="hz-pad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"></stop>
+                <stop offset=".6" stop-color="#E6E8E3"></stop>
+                <stop offset="1" stop-color="#B9BBB5"></stop>
+              </linearGradient>
+              <radialGradient id="hz-soak" gradientUnits="userSpaceOnUse" cx="44" cy="40" r="84">
+                <stop offset="0" stop-color="#0A0B0D" stop-opacity=".9"></stop>
+                <stop offset=".45" stop-color="#17181B" stop-opacity=".6"></stop>
+                <stop offset=".8" stop-color="#3A3B3D" stop-opacity=".18"></stop>
+                <stop offset="1" stop-color="#3A3B3D" stop-opacity="0"></stop>
+              </radialGradient>
+              <!-- the pads are quilted, and the sock is a knitted sleeve -->
+              <pattern id="hz-quilt" width="11" height="11" patternUnits="userSpaceOnUse">
+                <circle cx="5.500" cy="5.500" r="1.300" fill="#000" fill-opacity=".2"></circle>
+                <circle cx="6.100" cy="6.200" r="1" fill="#fff" fill-opacity=".8"></circle>
+              </pattern>
+              <pattern id="hz-knit" width="7" height="7" patternUnits="userSpaceOnUse">
+                <path d="M0 0l7 7M7 0l-7 7" fill="none" stroke="#6B5300" stroke-opacity=".3" stroke-width=".9"></path>
+              </pattern>
+              <pattern id="hz-grime" width="120" height="120" patternUnits="userSpaceOnUse">
+                {grime.map((c) => <circle cx={c.x} cy={c.y} r={c.r} fill={c.light ? '#fff' : '#3B2E00'} fill-opacity={c.light ? 0.5 : 0.34} />)}
+              </pattern>
+              <filter id="hz-soft-c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+              <filter id="hz-soft-d" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.500"></feGaussianBlur></filter>
+              <filter id="hz-soft-e" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"></feGaussianBlur></filter>
+              <clipPath id="hz-pool-clip"><path d={pool}></path></clipPath>
+            </defs>
+            <g transform="translate(0 24) scale(1 .66)">
+              <!-- the sock's shadow on the floor, thrown away from the light; then the pool; then the sock on top -->
+              <path class="hz-sock" d={sock} pathLength="1" fill="none" stroke="#000" stroke-opacity=".42" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" transform="translate(11 24)" filter="url(#hz-soft-c)"></path>
+              <g class="hz-pool">
+                <path d={pool} fill="url(#hz-pool)"></path>
+                <g clip-path="url(#hz-pool-clip)">
+                  <ellipse cx="214" cy="186" rx="96" ry="54" fill="#8FA0B8" fill-opacity=".2" filter="url(#hz-soft-e)"></ellipse>
+                  <path d={pool} fill="none" stroke="url(#hz-pool-rim)" stroke-width="7"></path>
+                </g>
+                <path d="M176 172c26-22 70-28 106-14" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M190 180c22-14 48-18 72-13" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.400" stroke-linecap="round"></path>
+                <path d="M150 214c4-10 10-18 18-24" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="4.500" stroke-linecap="round"></path>
+                <ellipse cx="128" cy="150" rx="11" ry="9" fill="#050506"></ellipse>
+                <path d="M121 146c3-3 7-4 11-3" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"></path>
+                <ellipse cx="104" cy="170" rx="5" ry="4" fill="#050506"></ellipse>
+                <path d="M101 168.500c1.500-1.200 3-1.600 4.600-1.400" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.400" stroke-linecap="round"></path>
+              </g>
+              <!-- the far side of the sock, mirrored in the liquid -->
+              <g class="hz-fin" clip-path="url(#hz-pool-clip)">
+                <path d={sock} fill="none" stroke="#FFD100" stroke-opacity=".22" stroke-width="30" stroke-linecap="round" transform="translate(0 46)" filter="url(#hz-soft-d)"></path>
+              </g>
+              <!-- pads laid on the pool; the lower one has started to soak -->
+              <g class="hz-pad">
+                <g transform="translate(262 236) rotate(16)">
+                  <rect x="-43" y="-35" width="92" height="80" rx="3" fill="#000" fill-opacity=".5" filter="url(#hz-soft-d)"></rect>
+                  <rect x="-46" y="-40" width="92" height="80" rx="3" fill="url(#hz-pad)" stroke="#000" stroke-opacity=".45" stroke-width="1.500"></rect>
+                  <rect x="-46" y="-40" width="92" height="80" rx="3" fill="url(#hz-quilt)"></rect>
+                  <rect x="-46" y="-40" width="92" height="80" rx="3" fill="url(#hz-soak)"></rect>
+                  <path d="M-45 -39h90" stroke="#fff" stroke-opacity=".9" stroke-width="1.400"></path>
+                </g>
+                <g transform="translate(196 206) rotate(-12)">
+                  <rect x="-37" y="-29" width="80" height="68" rx="3" fill="#000" fill-opacity=".5" filter="url(#hz-soft-d)"></rect>
+                  <rect x="-40" y="-34" width="80" height="68" rx="3" fill="url(#hz-pad)" stroke="#000" stroke-opacity=".45" stroke-width="1.500"></rect>
+                  <rect x="-40" y="-34" width="80" height="68" rx="3" fill="url(#hz-quilt)"></rect>
+                  <path d="M-39 -33h78" stroke="#fff" stroke-opacity=".9" stroke-width="1.400"></path>
+                </g>
+              </g>
+              <!-- the sock: its dark underside, the sleeve, the side turned from the light, then the knit, the grit and the light along its top -->
+              <path class="hz-sock" d={sock} pathLength="1" fill="none" stroke="#7A6200" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 10)"></path>
+              <path class="hz-sock" d={sock} pathLength="1" fill="none" stroke="#FFD100" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path class="hz-sock" d={sock} pathLength="1" fill="none" stroke="#D9A900" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 9)"></path>
+              <path class="hz-fin" d={sock} fill="none" stroke="url(#hz-knit)" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path class="hz-fin" d={sock} fill="none" stroke="url(#hz-grime)" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path class="hz-sock" d={sock} pathLength="1" fill="none" stroke="#FFF2A8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3 -8)"></path>
+              <path class="hz-sock" d={sock} pathLength="1" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 -10)"></path>
+              <path class="hz-sock--seam" d={sock} pathLength="1" fill="none" stroke="#000" stroke-opacity=".34" stroke-width="32"></path>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============ the way out: one screen of its own ============ -->
+      <div class="hz-end" data-scrim="#FF6A00">
+        <section class="hz-close" aria-label="Today">
+          <p class="hz-close-p">Today the load is a website, and it still doesn’t move until it has passed its checks and a person has signed for it.</p>
+        </section>
+        <div class="hz-exit"><ExitDoors id="hazmat" /></div>
+      </div>
+    </main>
+    <div class="hz-grain" aria-hidden="true"></div>
+  </div>
+</Shell>
+
+<script>
+  import '../../../../lab/r3/hazmat/main.js';
+</script>

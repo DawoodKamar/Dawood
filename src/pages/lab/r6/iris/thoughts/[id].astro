@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Page from '../../../../../lab/r6/iris/Page.astro';
+import { BASE, getPosts, fmtDate } from '../../../../../lab/r6/iris/data';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+---
+<Page title={`${post.data.title}, Dawood Kamar`} description={post.data.description}>
+  <article>
+    <header class="pg-head">
+      <a class="pg-back" href={`${BASE}/thoughts/`} data-back>All writing</a>
+      <p class="pg-meta">
+        <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time>
+        <span>{post.data.category}</span>
+        {remarkPluginFrontmatter.minutesRead && <span>{remarkPluginFrontmatter.minutesRead}</span>}
+        {post.data.draft && <span class="draft">Draft</span>}
+      </p>
+      <h1 class="post-h1">{post.data.title}</h1>
+      <p class="pg-lead">{post.data.description}</p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Page>

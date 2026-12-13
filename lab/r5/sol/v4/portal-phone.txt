@@ -1,0 +1,22 @@
+insider 1522 [
+  'The truck workshop: the shop was a van. Dawood Kamar',
+  [
+    [
+      null,
+      'sol-peel-four',
+      'sol-switch-four',
+      '::view-transition-old(r3-page)',
+      null,
+      null
+    ]
+  ]
+]
+out 2981 2702 [
+  2702,
+  [
+    ',sol-peel-four,sol-switch-four,::view-transition-old(r3-page),,',
+    ',,sol-peel-four,sol-switch-four,::view-transition-old(r3-page),::view-transition-old(r3-page)'
+  ],
+  'workshop',
+  390
+] []

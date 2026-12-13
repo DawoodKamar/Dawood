@@ -1,0 +1,87 @@
+/* Every press has a visible number of destinations. */
+#form-head,#past-head{font-size:clamp(65px,7.6vw,141px)}
+.work{background:#eeeee9}
+.ring{display:grid;isolation:isolate;position:relative;align-self:center;justify-self:stretch;perspective:1000px}
+.tour,.trigger{grid-area:1/1}
+.tour{width:100%;aspect-ratio:1.2;max-width:none;--size:10%}
+.tour i{
+  --round:3.25cqw;left:calc(45% + sin(var(--a))*42%);bottom:calc(38% - var(--depth)*35%);height:calc(25% - 4% * var(--depth));
+  box-shadow:0 6px 5px -3px #0006,3px 14px 15px -7px #0003;
+}
+.tour i:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#15171907,#1c141016 45%,#10111255);pointer-events:none}
+.tour i:not(.lit){--shaft:linear-gradient(90deg,#121415,#4e5254 16%,#25272b 34%,#141419 64%,#030406 90%,#45474c);--top:linear-gradient(165deg,#a6a7aa,#737477);--rim:#c7cbca}
+.tour i{transition:height var(--short) var(--ease),transform var(--short) var(--ease)}
+.tour i.lit{height:calc(32% - 4% * var(--depth))}
+.trigger{align-self:center;justify-self:center;display:grid;gap:10px;justify-items:center;min-width:90px;z-index:3;margin-top:-4%;font-weight:760;font-size:clamp(17px,1.65vw,31px)}
+.pulse{
+  display:grid;place-items:center;aspect-ratio:1;height:clamp(56px,6vw,110px);border-radius:50%;
+  background:var(--cap);transform:scaleY(.85);box-shadow:inset 0 2px 3px #ffcf8e,0 8px #ae3902,0 8px 0 5px #171819,2px 15px 18px #0005;transition:transform var(--short) var(--ease),box-shadow var(--short) var(--ease)
+}
+.pulse svg{width:55%;height:55%;transition:transform var(--short) var(--ease)}
+.trigger:is(:hover,:focus-visible) .pulse svg{transform:rotate(90deg)}
+.trigger:is(:active,.pressed) .pulse{transform:translateY(6px) scaleY(.85);box-shadow:inset 0 2px 3px #ffcf8e,0 1px #ae3902,0 1px 0 5px #171819,1px 2px 5px #0003}
+.calls{padding-block:clamp(88px,10vw,190px) clamp(76px,8vw,154px)}
+.calls .copy{align-self:center}
+.past-copy{padding-top:calc(var(--space)*.65)}
+.door strong{max-width:7.45em}
+.lettering{align-items:center}
+.lettering>span:first-child{max-width:74%}
+.plates .door:after{background:linear-gradient(90deg,#070909bf 2%,#07090985 41%,transparent 74%)}
+.plates .door[data-door=chemistry]:after{background:linear-gradient(90deg,#f7fafdee 0%,#f7fafd9a 39%,transparent 62%)}
+.plates .door:focus-visible{outline-offset:-7px}
+.plates .door .portal{height:clamp(70px,7vw,132px)}
+.plates .door .portal .arrow{width:53%;height:53%}
+.plates .door .year{margin-bottom:13px;font-size:clamp(17px,1.42vw,27px)}
+@media(max-width:900px){
+  .ring{width:min(100%,490px);margin-inline:auto;margin-top:clamp(25px,5vw,42px)}
+  .proof{max-width:490px;width:100%;margin:auto}
+  .prints{aspect-ratio:1.02}
+  .prints a:last-child img{transform-origin:right center;transform:scale(1.35)}
+  #form-head,#past-head{font-size:clamp(60px,15.8vw,105px)}
+  .plates .door{min-height:clamp(325px,86vw,460px);align-items:flex-end}
+  .plates .lettering{align-items:end;padding-bottom:clamp(32px,5vw,46px)}
+  .plates .door .portal{height:clamp(56px,14vw,72px)}
+  .plates .door .year{margin-bottom:8px}
+  .plates .door:after{background:linear-gradient(2deg,#020507ee 0%,#040910a8 34%,transparent 72%)}
+  .plates .door[data-door=chemistry]:after{background:linear-gradient(0deg,#ecf3faed 0%,#f3f6f9b8 25%,transparent 65%)}
+  .plates .door[data-door=workshop] img{object-position:58% 50%}
+}
+
+/* After the tours, two objects you can take apart and count. */
+.gate{padding-block:var(--space) calc(.45 * var(--space))}
+.voice,.tester{width:100%;min-width:0}
+.bank,.requests{position:relative;aspect-ratio:96/67}
+.bank.built,.requests.built{cursor:pointer;touch-action:pan-y pinch-zoom}
+.bank>*,.requests>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.built .still{visibility:hidden}
+.voice figcaption,.tester figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:590;font-size:clamp(17px,1.45vw,25px);margin-top:clamp(6px,1.7vw,40px)}
+.voice figcaption>span,.tester figcaption>span{display:flex;align-items:center;gap:16px;line-height:1.11}
+.voice b,.tester b{display:inline-block;font:845 clamp(47px,4.7vw,96px)/1 "Orion Display",Shoulders,Impact,sans-serif;letter-spacing:-.035em}
+.formation:disabled{visibility:hidden}
+.formation:is(:hover,:active,[aria-pressed=true]){background:var(--ink);color:white}
+.voice .formation{border-color:#9c9d9b}
+.voice .formation:is(:hover,:active,[aria-pressed=true]){background:var(--paper);color:var(--ink)}
+:where(.plan,.formation)[aria-pressed=true] .matrix i:nth-child(3n+2){transform:translateY(-1px)}
+:where(.plan,.formation)[aria-pressed=true] .matrix i{border-radius:30%;height:6px}
+@media(max-width:900px){
+  .gate .copy{order:-1}
+  .voice,.tester{width:min(100%,490px);margin-inline:auto}
+  .voice figcaption>span,.tester figcaption>span{gap:10px}
+  .formation{min-width:89px;padding-inline:11px;min-height:44px}
+  .calls,.gate{padding-block:clamp(69px,9vw,92px)}
+  .past-copy{padding-top:calc(var(--space)*.2)}
+}
+/* A valid field raises its corresponding stroke of the envelope. */
+.farewell{display:grid;grid-template-areas:"caption" "letter" "credit";justify-items:start;align-items:center;gap:clamp(16px,2vw,33px)}
+.farewell h2{grid-area:caption}
+.letterbox{grid-area:letter;width:min(68%,420px);aspect-ratio:30/22;position:relative;margin-left:-1.2%;pointer-events:none}
+.letterbox>*{position:absolute;inset:0;width:100%;height:100%}
+.letterbox.stamped img{visibility:hidden}
+.byline{grid-area:credit;display:flex;align-items:baseline;gap:.7em;font-size:clamp(18px,1.56vw,30px);font-weight:780;line-height:1.15}
+.byline span{font-weight:550;color:var(--mute)}
+@media(max-width:900px){
+  .farewell{grid-template-areas:"caption letter" "credit credit";grid-template-columns:auto 1fr;gap:22px 6px}
+  .letterbox{justify-self:end;margin:0;width:100%;max-width:260px}
+  .farewell h2{font-size:clamp(56px,16.4vw,96px)}
+  .byline{font-size:clamp(18px,4.8vw,23px)}
+}

@@ -1,0 +1,14 @@
+---
+import Page from '../../../../../lab/r6/iris/Page.astro';
+import { BASE, CV } from '../../../../../lab/r6/iris/data';
+---
+<Page title="Thanks, Dawood Kamar" description="Your message reached Dawood Kamar.">
+  <section class="ty">
+    <h1 class="pg-title">Thanks. It reached me.</h1>
+    <p class="pg-lead">Your message came through. I’ll reply to the email address you gave.</p>
+    <p class="ty-actions">
+      <a class="solid" href={`${BASE}/v1/`} data-home>Back to the front page</a>
+      <a href={CV}>Open my CV</a>
+    </p>
+  </section>
+</Page>

@@ -1,0 +1,475 @@
+// uniform: the front page as the system. Two jobs:
+// 1. The runs: on each project row, units leave the Agents step, cross the gates, pass the person and land in the
+//    shipped grid, one unit per real thing (217 pull requests, 60 evaluation calls, 10 live calls, 33 pages).
+//    One small canvas per row, drawn only while a row runs. Reduced motion gets the finished state.
+// 2. The same door rows, reveals and form as /lab/r3/ (copied from src/lab/r3/front/front.js).
+import { onPage, reduced } from '../shared/chrome.js';
+
+const INK = '#15181F';
+const HL = '#FFE14A';
+const GHOST = 'rgba(21, 24, 31, 0.075)';
+const TICK = 'rgba(21, 24, 31, 0.3)';
+const MUTED = '#8A909B';
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const lerp = (a, b, f) => ({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+// units move at one steady speed, like work through a pipeline, so each one stays readable on the rail
+const SPEED = 0.62; // px per ms on a wide screen; the stacked rail on a phone is longer, so it runs faster
+const SPEED_TALL = 0.9;
+const EMIT_TALL = 0.6;
+const glide = (u) => u;
+
+class Run {
+  constructor(el) {
+    this.el = el;
+    this.cv = el.querySelector('.run-flow');
+    this.ctx = this.cv.getContext('2d');
+    this.waves = JSON.parse(el.dataset.waves || '[]');
+    this.nodes = {};
+    el.querySelectorAll('[data-node]').forEach((n) => { this.nodes[n.dataset.node] = n; });
+    this.grids = { gate: el.querySelector('[data-grid="gate"]'), ship: el.querySelector('[data-grid="ship"]') };
+    this.checks = [...el.querySelectorAll('.ck')];
+    this.hl = el.querySelector('.hl');
+    this.shipFig = el.querySelector('.st--ship [data-count]');
+    this.gateFig = el.querySelector('.st--gates [data-count]');
+    this.counters = this.checks
+      .map((c, i) => ({ i, el: c.querySelector('.fig-part:last-of-type'), from: Number(c.dataset.from), to: Number(c.dataset.to) }))
+      .filter((c) => c.el && !Number.isNaN(c.from) && !Number.isNaN(c.to));
+    this.state = 'done';
+    this.t = 0;
+    this.units = [];
+  }
+
+  // ---------------------------------------------------------------- geometry, from the DOM
+  layout() {
+    const r = this.el.getBoundingClientRect();
+    if (!r.width) return;
+    this.w = r.width; this.h = r.height;
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = d;
+    this.cv.width = Math.round(r.width * d);
+    this.cv.height = Math.round(r.height * d);
+    this.ctx.setTransform(d, 0, 0, d, 0, 0);
+    const at = (n) => { const b = n.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 }; };
+    const P = {};
+    Object.keys(this.nodes).forEach((k) => { P[k] = at(this.nodes[k]); });
+    this.P = P;
+    this.horiz = Math.abs(P.ship.x - P.spec.x) > Math.abs(P.ship.y - P.spec.y);
+    // the gates on the rail: across the column on a wide screen, beside each check when the rail runs down
+    const n = this.checks.length;
+    if (n && !this.horiz) this.ticks = this.checks.map((c) => ({ x: P.gates.x, y: at(c.querySelector('.ck-box')).y }));
+    else this.ticks = Array.from({ length: Math.max(n, 1) }, (_, i) => lerp(P.gates, P.person, (i + 1) / (Math.max(n, 1) + 1)));
+    // the grids' slots
+    this.slots = {};
+    Object.entries(this.grids).forEach(([k, g]) => {
+      if (!g) return;
+      const b = g.getBoundingClientRect();
+      const cols = Number(g.dataset.cols), total = Number(g.dataset.n);
+      const p = b.width / cols;
+      this.slots[k] = Array.from({ length: total }, (_, i) => ({
+        x: b.left - r.left + (i % cols + 0.5) * p,
+        y: b.top - r.top + (Math.floor(i / cols) + 0.5) * p,
+      }));
+      this.slots[k].size = Math.max(3, Math.round(p * 0.68 * 2) / 2);
+    });
+    this.build();
+  }
+
+  build() {
+    const P = this.P;
+    const units = [];
+    let start = 0;
+    this.waves.forEach((w, wi) => {
+      const toGate = w.to === 'gate';
+      const slots = this.slots[toGate ? 'gate' : 'ship'];
+      if (!slots) return;
+      let end = start;
+      const emit = w.emit * (this.horiz ? 1 : EMIT_TALL);
+      const speed = this.horiz ? SPEED : SPEED_TALL;
+      for (let k = 0; k < w.n; k++) {
+        const s = slots[k];
+        const via = toGate ? [P.agents, P.gates] : [P.agents, P.gates, ...this.ticks, P.person, P.ship];
+        const last = via[via.length - 1];
+        const elbow = this.horiz ? { x: Math.max(s.x, last.x), y: last.y } : { x: last.x, y: Math.max(s.y, last.y) };
+        const pts = [...via, elbow, s];
+        const cum = [0];
+        for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+        const len = cum[cum.length - 1];
+        const dist = (pt) => { const i = pts.indexOf(pt); return i < 0 ? Infinity : cum[i]; };
+        const T = Math.max(500, len / speed);
+        const t0 = start + (k * emit) / w.n;
+        end = Math.max(end, t0 + T);
+        units.push({
+          wave: wi, k, toGate, pts, cum, len, T, t0,
+          fail: !!(w.fail && w.fail.includes(k)),
+          dPerson: toGate ? Infinity : dist(P.person),
+          dGates: dist(P.gates),
+          dTicks: toGate ? [] : this.ticks.map((tk) => dist(tk)),
+          slot: s,
+          size: slots.size,
+        });
+      }
+      start = end + 220;
+    });
+    this.units = units;
+    this.length = units.reduce((m, u) => Math.max(m, u.t0 + u.T), 0);
+  }
+
+  // ---------------------------------------------------------------- state
+  arm() {
+    this.state = 'pending';
+    this.t = 0;
+    this.el.classList.add('is-pending');
+    this.el.classList.remove('is-running');
+    this.el.querySelectorAll('.is-on, .is-pass').forEach((n) => n.classList.remove('is-on', 'is-pass'));
+    // until the row runs, its figures show the true totals, greyed: never a false zero
+    this.setFigs(1);
+    this.draw();
+  }
+  begin() {
+    if (this.state !== 'pending') return;
+    this.state = 'running';
+    this.t = 0;
+    this.setFigs(0);
+    this.el.classList.add('is-running');
+    this.nodes.spec?.classList.add('is-on');
+  }
+  finish() {
+    this.state = 'done';
+    this.t = this.length;
+    this.el.classList.remove('is-pending', 'is-running');
+    this.setFigs(1);
+    this.draw();
+  }
+  setFigs(f) {
+    const set = (el, v) => { if (el) el.textContent = fmt(v); };
+    if (f === 1 || f === 0) {
+      set(this.shipFig, f ? Number(this.shipFig?.dataset.to) : 0);
+      set(this.gateFig, f ? Number(this.gateFig?.dataset.to) : 0);
+      this.counters.forEach((c) => set(c.el, f ? c.to : c.from));
+    }
+  }
+
+  // ---------------------------------------------------------------- one frame
+  posOf(u, d) {
+    const { pts, cum } = u;
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < d) i++;
+    const seg = cum[i] - cum[i - 1] || 1;
+    return lerp(pts[i - 1], pts[i], Math.min(1, Math.max(0, (d - cum[i - 1]) / seg)));
+  }
+  step(dt) {
+    if (this.state !== 'running') return false;
+    this.t += dt;
+    const t = this.t;
+    let landedShip = 0, landedPass = 0, head = 0;
+    const passed = this.ticks.map(() => 0);
+    let firstPerson = false, firstGates = false, firstShip = false;
+    const shipWave = this.units.filter((u) => !u.toGate);
+    for (const u of this.units) {
+      const p = Math.min(1, Math.max(0, (t - u.t0) / u.T));
+      u.p = p;
+      u.d = glide(p) * u.len;
+      if (t < u.t0) continue;
+      if (u.d >= u.dGates) firstGates = true;
+      if (!u.toGate) {
+        head = Math.max(head, u.d);
+        u.dTicks.forEach((dt2, i) => { if (u.d >= dt2) passed[i]++; });
+        if (u.d >= u.dPerson) firstPerson = true;
+        if (p >= 1) { landedShip++; firstShip = true; }
+      } else if (p >= 1 && !u.fail) landedPass++;
+    }
+    this.nodes.agents?.classList.add('is-on');
+    if (firstGates) this.nodes.gates?.classList.add('is-on');
+    if (firstPerson) { this.nodes.person?.classList.add('is-on'); this.hl?.classList.add('is-on'); }
+    if (firstShip) this.nodes.ship?.classList.add('is-on');
+    this.checks.forEach((c, i) => { if (passed[i]) c.classList.add('is-pass'); });
+    const n = shipWave.length || 1;
+    this.counters.forEach((c) => { c.el.textContent = fmt(c.from + (c.to - c.from) * (passed[c.i] / n)); });
+    if (this.shipFig) this.shipFig.textContent = fmt(landedShip);
+    if (this.gateFig) this.gateFig.textContent = fmt(landedPass);
+    this.head = head;
+    this.draw();
+    if (t >= this.length) { this.finish(); return false; }
+    return true;
+  }
+
+  draw() {
+    const c = this.ctx;
+    if (!this.w || !this.P) return;
+    c.clearRect(0, 0, this.w, this.h);
+    const done = this.state === 'done';
+    const px = (v) => Math.round(v * this.dpr) / this.dpr;
+
+    // the rail fills in ink behind the first unit
+    const P = this.P;
+    if (this.state !== 'pending') {
+      c.fillStyle = INK;
+      if (this.horiz) {
+        const to = done ? P.ship.x : Math.min(P.ship.x, this.railAt('x'));
+        if (to > P.spec.x) c.fillRect(P.spec.x, px(P.spec.y) - 0.5, to - P.spec.x, 1.25);
+      } else {
+        const to = done ? P.ship.y : Math.min(P.ship.y, this.railAt('y'));
+        if (to > P.spec.y) c.fillRect(px(P.spec.x) - 0.6, P.spec.y, 1.25, to - P.spec.y);
+      }
+    }
+    // the gates across the rail
+    const shipUnits = this.units.filter((u) => !u.toGate);
+    this.ticks.forEach((tk, i) => {
+      const on = done || shipUnits.some((u) => u.d >= u.dTicks[i]);
+      c.fillStyle = on ? INK : TICK;
+      if (this.horiz) c.fillRect(px(tk.x) - 0.75, tk.y - 7, 1.5, 14);
+      else c.fillRect(tk.x - 7, px(tk.y) - 0.75, 14, 1.5);
+    });
+
+    // empty slots, then the units
+    const taken = new Set();
+    for (const u of this.units) if (done || u.p >= 1) taken.add(u.slot);
+    c.fillStyle = GHOST;
+    Object.values(this.slots).forEach((slots) => {
+      const s = slots.size;
+      slots.forEach((sl) => { if (!taken.has(sl)) c.fillRect(px(sl.x - s / 2), px(sl.y - s / 2), s, s); });
+    });
+
+    for (const u of this.units) {
+      const s = u.size;
+      if (done || u.p >= 1) {
+        const x = px(u.slot.x - s / 2), y = px(u.slot.y - s / 2);
+        if (u.fail) {
+          c.strokeStyle = MUTED; c.lineWidth = 1;
+          c.strokeRect(x + 0.5, y + 0.5, s - 1, s - 1);
+          c.beginPath();
+          c.moveTo(x + s * 0.28, y + s * 0.28); c.lineTo(x + s * 0.72, y + s * 0.72);
+          c.moveTo(x + s * 0.72, y + s * 0.28); c.lineTo(x + s * 0.28, y + s * 0.72);
+          c.stroke();
+        } else {
+          c.fillStyle = INK;
+          c.fillRect(x, y, s, s);
+        }
+        continue;
+      }
+      if (this.state !== 'running' || this.t < u.t0) continue;
+      const pos = this.posOf(u, u.d);
+      const grow = Math.min(1, (this.t - u.t0) / 90);
+      const sz = s * (0.4 + 0.6 * grow);
+      const x = pos.x - sz / 2, y = pos.y - sz / 2;
+      const past = u.d - u.dPerson;
+      if (past >= 0) {
+        // a person has applied it: yellow as it leaves the person, then ink
+        c.fillStyle = past < 46 ? HL : INK;
+        c.fillRect(x, y, sz, sz);
+        if (past < 46) { c.strokeStyle = INK; c.lineWidth = 1; c.strokeRect(x + 0.5, y + 0.5, sz - 1, sz - 1); }
+      } else {
+        // a proposal: an outline until it is applied
+        c.strokeStyle = INK; c.lineWidth = 1;
+        c.strokeRect(x + 0.5, y + 0.5, Math.max(1, sz - 1), Math.max(1, sz - 1));
+      }
+    }
+  }
+  railAt(axis) {
+    let m = -Infinity;
+    for (const u of this.units) {
+      if (u.toGate || this.t < u.t0 || !(u.d > 0)) continue;
+      // as far as the Shipped step: the last stretch drops into the grid
+      const pos = this.posOf(u, Math.min(u.d, u.cum[u.cum.length - 3]));
+      m = Math.max(m, pos[axis]);
+    }
+    // the eval wave lights the rail as far as the gates
+    for (const u of this.units) {
+      if (!u.toGate || this.t < u.t0) continue;
+      const pos = this.posOf(u, Math.min(u.d, u.dGates));
+      m = Math.max(m, pos[axis]);
+    }
+    return m;
+  }
+}
+
+onPage('front-uniform', () => {
+  const off = [];
+  const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); off.push(() => el.removeEventListener(ev, fn, o)); };
+  const still = reduced();
+
+  // ---------------------------------------------------------------- the runs
+  const runs = [...document.querySelectorAll('.run')].map((el) => new Run(el));
+  runs.forEach((r) => r.layout());
+  let raf = 0, last = 0;
+  const loop = (now) => {
+    const dt = Math.min(50, now - (last || now));
+    last = now;
+    let alive = false;
+    runs.forEach((r) => { if (r.step(dt)) alive = true; });
+    raf = alive ? requestAnimationFrame(loop) : 0;
+    if (!alive) last = 0;
+  };
+  const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
+  const inView = (el) => { const b = el.getBoundingClientRect(); return b.top < window.innerHeight * 0.8 && b.bottom > window.innerHeight * 0.15; };
+
+  if (still) {
+    runs.forEach((r) => r.finish());
+  } else {
+    runs.forEach((r) => r.arm());
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const r = runs.find((x) => x.el === e.target);
+        if (r && r.state === 'pending') { r.begin(); kick(); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    // the first row waits a beat for the page to settle
+    const go = setTimeout(() => runs.forEach((r) => io.observe(r.el)), 380);
+    off.push(() => { clearTimeout(go); io.disconnect(); });
+
+    const again = document.querySelector('[data-run-again]');
+    if (again) {
+      again.hidden = false;
+      on(again, 'click', () => {
+        let i = 0;
+        runs.forEach((r) => {
+          r.arm();
+          if (inView(r.el)) { const delay = 140 + i++ * 260; setTimeout(() => { r.begin(); kick(); }, delay); }
+        });
+        // rows out of view run when they come in
+        runs.forEach((r) => { io.unobserve(r.el); io.observe(r.el); });
+      });
+    }
+  }
+
+  // geometry follows the layout (fonts arriving, a resize, the phone's address bar)
+  const ro = new ResizeObserver(() => runs.forEach((r) => { r.layout(); r.draw(); }));
+  runs.forEach((r) => ro.observe(r.el));
+  document.fonts?.ready.then(() => runs.forEach((r) => { r.layout(); r.draw(); }));
+  off.push(() => { ro.disconnect(); cancelAnimationFrame(raf); });
+
+  // the pills sit on white while the system band is under them
+  const sys = document.querySelector('.sys');
+  let sraf = 0;
+  const band = () => {
+    sraf = 0;
+    if (!sys) return;
+    const b = sys.getBoundingClientRect();
+    const under = b.top <= 40 && b.bottom > 40;
+    if (under) document.body.style.setProperty('--scrim', '#FFFFFF');
+    else document.body.style.removeProperty('--scrim');
+  };
+  on(window, 'scroll', () => { if (!sraf) sraf = requestAnimationFrame(band); }, { passive: true });
+  band();
+  off.push(() => { cancelAnimationFrame(sraf); document.body.style.removeProperty('--scrim'); });
+
+  // ---------------------------------------------------------------- reveals (the windows grow out of the time line)
+  const pending = new Set(document.querySelectorAll('[data-reveal]'));
+  const show = (el) => { el.classList.add('is-in'); pending.delete(el); };
+  if (still) {
+    pending.forEach(show);
+  } else {
+    let rraf = 0;
+    const check = () => {
+      rraf = 0;
+      const H = window.innerHeight;
+      pending.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const edge = el.classList.contains('glimpse') ? r.top + r.height * (window.innerWidth < 900 ? 0.25 : 0.55) : r.top;
+        if (edge < H * 1.04) show(el);
+      });
+      if (!pending.size) stop();
+    };
+    const queue = () => { if (!rraf) rraf = requestAnimationFrame(check); };
+    const stop = () => { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    check();
+    const late = [setTimeout(check, 120), setTimeout(check, 700)];
+    on(document, 'r3:door-reveal', queue);
+    on(document, 'r3:door-closed', queue);
+    off.push(() => { stop(); cancelAnimationFrame(rraf); late.forEach(clearTimeout); });
+  }
+
+  // ---------------------------------------------------------------- the door rows, exactly as on /lab/r3/
+  const rows = [...document.querySelectorAll('.srow--door')];
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  rows.forEach((row) => {
+    const g = row.querySelector('.glimpse');
+    const link = row.querySelector('a[data-door]');
+    if (g && link) on(g, 'click', () => link.click());
+  });
+  if (!still && fine) {
+    rows.forEach((row) => {
+      const art = row.querySelector('.glimpse-art');
+      if (!art) return;
+      on(row, 'pointermove', (e) => {
+        const r = row.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        art.style.setProperty('--gx', `${(-nx * 14).toFixed(1)}px`);
+        art.style.setProperty('--gy', `${(-ny * 10).toFixed(1)}px`);
+      });
+      on(row, 'pointerleave', () => { art.style.setProperty('--gx', '0px'); art.style.setProperty('--gy', '0px'); });
+    });
+  }
+  const quiet = new WeakSet();
+  if (!fine && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (quiet.has(e.target)) {
+          if (!e.isIntersecting) quiet.delete(e.target);
+          e.target.classList.remove('is-open');
+          return;
+        }
+        e.target.classList.toggle('is-open', e.isIntersecting);
+      });
+    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+    rows.forEach((r) => io.observe(r));
+    off.push(() => io.disconnect());
+  }
+  let hold = 0;
+  on(document, 'r3:door-closing', (e) => {
+    const row = e.target.closest?.('.srow--door');
+    if (!row) return;
+    quiet.add(row);
+    row.classList.remove('is-open');
+    row.classList.add('is-returning');
+    clearTimeout(hold);
+    hold = setTimeout(() => row.classList.remove('is-returning'), 900);
+    if (fine) {
+      row.classList.add('is-still');
+      let x0 = null, y0 = null;
+      const wake = () => { row.classList.remove('is-still'); row.removeEventListener('pointermove', move); row.removeEventListener('pointerleave', wake); };
+      const move = (ev) => {
+        if (x0 === null) { x0 = ev.clientX; y0 = ev.clientY; return; }
+        if (Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) > 8) wake();
+      };
+      row.addEventListener('pointermove', move);
+      row.addEventListener('pointerleave', wake);
+    }
+  });
+  off.push(() => clearTimeout(hold));
+
+  // ---------------------------------------------------------------- the form: inline errors, then a normal submit to Netlify
+  const form = document.querySelector('form[name="contact"]');
+  if (form) {
+    on(form, 'submit', (ev) => {
+      ev.preventDefault();
+      form.querySelectorAll('.cf-error').forEach((n) => n.remove());
+      form.querySelectorAll('[aria-invalid]').forEach((n) => { n.removeAttribute('aria-invalid'); n.removeAttribute('aria-describedby'); });
+      const fail = (input, msg) => {
+        const p = document.createElement('p');
+        p.className = 'cf-error';
+        p.id = `${input.id}-error`;
+        p.textContent = msg;
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', p.id);
+        input.insertAdjacentElement('afterend', p);
+      };
+      const name = form.querySelector('#cf-name');
+      const email = form.querySelector('#cf-email');
+      const message = form.querySelector('#cf-message');
+      if (!name.value.trim()) fail(name, 'Add your name.');
+      if (!email.value.trim()) fail(email, 'Add your email address so I can reply.');
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) fail(email, 'That email address looks incomplete.');
+      if (message.value.trim().length < 2) fail(message, 'Write a short message.');
+      const first = form.querySelector('[aria-invalid="true"]');
+      if (first) { first.focus(); return; }
+      form.submit();
+    });
+  }
+
+  return () => off.forEach((f) => f());
+});

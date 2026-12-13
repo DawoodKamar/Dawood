@@ -1,0 +1,266 @@
+---
+import Layout from '../../../../lab/r2/papa/Layout.astro';
+import ContactForm from '../../../../lab/r2/papa/ContactForm.astro';
+import { BASE, chapters, rows, readings, heroWeights } from '../../../../lab/r2/papa/data.js';
+
+const nameLines = ['Dawood', 'Kamar'];
+let ci = 0;
+---
+<Layout
+  title="Dawood Kamar. I run the web at Squirro. I used to fix trucks."
+  description="Dawood Kamar is Website & Product-Led Growth Lead at Squirro. A chemistry degree, hazardous waste and a truck workshop came first. This is what he turned into what, and how he works."
+  page="home"
+>
+  <main id="main">
+    <!-- ================= hero ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero-in">
+        <h1 class="hero-name" id="hero-name" aria-label="Dawood Kamar">
+          {nameLines.map((line, li) => (
+            <span class={`hn-line hn-line--${li + 1}`} aria-hidden="true">
+              {[...line].map((c) => <span class="hn-c" style={`--w:${heroWeights[ci++]}`}>{c}</span>)}
+            </span>
+          ))}
+        </h1>
+        <figure class="hero-portrait">
+          <img
+            src={`${BASE}/gen/portrait-cut.webp`}
+            width="864" height="1152"
+            alt="Dawood Kamar, smiling and looking to the left, painted in pink ink wash"
+            fetchpriority="high" decoding="async"
+          />
+        </figure>
+        <div class="hero-foot">
+          <p class="hero-voice voice">I run the web at Squirro.<br />I used to fix trucks.</p>
+          <p class="hero-meta" data-wet>
+            <strong>Website &amp; Product-Led Growth Lead</strong> at Squirro, an enterprise AI company. Before the web: a chemistry degree, hazardous waste and a truck workshop. I live in Switzerland.
+          </p>
+        </div>
+        <p class="hero-hint" aria-hidden="true"><span class="hint-fine">Click the water to add a drop</span><span class="hint-coarse">Tap the water to add a drop</span></p>
+        <i class="bu-at bu-at--hero" data-burette="hero"></i>
+      </div>
+    </section>
+
+    <!-- ================= chapters: one scene, one layer changes ================= -->
+    <section class="ch" id="path" aria-labelledby="ch-title">
+      <header class="ch-head">
+        <h2 class="ch-title split" id="ch-title">Same verbs.<br />Different load.</h2>
+        <p class="ch-lede voice">Five things I learned to do with ash, drums and trucks. I still do all five. Only the load changed.</p>
+      </header>
+
+      <div class="ch-pin">
+        <div class="ch-scene" aria-hidden="true">
+          <svg class="flask" viewBox="0 0 480 560" focusable="false">
+            <defs>
+              <linearGradient id="fl-wall" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#1C1233" stop-opacity=".2" />
+                <stop offset=".1" stop-color="#1C1233" stop-opacity=".05" />
+                <stop offset=".3" stop-color="#1C1233" stop-opacity="0" />
+                <stop offset=".8" stop-color="#1C1233" stop-opacity="0" />
+                <stop offset=".93" stop-color="#1C1233" stop-opacity=".04" />
+                <stop offset="1" stop-color="#1C1233" stop-opacity=".16" />
+              </linearGradient>
+              <linearGradient id="fl-water" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#1C1233" stop-opacity=".05" />
+                <stop offset=".25" stop-color="#1C1233" stop-opacity=".015" />
+                <stop offset="1" stop-color="#1C1233" stop-opacity=".05" />
+              </linearGradient>
+              <clipPath id="fl-in"><path d="M206 26 V150 L40 478 Q22 524 70 528 H410 Q458 524 440 478 L274 150 V26 Z" /></clipPath>
+            </defs>
+            <ellipse class="fl-shadow" cx="240" cy="531" rx="206" ry="9" />
+            <path class="fl-body" d="M206 26 V150 L40 478 Q22 524 70 528 H410 Q458 524 440 478 L274 150 V26 Z" fill="url(#fl-wall)" />
+            <g clip-path="url(#fl-in)">
+              <rect class="fl-water" x="0" y="264" width="480" height="270" fill="url(#fl-water)" />
+              <path class="fl-shine" d="M193 70 V152 L62 412" />
+              <path class="fl-shine fl-shine--2" d="M280 190 L404 436" />
+            </g>
+            <path class="fl-line" d="M206 26 V150 L40 478 Q22 524 70 528 H410 Q458 524 440 478 L274 150 V26" />
+            <ellipse class="fl-lip" cx="240" cy="25" rx="40" ry="6.5" />
+            <path class="fl-level" d="M150 263 Q240 279 330 263" />
+            <path class="fl-level fl-level--back" d="M150 263 Q240 250 330 263" />
+            <g class="fl-ticks">
+              <path d="M357 316 h-22 M378 356 h-14 M398 396 h-22 M418 436 h-14 M430 472 h-22" />
+            </g>
+          </svg>
+          <div class="ch-plate" data-plate-target></div>
+          <i class="bu-at bu-at--flask" data-burette="flask"></i>
+        </div>
+
+        <ol class="ch-list">
+          {chapters.map((c, i) => (
+            <li class:list={['ch-item', { 'is-on': i === 0 }]} data-plate={`${BASE}/gen/plate-${c.id}.webp`} data-i={i}>
+              <p class="ch-idx" aria-hidden="true"><span>{i + 1}</span> / {chapters.length}</p>
+              <h3 class="ch-verb">{c.verb}</h3>
+              <div class="ch-rx">
+                <p class="ch-then"><span class="ch-k">Then</span><span class="ch-t">{c.then}</span></p>
+                <span class="ch-arrow" aria-hidden="true"><i class="ch-shaft"></i><i class="ch-head-l"></i></span>
+                <p class="ch-now">
+                  <span class="ch-k">Now</span>
+                  <span class="ch-t"><b class="ch-num">{c.num}{c.unit && <small>{c.unit}</small>}</b><span class="ch-say">{c.now}</span></span>
+                </p>
+              </div>
+              <img class="ch-img" src={`${BASE}/gen/plate-${c.id}-ink.webp`} width="640" height="640" alt={c.alt} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ol>
+        <ol class="ch-marks" aria-hidden="true">
+          {chapters.map((c, i) => <li class:list={[{ 'is-on': i === 0 }]}><span>{c.verb}</span></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= conversions ================= -->
+    <section class="rx-section" id="conversions" aria-labelledby="rx-title">
+      <header class="rx-head">
+        <h2 class="rx-title split" id="rx-title">Things I turned into other things</h2>
+        <p class="rx-note voice">Chemists and marketers use the same word for it. I studied the first kind of conversion. Now I&rsquo;m measured on the second.</p>
+        <p class="rx-key" aria-hidden="true">
+          <span class="key-in">goes in</span><span class="key-arrow"><i></i></span><span class="key-out">comes out</span>
+        </p>
+      </header>
+
+      <ol class="rx-list">
+        {rows.map((r) => (
+          <li class={`rx rx--${r.layout}`}>
+            <div class="rx-eq">
+              <p class="rx-in">{r.a}</p>
+              <div class="rx-arrow">
+                <span class="rx-cond">{r.above}</span>
+                <span class="rx-line" aria-hidden="true"><i class="rx-shaft"></i><i class="rx-head-l"></i></span>
+                <span class="sr"> became </span>
+                <span class="rx-cat">{r.below}</span>
+              </div>
+              <p class="rx-out">{r.b}</p>
+            </div>
+            <p class="rx-meta">
+              {r.meta}{' '}
+              {r.href && <a href={r.href} rel="noopener" data-cursor="link">{r.label}</a>}
+              {r.credit && <span class="rx-credit"> {r.credit}</span>}
+            </p>
+            {r.shot && (
+              <a class="rx-shot" href={r.href} rel="noopener" data-cursor="see" data-shot={`${BASE}/shots/${r.shot}.webp`} aria-label={`Open ${r.label} in this tab`}>
+                <img src={`${BASE}/shots/${r.shot}.webp`} width="1920" height="1200" alt={r.alt} loading="lazy" decoding="async" />
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- ================= the endpoint ================= -->
+    <section class="ep" id="endpoint" aria-labelledby="ep-title">
+      <div class="ep-pin">
+        <div class="ep-top" data-wet>
+          <h2 class="ep-title" id="ep-title">Pink means it worked.</h2>
+          <p class="ep-what">squirro.com, page views that became a form submission</p>
+        </div>
+        <p class="ep-note voice" data-wet>In a titration each drop turns the flask pink for a moment, then the colour fades. You keep going until one drop makes the pink stay.</p>
+        <p class="ep-num" data-wet aria-hidden="true"><span class="ep-val">5.1</span><span class="ep-pct">%</span></p>
+        <ol class="ep-readings" data-wet>
+          {readings.map((r, i) => (
+            <li class:list={[{ 'is-on': i === 0 }]}>
+              <span class="r-q">{r.q}</span>
+              <b>{r.v}%</b>
+              <span class="r-note">{r.note}</span>
+            </li>
+          ))}
+        </ol>
+        <i class="bu-at bu-at--ep" data-burette="ep"></i>
+      </div>
+    </section>
+
+    <!-- ================= the gates ================= -->
+    <section class="gt" id="method" aria-labelledby="gt-title">
+      <div class="gt-in">
+        <h2 class="gt-title split" id="gt-title">I manage AI agents the way I would manage a team.</h2>
+        <div class="gt-body">
+          <div class="gt-col gt-col--me">
+            <h3 class="gt-h">Mine to decide</h3>
+            <ol class="gt-steps">
+              <li><span class="gs-n">1</span><span>I write the spec.</span></li>
+              <li><span class="gs-n">2</span><span>I decide the architecture.</span></li>
+            </ol>
+            <p class="gt-say">The agents write most of the code. What ships is what gets through the four gates.</p>
+          </div>
+          <div class="gt-col gt-col--gates">
+            <h3 class="gt-h">Then four gates</h3>
+            <div class="gates">
+              <span class="gate-drop" aria-hidden="true"></span>
+              <ol class="gates-list" start="3">
+              <li class="gate">
+                <span class="gs-n">3</span>
+                <p class="gate-t">Tests.</p>
+                <p class="gate-d">Passing tests grew from 707 to 1,628 in four weeks.</p>
+              </li>
+              <li class="gate">
+                <span class="gs-n">4</span>
+                <p class="gate-t">A CI check that opens every page before a release.</p>
+                <p class="gate-d">217 pull requests merged in ten weeks, every one through it.</p>
+              </li>
+              <li class="gate">
+                <span class="gs-n">5</span>
+                <p class="gate-t">Evaluation sets for anything a model decides.</p>
+                <p class="gate-d">On the phone agent, live models passed 52 of a 60-call set.</p>
+              </li>
+              <li class="gate gate--apply">
+                <span class="gs-n">6</span>
+                <p class="gate-t">The AI proposes. A person applies.</p>
+                <div class="apply">
+                  <button class="apply-btn" type="button" data-apply aria-describedby="apply-status" data-cursor="hold">
+                    <svg class="apply-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+                      <circle class="ar-track" cx="30" cy="30" r="26" />
+                      <circle class="ar-prog" cx="30" cy="30" r="26" />
+                      <path class="ar-tick" d="M19 31 l8 8 l15 -17" />
+                    </svg>
+                    <span class="apply-label" data-apply-label>Hold to apply</span>
+                  </button>
+                  <p class="apply-status" id="apply-status" role="status" data-apply-status>Proposed by an agent. Waiting for a person.</p>
+                  <button class="apply-reset" type="button" data-apply-reset hidden>Reset the gate</button>
+                </div>
+              </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="gt-foot">The numbers come from a multi-tenant web platform I built and run as an independent project.</p>
+        <i class="bu-at bu-at--gt" data-burette="gt"></i>
+      </div>
+    </section>
+
+    <!-- ================= contact ================= -->
+    <section class="ct" id="contact" aria-labelledby="ct-title">
+      <div class="ct-in">
+        <div class="ct-copy">
+          <h2 class="ct-title split" id="ct-title">Send me a sample.</h2>
+          <p class="ct-lede voice">A question or a hello. I read every note myself and answer by email.</p>
+          <p class="ct-alt">Or find me on <a href="https://linkedin.com/in/dawood-kamar" rel="noopener" data-cursor="link">LinkedIn</a>.</p>
+        </div>
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= footer: the precipitate ================= -->
+  <footer class="ppt" aria-label="Footer">
+    <div class="ppt-in">
+      <div class="ppt-top">
+        <p class="ppt-lede voice">What settles at the bottom when the reaction is done: one page.</p>
+        <div class="ppt-actions">
+          <a class="ppt-cv magnetic" href={`${BASE}/cv/`} data-cursor="link">Read the CV</a>
+          <a class="ppt-link" href={`${BASE}/thoughts/`} data-cursor="link">Thoughts</a>
+          <a class="ppt-link" href="https://linkedin.com/in/dawood-kamar" rel="noopener" data-cursor="link">LinkedIn</a>
+          <button class="ppt-link ppt-clear" type="button" data-clear data-cursor="link">Reset the ink</button>
+        </div>
+      </div>
+      <p class="ppt-name" aria-hidden="true">
+        <span class="ppt-w">{[...'Dawood'].map((c) => <span class="ppt-c">{c}</span>)}</span>{' '}
+        <span class="ppt-w">{[...'Kamar'].map((c) => <span class="ppt-c">{c}</span>)}</span>
+      </p>
+      <p class="ppt-small">
+        <span>Dawood Kamar. Website &amp; Product-Led Growth Lead at Squirro.</span>
+        <span>Switzerland, 2026</span>
+      </p>
+      <i class="bu-at bu-at--ppt" data-burette="ppt"></i>
+    </div>
+  </footer>
+</Layout>

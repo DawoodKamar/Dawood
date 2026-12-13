@@ -1,0 +1,38 @@
+---
+// Exact Netlify contact form contract per lab/BRIEF.md.
+// Field labels and errors are excluded from the 240-word budget per brief.
+import { ROUTE } from './data';
+---
+<form
+  class="vcf"
+  name="contact"
+  method="POST"
+  action={`${ROUTE}/thanks/`}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-astro-reload
+  novalidate
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="vcf-hp" aria-hidden="true">
+    <label>Do not fill this field: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="vcf-row">
+    <div class="vcf-field">
+      <label for="vcf-name">Name</label>
+      <input id="vcf-name" name="name" type="text" required autocomplete="name" />
+    </div>
+    <div class="vcf-field">
+      <label for="vcf-email">Email</label>
+      <input id="vcf-email" name="email" type="email" required autocomplete="email" inputmode="email" />
+    </div>
+  </div>
+  <div class="vcf-field">
+    <label for="vcf-message">Message</label>
+    <textarea id="vcf-message" name="message" rows="4" required></textarea>
+  </div>
+  <div class="vcf-foot">
+    <button class="vcf-send" type="submit">Send</button>
+  </div>
+</form>

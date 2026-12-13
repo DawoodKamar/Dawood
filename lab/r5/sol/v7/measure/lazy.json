@@ -1,0 +1,261 @@
+{
+  "data": [
+    {
+      "profile": "desktop",
+      "id": "chemistry",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 47,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 522,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "id": "workshop",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 26,
+          "images": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 38,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 459,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "id": "hazmat",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 25,
+          "images": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 47,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 486,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "id": "chemistry",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 33,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 499,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "id": "workshop",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 43,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 424,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "id": "hazmat",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 34,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 485,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,93 @@
+---
+// The three real placard faces used on the page (Class 3, 8 and 9), drawn once as SVG and reused through <use>.
+// Units: the placard is a diamond with a half-diagonal of 100, inside a -110..110 drawing.
+const R = 100;
+const I = 91; // inner border
+const band = (I * 2) / 13;
+const stripes = Array.from({ length: 7 }, (_, i) => -I + i * 2 * band);
+const dia = (r: number) => `M0 ${-r}L${r} 0L0 ${r}L${-r} 0Z`;
+
+const icons = {
+  flame: 'M2 -36C4 -22 22 -14 22 6a22 22 0 0 1 -44 0c0 -9 4 -16 9 -22c1 7 4 11 8 12c-3 -11 0 -22 7 -32z',
+};
+
+// small deterministic random, so the wear is the same on every build
+const rng = (seed: number) => () => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+};
+const rand = rng(9);
+const scuffs = Array.from({ length: 26 }, () => {
+  const x = -100 + rand() * 200, y = -100 + rand() * 200, len = 6 + rand() * 30, a = rand() * Math.PI;
+  return { x1: x.toFixed(1), y1: y.toFixed(1), x2: (x + Math.cos(a) * len).toFixed(1), y2: (y + Math.sin(a) * len).toFixed(1), w: (0.15 + rand() * 0.3).toFixed(2), light: rand() > 0.5 };
+});
+const specks = Array.from({ length: 70 }, () => ({ x: (-100 + rand() * 200).toFixed(1), y: (-100 + rand() * 200).toFixed(1), r: (0.15 + rand() * 0.42).toFixed(2), light: rand() > 0.5 }));
+
+---
+<svg class="hz-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="hz-clip-dia"><path d={dia(R)}></path></clipPath>
+    <clipPath id="hz-clip-top"><path d={`M${-I} 0L0 ${-I}L${I} 0Z`}></path></clipPath>
+    <clipPath id="hz-clip-low"><path d={`M${-R} 0L${R} 0L0 ${R}Z`}></path></clipPath>
+    <linearGradient id="hz-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".26"></stop>
+      <stop offset=".38" stop-color="#fff" stop-opacity=".04"></stop>
+      <stop offset=".62" stop-color="#000" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000" stop-opacity=".16"></stop>
+    </linearGradient>
+    <linearGradient id="hz-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F5F6"></stop>
+      <stop offset=".3" stop-color="#B9BCC0"></stop>
+      <stop offset=".55" stop-color="#E3E5E7"></stop>
+      <stop offset="1" stop-color="#7E8286"></stop>
+    </linearGradient>
+    <linearGradient id="hz-rod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F7F8"></stop>
+      <stop offset=".5" stop-color="#A9ADB1"></stop>
+      <stop offset="1" stop-color="#5E6266"></stop>
+    </linearGradient>
+
+    <g id="hz-wear" clip-path="url(#hz-clip-dia)">
+      <path d={dia(R)} fill="url(#hz-sheen)"></path>
+      {scuffs.map((s) => <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={s.light ? '#fff' : '#000'} stroke-opacity={s.light ? 0.22 : 0.1} stroke-width={s.w} stroke-linecap="round" />)}
+      {specks.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill={s.light ? '#fff' : '#000'} fill-opacity={s.light ? 0.2 : 0.12} />)}
+    </g>
+
+    <!-- Class 9: miscellaneous dangerous goods -->
+    <g id="hzf-class9">
+      <path d={dia(R)} fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"></path>
+      <g clip-path="url(#hz-clip-top)">{stripes.map((x) => <rect x={x.toFixed(2)} y={-I} width={band.toFixed(2)} height={I} fill="#000" />)}</g>
+      <path d={dia(I)} fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round"></path>
+      <text x="0" y="70" text-anchor="middle" font-size="50" fill="#000">9</text>
+      <rect x="-12" y="76" width="24" height="4.5" fill="#000"></rect>
+      <use href="#hz-wear"></use>
+    </g>
+
+    <!-- Class 3: flammable liquids -->
+    <g id="hzf-class3">
+      <path d={dia(R)} fill="#C8102E" stroke="#000" stroke-width="2.5" stroke-linejoin="round"></path>
+      <path d={dia(I)} fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path>
+      <path d={icons.flame} fill="#fff" transform="translate(0 -40) scale(1.1)"></path>
+      <text x="0" y="72" text-anchor="middle" font-size="50" fill="#fff">3</text>
+      <use href="#hz-wear"></use>
+    </g>
+
+    <!-- Class 8: corrosives -->
+    <g id="hzf-class8">
+      <path d={dia(R)} fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"></path>
+      <path d={dia(R)} fill="#000" clip-path="url(#hz-clip-low)"></path>
+      <path d={`M${-I} 0L0 ${-I}L${I} 0`} fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round"></path>
+      <path d={`M${-I} 0L0 ${I}L${I} 0`} fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path>
+      <g fill="#000" transform="translate(0 -40)">
+        <rect x="-30" y="-30" width="13" height="30" rx="3" transform="rotate(-38 -23 -15)"></rect>
+        <rect x="17" y="-30" width="13" height="30" rx="3" transform="rotate(38 23 -15)"></rect>
+        <path d="M-6 -6c3 4.500 5 7 5 10a5 5 0 0 1 -10 0c0 -3 2 -5.500 5 -10z"></path>
+        <path d="M8 -2c3 4.500 5 7 5 10a5 5 0 0 1 -10 0c0 -3 2 -5.500 5 -10z"></path>
+        <path d="M-34 20h68v9h-22q-3 -6 -12 -6t-12 6h-22z"></path>
+      </g>
+      <text x="0" y="72" text-anchor="middle" font-size="50" fill="#fff">8</text>
+      <use href="#hz-wear"></use>
+    </g>
+
+  </defs>
+</svg>

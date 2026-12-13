@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Reading from '../../../../../../lab/r6/kite/Reading.astro';
+import { editions, formatDate, getPosts, root } from '../../../../../../lab/r6/kite/site';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return editions.flatMap((home) => posts.map((post) => ({
+    params: { home, slug: post.id }, props: { home, post },
+  })));
+}
+const { home, post } = Astro.props;
+const { data } = post;
+// Keep links inside this edition, even for drafts that don't exist on the public blog.
+// Omit production notes and private context in the two unfinished lab previews.
+const rendered = post.rendered && {
+  ...post.rendered,
+  html: post.rendered.html
+    .replace(/href="\/thoughts\/([^"#?]+?)\/?"/g, `href="${root(home)}thoughts/$1/"`)
+    .replace(/<p>\[(?:recording|screenshot):[^\]]+\]<\/p>/g, '')
+    .replace(/\[PLACEHOLDER:[^\]]+\] /g, '')
+    .replace(/\bclient (calls|meeting|images)\b/g, '$1'),
+};
+const { Content, remarkPluginFrontmatter } = await render({ ...post, rendered });
+---
+<Reading home={home} title={`${data.title} — Dawood Kamar`} description={data.description} article>
+  <article dir="ltr" lang="en">
+    <p class="meta">
+      {data.draft && <strong>Draft</strong>}
+      <time datetime={data.date.toISOString()}>{formatDate(data.date, 'en')}</time>
+      <span>{remarkPluginFrontmatter.minutesRead}</span>
+    </p>
+    <h1>{data.title}</h1>
+    <div class="prose"><Content /></div>
+  </article>
+</Reading>

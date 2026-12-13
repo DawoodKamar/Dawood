@@ -1,0 +1,35 @@
+---
+// The Netlify contact form. Each version styles it through the classes below.
+import { THANKS } from './data';
+interface Props { id?: string; button?: string }
+const { id = 'contact-form', button = 'Send message' } = Astro.props;
+---
+<form
+  class="cf"
+  id={id}
+  name="contact"
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  action={THANKS}
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="cf-hp" aria-hidden="true">
+    <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="cf-row">
+    <p class="cf-field">
+      <label for={`${id}-name`}>Name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+    </p>
+    <p class="cf-field">
+      <label for={`${id}-email`}>Email</label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+    </p>
+  </div>
+  <p class="cf-field">
+    <label for={`${id}-message`}>Message</label>
+    <textarea id={`${id}-message`} name="message" rows="5" required></textarea>
+  </p>
+  <p class="cf-actions"><button class="cf-send" type="submit">{button}</button></p>
+</form>

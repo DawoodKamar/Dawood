@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Shell from '../../../../lab/r3/shared/Shell.astro';
+import { SITE } from '../../../../lab/r3/shared/experiences';
+import { TITLE } from '../../../../lab/r3/front/data';
+import '../../../../lab/r3/front/site.css';
+
+const posts = (await getCollection('blog', ({ data }) => (import.meta.env.PROD ? data.draft !== true : true)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Shell
+  title="Thoughts, Dawood Kamar"
+  description="Occasional notes from Dawood Kamar on AI and work, focus, place and plain writing."
+  page="thoughts"
+  serif
+  current="thoughts"
+>
+  <main id="main" class="pg">
+    <header class="pg-grid th-head">
+      <h1 class="pg-title">Thoughts</h1>
+      <p class="th-note">Occasional notes on AI and work, focus, place and writing plainly. I publish when I have something specific to say.</p>
+    </header>
+
+    {posts.length > 0 && (
+      <ol class="th-list" data-th-list>
+        {posts.map((p) => (
+          <li class="th-item">
+            <a class="th-link" href={`${SITE}/thoughts/${p.id}/`}>
+              <time class="th-date" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+              <span class="th-main">
+                <span class="th-title">{p.data.title}{p.data.draft && <span class="th-draft">Draft</span>}</span>
+                <span class="th-desc" style="display:block">{p.data.description}</span>
+              </span>
+              <span class="th-meta">{p.data.category}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    <div class="pg-grid" data-th-empty hidden={posts.length > 0}>
+      <div class="th-empty">
+        <div class="th-empty-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h2>Nothing published yet.</h2>
+        <p>The first notes are being written. Until they’re out, the work and the CV say more about how I think.</p>
+        <div class="cv-actions">
+          <a class="btn btn--solid" href={`${SITE}/#work`}>See the work</a>
+          <a class="btn btn--line" href={`${SITE}/cv/`}>Read the CV</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="pg-foot">
+    <span>Dawood Kamar, {TITLE} at Squirro. Switzerland.</span>
+    <span class="pg-foot-links"><a class="ul" href={`${SITE}/`}>Front page</a><a class="ul" href={`${SITE}/#contact`}>Contact</a></span>
+  </footer>
+</Shell>
+
+<script>
+  // preview the production empty state while drafts are visible in dev: /lab/r3/thoughts/?empty
+  import { onPage } from '../../../../lab/r3/shared/chrome.js';
+  onPage('thoughts', () => {
+    if (!new URLSearchParams(location.search).has('empty')) return;
+    document.querySelector('[data-th-list]')?.setAttribute('hidden', '');
+    document.querySelector('[data-th-empty]')?.removeAttribute('hidden');
+  });
+</script>

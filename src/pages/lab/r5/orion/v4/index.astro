@@ -1,0 +1,170 @@
+---
+import Layout from '../../../../../lab/r5/orion/v4/Layout.astro';
+import Mail from '../../../../../lab/r5/orion/v4/Mail.astro';
+import Formation from '../../../../../lab/r5/orion/v4/Formation.astro';
+import Arrow from '../../../../../lab/r5/orion/v4/Arrow.astro';
+import Name from '../../../../../lab/r5/orion/v4/Name.astro';
+import { EXPERIENCES } from '../../../../../lab/r3/shared/experiences';
+
+const readings = [
+  { date:'Q2 2024', rate:'0.6%', forms:6 },
+  { date:'Q1 2025', rate:'2.4%', forms:24 },
+  { date:'Q3 2025', rate:'5.1%', forms:51 },
+];
+const captures = [
+  { src:'/lab/r4/nova/home-2024-12-modal-demo-form.webp', date:'December 2024', title:'8 fields', alt:'Archived Squirro homepage with the full demo form open in December 2024.' },
+  { src:'/lab/r4/nova/demo-2026-12-live.webp', date:'December 2026', title:'1 to start', alt:'Squirro demo page in December 2026, asking for email on the first step.' },
+];
+const plates = [
+  {name:'Chemistry',src:'/lab/r4/nova/gen/glass.webp',position:'76%',note:'A degree in chemistry'},
+  {name:'Hazardous waste',src:'/lab/r4/nova/gen/drums.webp',position:'61%',note:'Field work in Ontario'},
+  {name:'The workshop',src:'/lab/r3/workshop/photo/hero.webp',position:'63%',note:'My service van in Canada'},
+];
+---
+<Layout>
+  <main id="main" tabindex="-1">
+    <section class="intro wrap" aria-labelledby="name">
+      <div class="identity">
+        <Name/>
+        <p class="lead">I build <a href="https://www.squirro.com">squirro.com</a> and its demos. <br/>I own the conversion rate.</p>
+      </div>
+      <figure class="instrument">
+        <div class="stage">
+          <img class="poster" src="/lab/r5/orion/v4/field.webp" alt="" width="1530" height="1170" fetchpriority="high"/>
+          <canvas width="1020" height="780" aria-hidden="true"></canvas>
+          <span class="gesture" aria-hidden="true"><svg viewBox="0 0 32 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1 1 6l5 5M26 1l5 5-5 5M2 6h28"/></svg>Drag to compare</span>
+        </div>
+        <figcaption>
+          <div class="readout">
+            <div class="quantity" aria-live="polite" aria-atomic="true">
+              <i class="pin" aria-hidden="true"></i>
+              <strong data-count>51</strong>
+              <span>form submissions<br/>per 1,000 page views</span>
+            </div>
+            <button type="button" class="plan" aria-pressed="false" aria-label="Grid view" disabled>
+              <span class="matrix" aria-hidden="true">{Array.from({length:9},()=> <i></i>)}</span>
+              <span data-camera>Grid</span>
+            </button>
+          </div>
+          <fieldset class="console" aria-label="Drag the pins or select a conversion rate by quarter" disabled>
+            <span class="scale" aria-hidden="true">{Array.from({length:41},()=> <i></i>)}</span>
+            <span class="thumb" aria-hidden="true"><i></i></span>
+            {readings.map(({date,rate,forms},i)=>(
+              <label><input type="radio" name="quarter" value={i} data-n={forms} checked={i===2} aria-label={date+', '+rate+', '+forms+' form submissions per 1,000 views'} />
+                <span><b>{rate}</b>{date}</span>
+              </label>
+            ))}
+          </fieldset>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="form-head">
+      <div class="wrap spread">
+        <div class="copy">
+          <h2 id="form-head">Eight fields.<br/>One to start.</h2>
+          <p>I’m Squirro’s one-person web team. I put booking on the homepage and kept A/B testing headlines, layouts and forms.</p>
+          <p>I split the form in two. Email first.</p>
+        </div>
+        <figure class="proof" data-side="0">
+          <div class="prints">
+            {captures.map(({src,alt},i)=>(
+              <a href={src} target="_blank" rel="noopener" aria-label={'Enlarge '+captures[i].date+' screenshot'} aria-hidden={i===1?'true':undefined} tabindex={i===1?'-1':undefined}>
+                <img src={src} width="1440" height="900" draggable="false" loading="eager" fetchpriority="low" decoding="async" alt={alt}/>
+                <span class="expand"><Arrow/></span>
+              </a>
+            ))}
+          </div>
+          <figcaption>
+            <div class="questions" aria-hidden="true">{Array.from({length:8},(_,i)=><i style={`--i:${i}`}></i>)}</div>
+            <div class="compare" role="group" aria-label="Demo form screenshots">
+              {captures.map(({date,title},i)=><button type="button" aria-pressed={i===0?'true':'false'}><b>{title}</b><span>{date}</span></button>)}
+            </div>
+            <noscript>
+              <div class="static-shots">
+                {captures.map(({date,title,src})=><a href={src} target="_blank" rel="noopener"><b>{title}</b><span>{date}</span></a>)}
+              </div>
+            </noscript>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="wrap spread demo">
+        <div class="ring">
+          <div class="tour" aria-hidden="true">
+            {Array.from({length:19},(_,i)=><i style={`--i:${i}`}></i>)}
+          </div>
+          <button type="button" class="trigger" aria-label="Show how one fix reaches 19 demos">
+            <span class="pulse" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M8 24h32M24 8v32"/></svg></span>
+            <span class="trigger-label">One fix</span>
+          </button>
+          <span class="sr" data-report role="status"></span>
+        </div>
+        <div class="copy">
+          <h2>Or none.</h2>
+          <p>I built the <a href="https://www.squirro.com/demo-center">Demo Center<Arrow/></a> so buyers can try Squirro without signing up. One fix in my React and TypeScript tour system updates 19 demos.</p>
+          <p>I directed AI agents to rebuild 33 <a href="https://www.squirro.com/neo">Squirro Neo<Arrow/></a> pages in five weeks. Zero broken links.</p>
+        </div>
+      </div>
+    </section>
+    <section class="calls" aria-labelledby="phone-head">
+      <div class="wrap spread">
+        <div class="copy">
+          <h2 id="phone-head">A form<br/>you call.</h2>
+          <p>My side project is an AI phone agent. It takes reservations in French. Staff approve by text.</p>
+        </div>
+        <Formation kind="phone"/>
+      </div>
+    </section>
+    <section class="gate wrap spread" aria-labelledby="check-head">
+      <Formation kind="check"/>
+      <div class="copy">
+        <h2 id="check-head">What I<br/>missed.</h2>
+        <p>My platform went down for 37 minutes. I made CI open every page. AI proposes. I approve releases.</p>
+        <p><a href="https://scggroupllc.com">SCG<Arrow/></a> came with a designer’s Figma. My freelance build cut first load from 11.6 to 0.8 MB.</p>
+      </div>
+    </section>
+    <section class="past" id="past" aria-labelledby="past-head">
+      <div class="wrap past-copy">
+        <h2 id="past-head">The form<br/>in my van.</h2>
+        <div>
+          <p>I fixed 18-wheelers in Canada. My work-order app replaced JotForm for my shop and a fleet company.</p>
+          <p class="disclosure">Three reconstructed scenes.</p>
+        </div>
+      </div>
+      <ul class="plates">
+        {EXPERIENCES.map((room,i)=> (
+          <li id={room.row} data-door-row>
+            <a class="door" href={room.href} data-door={room.id} data-door-img={plates[i].src} data-door-ground={room.ground} data-door-tone={room.tone} aria-label={'Enter '+plates[i].name+', '+room.roomYears+'. '+plates[i].note+'. '+room.length}>
+              <img src={plates[i].src} style={`--pos:${plates[i].position}`} width="1344" height="756" fetchpriority="low" loading="lazy" decoding="async" alt=""/>
+              <span class="wrap lettering">
+                <span><span class="year">{room.roomYears}</span><strong>{plates[i].name}</strong></span>
+                <span class="entry"><span data-door-glimpse class="portal"><Arrow/></span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section id="contact" class="contact wrap spread" aria-labelledby="contact-head">
+      <div class="farewell">
+        <h2 id="contact-head">One last<br/>form.</h2>
+        <div class="letterbox" aria-hidden="true" data-valid="0">
+          <img src="/lab/r5/orion/v4/envelope.webp" width="900" height="660" alt="" loading="lazy" decoding="async"/>
+          <canvas width="900" height="660"></canvas>
+        </div>
+        <p class="byline">Dawood Kamar <span>Switzerland</span></p>
+      </div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/lab/r5/orion/v4/thanks/" data-astro-reload>
+        <input type="hidden" name="form-name" value="contact"/>
+        <label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"/></label>
+        <label class="field"><i aria-hidden="true"></i>Name<input name="name" required autocomplete="name" pattern={'.*\\S.*'} title="Please enter your name"/></label>
+        <label class="field"><i aria-hidden="true"></i>Email<input type="email" name="email" required autocomplete="email"/></label>
+        <label class="field"><i aria-hidden="true"></i>Message<textarea name="message" required rows="4"></textarea></label>
+        <button type="submit" class="key"><Mail/>Send message <Arrow direction="right"/></button>
+      </form>
+    </section>
+  </main>
+</Layout>
+<script>
+  import '../../../../../lab/r5/orion/v4/main.js';
+</script>

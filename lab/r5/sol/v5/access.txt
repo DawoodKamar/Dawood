@@ -1,0 +1,26 @@
+{
+  issues: [],
+  errors: [],
+  count: 241,
+  withoutLabels: 237,
+  contrast: [
+    [ '.masthead p', 16.74 ],
+    [ '.pitch', 16.74 ],
+    [ '.quarters button[aria-pressed=true]', 8.1 ],
+    [ '.dock a', 8.87 ],
+    [ '.case h2', 18.11 ],
+    [ '.case .inline', 8.76 ],
+    [ '.story h2', 17.57 ],
+    [ '.note', 12.64 ],
+    [ '.to-workshop .tab', 15.39 ],
+    [ '.to-hazmat .tab', 6.84 ],
+    [ '.to-chemistry .tab', 15.85 ],
+    [ '.lesson h2', 8.76 ],
+    [ '.flag', 15.39 ],
+    [ '.check-ink', 6.44 ],
+    [ '.letter label', 18.11 ],
+    [ '.letter button', 8.87 ],
+    [ '.stamp figcaption', 8.76 ],
+    [ '.foot a', 16.74 ]
+  ]
+}

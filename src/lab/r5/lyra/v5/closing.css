@@ -1,0 +1,109 @@
+/* The second count. On this side of the launch the instrument is resting
+   on a cool white surface, with its case closed again. */
+.outage {
+  background:#eff4fa; box-shadow:0 0 0 100vw #eff4fa;
+  padding-block:clamp(58px,7vw,129px); align-items:center;
+}
+.outage-heading { width:100%; }
+.outage-heading .label { min-height:0; }
+.outage-heading>p:last-child { margin:1.2em 0 0; max-width:22em; }
+.pulls { width:100%; align-self:center; }
+.change-count { width:100%; display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; border-radius:10px; }
+.change-count:focus-visible { outline-color:var(--blue); }
+.front-view {
+  width:min(100%,590px); position:relative; aspect-ratio:1248/832; display:block;
+  container-type:inline-size; isolation:isolate; background:#eff4fa;
+  transform-origin:50% 95%; pointer-events:none; user-select:none; -webkit-user-select:none;
+}
+.front-view img { display:block; width:100%; height:auto; }
+/* Keep the white photo backdrop and the cap on their own layer. WebKit can
+   multiply the light lettering into its black window if they share a layer. */
+.front-photo { position:relative; display:block; mix-blend-mode:multiply; }
+.front-photo::before,.front-photo::after {
+  content:''; position:absolute; pointer-events:none;
+}
+.front-photo::before { top:13%; left:40%; width:20%; height:9%; background:white; }
+.front-photo::after {
+  inset:0; clip-path:polygon(39% 12%,61% 12%,61% 24.5%,51.5% 24.5%,51.5% 27%,48.5% 27%,48.5% 24.5%,39% 24.5%);
+  background:url('/lab/r5/lyra/counter-flat.webp') center/100% auto no-repeat; transition:transform var(--snap);
+}
+.change-count:active .front-photo::after { transform:translateY(2.6%); transition-duration:75ms; }
+.front-view .bezel {
+  left:32.66%; top:50.55%; width:33.95%; height:19.55%; transform:none;
+  font-size:13.65cqw; padding-inline:1.1cqw; border-radius:.4cqw;
+  display:block;
+}
+.film-strip { display:block; height:100%; }
+.exposure-count { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; height:100%; gap:.35cqw; }
+.exposure-count:last-child { font-size:12.65cqw; font-stretch:78%; }
+.front-view .drum { height:100%; display:grid; place-content:center; text-shadow:.15cqw .35cqw .15cqw #0008; }
+.front-view .drum::before { content:attr(data-number); }
+.front-view .under { width:65%; height:6%; bottom:1.2%; left:17.5%; translate:none; background:radial-gradient(ellipse at center,#0a275961, #10307439 32%,transparent 69%); }
+#release-count { margin-top:19px; font-weight:680; font-size:clamp(15px,1.43vw,24px); letter-spacing:-.024em; text-align:center; }
+.change-label { display:flex; gap:.53em; align-items:center; min-height:44px; font-size:clamp(15px,1.15vw,18px); font-weight:690; color:var(--blue); }
+.change-label .icon { transition:transform var(--snap); }
+.change-count:hover .icon { transform:rotate(-30deg); }
+.change-count:active .icon { transform:rotate(10deg); }
+@media(max-width:790px) {
+  .outage { align-items:stretch; }
+  .outage h3 { font-size:clamp(49px,14.35vw,85px); }
+  .outage-heading>p:last-child { max-width:25em; }
+  .pulls { margin-top:30px; }
+  .front-view { width:min(126%,485px); }
+  #release-count { margin-top:14px; }
+}
+@media (max-width:510px) and (max-height:690px) {
+  .outage { padding-block:45px 72px; }
+  .pulls { margin-top:20px; }
+  .front-view { width:min(116%,397px); }
+}
+@media(scripting:none) { .change-label { display:none; } }
+/* The only form that can submit a message on this page. */
+.contact { padding-block:clamp(56px,6.4vw,156px); }
+.contact-head .coordinates { display:flex; gap:clamp(20px,3vw,50px); align-items:center; }
+.coordinates .location,.coordinates .label { font-size:clamp(15px,1.25vw,22px); margin:0; font-weight:670; }
+.contact-head h2 { margin-bottom:.23em; color:var(--blue); }
+.contact-head img { box-shadow:inset 0 0 0 1px #819cc555; margin-bottom:24px; }
+.contact form { gap:20px; }
+.contact :is(input,textarea) {
+  border-color:#77879e;
+  background:#fcfdff;
+  box-shadow:inset 0 2px 6px #0710310e;
+}
+.contact .primary {
+  border:1px solid #103daa; border-radius:9px; letter-spacing:-.027em; font-size:17px;
+  box-shadow:inset 0 2px 0 #ffffff5e,inset 0 -4px 0 #002685,0 4px 0 #0527661f;
+}
+.contact .primary:active { box-shadow:inset 0 3px 8px #00145988; }
+.contact .primary:active .icon { transform:translateX(8px); }
+.foot {
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; justify-items:start; gap:22px; padding-top:5px;
+}
+.foot a:nth-child(2) { justify-self:end; }
+.foot .home { grid-area:2/1/3/-1; width:100%; display:block; }
+.foot .signature { width:100%; flex-direction:row; gap:3.6%; }
+.foot .signature svg { width:50.5%; height:min(12vw,17svh,220px); aspect-ratio:auto; }
+.foot .signature svg+svg { width:45.9%; }
+.foot a:focus-visible { outline-color:var(--blue); }
+.foot .home .signature { transition:color var(--snap); }
+.foot .home:hover .signature { color:var(--ink); }
+@media(max-width:790px) {
+  .contact { gap:26px; padding-block:43px 26px; }
+  .contact-head { display:grid; column-gap:15px; align-items:center; grid-template-columns:auto 1fr; }
+  .contact-head img {
+    grid-area:1/1/3; justify-self:start; width:clamp(84px,23vw,154px); margin:0;
+  }
+  .contact-head h2 { grid-area:1/2; margin:0; font-size:clamp(47px,12.5vw,82px); align-self:end; }
+  .contact-head .coordinates { grid-area:2/2; align-self:start; gap:clamp(14px,5.2vw,30px); }
+  .coordinates .location,.coordinates .label { font-size:clamp(13px,3.6vw,17px); min-height:44px; }
+  .contact form { gap:15px; }
+  .contact textarea { min-height:136px; }
+  .foot { gap:16px; }
+  .foot .signature svg { height:16vw; }
+  .foot a:not(.home) { min-height:44px; }
+}
+@media(max-width:470px) { .contact .primary { width:100%; } }
+@media(pointer:coarse) {
+  body:has(.contact :is(input,textarea):focus) .dock { visibility:hidden; }
+}

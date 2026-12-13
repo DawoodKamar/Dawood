@@ -1,0 +1,211 @@
+/* The door rows, ported from src/lab/r3/front/front.css so they behave exactly as on /lab/r3/: the window that follows
+   the pointer, the turn of the light and the grain when a row opens, each room's signature, and the door pill.
+   Only the class names changed (w- prefix); the layout around them is in whiskey.css. */
+
+.w-glimpse-in {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  border-radius: 2px 2px 0 0;
+  background: var(--ground);
+  container-type: size;
+  box-shadow: 0 0 0 1px var(--line);
+}
+/* the 3:4 art is laid out like object-fit: cover, so the signature layers stay on the image at every crop.
+   It rests at 1.1 and opens to 1.05, never less, so the frame's edge can't show while it follows the pointer;
+   the door overlay starts and ends at 1.05 too (ART in chrome.js). */
+.wk .glimpse-art {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100cqw, 75cqh);
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%) translate(var(--gx, 0px), var(--gy, 0px)) scale(var(--gs, 1.1));
+  transition: transform 1.2s var(--ease-out), filter 0.9s var(--ease-quiet);
+  filter: saturate(0.8) contrast(0.97);
+}
+.wk .glimpse-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the first beat of the trip: the row's light turns and grain comes up */
+/* both layers are direct children of the row, so their blend modes reach the window and the caption */
+.w-tint, .w-grain {
+  position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--m)); right: calc(-1 * var(--m));
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-quiet);
+}
+.w-tint { background: var(--tone, var(--tone-faded)); mix-blend-mode: multiply; }
+.w-door-row[data-tone='warm'] { --tone: var(--tone-warm); }
+.w-door-row[data-tone='cold'] { --tone: var(--tone-cold); }
+.w-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  mix-blend-mode: overlay;
+}
+
+/* open: hover with a mouse, keyboard focus the visitor put there, and the middle of the screen on touch.
+   Focus that a returning door puts on the link ([data-landed]) doesn't count: the return lands in today's light.
+   While a door closes back into its row, only the window's picture matches the overlay (no tint, no grain). */
+html.fine .w-door-row:not(.is-still):hover, .w-door-row:has(.w-door:focus-visible:not([data-landed])), .w-door-row.is-open, .w-door-row.is-returning { --gs: 1.05; }
+html.fine .w-door-row:not(.is-still):hover .w-tint, .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-tint, .w-door-row.is-open .w-tint { opacity: 0.42; }
+html.fine .w-door-row:not(.is-still):hover .w-grain, .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-grain, .w-door-row.is-open .w-grain { opacity: 0.5; animation: w-grain 0.48s steps(1) infinite; }
+html.fine .w-door-row:not(.is-still):hover .wk .glimpse-art, .w-door-row:has(.w-door:focus-visible:not([data-landed])) .wk .glimpse-art, .w-door-row.is-open .wk .glimpse-art, .w-door-row.is-returning .wk .glimpse-art { filter: none; }
+.w-door-row.is-returning .wk .glimpse-art { transition: none; }
+/* the grain jumps a few times a second, by moving its tile, not the layer */
+@keyframes w-grain {
+  0% { background-position: 0 0; }
+  25% { background-position: -19px 11px; }
+  50% { background-position: 13px -23px; }
+  75% { background-position: -27px -7px; }
+}
+
+/* ---------------------------------------------------------------- each window's signature, played once as it opens */
+.w-sig { position: absolute; inset: 0; pointer-events: none; }
+
+/* chemistry: one clear drop falls into the flask, the surface dips and catches the light, and clear rings spread
+   across the water. No colour: the pink belongs to the room. The surface is the ellipse at (50.2%, 49%), about 36%
+   of the plate wide. Everything starts at once, so even a quick hover sees the drop land (about 330ms). */
+.w-sig-drop {
+  position: absolute; left: 50.2%; top: 2%;
+  width: 6.4%; aspect-ratio: 3 / 4;
+  margin-left: -3.2%;
+  box-shadow: 0 0 0 1px rgba(40, 60, 70, 0.18);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 38% 34%, #fff 0 18%, rgba(190, 205, 210, 0.9) 45%, rgba(120, 140, 150, 0.85));
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+.w-sig-glint, .w-sig-dip, .w-sig-rings i {
+  position: absolute; left: 50.2%; top: 49%;
+  translate: -50% -50%;
+  aspect-ratio: 8 / 1;
+  border-radius: 50%;
+  opacity: 0;
+}
+.w-sig-glint {
+  width: 30%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0));
+}
+/* the meniscus dips where the drop lands: a darker hollow with a lit lip */
+.w-sig-dip {
+  width: 13%;
+  aspect-ratio: 3.4 / 1;
+  background: radial-gradient(closest-side at 50% 58%, rgba(40, 60, 70, 0.46), rgba(40, 60, 70, 0.2) 60%, rgba(40, 60, 70, 0) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+.w-sig-rings i {
+  width: 2%;
+  border: 1.5px solid #fff;
+  box-shadow: 0 1.5px 0 rgba(40, 60, 70, 0.45), inset 0 1.5px 0 rgba(40, 60, 70, 0.32);
+}
+.w-sig-rings i:nth-child(1) { --o: 1; }
+.w-sig-rings i:nth-child(2) { --o: 0.7; }
+.w-sig-rings i:nth-child(3) { --o: 0.45; }
+@keyframes w-sig-drop {
+  0% { top: 2%; opacity: 0; scale: 1; }
+  8% { opacity: 1; }
+  90% { top: 42.4%; opacity: 1; scale: 1; }
+  100% { top: 43%; opacity: 0; scale: 1.2 0.5; }
+}
+@keyframes w-sig-dip {
+  0% { opacity: 0; scale: 0.3 0.3; }
+  22% { opacity: 1; scale: 1 1; }
+  60% { opacity: 0.7; scale: 1.25 0.75; }
+  100% { opacity: 0; scale: 1.5 0.5; }
+}
+@keyframes w-sig-glint {
+  0% { opacity: 0; scale: 0.3; }
+  18% { opacity: 0.85; }
+  100% { opacity: 0; scale: 1; }
+}
+@keyframes w-sig-ring {
+  0% { width: 2%; opacity: 0; }
+  14% { opacity: var(--o); }
+  100% { width: 34%; opacity: 0; }
+}
+
+/* hazmat: at rest the real placard shows its class. On opening, the holder's blank leaf swings up over the class
+   and drops away again, once. The leaf lives in its own clipped, isolated layer, so it can never paint outside the
+   window, and it is hidden whenever it isn't playing. */
+.w-sig--leaf { perspective: 700px; overflow: clip; isolation: isolate; contain: paint; }
+.w-sig-leaf {
+  position: absolute;
+  left: calc((var(--cx) - var(--hw)) * 1%);
+  top: calc((var(--cy) - var(--hh)) * 1%);
+  width: calc(var(--hw) * 2%);
+  height: calc(var(--hh) * 1%);
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg);
+  backface-visibility: hidden;
+  visibility: hidden;
+}
+@keyframes w-sig-leaf {
+  0% { transform: rotateX(-90deg); visibility: visible; }
+  36% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-180deg); visibility: hidden; }
+}
+
+/* trucks: the van's beacon turns, twice, across the snow. Anchored on the dome in papa's plate (44.2%, 16.1%) */
+@property --beam { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.w-sig--beacon {
+  background: conic-gradient(from var(--beam) at 44.2% 16.1%,
+    rgba(255, 176, 40, 0) 0deg, rgba(255, 176, 40, 0.62) 9deg, rgba(255, 176, 40, 0) 26deg,
+    rgba(255, 176, 40, 0) 180deg, rgba(255, 176, 40, 0.62) 189deg, rgba(255, 176, 40, 0) 206deg, rgba(255, 176, 40, 0) 360deg);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.w-sig--beacon b {
+  position: absolute; left: 44.2%; top: 16.1%;
+  width: 14%; aspect-ratio: 1;
+  margin: -7% 0 0 -7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 200, 90, 0.95), rgba(255, 150, 20, 0.4) 45%, rgba(255, 150, 20, 0));
+}
+@keyframes w-sig-beacon {
+  0% { --beam: 100deg; opacity: 0; }
+  5% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { --beam: 820deg; opacity: 0; }
+}
+
+/* the signatures play when a row opens: hover, keyboard focus the visitor put there, touch mid-screen */
+html.js:not(.rm).fine .w-door-row:not(.is-still):hover .w-sig-drop,
+html.js:not(.rm) .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-sig-drop,
+html.js:not(.rm) .w-door-row.is-open .w-sig-drop { animation: w-sig-drop 0.36s cubic-bezier(0.55, 0, 0.9, 0.5) both; }
+html.js:not(.rm).fine .w-door-row:not(.is-still):hover .w-sig-dip,
+html.js:not(.rm) .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-sig-dip,
+html.js:not(.rm) .w-door-row.is-open .w-sig-dip { animation: w-sig-dip 0.75s var(--ease-out) 0.32s both; }
+html.js:not(.rm).fine .w-door-row:not(.is-still):hover .w-sig-glint,
+html.js:not(.rm) .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-sig-glint,
+html.js:not(.rm) .w-door-row.is-open .w-sig-glint { animation: w-sig-glint 0.8s var(--ease-out) 0.33s both; }
+html.js:not(.rm).fine .w-door-row:not(.is-still):hover .w-sig-rings i,
+html.js:not(.rm) .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-sig-rings i,
+html.js:not(.rm) .w-door-row.is-open .w-sig-rings i { animation: w-sig-ring 1.5s cubic-bezier(0.2, 0.6, 0.35, 1) 0.34s both; }
+html.js:not(.rm) .w-door-row .w-sig-rings i:nth-child(2) { animation-delay: 0.52s; }
+html.js:not(.rm) .w-door-row .w-sig-rings i:nth-child(3) { animation-delay: 0.72s; }
+html.js:not(.rm).fine .w-door-row:not(.is-still):hover .glimpse.is-in .w-sig-leaf,
+html.js:not(.rm) .w-door-row:has(.w-door:focus-visible:not([data-landed])) .glimpse.is-in .w-sig-leaf,
+html.js:not(.rm) .w-door-row.is-open .glimpse.is-in .w-sig-leaf { animation: w-sig-leaf 0.7s cubic-bezier(0.45, 0, 0.6, 1) both; }
+html.js:not(.rm).fine .w-door-row:not(.is-still):hover .w-sig--beacon,
+html.js:not(.rm) .w-door-row:has(.w-door:focus-visible:not([data-landed])) .w-sig--beacon,
+html.js:not(.rm) .w-door-row.is-open .w-sig--beacon { animation: w-sig-beacon 2.4s linear both; }
+/* without motion (or without script) the placard simply shows its class */
+html.rm .w-sig-leaf, html:not(.js) .w-sig-leaf { display: none; }
+
+/* the door: quiet, but unmistakable */
+.w-door {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin-top: 18px;
+  height: 42px; padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  font: 600 14px/1 var(--sans);
+  white-space: nowrap;
+  position: relative; z-index: 4;
+  transition: background-color 0.35s var(--ease-quiet), color 0.35s var(--ease-quiet), transform 0.5s var(--ease-out);
+}
+.w-door-meta { font-weight: 480; color: var(--ink-2); transition: color 0.35s var(--ease-quiet); }
+.w-door-leaf { transform-origin: 2.5px 10px; transition: transform 0.6s var(--ease-out); }
+.w-door:hover, .w-door:focus-visible { background: var(--ink); color: var(--ground); }
+.w-door:hover .w-door-meta, .w-door:focus-visible .w-door-meta { color: #C9CDD3; }
+.w-door:hover .w-door-leaf, .w-door:focus-visible .w-door-leaf { transform: scaleX(0.45); }
+.w-door:active { transform: scale(0.97); }

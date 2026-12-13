@@ -1,0 +1,305 @@
+{
+  "data": [
+    {
+      "profile": "desktop",
+      "id": "chemistry",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 21,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 59,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 514,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "id": "workshop",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 22,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 59,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 499,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "id": "hazmat",
+      "frames": [
+        {
+          "ms": 7,
+          "images": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 34,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 81,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 472,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "id": "chemistry",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 23,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 92,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 526,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "id": "workshop",
+      "frames": [
+        {
+          "ms": 5,
+          "images": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 22,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 73,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 456,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "id": "hazmat",
+      "frames": [
+        {
+          "ms": 6,
+          "images": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 24,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": false
+        },
+        {
+          "ms": 95,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": true,
+          "exposed": true
+        },
+        {
+          "ms": 461,
+          "images": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "on": false,
+          "exposed": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

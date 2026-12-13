@@ -1,0 +1,27 @@
+---
+import { chapters } from './chapters';
+import Arrow from './Arrow.astro';
+const first = chapters[2];
+---
+<figure class="portrait" data-portrait data-chapters={JSON.stringify(chapters.map(({name,roomYears,frame,id})=>({name,roomYears,frame,id})))}>
+  <button type="button" class="picture" aria-label="See Dawood Kamar’s face through the lens" aria-pressed="false" disabled>
+    <img class="today" src="/lab/r3/front-xray/now.webp" width="720" height="904" alt="Dawood Kamar" fetchpriority="high"/>
+    <span class="glass" aria-hidden="true">
+      <img class="costume" src={first.frame} alt="" width="560" height="703" />
+      <canvas></canvas>
+    </span>
+  </button>
+  <figcaption>
+    <p>The lens shows my work before the web.</p>
+    <div class="change">
+      <span aria-live="polite" aria-atomic="true">
+        <a href={'#'+first.row} data-caption>{first.name}</a>
+        <span class="date" data-date>{first.roomYears}</span>
+      </span>
+      <div class="switches" hidden>
+        <button type="button" aria-label="Previous chapter" data-turn="-1"><Arrow dir="left" /></button>
+        <button type="button" aria-label="Next chapter" data-turn="1"><Arrow /></button>
+      </div>
+    </div>
+  </figcaption>
+</figure>

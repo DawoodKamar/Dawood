@@ -1,0 +1,47 @@
+---
+const data = [
+  { q:'Q2 2024', rate:'0.6%', n:6 },
+  { q:'Q1 2025', rate:'2.4%', n:24 },
+  { q:'Q3 2025', rate:'5.1%', n:51 }
+];
+const root = '/lab/r5/vega/v1/';
+---
+<figure class="instrument" aria-label="Conversion on squirro.com" data-instrument>
+  <div class="wheel" data-wheel tabindex="0" role="slider" aria-label="Submission rate on squirro.com by quarter"
+    aria-valuemin="0" aria-valuemax="2" aria-valuenow="2" aria-valuetext="Q3 2025, 5.1%, 51 submissions per 1,000 page views"
+    aria-describedby="drag-hint" aria-controls="reading">
+    <div class="housing" aria-hidden="true">
+    <div class="rotor" aria-hidden="true">
+      {['alloy','read'].map(name=><img class={name} src={root+name+'-800.webp'} width="800" height="800" draggable="false"
+        fetchpriority="high" alt="" srcset={root+name+'-800.webp 800w, '+root+name+'-1400.webp 1400w'}
+        sizes="(max-width: 800px) 90vw, (min-width: 1600px) 730px, 45vw"/>)}
+    </div>
+    <span class="pointer" aria-hidden="true"></span>
+    </div>
+    <div class="meter" id="reading" aria-hidden="true">
+      <p class="gauge-label">squirro.com</p>
+      <div class="reels">
+        {data.map((reading,i)=><div class="reading" style={`--offset:${i-2}`}>
+          <strong>{reading.rate}</strong>
+          <span>{reading.n} submissions</span>
+        </div>)}
+      </div>
+      <p>per 1,000 page views</p>
+    </div>
+  </div>
+  <figcaption>
+    <span class="finger" id="drag-hint">
+      <svg viewBox="0 0 26 14" width="26" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 3-4 4 4 4m14-8 4 4-4 4M11 2v10M15 2v10"/>
+      </svg>
+      Drag the dial to compare
+    </span>
+    <div class="dates" role="group" aria-label="Choose a quarter">
+      <div class="ticks" aria-hidden="true"><i></i></div>
+      {data.map(({q,rate,n},i)=><button type="button" aria-pressed={i===2?"true":"false"} data-rate={rate} data-count={n} data-quarter={q}>
+        <b>{rate}</b><span>{q}</span>
+      </button>)}
+    </div>
+  </figcaption>
+  <noscript><p>Submissions per 1,000 page views rose from 6 in Q2 2024 to 24 in Q1 2025 and 51 in Q3 2025.</p></noscript>
+</figure>

@@ -1,0 +1,28 @@
+---
+// The Netlify contract from lab/BRIEF.md, kept exactly: the form name, the hidden form-name field,
+// the honeypot, and fields called name, email and message.
+import { HOME } from './data';
+---
+<form class="w-cf" name="contact" method="POST" action={`${HOME}/thanks/`} data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="w-cf-hp" aria-hidden="true">
+    <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="w-cf-row">
+    <div class="w-cf-field">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="w-cf-field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+    </div>
+  </div>
+  <div class="w-cf-field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="5" required></textarea>
+  </div>
+  <div class="w-cf-foot">
+    <button class="w-btn w-btn--solid" type="submit">Send</button>
+  </div>
+</form>

@@ -1,0 +1,12 @@
+---
+const { digits } = Astro.props as {digits: number[]}
+---
+<span class="bezel" aria-hidden="true">
+  {digits.map(digit =>
+    <span class="drum">
+      <span class="wheel" style={`--initial:-${100*(10+digit)}%`}>
+        {Array.from({length:24},(_,k)=><span data-number={k%10}></span>)}
+      </span>
+    </span>
+  )}
+</span>
