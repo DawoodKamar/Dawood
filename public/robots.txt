@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /lab/
+Disallow: /thanks/
 
 Sitemap: https://dawoodkamar.com/sitemap-index.xml

@@ -1,0 +1,23 @@
+---
+import Note from './Note.astro';
+---
+<section class="page-width spread" id="more" data-scene="night" aria-labelledby="after-title">
+  <div class="lead">
+    <h2 class="chapter" id="after-title">How I work after hours</h2>
+    <p class="opening">A side project often starts with something I want to do myself, like dictating a message without sending my voice anywhere.</p>
+    <p class="prose">I choose the architecture, write the spec and set the standards and release checks. My AI agents handle the manual steps so I can move faster. I review their proposals and approve what ships.</p>
+  </div>
+  <div class="execution">
+    <h3>What stays at home</h3>
+    <p class="prose">I keep a language model on my home server for work I want to keep local. Each night I make three encrypted backups. Two other machines pull their own copies, so the server can’t change them.</p>
+    <Note id="watch" label="What my running app can see">
+      <p>My app reads my Apple Watch data. When I ask about training, a local model calls the tools I give it. The model never gets direct access to the database.</p>
+    </Note>
+    <a href="#day" class="action" data-go="day">Back to my day job</a>
+  </div>
+</section>
+<style>
+  h3 { font-size:clamp(1.7rem,2.55vw,2.4rem); }
+  .action { margin-top:1rem; text-decoration:underline; text-underline-offset:.25em; }
+</style>
+

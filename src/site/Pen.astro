@@ -1,0 +1,23 @@
+---
+interface Props { id:string }
+const { id }=Astro.props;
+---
+<button type="button" data-pencil aria-expanded="false" aria-controls={id}>
+  <span><slot/><svg aria-hidden="true" viewBox="0 0 230 13" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.35">
+      <path d="M2 9C78 3 174 1 228 5q-39 0-77 5" pathLength="1"/>
+    </svg>
+  </span>
+</button><style>
+  button {
+    display:inline-flex; vertical-align:baseline; min-height:44px; align-items:center; color:var(--accent);
+    font:inherit; font-weight:545; margin-block:calc((1lh - 44px) / 2); white-space:nowrap;
+    text-align:left; -webkit-tap-highlight-color:transparent;
+  }
+  span { position:relative; }
+  svg { width:100%; height:.55em; position:absolute; left:0; bottom:-.21em; overflow:visible; }
+  path { stroke-dasharray:1; stroke-dashoffset:.3; transition:stroke-dashoffset .32s; }
+  button:hover path,button[aria-expanded=true] path { stroke-dashoffset:0; }
+  button[aria-expanded=true] { background:linear-gradient(transparent 22%,#deeefe 22% 85%,transparent 85%); }
+  :global(html:not([data-world])) button { pointer-events:none; color:inherit; }
+  :global(html:not([data-world])) svg { display:none; }
+</style>

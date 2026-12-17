@@ -1,0 +1,33 @@
+---
+// A flip placard: two enamel halves in an aluminium holder, hinged across the middle.
+// The top half is a leaf that falls forward to show the next face. All SVG and CSS 3D, so it is sharp at any size
+// and needs no WebGL. Faces come from Faces.astro, which must be on the page once.
+interface Props {
+  /** Face id from Faces.astro: class9, class3 or class8 */
+  face: string;
+  class?: string;
+}
+const { face, class: cls } = Astro.props;
+const VB = '-110 -110 220 220';
+const href = `#hzf-${face}`;
+---
+<div class:list={['plc', cls]} data-plc data-face={face} aria-hidden="true">
+  <div class="plc-shadow"></div>
+  <div class="plc-tilt" data-tilt>
+    <svg class="plc-frame" viewBox={VB} focusable="false"><path d="M0 -106.500L106.500 0L0 106.500L-106.500 0Z" fill="url(#hz-metal)" stroke="#5E6266" stroke-width=".8" stroke-linejoin="round"></path></svg>
+    <div class="plc-half plc-half--top"><svg viewBox={VB} focusable="false"><use href={href} data-use="top"></use></svg></div>
+    <div class="plc-half plc-half--low"><svg viewBox={VB} focusable="false"><use href={href} data-use="low"></use></svg><i class="plc-shade" data-shade="low"></i></div>
+    <div class="plc-leafwrap">
+      <div class="plc-leaf" data-leaf>
+        <div class="plc-half plc-half--top plc-leaf-f"><svg viewBox={VB} focusable="false"><use href={href} data-use="front"></use></svg><i class="plc-shade" data-shade="front"></i></div>
+        <div class="plc-half plc-half--low plc-leaf-b"><svg viewBox={VB} focusable="false"><use href={href} data-use="back"></use></svg><i class="plc-shade" data-shade="back"></i></div>
+      </div>
+    </div>
+    <svg class="plc-hinge" viewBox={VB} focusable="false">
+      <rect x="-98" y="-1.400" width="196" height="2.800" rx="1.400" fill="url(#hz-rod)"></rect>
+      <rect x="-68.500" y="-2.600" width="13" height="5.200" rx="1.600" fill="url(#hz-rod)" stroke="#5E6266" stroke-width=".4"></rect>
+      <rect x="-6.500" y="-2.600" width="13" height="5.200" rx="1.600" fill="url(#hz-rod)" stroke="#5E6266" stroke-width=".4"></rect>
+      <rect x="55.500" y="-2.600" width="13" height="5.200" rx="1.600" fill="url(#hz-rod)" stroke="#5E6266" stroke-width=".4"></rect>
+    </svg>
+  </div>
+</div>

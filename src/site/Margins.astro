@@ -1,0 +1,60 @@
+---
+interface Props { notes: {id:string;label:string;text:string}[]; class?:string }
+const { notes, class: cls }=Astro.props;
+---
+<div class:list={['annotated',cls]} data-noted>
+  <div class="passage"><slot /></div>
+  <div class="margin"><slot name="extra"/><div aria-live="polite">
+    {notes.map(({id,label,text})=>
+      <aside role="note" class="annotation" aria-label={label} id={id} hidden>
+        <svg width="28" height="120" viewBox="0 0 28 120" fill="none" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M24 2Q4 2 7 14C8 42 3 98 7 112Q8 118 25 117" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/>
+        </svg>
+        <p>{text}</p>
+      </aside>
+    )}
+  </div></div>
+</div>
+<style>
+  .annotated { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:0 6.8%; align-items:start; }
+  .passage { min-width:0; }
+  .annotation { position:relative; padding:.65rem 0 .78rem 2rem; font:400 clamp(1.06rem,1.4vw,1.3rem)/1.47 var(--reading); }
+  .annotation svg { position:absolute; top:.14rem; left:0; height:calc(100% - .2rem); width:1.4rem; color:var(--accent); }
+  :global(html:not([data-world])) .annotation { display:block!important; }
+  @media(prefers-reduced-motion:no-preference) {
+    .annotation path { stroke-dasharray:3; animation:bracket .6s ease both; }
+    .annotation p { animation:aside .3s .06s ease-out backwards; }
+    @keyframes bracket { from{ stroke-dashoffset:3 } to{stroke-dashoffset:0} }
+    @keyframes aside { from{opacity:0;transform:translateX(-.5rem)} to{opacity:1;transform:none} }
+  }
+  @media(max-width:50rem) {
+    .annotated { grid-template-columns:1fr; }
+    .margin { display:flex; flex-direction:column; }
+    .margin > [aria-live] { order:-1; }
+    .annotation { margin-top:.85rem; font-size:1.05rem; }
+  }
+</style>
+<script>
+  for(const group of document.querySelectorAll<HTMLElement>('[data-noted]')){
+    const triggers=[...group.querySelectorAll<HTMLButtonElement>('button[data-pencil]')];
+    const notes=[...group.querySelectorAll<HTMLElement>('.annotation')];
+    function set(trigger?:HTMLButtonElement) {
+      const key=trigger?.getAttribute('aria-controls');
+      triggers.forEach(el=>el.setAttribute('aria-expanded',String(el===trigger)));
+      notes.forEach(el=>el.hidden=key!==el.id);
+      const side=notes.find(el=>!el.hidden);
+      if(!trigger||!side)return;
+      const bounds=side.getBoundingClientRect();
+      if(bounds.bottom>innerHeight-14||bounds.top<0) {
+        const t=trigger.getBoundingClientRect();
+        const top=scrollY+Math.min(bounds.top,t.top)-Math.max(28,innerHeight*.12);
+        scrollTo({top});
+      }
+    }
+    triggers.forEach(el=>el.addEventListener('click',()=>set(el.getAttribute('aria-expanded')==='false'?el:undefined)));
+    group.addEventListener('keydown',event=>{
+      const active=triggers.find(el=>el.getAttribute('aria-expanded')==='true');
+      if(active&&event.key==='Escape'){event.preventDefault();set();active.focus({preventScroll:true});}
+    });
+  }
+</script>

@@ -1,0 +1,156 @@
+---
+import Frame from '../site/Frame.astro';
+import { base, linkedin, role, roleAreas } from '../site/site';
+
+const publicSite=new URL('/',Astro.site);
+---
+<Frame title="Dawood Kamar · CV" description={`Dawood Kamar, ${role}. ${roleAreas}`}>
+  <nav aria-label="CV navigation">
+    <a href={base}>
+      <svg aria-hidden="true" width="26" height="22" viewBox="0 0 28 22"><path d="M25 12Q18 9 3 12m8-8-9 8 10 7"/></svg>
+      Back to the lake
+    </a>
+    <button type="button" data-print hidden>
+      <svg aria-hidden="true" width="21" height="22" viewBox="0 0 23 24"><path d="M6 8V2h11v6M5 18H2V8h19v10h-3M6 14h11v8H6zM17 11h1"/></svg>
+      Print or save PDF
+    </button>
+  </nav>
+  <main id="main">
+    <header>
+      <h1>Dawood Kamar</h1>
+      <img src="/assets/portrait/portrait-graphite-600.webp" alt="Dawood Kamar in ink" width="600" height="800" fetchpriority="high"/>
+      <p class="role">{role}</p>
+      <p class="lead">I help decide how we go to market, from messaging and campaigns to product-led growth. I build tools for sales enablement and demos for buyers.</p>
+      <div class="identity">
+        <span>Switzerland</span>
+        <a href={base+'#contact'} class="screen">Write to me</a>
+        <a href={publicSite} class="paper">{publicSite.hostname}</a>
+        <a href={linkedin}><span class="screen">LinkedIn ↗</span><span class="paper">{linkedin.replace('https://','')}</span></a>
+      </div>
+    </header>
+    <section aria-labelledby="experience">
+      <div class="label">
+        <h2 id="experience">Squirro</h2>
+        <p>May 2024 to present</p>
+      </div>
+      <div class="evidence">
+        <p class="history">I joined as Creative Website Developer, then became Website Manager and Developer. I took my current role in November 2026.</p>
+        <p><strong>Marketing strategy.</strong> I wrote the web go-to-market strategy for <a href="https://www.squirro.com/neo">Squirro Neo</a>. It included an 11-competitor benchmark, category positioning and an evidence-rated claims register. I work with our product team on product positioning and demos for the website.</p>
+        <p><strong>Conversion.</strong> I kept testing user experience, layout, design and messaging. The page-view-to-submission rate rose from <b>0.6%</b> in Q2 2024 to <b>5.1%</b> in Q3 2025.</p>
+        <p><strong>Sales enablement.</strong> I built an AI skill that turns a meeting brief into a tailored, clickable demo in five languages, with a talk track. I built the <a href="https://www.squirro.com/demo-center">Demo Center</a>, so buyers can try Squirro on sample data before talking to sales. It brings in more qualified leads.</p>
+        <p><strong>Website leadership.</strong> I run about 590 live pages, the design system and 19 guided demos. I benchmarked 7 competitor homepages and surveyed about 190 live homepages. I cut ours from 13,080 to 8,309 pixels and kept every claim. I led the first 33 pages of the Neo relaunch in five weeks, with no broken links. We expect to roll it out site-wide by 2027.</p>
+        <p><strong>Technical SEO and AI search visibility.</strong> With our SEO consultant, I rewrote 14 agent pages as direct answers. I added structured data to 31 templates. I cut the blog’s mobile Largest Contentful Paint from 6.0 to 2.7 seconds.</p>
+        <p><strong>How I work with AI.</strong> I choose the architecture, write the spec and set standards and release checks. I move faster by giving agents manual steps like auditing about 220 pages a week. I review their proposals, approve what ships and deploy by hand.</p>
+      </div>
+    </section>
+    <section aria-labelledby="independent">
+      <div class="label"><h2 id="independent">Independent work</h2></div>
+      <div class="evidence">
+        <p>I built and run a platform for several businesses’ websites. It supports passkeys, keeps data in the EU and has an AI voice receptionist for table bookings. In ten weeks, 217 pull requests passed a check that opens every page.</p>
+        <p>My freelance work includes websites, AI agents and automations for Musubi and SCG/Sky Group. I worked with an outside designer to bring seven Sky Group sites together.</p>
+      </div>
+    </section>
+    <section aria-labelledby="earlier">
+      <div class="label"><h2 id="earlier">Earlier work</h2></div>
+      <div class="evidence">
+        <p><strong>DK Services, 2018 to 2024.</strong> I ran a mobile truck repair business in Canada. From 2018 to 2020 I mainly repaired trucks. From 2020 I focused on the work-order app I built for my business and rolled out to other mechanics.</p>
+        <p><strong>Environmental field work, 2015 to 2018.</strong> I reviewed emissions data at Covanta, then handled hazardous waste and spill response at Aevitas.</p>
+      </div>
+    </section>
+    <section aria-labelledby="education">
+      <div class="label"><h2 id="education">Education</h2></div>
+      <div class="evidence">
+        <p>B.Sc. in Chemistry, Toronto Metropolitan University, 2014. I’m studying Computer Science part-time at IU International University of Applied Sciences.</p>
+        <p>English and Arabic are my native languages. I work in French, too.</p>
+      </div>
+    </section>
+    <section aria-labelledby="tools">
+      <div class="label"><h2 id="tools">Tools</h2></div>
+      <div class="evidence">
+        <p>HubSpot CMS, React, TypeScript, Next.js, Astro, Postgres, Playwright, accessibility audits, structured data and AI evaluation sets.</p>
+      </div>
+    </section>
+  </main>
+  <footer><a href={base}>Back to the lake</a><a href={base+'#contact'}>Write to me</a></footer>
+</Frame>
+<script>
+  const button=document.querySelector<HTMLButtonElement>('[data-print]')!;
+  button.hidden=false;
+  button.addEventListener('click',()=>window.print());
+</script>
+<style>
+  @font-face {
+    font-family:Newsreader; font-weight:200 800; font-style:normal; font-display:swap;
+    src:url('/assets/type/newsreader-var.woff2') format('woff2');
+  }
+  :global(body) { --display:Newsreader,Georgia,serif; background:#fcfcfa; color:#132b3b; }
+  nav,main,footer { width:min(100% - 2 * var(--gutter),73rem); margin-inline:auto; }
+  nav,footer,.identity { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem clamp(1.1rem,2.4vw,1.9rem); }
+  nav,footer { justify-content:space-between; padding-block:1.1rem; font-size:1.05rem; }
+  nav { margin-bottom:clamp(2rem,5vw,4.8rem); }
+  nav svg { flex-shrink:0; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+  footer { padding-block:2rem 3rem; border-top:1px solid #b6c8d0; }
+  a,button { color:var(--pen); }
+  nav a,button,footer a,.identity a { display:inline-flex; align-items:center; gap:.52em; min-height:44px; min-width:44px; font-weight:540; }
+  nav a,nav button { text-decoration:none; }
+  nav a:hover,button:hover { text-decoration:underline; text-underline-offset:.25em; }
+  .identity .paper { display:none; }
+  header { margin-bottom:clamp(2rem,5vw,4rem); display:grid; grid-template-columns:minmax(0,1fr) 25%; column-gap:6%; grid-template-rows:repeat(4,auto); align-content:center; }
+  h1,h2,.lead { font-family:var(--display); font-weight:340; letter-spacing:-.01em; }
+  h1 { align-self:end; font-size:clamp(4rem,8.25vw,6.95rem); line-height:1; white-space:nowrap; }
+  header img { grid-column:2; grid-row:1/5; width:100%; align-self:center; justify-self:end; }
+  .role { text-wrap:balance; font-weight:605; font-size:clamp(1.22rem,1.79vw,1.56rem); margin-top:.9rem; line-height:1.28; }
+  .lead { max-width:51ch; font-size:clamp(1.35rem,1.9vw,1.72rem); line-height:1.33; margin-top:1.18rem; font-weight:390; }
+  .identity { font-size:1.05rem; color:var(--muted); margin-top:.8rem; }
+  section { display:grid; grid-template-columns:23% minmax(0,1fr); gap:5%; border-top:1px solid #b6c8d0; padding-block:clamp(2rem,3.8vw,3.3rem); }
+  .label { align-self:start; }
+  h2 { font-size:clamp(2rem,3.04vw,2.9rem); font-weight:390; line-height:1.07; }
+  .label p { color:var(--muted); margin-top:.5rem; font-size:1rem; }
+  .evidence { max-width:66ch; line-height:1.51; }
+  .evidence p + p { margin-top:1.05em; }
+  .history { color:var(--muted); }
+  .evidence strong { font-weight:635; }
+  b { color:var(--pen); font-weight:645; }
+  @media screen and (max-width:52rem) {
+    nav { margin-bottom:1.85rem; }
+    header { grid-template-columns:minmax(0,1fr) 36%; column-gap:2%; }
+    header img { grid-row:1; max-width:13.5rem; }
+    h1 { font-size:min(14.6vw,6.8rem); line-height:.93; white-space:normal; align-self:center; }
+    header p,.identity { grid-column:1/-1; }
+    .role { font-size:clamp(1.22rem,4.4vw,1.5rem); margin-top:1.35rem; max-width:32ch; }
+    .lead { font-size:clamp(1.3rem,3.65vw,1.62rem); margin-top:.95rem; }
+    section { display:block; padding-block:2.1rem; }
+    .label { margin-bottom:1.1rem; }
+    .label p { margin-top:.2rem; }
+    .evidence { max-width:none; }
+  }
+  @media screen and (max-width:32rem) {
+    nav,footer,.identity { font-size:1rem; gap:.3rem .9rem; }
+    nav { padding-block:.7rem; margin-bottom:.8rem; column-gap:.55rem; }
+    nav a,nav button { gap:.3rem; }
+    nav svg { width:1.1rem; }
+    .identity { margin-top:.65rem; justify-content:space-between; }
+  }
+  @page { size:A4; margin:12mm 13mm; }
+  @media print {
+    :global(body) { background:white; color:#102536; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    nav,footer,.screen,:global(.skip-link) { display:none!important; }
+    .paper { display:inline!important; }
+    main { width:100%; margin:0; font-size:10.1pt; line-height:1.28; }
+    header { margin-bottom:5mm; grid-template-columns:1fr 33mm; column-gap:7mm; }
+    h1 { font-size:40pt; }
+    header img { width:32mm; }
+    .role { margin:3pt 0 0; font-size:12pt; }
+    .lead { font-size:12pt; max-width:none; margin-top:5pt; line-height:1.21; }
+    .identity { font-size:9.5pt; gap:6mm; margin-top:5pt; }
+    .identity a { min-height:0; min-width:0; }
+    section { grid-template-columns:19.8% 1fr; gap:3%; padding-block:2.6mm; break-inside:avoid; }
+    h2 { font-size:16.5pt; line-height:1.05; }
+    .label p { font-size:9pt; line-height:1.28; margin-top:3pt; }
+    .evidence { max-width:none; line-height:1.27; }
+    .evidence p + p { margin-top:3.5pt; }
+    .evidence a { color:inherit; text-decoration:none; }
+  }
+</style>
+
+

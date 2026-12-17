@@ -3,9 +3,10 @@ import { getCollection } from "astro:content";
 import { SITE_TITLE } from "../config";
 
 export async function GET(context) {
+  // Same rule as the Thoughts list: only published posts.
   const posts = await getCollection(
     "blog",
-    ({ data }) => data.draft !== true
+    ({ id, data }) => data.draft !== true && id !== "meeting-room-microphone"
   );
   const sorted = posts.sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf()

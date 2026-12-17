@@ -1,0 +1,77 @@
+/* The day and night sections are ordinary consecutive chapters without JS. */
+html[data-world="day"] [data-scene="night"],
+html[data-world="night"] [data-scene="day"],
+html:not([data-world]) [data-need-js] { display: none !important; }
+:root {
+  --night: #0b1945;
+  --star: #ffe2a1;
+  --measure: 70rem;
+  --breath: clamp(5.25rem, 10vw, 10.5rem);
+}
+body { letter-spacing: -.006em; }
+p a, figcaption a { padding-block: max(0px, calc((44px - 1em) / 2)); }
+html[data-world="night"] body {
+  --ink: #f9fbff;
+  --muted: #c3d7ff;
+  --wash: #182e56;
+  --accent: var(--star);
+  --field-ink: #132235;
+  --button-ink: var(--night);
+  color: var(--ink);
+  background-color: var(--night);
+}
+html[data-world="night"] ::selection { color: var(--night); background: var(--star); }
+html[data-world="night"] .skip-link { color: var(--night); }
+.page-width {
+  width: min(100% - var(--gutter) * 2, var(--measure));
+  margin-inline: auto;
+}
+.inner-title {
+  font-weight: 620;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.inner-title:lang(ar) { letter-spacing: normal; line-height: 1.4; }
+.kite-nav, .kite-nav nav { display: flex; align-items: center; }
+.kite-nav {
+  position: relative;
+  z-index: 3;
+  justify-content: space-between;
+  width: min(100% - var(--gutter) * 2, 89rem);
+  margin-inline: auto;
+  padding-block: clamp(.75rem, 1.75vw, 1.75rem);
+  font-weight: 600;
+  font-size: clamp(.8625rem, 1.23vw, 1.0625rem);
+}
+.kite-nav nav { gap: clamp(1rem, 3.3vw, 3rem); }
+.kite-nav a {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  gap: .55rem;
+}
+.kite-nav a:hover, .action:hover { text-decoration: underline; }
+.kite-nav .home-link { color: var(--accent); }
+[data-scene]:focus, [data-world-focus]:focus { outline: none; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 625;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 40rem) {
+  .kite-nav nav { gap: clamp(.45rem, 2.45vw, .85rem); margin-inline-end: -.625rem; }
+  .kite-nav { font-size: clamp(.82rem, 3.65vw, 1rem); }
+  .kite-nav a { gap: .34rem; }
+}
+@media (forced-colors: active) {
+  button, summary { outline: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; }
+}

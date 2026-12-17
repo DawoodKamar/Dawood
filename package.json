@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "build:lab": "LAB=1 astro build"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",

@@ -1,0 +1,19 @@
+---
+import Note from './Note.astro';
+---
+<div class="page-width path">
+  <Note id="earlier" label="How I got here">
+    <p>I earned a chemistry degree, then worked in the field with hazardous waste in Ontario. From 2018 to 2020, I spent most of my time fixing trucks.</p>
+    <p>I needed a better way to run my work orders, so I built one. From 2020 to 2024, most of my work went into that app and getting it to other mechanics. I joined Squirro in May 2024.</p>
+    <nav aria-label="Earlier work">
+      <a href="/chemistry/">Chemistry</a>
+      <a href="/field-work/">Field work</a>
+      <a href="/workshop/">The workshop</a>
+    </nav>
+  </Note>
+</div>
+<style>
+  .path { margin-top:2rem; }
+  nav { display:flex; flex-wrap:wrap; gap:.35rem 1.15rem; margin-top:.65rem; }
+  a { font:540 1rem var(--font); display:inline-flex; align-items:center; min-height:44px; }
+</style>

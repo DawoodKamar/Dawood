@@ -1,233 +1,55 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection, render } from "astro:content";
-import { categoryColors } from "../config";
-
-const allPosts = await getCollection("blog", ({ data }) =>
-  import.meta.env.PROD ? data.draft !== true : true
-);
-
-const featuredPosts = allPosts
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-const postsWithReadingTime = await Promise.all(
-  featuredPosts.map(async (post) => {
-    const { remarkPluginFrontmatter } = await render(post);
-    return { post, minutesRead: remarkPluginFrontmatter.minutesRead };
-  })
-);
+import Frame from '../site/Frame.astro';
+import Lake from '../site/Lake.astro';
+import Market from '../site/Market.astro';
+import Demo from '../site/Demo.astro';
+import Scale from '../site/Scale.astro';
+import Practice from '../site/Practice.astro';
+import After from '../site/After.astro';
+import Path from '../site/Path.astro';
+import Ending from '../site/Ending.astro';
+import { getPosts } from '../site/site';
+import Glyph from '../site/Glyph.astro';
+import '../site/front.css';
 ---
-
-<BaseLayout title="Dawood Kamar" description="Work, AI, and modern life." transparentNav>
-
-  <!-- Section 1: Hero (full-bleed, shares sticky context with nav) -->
-  <section slot="hero" class="flex h-screen bg-black text-white overflow-hidden shadow-[0_8px_40px_rgba(0,0,0,0.5)]">
-    <!-- Background video -->
-    <video
-      class="absolute inset-0 h-full w-full object-cover"
-      autoplay
-      loop
-      muted
-      playsinline
-      preload="metadata"
-      poster="/poster.webp"
-    >
-      <source src="/bgvd-compressed.mp4" type="video/mp4" />
-    </video>
-    <!-- Dark overlay for text readability -->
-    <div class="absolute inset-0 z-10 bg-black/15"></div>
-
-    <div class="absolute bottom-12 left-6 z-20 md:bottom-16 md:left-10">
-      <p class="hero-tagline mb-4 max-w-xs text-lg font-light tracking-wide text-white sm:max-w-sm sm:text-xl md:ml-4">
-        Work, AI, and modern life.
-      </p>
-      <h1 class="text-[clamp(4.5rem,14vw,13rem)] font-bold leading-[0.9] tracking-tighter">
-        <span class="hero-line hero-line-1 block overflow-hidden">
-          <span class="hero-line-inner block">Dawood</span>
-        </span>
-        <span class="hero-line hero-line-2 block overflow-hidden">
-          <span class="hero-line-inner block">Kamar</span>
-        </span>
-      </h1>
+<Frame cover>
+  <main id="main">
+    <Lake />
+    <div data-scene="day">
+      <Market />
+      <Demo />
+      <Scale />
+      <Practice />
+      <aside class="page-width turn" data-return-here>
+        <a class="action" href="#projects" data-go="night"><Glyph name="moon" size={26}/> See my side projects</a>
+        <p>My running app, my home server and the tools I use on my Mac.</p>
+      </aside>
     </div>
-
-    <!-- Portrait image -->
-    <img
-      src="/portrait.webp"
-      alt="Dawood Kamar"
-      width="1434"
-      height="1800"
-      decoding="async"
-      class="absolute bottom-0 right-0 z-5 h-[70vh] w-auto object-contain"
-    />
-
-    <!-- Scroll indicator -->
-    <div class="hero-scroll absolute bottom-8 right-6 z-20 lg:left-1/2 lg:right-auto lg:-translate-x-1/2">
-      <div class="flex flex-col items-center gap-2 text-white/40">
-        <span class="text-[10px] uppercase tracking-[0.3em] text-white">Scroll</span>
-        <div class="h-12 w-px bg-linear-to-b from-white/40 to-transparent"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stacking scroll: Featured Posts -->
-  {postsWithReadingTime.map(({ post, minutesRead }, i) => {
-    const colors = categoryColors[post.data.category] || { bg: "#0b1d33", accent: "#4a9eff" };
-    return (
-      <div slot="before-main" class="h-[220vh] -mt-[100vh] relative" style={`z-index: ${50 - i * 10};`} data-stack-wrapper>
-        <section
-          class="stack-section"
-          style={`background-color: ${colors.bg};`}
-          transition:name={`post-image-${post.id}`}
-        >
-          {(() => {
-            const words = post.data.title.split(/\s+/);
-            const wordCount = words.length;
-            // Group description chars by word so lines can only wrap at word
-            // boundaries (inline-block char spans would otherwise break
-            // mid-word). Indices stay global so the sweep cadence is unchanged.
-            const descWords: { ch: string; i: number }[][] = [];
-            let charIndex = 0;
-            for (const w of post.data.description.split(/\s+/)) {
-              descWords.push(Array.from(w).map((ch) => ({ ch, i: charIndex++ })));
-              charIndex++; // account for the space that follows the word
-            }
-            const descCharCount = charIndex;
-            return (
-              <div class="stack-section-inner" style={`--word-count: ${wordCount}; --desc-char-count: ${descCharCount};`}>
-                {/* Meta: letter-spacing expands + fades in (typographic settle) */}
-                <div class="stack-meta reveal-track-in" style="--reveal-start: 0.3; --reveal-end: 0.5;">
-                  <span class="stack-category" style={`color: ${colors.accent};`} transition:name={`post-category-${post.id}`}>{post.data.category}</span>
-                  <span class="stack-divider">—</span>
-                  <time datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                  </time>
-                  <span class="stack-divider">·</span>
-                  <span>{minutesRead}</span>
-                </div>
-                {/* Title: word-by-word mask rise with blur + scale */}
-                <h2 class="stack-title" transition:name={`post-title-${post.id}`}>
-                  <a href={`/thoughts/${post.id}/`} aria-label={post.data.title}>
-                    {words.map((word, j) => (
-                      <span class="stack-title-word" style={`--i: ${j};`} aria-hidden="true">
-                        <span class="stack-title-word-inner">{word}</span>
-                      </span>
-                    ))}
-                  </a>
-                </h2>
-                {/* Description: per-character fade sweep (left → right) */}
-                <p class="stack-description reveal-char-sweep" aria-label={post.data.description}>
-                  {descWords.map((word, wi) => (
-                    <>
-                      <span class="desc-word" aria-hidden="true">
-                        {word.map(({ ch, i }) => (
-                          <span class="reveal-char" style={`--i: ${i};`}>{ch}</span>
-                        ))}
-                      </span>
-                      {wi < descWords.length - 1 ? " " : ""}
-                    </>
-                  ))}
-                </p>
-                {/* Read link: clip-path wipe + underline grow */}
-                <a href={`/thoughts/${post.id}/`} class="stack-read-link reveal-wipe" style={`--accent: ${colors.accent}; --reveal-start: 0.8; --reveal-end: 0.92;`}>
-                  <span class="reveal-wipe-inner">Read</span>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-              </div>
-            );
-          })()}
-          <div class="stack-index" style={`color: ${colors.accent}08;`}>
-            {String(i + 1).padStart(2, "0")}
-          </div>
-        </section>
-      </div>
-    );
-  })}
-
-  <!-- Footer handles newsletter + closing frame on homepage -->
-
-</BaseLayout>
-
+    <After />
+    <Path />
+    <Ending posts={await getPosts()} />
+  </main>
+</Frame>
+<style is:global>
+  :root[data-edition="v15"] body { letter-spacing:normal; }
+  .chapter { font-size:clamp(2.32rem,4.2vw,3.85rem); line-height:1.025; font-weight:590; letter-spacing:-.01em; }
+  .spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:start; gap:2.5rem 8.2%; margin-top:var(--breath); }
+  .spread .opening { margin-top:1.35rem; font:425 clamp(1.32rem,1.95vw,1.72rem)/1.37 var(--reading); letter-spacing:-.008em; }
+  .spread .prose { margin-top:1.05rem; font-size:clamp(1.09rem,1.41vw,1.235rem); line-height:1.5; }
+  .spread .prose strong { font-weight:620; }
+  .turn { display:flex; gap:.95rem 2.1rem; align-items:center; margin-top:var(--breath); padding-block:2.2rem 1.85rem; background:linear-gradient(120deg,#edf5fb,white); padding-inline:clamp(1.25rem,3.1vw,3.2rem); }
+  .turn .action { font-size:clamp(1.18rem,1.95vw,1.62rem); gap:.75rem; text-decoration:underline; text-underline-offset:.23em; }
+  .turn p { font:420 clamp(1.04rem,1.44vw,1.25rem)/1.45 var(--reading); }
+  @media(max-width:50rem) {
+    .spread { grid-template-columns:1fr; max-width:36rem; }
+    .turn { display:block; padding-block:1.3rem 1.55rem; }
+    .turn p { margin-top:.4rem; max-width:36ch; }
+    .spread .opening { margin-top:1rem; }
+    .spread .prose { margin-top:.85rem; }
+  }
+</style>
 <script>
-  // Scroll-driven reveal progress for each stack section.
-  // We publish `--reveal-p` (0 → 1) on each wrapper based on where it sits in
-  // the viewport. CSS maps that progress onto each element's animation.
-  function initStackReveals() {
-    const wrappers = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-stack-wrapper]")
-    );
-    if (!wrappers.length) return;
-
-    let ticking = false;
-    const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const lastProgress = new WeakMap<HTMLElement, string>();
-
-    function update() {
-      ticking = false;
-      const vh = window.innerHeight;
-      for (const wrapper of wrappers) {
-        const rect = wrapper.getBoundingClientRect();
-        // Reveal over the first 100vh of the wrapper's travel through the
-        // viewport — i.e. from when its top meets the viewport top, until
-        // the wrapper has scrolled up by one viewport height.
-        const scrolled = -rect.top;
-        const progress = clamp(scrolled / vh).toFixed(4);
-        // Writing the custom property invalidates style for every reveal
-        // element inside the wrapper, so skip wrappers that haven't moved
-        // within their reveal window (settled at 0 or 1 most of the time).
-        if (lastProgress.get(wrapper) !== progress) {
-          lastProgress.set(wrapper, progress);
-          wrapper.style.setProperty("--reveal-p", progress);
-        }
-      }
-    }
-
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    update();
-
-    // Clean up on view-transition navigation away.
-    document.addEventListener(
-      "astro:before-swap",
-      () => {
-        window.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
-      },
-      { once: true }
-    );
-  }
-
-  // Pause the hero background video while it's scrolled out of view so it
-  // stops decoding frames behind the stacked sections.
-  function initHeroVideoPause() {
-    const video = document.querySelector<HTMLVideoElement>("video[autoplay]");
-    if (!video) return;
-
-    const visibility = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
-    visibility.observe(video);
-
-    document.addEventListener(
-      "astro:before-swap",
-      () => visibility.disconnect(),
-      { once: true }
-    );
-  }
-
-  document.addEventListener("astro:page-load", () => {
-    initStackReveals();
-    initHeroVideoPause();
-  });
+  import { observeImages } from '../site/defer';
+  observeImages();
 </script>
+

@@ -1,0 +1,7 @@
+# Old routes from the previous site
+/contact    /#contact   301
+/success    /thanks/    301
+/contact/   /#contact   301
+/success/   /thanks/    301
+# The design lab is never published
+/lab/*      /           301

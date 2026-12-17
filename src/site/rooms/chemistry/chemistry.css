@@ -1,0 +1,370 @@
+/* Chemistry: a titration the visitor finishes.
+   One fixed canvas is the water. The burette hangs in a sticky stage on the right while the beats scroll past on the left.
+   Palette: lab paper, a violet ink that belongs with the pink, phenolphthalein pink and its stain. */
+
+body[data-page='chemistry'] {
+  --ink: #1C1233;
+  --ink-2: #463F55;          /* 8.6:1 on the paper */
+  --ink-3: #5F586E;          /* 6.1:1, small print */
+  --pink: #DB0F76;           /* white on it: 4.8:1 */
+  --stain: #5A0530;
+  --land: 62svh;             /* where drops meet the water */
+  --bu-w: clamp(104px, 9.4vw, 148px);
+  color: var(--ink);
+  background: var(--page-ground);
+}
+
+/* ---------------------------------------------------------------- the water */
+.ch-water {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  visibility: hidden;
+}
+.ch-water.is-live { visibility: visible; }
+/* the flood without WebGL, and under reduced motion: a crossfade to pink */
+.ch-wash {
+  position: fixed; inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--pink) url('/assets/rooms/chemistry/ink-flood.webp') center / cover;
+  background-blend-mode: soft-light;
+  opacity: 0;
+  visibility: hidden;
+}
+body.ch-static .ch-water { display: none; }
+/* v2: the wash follows the scroll (--flood is eased in chemistry.js), so it fades back out when you scroll up */
+body.ch-static .ch-wash { opacity: var(--flood, 0); visibility: visible; will-change: opacity; }
+
+.ch { position: relative; z-index: 1; }
+
+/* ---------------------------------------------------------------- the run: beats on the left, the stage on the right */
+.ch-run {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding: 0 var(--m);
+}
+.ch-stage {
+  grid-column: 8 / 13;
+  grid-row: 1 / span 4;
+  align-self: start;
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  pointer-events: none;
+  z-index: 1;
+}
+.ch-burette {
+  position: absolute;
+  left: 38%;
+  top: calc(var(--land) - 26svh);
+  width: var(--bu-w);
+  transform: translate(-50%, -100%);
+  /* the drop and the callouts are placed against this box */
+}
+/* the tube continues up out of the frame */
+.ch-burette::before {
+  content: '';
+  position: absolute;
+  left: 27.65%; bottom: calc(100% - 2px);
+  width: 44.7%;
+  height: 120svh;
+  background: url('/assets/rooms/chemistry/burette-tube.webp') center bottom / 100% auto repeat-y;
+}
+.ch-glass { display: block; width: 100%; height: auto; position: relative; }
+/* once the water floods, the stem fades out before it reaches the pink scrim at the top */
+@property --stem { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.ch-burette::before { transition: opacity 0.9s var(--ease-quiet); }
+body.is-flooded .ch-burette::before { opacity: 0; }
+@media (min-width: 768px) {
+  .ch-glass {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--stem));
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--stem));
+    transition: --stem 0.9s var(--ease-quiet);
+  }
+  body.is-flooded .ch-glass { --stem: 48%; }
+}
+.ch-drop {
+  position: absolute;
+  left: 50%; top: 96.5%;
+  width: 27%;
+  height: auto;
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* callouts for the setup beat: a lab plate, drawn in hairlines */
+.ch-call {
+  position: absolute;
+  display: flex; align-items: center; gap: 10px;
+  white-space: nowrap;
+  font: 500 13px/1.2 var(--sans);
+  color: var(--ink-2);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-quiet);
+}
+.ch-call i { display: block; height: 1px; width: 44px; background: currentColor; opacity: 0.55; order: 2; }
+.ch-call--tube { right: 58%; top: 16%; }
+.ch-call--cock { right: 98%; top: 45%; }
+.ch-call--cock i { width: 28px; }
+.ch-call--flask { left: 0; top: 0; transform: translate(-50%, 54px); flex-direction: column; gap: 8px; }
+/* the flask callout sits where the ink blooms, so it gets a chip of clean water */
+.ch-call--flask b {
+  font-weight: inherit;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--page-ground) 92%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ch-call--flask i { order: 0; width: 1px; height: 34px; }
+.ch-stage[data-beat='setup'] .ch-call { opacity: 1; }
+body.is-flooded .ch-call { opacity: 0 !important; }
+
+.ch-land {
+  position: absolute;
+  left: 38%; top: var(--land);
+  width: 0; height: 0;
+}
+.ch-bloom {
+  display: none;
+  position: absolute;
+  left: 0; top: -40px;
+  width: clamp(200px, 20vw, 300px);
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+body.ch-static .ch-bloom { display: block; }
+/* static (reduced motion): the dye sits inside the flask's glass, so it never widens the page on phones */
+body.ch-static .ch-bloom {
+  --glass: calc(var(--bu-w) * 2.1);
+  top: 0;
+  width: calc(var(--glass) * .88);
+  height: calc(var(--glass) * .82);
+  transform-origin: 50% 0;
+  clip-path: polygon(20% 0, 80% 0, 100% 88%, 96% 100%, 4% 100%, 0 88%);
+}
+/* the flask: the same glass as the burette, drawn faintly so burette, drop and flask read as one apparatus.
+   Its water line (45.85% down the plate) sits on the landing point, under the burette's tip. */
+.ch-flask {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--bu-w) * 2.1);
+  max-width: none; height: auto;
+  transform: translate(-49.6%, -45.85%);
+  opacity: 0.6;
+  transition: opacity 0.9s var(--ease-quiet);
+}
+/* the flood carries its own ghost of the flask */
+body.is-flooded .ch-flask { opacity: 0; }
+body.ch-static.is-flooded .ch-bloom { visibility: hidden; }
+
+/* ---------------------------------------------------------------- opening */
+.ch-open, .ch-beat { grid-column: 1 / 7; position: relative; z-index: 2; }
+.ch-open {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: calc(var(--bar) + 6svh) 0 10svh;
+}
+.ch-title {
+  /* a heavier, tighter cut than the front page's name, so the room reads as its own place */
+  font: 400 clamp(68px, 12.4vw, 200px)/0.84 var(--serif);
+  font-variation-settings: 'opsz' 40;
+  letter-spacing: -0.062em;
+  margin-left: -0.06em;
+}
+.ch-lede {
+  margin-top: clamp(28px, 4.4svh, 48px);
+  font: italic 400 clamp(21px, 1.75vw, 27px)/1.34 var(--serif);
+  max-width: 23ch;
+  text-wrap: pretty;
+}
+.ch-facts {
+  display: flex; flex-direction: column; gap: 3px;
+  margin-top: clamp(22px, 3.4svh, 36px);
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  max-width: 30rem;
+  font: 500 15px/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- beats */
+.ch-beat {
+  min-height: 86vh; min-height: 86svh;
+  padding: 24svh 0 8svh;
+}
+.ch-beat[data-beat='setup'] { grid-row: 2; }
+.ch-beat[data-beat='drops'] { grid-row: 3; }
+/* the turn ends a short way under its last line, so the end follows without an empty screen */
+.ch-turn { grid-row: 4; min-height: 0; padding-top: 20svh; padding-bottom: 14svh; }
+.ch-h {
+  font: 380 clamp(34px, 3.8vw, 60px)/1.03 var(--serif);
+  font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.024em;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.ch-l { display: block; }
+/* on phones the stage has no room for its callouts, so the setup beat says them in one line */
+.ch-apparatus { display: none; }
+.ch-p {
+  margin-top: clamp(20px, 2.2vw, 30px);
+  font: 400 clamp(18px, 1.38vw, 21px)/1.56 var(--serif);
+  max-width: 35ch;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* your turn */
+.ch-read { margin-top: clamp(28px, 4svh, 44px); }
+.ch-reading {
+  display: flex; align-items: baseline; gap: 12px;
+  font: 300 clamp(58px, 6.4vw, 104px)/0.9 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+.ch-unit { font: 500 18px/1 var(--sans); letter-spacing: 0; color: var(--ink-2); }
+.ch-val { display: inline-block; transition: transform 0.5s var(--ease-out); }
+.ch-val.is-tick { animation: ch-tick 0.42s var(--ease-out); }
+@keyframes ch-tick { from { transform: translateY(-0.12em); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.ch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+.ch-add {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 28px 0 22px;
+  border-radius: 999px;
+  background: var(--ink); color: #FFFFFF;
+  font: 600 16px/1 var(--sans);
+  transition: transform 0.45s var(--ease-out), background-color 0.4s var(--ease-quiet), color 0.4s var(--ease-quiet);
+  touch-action: manipulation;
+}
+.ch-add:hover { background: #2D2148; }
+.ch-add:active { transform: scale(0.96); }
+.ch-add:focus-visible, .ch-again:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ch-add:focus-visible { outline-color: var(--ink); }
+.ch-again {
+  height: 56px; padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  font: 600 15px/1 var(--sans);
+  transition: border-color 0.3s var(--ease-quiet);
+  touch-action: manipulation;
+}
+.ch-again:hover { border-color: currentColor; }
+.ch-hint { margin-top: 16px; font: 500 14px/1.4 var(--sans); color: var(--ink-3); }
+.hint-coarse { display: none; }
+html:not(.fine) .hint-fine { display: none; }
+html:not(.fine) .hint-coarse { display: inline; }
+.ch-status {
+  margin-top: 22px;
+  min-height: 1.45em;
+  font: italic 400 clamp(20px, 1.6vw, 24px)/1.4 var(--serif);
+  max-width: 28ch;
+}
+.ch-result {
+  margin-top: 10px;
+  font: 500 16px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  max-width: 36ch;
+}
+
+/* ---------------------------------------------------------------- the end, on pink */
+.ch-end {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-content: center;
+  /* the end and the way out share the last screen, and the title starts below the chrome */
+  min-height: calc(100vh - var(--ch-exit, 220px));
+  min-height: calc(100svh - var(--ch-exit, 220px));
+  padding: calc(var(--bar) + 6svh) var(--m) 8svh;
+}
+.ch-end-title {
+  grid-column: 1 / 12;
+  font: 300 clamp(64px, 10.6vw, 176px)/0.88 var(--serif);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+  text-wrap: balance;
+}
+.ch-end-line {
+  grid-column: 6 / 12;
+  margin-top: clamp(32px, 6svh, 64px);
+  font: italic 400 clamp(21px, 1.9vw, 28px)/1.38 var(--serif);
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+
+/* the way out sits on clean paper, like a sheet laid over the flask */
+.ch-exit {
+  position: relative; z-index: 2;
+  background: var(--page-ground);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- flooded: everything on the water turns white */
+.ch-open, .ch-beat, .ch-end, .ch-facts, .ch-p, .ch-unit, .ch-hint {
+  transition: color 0.7s var(--ease-quiet), border-color 0.7s var(--ease-quiet);
+}
+body.is-flooded .ch,
+body.is-flooded .ch-facts,
+body.is-flooded .ch-p,
+body.is-flooded .ch-unit,
+body.is-flooded .ch-apparatus { color: #FFFFFF; }
+body.is-flooded .ch-hint { visibility: hidden; }
+body.is-flooded .ch-add { background: #FFFFFF; color: var(--stain); }
+body.is-flooded .ch-add:hover { background: #F6E3EC; }
+body.is-flooded .ch-add:focus-visible { outline-color: #FFFFFF; }
+/* the stamp gets a dark chip of its own, so it reads on the pink and on the paper strip below it */
+body.is-flooded .r3-stamp {
+  color: #FFFFFF;
+  padding: 7px 12px 7px 10px;
+  border-radius: 999px;
+  background: rgba(42, 10, 46, 0.78);
+}
+/* the top scrim takes the colour of the water once it floods */
+body.is-flooded { --scrim: #C80E6C; }
+
+/* ---------------------------------------------------------------- phones: one column, the stage keeps to the right edge */
+@media (max-width: 767px) {
+  body[data-page='chemistry'] { --land: 47svh; --bu-w: 66px; }
+  /* on phones the burette comes out of the haze below the chrome instead of running up behind it */
+  .ch-burette::before { display: none; }
+  .ch-glass { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 42%); mask-image: linear-gradient(to bottom, transparent 0, #000 42%); }
+  .ch-run { grid-template-columns: minmax(0, 1fr); }
+  /* the burette hangs about 70% across, so the whole bloom stays on screen */
+  /* the burette hangs about 84% across, and the copy keeps a 132px margin, so the bloom stays clear of the text */
+  .ch-stage { grid-column: 1; justify-self: end; width: 92px; margin-right: calc(16vw - 46px - var(--m)); }
+  .ch-flask { width: calc(var(--bu-w) * 1.7); }
+  .ch-burette, .ch-land { left: 50%; }
+  .ch-burette { top: calc(var(--land) - 16svh); }
+  .ch-call { display: none; }
+  .ch-apparatus { display: block; margin-top: 18px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font: 500 14px/1.45 var(--sans); color: var(--ink-2); }
+  .ch-open, .ch-beat { grid-column: 1; padding-right: 132px; }
+  .ch-open { padding-right: 0; padding-bottom: 8svh; }
+  .ch-title { font-size: clamp(56px, 16vw, 92px); }
+  .ch-lede { max-width: 17ch; }
+  .ch-facts { max-width: none; margin-right: 132px; }
+  .ch-beat { padding-top: 18svh; min-height: 80svh; }
+  .ch-turn { padding-top: 14svh; padding-right: 0; padding-bottom: 12svh; }
+  .ch-h { max-width: none; }
+  .ch-turn .ch-h { padding-right: 132px; }
+  .ch-reading { font-size: 64px; }
+  .ch-bloom { width: 180px; }
+  body.ch-static .ch-bloom { --glass: calc(var(--bu-w) * 1.7); }
+  .ch-end-title, .ch-end-line { grid-column: 1 / -1; }
+  .ch-end-title { font-size: clamp(56px, 17vw, 84px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-val.is-tick { animation: none; }
+  .ch-add, .ch-again, .ch-call, .ch-val { transition: none; }
+}

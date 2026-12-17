@@ -1,0 +1,752 @@
+{
+ "products": [
+  {
+   "i": 1001,
+   "path": "/squirro-enterprise-genai-platform",
+   "title": "Platform overview"
+  },
+  {
+   "i": 1002,
+   "path": "/neo",
+   "title": "Squirro Neo"
+  },
+  {
+   "i": 1003,
+   "path": "/connectors",
+   "title": "Connectors"
+  },
+  {
+   "i": 1004,
+   "path": "/generative-ai-security",
+   "title": "Security and Trust Center"
+  },
+  {
+   "i": 1005,
+   "path": "/on-premises-enterprise-ai",
+   "title": "Deployment options"
+  },
+  {
+   "i": 1006,
+   "path": "/privacy-layer",
+   "title": "Privacy Layer and AI Guardrails"
+  },
+  {
+   "i": 1007,
+   "path": "/enterprise-search",
+   "title": "Enterprise AI Search"
+  },
+  {
+   "i": 1008,
+   "path": "/insight-engine",
+   "title": "Insight Engine"
+  },
+  {
+   "i": 1009,
+   "path": "/agentic-ai",
+   "title": "Agents"
+  },
+  {
+   "i": 1010,
+   "path": "/agent-builder",
+   "title": "Agent Builder"
+  },
+  {
+   "i": 1011,
+   "path": "/graphite",
+   "title": "Graphite"
+  },
+  {
+   "i": 1012,
+   "path": "/knowledge-graphs",
+   "title": "Knowledge Graphs"
+  }
+ ],
+ "teams": [
+  {
+   "i": 1013,
+   "path": "/risk-insights",
+   "title": "Risk and Compliance"
+  },
+  {
+   "i": 1014,
+   "path": "/solutions/legal",
+   "title": "Legal"
+  },
+  {
+   "i": 1015,
+   "path": "/solutions/finance",
+   "title": "Finance"
+  },
+  {
+   "i": 1016,
+   "path": "/solutions/hr",
+   "title": "HR"
+  },
+  {
+   "i": 1017,
+   "path": "/solutions/sales-and-bids",
+   "title": "Sales and Bids"
+  },
+  {
+   "i": 1018,
+   "path": "/service-management",
+   "title": "Customer Service"
+  },
+  {
+   "i": 1019,
+   "path": "/solutions/it",
+   "title": "IT and Service Desk"
+  },
+  {
+   "i": 1020,
+   "path": "/solutions/research",
+   "title": "R&D and Research"
+  }
+ ],
+ "industries": [
+  {
+   "i": 1021,
+   "path": "/industries/banking",
+   "title": "Banking and Financial Services"
+  },
+  {
+   "i": 1022,
+   "path": "/industries/insurance",
+   "title": "Insurance"
+  },
+  {
+   "i": 1023,
+   "path": "/investment-banking-and-portfolio-companies",
+   "title": "Private Equity"
+  },
+  {
+   "i": 1024,
+   "path": "/industries/central-banks-and-supervisors",
+   "title": "Central Banks and Supervisors"
+  },
+  {
+   "i": 1025,
+   "path": "/industries/manufacturing",
+   "title": "Industrials and Manufacturing"
+  },
+  {
+   "i": 1026,
+   "path": "/industries/telecom-and-utilities",
+   "title": "Telecom, Energy, and Utilities"
+  },
+  {
+   "i": 1027,
+   "path": "/industries/healthcare-and-life-sciences",
+   "title": "Life Sciences"
+  },
+  {
+   "i": 1028,
+   "path": "/industries/government",
+   "title": "Public Sector"
+  }
+ ],
+ "blog": [
+  {
+   "i": 209,
+   "path": "/squirro-blog/10-essential-considerations-for-constructing-a-retrieval-augmented-generation-rag-system",
+   "title": "RAG System Considerations: Ten Areas to Plan Before Building"
+  },
+  {
+   "i": 210,
+   "path": "/squirro-blog/17374",
+   "title": "Embrace Abbreviations to Enhance UX"
+  },
+  {
+   "i": 214,
+   "path": "/squirro-blog/what-is-retrieval-augmented-generation-rag",
+   "title": "What is Retrieval Augmented Generation (RAG)?"
+  },
+  {
+   "i": 216,
+   "path": "/squirro-blog/agentic-ai-architecture-operationalization",
+   "title": "Agentic AI Architecture: Why It Requires More Than Prompt Chaining"
+  },
+  {
+   "i": 217,
+   "path": "/squirro-blog/agentic-ai-architecture-pilot-to-production",
+   "title": "Agentic AI Architecture: The Missing Layer for Scaling AI Agents From Pilot to Production"
+  },
+  {
+   "i": 218,
+   "path": "/squirro-blog/agentic-ai-in-manufacturing",
+   "title": "Agentic AI in Manufacturing: Transforming Machines into Intelligent Partners"
+  },
+  {
+   "i": 219,
+   "path": "/squirro-blog/ai-accuracy-knowledge-graphs",
+   "title": "AI Accuracy Perfected: Unleashing Knowledge Graphs for Next-Gen RAG"
+  },
+  {
+   "i": 220,
+   "path": "/squirro-blog/ai-adoption-myths",
+   "title": "AI Adoption: 10 Myths Diluting Your ROI"
+  },
+  {
+   "i": 221,
+   "path": "/squirro-blog/ai-agent-governance-auditability",
+   "title": "AI Agent Governance: Why Auditability Is the Foundation of Agentic AI"
+  },
+  {
+   "i": 222,
+   "path": "/squirro-blog/ai-agent-knowledge-graph-bpmn",
+   "title": "Engineering an AI Agent: Knowledge Graph Builder"
+  },
+  {
+   "i": 223,
+   "path": "/squirro-blog/ai-agent-security",
+   "title": "AI Agent Security: Why the Threat Isn't at the Perimeter"
+  },
+  {
+   "i": 224,
+   "path": "/squirro-blog/ai-agents-enterprise-use-cases",
+   "title": "AI Agents in the Enterprise: Six Jobs They Do"
+  },
+  {
+   "i": 225,
+   "path": "/squirro-blog/ai-agents-human-oversight",
+   "title": "Agentic AI in Supply Chain: Where Humans Stay in the Loop"
+  },
+  {
+   "i": 226,
+   "path": "/squirro-blog/ai-agents-inference-knowledge-graphs",
+   "title": "Knowledge Graph Inference for AI Agents: How It Works"
+  },
+  {
+   "i": 228,
+   "path": "/squirro-blog/ai-audit-trails-what-happens-when-the-regulator-calls",
+   "title": "AI Audit Trails: What Happens When the Regulator Calls"
+  },
+  {
+   "i": 229,
+   "path": "/squirro-blog/ai-context-layer-tacit-knowledge",
+   "title": "AI Context Layer: What It Misses and How to Fix It"
+  },
+  {
+   "i": 230,
+   "path": "/squirro-blog/ai-data-protection-access-control-lists",
+   "title": "AI Access Control and Data Security: Fine-Grained ACLs"
+  },
+  {
+   "i": 231,
+   "path": "/squirro-blog/ai-enterprise-adoption",
+   "title": "As the AI Hype Cools, Enterprise Adoption Will Take Lead in 2025"
+  },
+  {
+   "i": 232,
+   "path": "/squirro-blog/ai-enterprise-systems",
+   "title": "Building Accurate, Secure, and Scalable AI Enterprise Systems"
+  },
+  {
+   "i": 233,
+   "path": "/squirro-blog/ai-esg-empowering-technology",
+   "title": "AI & ESG: AI Should Empower, Not Undermine Corporate Sustainability"
+  },
+  {
+   "i": 234,
+   "path": "/squirro-blog/ai-for-investment-banking",
+   "title": "AI for Investment Banking: Accelerating Deal Velocity with Deterministic Intelligence"
+  },
+  {
+   "i": 235,
+   "path": "/squirro-blog/ai-for-private-equity",
+   "title": "AI for Private Equity: Turning Portfolio Data into Operational Alpha"
+  },
+  {
+   "i": 236,
+   "path": "/squirro-blog/ai-governance",
+   "title": "AI Governance Is a Policy Until the Platform Enforces It"
+  },
+  {
+   "i": 237,
+   "path": "/squirro-blog/ai-safety-guardrails",
+   "title": "A CISO’s Guide to AI Safety Guardrails"
+  },
+  {
+   "i": 239,
+   "path": "/squirro-blog/ai-powered-enterprise-search-a-buyers-guide-for-regulated-industries",
+   "title": "AI-Powered Enterprise Search: Guide for Regulated Industries"
+  },
+  {
+   "i": 240,
+   "path": "/squirro-blog/ai-readiness-survey",
+   "title": "AI Readiness: Are Organizations Truly Prepared for Enterprise AI?"
+  },
+  {
+   "i": 241,
+   "path": "/squirro-blog/ai-readiness-unpacked",
+   "title": "Unpacking AI Readiness: Strategic, Technical, and Operational Wins"
+  },
+  {
+   "i": 243,
+   "path": "/squirro-blog/ai-scaling-enterprise-transformation",
+   "title": "AI Scaling: From Pilot Projects to Enterprise-Wide Transformation"
+  },
+  {
+   "i": 244,
+   "path": "/squirro-blog/ai-tacit-knowledge-capture",
+   "title": "Tacit Knowledge Capture with AI Before Experts Retire"
+  },
+  {
+   "i": 246,
+   "path": "/squirro-blog/ai-tools-automated-content-classification-guide",
+   "title": "How to Use AI Tools for Automated Content Classification: A Practical Guide"
+  },
+  {
+   "i": 248,
+   "path": "/squirro-blog/air-gapped-ai-offline-ai",
+   "title": "Air-Gapped AI vs VPC: Choosing a Secure Deployment"
+  },
+  {
+   "i": 250,
+   "path": "/squirro-blog/are-we-sleepwalking-into-a-nightmare-or-dancing-on-the-horizon-of-a-dream",
+   "title": "AI as an Educator: Are We Sleepwalking into a Nightmare?"
+  },
+  {
+   "i": 251,
+   "path": "/squirro-blog/artificial-intelligence-power-next-wave-enterprise-apps",
+   "title": "Artificial Intelligence to Power the Next Wave of Enterprise Apps"
+  },
+  {
+   "i": 255,
+   "path": "/squirro-blog/build-vs-buy-time-to-value",
+   "title": "Build vs. Buy GenAI: “The Most Overlooked Aspect is Time to Value.”"
+  },
+  {
+   "i": 256,
+   "path": "/squirro-blog/business-process-improvement-generative-ai",
+   "title": "Harnessing Generative AI for Business Process Improvement"
+  },
+  {
+   "i": 258,
+   "path": "/squirro-blog/chat-with-table-data-squirro-chat",
+   "title": "Unlock Data Stored in Tables with Squirro Chat"
+  },
+  {
+   "i": 260,
+   "path": "/squirro-blog/cny-ai-wood-snake",
+   "title": "What Do AI and the Wood Snake Have In Common?"
+  },
+  {
+   "i": 261,
+   "path": "/squirro-blog/compliance-gap-analysis-ai",
+   "title": "Why Compliance Gap Analysis Is So Slow, and Where AI Helps"
+  },
+  {
+   "i": 262,
+   "path": "/squirro-blog/compliance-risk-management-genai",
+   "title": "Leveraging GenAI for Effective Compliance Risk Management"
+  },
+  {
+   "i": 263,
+   "path": "/squirro-blog/compliance-workflow-automation",
+   "title": "Compliance Workflow Automation That's Audit-Ready"
+  },
+  {
+   "i": 264,
+   "path": "/squirro-blog/content-classification-gap-cost",
+   "title": "The Hidden Cost of the Content Classification Gap"
+  },
+  {
+   "i": 265,
+   "path": "/squirro-blog/context-aware-ai",
+   "title": "Context-Aware AI Explained: Short-Term and Long-Term Memory"
+  },
+  {
+   "i": 266,
+   "path": "/squirro-blog/continuous-learning-the-thread-of-success",
+   "title": "Continuous Learning, The Thread of Success"
+  },
+  {
+   "i": 267,
+   "path": "/squirro-blog/conversational-ai-avoiding-risks",
+   "title": "Conversational AI Risks: Six Concerns and How to Reduce Them"
+  },
+  {
+   "i": 268,
+   "path": "/squirro-blog/conversational-ai-squirro",
+   "title": "From Good to Great: Level Up Your Conversational AI With Squirro"
+  },
+  {
+   "i": 271,
+   "path": "/squirro-blog/data-classification-for-enterprise-ai",
+   "title": "AI Data Classification: Automating It at Enterprise Scale"
+  },
+  {
+   "i": 272,
+   "path": "/squirro-blog/data-virtualization-integrating-real-time-data-into-enterprise-genai",
+   "title": "Data Virtualization for RAG: Querying Live Operational Data"
+  },
+  {
+   "i": 273,
+   "path": "/squirro-blog/deal-sourcing-platform",
+   "title": "Deal Sourcing Platform: The Real Source of PE Alpha"
+  },
+  {
+   "i": 274,
+   "path": "/squirro-blog/deterministic-ai-accuracy",
+   "title": "Deterministic AI Accuracy: Knowledge Graphs for Finance"
+  },
+  {
+   "i": 276,
+   "path": "/squirro-blog/enterprise-ai-adoption-pilot-to-production",
+   "title": "Enterprise AI Adoption: From Pilot to Proven Value"
+  },
+  {
+   "i": 277,
+   "path": "/squirro-blog/enterprise-ai-architecture",
+   "title": "Enterprise AI Architecture: The Value Beyond Performance"
+  },
+  {
+   "i": 279,
+   "path": "/squirro-blog/enterprise-ai-development-barriers",
+   "title": "Four Barriers to In-House Enterprise AI Development"
+  },
+  {
+   "i": 280,
+   "path": "/squirro-blog/enterprise-ai-infrastructure",
+   "title": "Enterprise AI Infrastructure: Beyond Chatbots to a Scalable GenAI Engine"
+  },
+  {
+   "i": 281,
+   "path": "/squirro-blog/enterprise-ai-orchestration-explained",
+   "title": "Enterprise AI Orchestration Explained"
+  },
+  {
+   "i": 282,
+   "path": "/squirro-blog/enterprise-ai-strategy-pilot-purgatory",
+   "title": "Enterprise AI Strategy: Escaping Pilot Purgatory"
+  },
+  {
+   "i": 283,
+   "path": "/squirro-blog/enterprise-genai-control-in-uncertain-times",
+   "title": "Efficiency & Resilience in Economic Uncertainty with Enterprise AI"
+  },
+  {
+   "i": 284,
+   "path": "/squirro-blog/enterprise-knowledge-insights-interview",
+   "title": "Insights Interview | Bonnie Griffin, Enterprise Knowledge"
+  },
+  {
+   "i": 285,
+   "path": "/squirro-blog/enterprise-knowledge-management",
+   "title": "How GenAI Is Reshaping Enterprise Knowledge Management"
+  },
+  {
+   "i": 286,
+   "path": "/squirro-blog/enterprise-risk-management-rag-fine-tuning",
+   "title": "RAG vs. Fine-Tuning for Enterprise Risk Management: 5 Tests"
+  },
+  {
+   "i": 287,
+   "path": "/squirro-blog/enterprise-search-software-vs-genai",
+   "title": "10 Ways GenAI Platforms Outperform Enterprise Search Software"
+  },
+  {
+   "i": 288,
+   "path": "/squirro-blog/enterprise-search-solutions",
+   "title": "Enterprise Search Solutions: Navigating AI-Powered Search"
+  },
+  {
+   "i": 289,
+   "path": "/squirro-blog/enterprise-taxonomy-enterprise-search",
+   "title": "Enterprise Taxonomy Search: 10 Ways It Improves Results"
+  },
+  {
+   "i": 291,
+   "path": "/squirro-blog/examples-enterprise-genai-applications",
+   "title": "Four Examples of Enterprise GenAI Applications"
+  },
+  {
+   "i": 292,
+   "path": "/squirro-blog/finance-transformation-generative-ai-roadmap",
+   "title": "How to Build a GenAI Roadmap for Finance Transformation"
+  },
+  {
+   "i": 293,
+   "path": "/squirro-blog/from-insignt-engines-to-enterprise-ai",
+   "title": "Insight Engine vs. Enterprise GenAI Platform Explained"
+  },
+  {
+   "i": 296,
+   "path": "/squirro-blog/genai-enterprise-knowledge-management",
+   "title": "Enterprise Knowledge Management for Regulated Firms"
+  },
+  {
+   "i": 297,
+   "path": "/squirro-blog/genai-in-banking-path-to-value",
+   "title": "GenAI in Banking: A Reality Check and Path to Value"
+  },
+  {
+   "i": 298,
+   "path": "/squirro-blog/genai-taxonomy-ontology",
+   "title": "From Data Chaos to Clarity: GenAI Needs Taxonomy & Ontology"
+  },
+  {
+   "i": 299,
+   "path": "/squirro-blog/generative-ai-privacy-addressing-challenges",
+   "title": "CPO Insights: Addressing Generative AI Privacy Challenges"
+  },
+  {
+   "i": 300,
+   "path": "/squirro-blog/generative-ai-use-cases-manufacturing",
+   "title": "Generative AI Use Cases in Manufacturing: How to Achieve ROI"
+  },
+  {
+   "i": 301,
+   "path": "/squirro-blog/generative-ai-vs-predictive-ai-finance-manufacturing",
+   "title": "Unpacking Generative AI vs. Predictive AI for Finance & Manufacturing"
+  },
+  {
+   "i": 302,
+   "path": "/squirro-blog/graphrag-deterministic-ai-accuracy",
+   "title": "What is GraphRAG: Deterministic AI for the Enterprise"
+  },
+  {
+   "i": 311,
+   "path": "/squirro-blog/human-in-the-loop-ai-agent-approval",
+   "title": "Human in the Loop AI Agent Approval: How It Works"
+  },
+  {
+   "i": 314,
+   "path": "/squirro-blog/improving-decision-intelligence-with-knowledge-portals",
+   "title": "Improving Decision Intelligence with Knowledge Portals"
+  },
+  {
+   "i": 315,
+   "path": "/squirro-blog/indexing-is-not-enough",
+   "title": "Indexing Is Not Enough"
+  },
+  {
+   "i": 320,
+   "path": "/squirro-blog/knowledge-based-genai",
+   "title": "Knowledge-Based GenAI: How RAG Grounds Enterprise Answers"
+  },
+  {
+   "i": 321,
+   "path": "/squirro-blog/knowledge-sharing-finance",
+   "title": "5 Ways GenAI is Changing Knowledge Sharing Across Finance Teams"
+  },
+  {
+   "i": 323,
+   "path": "/squirro-blog/llm-agnostic-rag-enterprise-ai",
+   "title": "Future-Proofing Enterprise AI with LLM Agnostic RAG"
+  },
+  {
+   "i": 324,
+   "path": "/squirro-blog/make-data-human-apply-demings-principles-industrialization-data-analytics",
+   "title": "Make Data Human: Apply Deming’s Principles to Data Analytics"
+  },
+  {
+   "i": 325,
+   "path": "/squirro-blog/mcp-connectors",
+   "title": "MCP Connectors: How Enterprise AI Agents Reach Live Systems"
+  },
+  {
+   "i": 326,
+   "path": "/squirro-blog/navigating-the-emerging-technologies-2024",
+   "title": "Navigating the Digital Age: Emerging Tech for Competitive Advantage"
+  },
+  {
+   "i": 327,
+   "path": "/squirro-blog/on-premise-ai-enterprise-search",
+   "title": "On-Premises Enterprise Search vs VPC: When Each Fits"
+  },
+  {
+   "i": 328,
+   "path": "/squirro-blog/on-premise-vs-cloud-data-security",
+   "title": "On Premise vs Cloud GenAI: A Compliance-First Guide"
+  },
+  {
+   "i": 329,
+   "path": "/squirro-blog/optimizing-your-ai-budget-for-2025-key-tips-and-strategies",
+   "title": "Optimizing Your AI Budget for 2025: Key Tips and Strategies"
+  },
+  {
+   "i": 334,
+   "path": "/squirro-blog/rag-architecture",
+   "title": "Insights into RAG Architecture for the Enterprise"
+  },
+  {
+   "i": 336,
+   "path": "/squirro-blog/rd-knowledge-management-duplicate-research",
+   "title": "R&D Knowledge Management: How to Stop Duplicate Research"
+  },
+  {
+   "i": 339,
+   "path": "/squirro-blog/reimagining-enterprise-systems",
+   "title": "Reimagining Enterprise Systems: Unlocking Generative AI Beyond RAG"
+  },
+  {
+   "i": 343,
+   "path": "/squirro-blog/scaling-genai",
+   "title": "Scaling GenAI: From Pilot to Production [3 Executive Takeaways]"
+  },
+  {
+   "i": 344,
+   "path": "/squirro-blog/scaling-generative-ai",
+   "title": "Scaling Generative AI: Navigating the Journey from Pilot to Production"
+  },
+  {
+   "i": 345,
+   "path": "/squirro-blog/scheduled-ai-agents-six-questions",
+   "title": "Scheduled AI Agents: Six Questions to Ask First"
+  },
+  {
+   "i": 347,
+   "path": "/squirro-blog/semantic-enterprise-search",
+   "title": "Semantic Enterprise Search for Compliance Document Review"
+  },
+  {
+   "i": 365,
+   "path": "/squirro-blog/structured-data-vs-unstructured-data",
+   "title": "Mastering Structured Data Integration in Enterprise GenAI"
+  },
+  {
+   "i": 368,
+   "path": "/squirro-blog/the-insights-economy-and-the-future-of-information",
+   "title": "The Insights Economy and the Future of Information"
+  },
+  {
+   "i": 370,
+   "path": "/squirro-blog/the-role-of-augmented-intelligence-in-the-future-of-sales",
+   "title": "The Role of Augmented Intelligence in the Future of Sales"
+  },
+  {
+   "i": 381,
+   "path": "/squirro-blog/what-is-an-agent-harness",
+   "title": "What Is an Agent Harness? How AI Harnesses Work"
+  },
+  {
+   "i": 387,
+   "path": "/squirro-blog/what-is-vector-search",
+   "title": "What is Vector Search?"
+  }
+ ],
+ "podcast": [
+  {
+   "i": 398,
+   "path": "/squirro-podcast/ai-ethics-and-the-next-generation",
+   "title": "Clara Hawking: AI, Ethics, and the Next Generation"
+  },
+  {
+   "i": 399,
+   "path": "/squirro-podcast/ai-survival-guide-sol-rashidi-ai-deployment",
+   "title": "AI Survival Guide: Enterprise Strategies for Successful Deployment"
+  },
+  {
+   "i": 400,
+   "path": "/squirro-podcast/alysia-silberg-unemployable-how-ai-transformed-my-work-and-life",
+   "title": "Unemployable - How AI Transformed My Work and Life"
+  },
+  {
+   "i": 401,
+   "path": "/squirro-podcast/anders-indset-activation-progress-and-technology-the-viking-code",
+   "title": "Anders Indset - Activation, Progress and Technology - The Viking Code"
+  },
+  {
+   "i": 402,
+   "path": "/squirro-podcast/andrew-amann-building-ai-ventures-entrepreneurial-insights",
+   "title": "Andrew Amann - Building AI Ventures - Entrepreneurial Insights"
+  },
+  {
+   "i": 403,
+   "path": "/squirro-podcast/bruno-maisonnier-beyond-llms-the-case-for-organic-brain-inspired-al-with-bruno-maisonnier",
+   "title": "Beyond LLMs: The Case for Organic, Brain‑Inspired AI"
+  },
+  {
+   "i": 404,
+   "path": "/squirro-podcast/digital-humans-creepy-or-cool",
+   "title": "Digital Humans - Creepy or Cool?"
+  },
+  {
+   "i": 405,
+   "path": "/squirro-podcast/dr-imanol-schlag-pioneering-the-future-of-ai",
+   "title": "Dr. Imanol Schlag: Pioneering the Future of AI"
+  },
+  {
+   "i": 408,
+   "path": "/squirro-podcast/faisal-hoque-from-innovation-to-impact",
+   "title": "From Innovation to Impact - Faisal Hoque on Al, Business & Humanity"
+  },
+  {
+   "i": 409,
+   "path": "/squirro-podcast/from-saving-lives-to-5m-arr-ai-sales-founder-psychology-and-the-dark-side-of-speed",
+   "title": "AI Sales, Founder Psychology and the Dark Side of Speed"
+  },
+  {
+   "i": 410,
+   "path": "/squirro-podcast/future-of-ai-voting-collective-intelligence-2040",
+   "title": "Pedro Domingos: AI - 2040"
+  },
+  {
+   "i": 411,
+   "path": "/squirro-podcast/future-of-work-implications-skills-humans-in-the-robotic-age-matt-beane",
+   "title": "Matt Beane - Future of Work: Skills & Humans in the Robotic Age"
+  },
+  {
+   "i": 412,
+   "path": "/squirro-podcast/greg-shove-mastering-ai-literacy",
+   "title": "Mastering AI Literacy - Greg Shove on Leading the Future of Business"
+  },
+  {
+   "i": 415,
+   "path": "/squirro-podcast/kate-oneill-what-matters-next",
+   "title": "Kate O'Neill - What Matters Next: Leadership and Human-Centered Tech"
+  },
+  {
+   "i": 417,
+   "path": "/squirro-podcast/matthew-theurer-when-ai-meets-physics-sensing-the-unseen",
+   "title": "Matthew Theurer - When AI Meets Physics - Sensing the Unseen"
+  },
+  {
+   "i": 418,
+   "path": "/squirro-podcast/outsourcing-cognition-how-ai-is-physically-changing-our-minds",
+   "title": "Outsourcing Cognition - How AI is Physically Changing Our Minds"
+  },
+  {
+   "i": 419,
+   "path": "/squirro-podcast/personalization-personal-ai-assistants",
+   "title": "Personalization - Personal AI Assistants"
+  },
+  {
+   "i": 420,
+   "path": "/squirro-podcast/petra-molnar-surviving-migration-in-the-age-of-artificial-intelligence",
+   "title": "Petra Molnar - Surviving Migration in the Age of AI"
+  },
+  {
+   "i": 465,
+   "path": "/squirro-podcast/the-ai-readiness-index-singapore",
+   "title": "The AI Readiness Index - Singapore"
+  },
+  {
+   "i": 467,
+   "path": "/squirro-podcast/the-integration-of-ai-in-life-sciences-and-biotechnology-sectors",
+   "title": "The Integration of AI in Life Sciences and Biotechnology Sectors"
+  },
+  {
+   "i": 468,
+   "path": "/squirro-podcast/the-new-imagination-generative-ai-and-humanitys-next-artistic-revolution-with-ren%C3%A9-schulte-and-philipp-schweidler",
+   "title": "The New Imagination: Generative AI and Humanity’s Next Artistic Revolution with René Schulte and Philipp Schweidler"
+  },
+  {
+   "i": 469,
+   "path": "/squirro-podcast/the-state-of-generative-ai-a-journey-of-fear-vs.-hope",
+   "title": "The State of Generative AI - A Journey of Fear vs. Hope!"
+  },
+  {
+   "i": 470,
+   "path": "/squirro-podcast/tim-darling-empowering-frontline-leaders-nurses-technicians-lab-assistants",
+   "title": "Empowering Frontline Leaders: Nurses, Technicians, Lab Staff"
+  },
+  {
+   "i": 472,
+   "path": "/squirro-podcast/you-and-artificial-intelligence",
+   "title": "You, and Artificial Intelligence"
+  }
+ ]
+}

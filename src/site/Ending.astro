@@ -1,0 +1,71 @@
+---
+import Contact from './Contact.astro';
+import History from './History.astro';
+import PostList from './PostList.astro';
+import { getPosts, text as t, linkedin, base } from './site';
+import { initialView, views } from './photos';
+const photo=views[initialView];
+interface Props { posts: Awaited<ReturnType<typeof getPosts>> }
+const {posts}=Astro.props;
+---
+{posts.length>0 && <section id="thoughts" class="page-width closing" aria-labelledby="writing">
+  <div>
+    <h2 class="chapter" id="writing"><a href={base+'thoughts/'}>Thoughts</a></h2>
+    <p>What I learned building the tools I use myself.</p>
+    <a class="action" href={base+'thoughts/'}>All writing</a>
+  </div>
+  <PostList posts={posts} />
+</section>}
+<section id="contact" class="page-width closing" aria-labelledby="write">
+  <div>
+    <h2 id="write" class="chapter">Write to me</h2>
+    <p>A question about the work, or an idea to share? Write here or find me on <a href={linkedin}>LinkedIn</a>.</p>
+    {!posts.length && <aside id="thoughts" class="in-progress" aria-labelledby="writing">
+      <h2 id="writing">Thoughts</h2>
+      <p>{t.empty}</p>
+    </aside>}
+  </div>
+  <Contact />
+</section>
+<footer class="page-width">
+  <div class="footlinks"><span>Dawood Kamar</span><button type="button" data-pause data-need-js>Stop the water</button><a href="#top">{t.top}</a></div>
+  <p class="credit" data-credit>
+    <a data-photograph href={photo.link}>{photo.name}</a>
+    by <span data-artist>{photo.author}</span><span data-license>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, colour adjusted and animated.</span>
+  </p>
+</footer>
+<History />
+<script is:inline define:vars={{views}}>
+  (() => {
+    const key=document.documentElement.dataset.photo;
+    const photo=views[key];
+    if(!photo)return;
+    const credit=document.querySelector('[data-credit]');
+    const link=credit.querySelector('[data-photograph]');
+    link.href=photo.link;
+    link.textContent=photo.name;
+    credit.querySelector('[data-artist]').textContent=photo.author;
+    credit.querySelector('[data-license]').hidden=key==='stack';
+  })();
+</script>
+<style>
+  .closing { display:grid; grid-template-columns:minmax(0, .82fr) minmax(0,1.6fr); gap:2rem 7%; margin-top:var(--breath); scroll-margin-top:3rem; }
+  .closing p { font:400 clamp(1.08rem,1.55vw,1.33rem)/1.54 var(--reading); max-width:29ch; margin-block:1rem .5rem; }
+  .closing p a,.action { color:var(--accent); }
+  .in-progress { margin-block-start:clamp(2rem,5vw,4.4rem); padding-left:1.2rem; position:relative; scroll-margin-top:3rem; }
+  .in-progress::before { content:''; position:absolute; inset:3px auto 3px 0; width:.54rem; border-left:2px solid var(--accent); border-block:2px solid var(--accent); border-radius:75% 0 0 58% / .6rem; transform:rotate(1.6deg); }
+  .in-progress h2 { font-size:clamp(1.27rem,1.8vw,1.54rem); }
+  .in-progress p { margin:.44rem 0 0; font-size:clamp(1.03rem,1.39vw,1.16rem); }
+  .action { text-decoration:underline; text-underline-offset:.25em; }
+  h2 a { text-decoration:none; }
+  h2 a:hover { text-decoration:underline; }
+  footer { padding-block:4rem 2rem; }
+  .footlinks { display:flex; align-items:center; justify-content:space-between; gap:.85rem; font-size:1.03rem; font-weight:520; }
+  .footlinks button { color:var(--muted); text-decoration:underline; text-underline-offset:.21em; font-weight:480; font-size:min(1rem,1em); margin-inline-start:auto; }
+  .footlinks button:hover { text-decoration-thickness:2px; }
+  .footlinks > a,.footlinks button { display:inline-flex; align-items:center; min-height:44px; }
+  .credit { color:var(--muted); font-size:1rem; line-height:1.5; margin-top:1rem; }
+  @media(max-width:47rem) { .closing { grid-template-columns:1fr; row-gap:1.45rem; } .closing p { max-width:38ch; } }
+  @media(max-width:38rem) { .footlinks { font-size:.9rem; gap:.75rem; flex-wrap:wrap; } footer { padding-top:2.5rem; } .credit { max-width:35ch; } }
+</style>
+

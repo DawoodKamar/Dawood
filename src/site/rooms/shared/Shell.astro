@@ -1,0 +1,168 @@
+---
+// The shell every /lab/r3/ route sits in: <html>, <head>, fonts, tokens, the ClientRouter,
+// the fixed chrome (CV pill everywhere; Back control in experiences) and the door overlay.
+// See README.md in this folder.
+import { ClientRouter } from 'astro:transitions';
+import './tokens.css';
+import { SITE, FRONT, ASSETS, experience as findExperience } from './experiences';
+
+interface Props {
+  /** Full <title> */
+  title: string;
+  description: string;
+  /** Path to a 1200×630 OG image. Defaults to the site card. */
+  og?: string;
+  /** Goes on <body data-page>. Use it to scope your scripts with onPage(). */
+  page: string;
+  /** Experience id from experiences.ts. Switches the chrome to Back + CV. */
+  experience?: string;
+  /** Colour of the fixed chrome: 'light' for dark text on a light page, 'dark' for light text on a dark page */
+  chrome?: 'light' | 'dark';
+  /** Page background (any CSS colour). Defaults to the site ground. */
+  ground?: string;
+  /** Marks the current site section in the nav */
+  current?: 'cv' | 'thoughts';
+  /**
+   * How the past looks when a visitor arrives through a door (experiences only).
+   * stamp: a true place and time, e.g. 'Toronto, 2009–2014'. tone: 'warm' | 'cold' | 'faded' or any CSS colour.
+   * grain: 0 to 1 (default 0.6). settle: 0 to 1, how much of the tint and grain stays once the trip is over (default 0).
+   */
+  arrival?: { stamp?: string; tone?: string; grain?: number; settle?: number };
+  /** Preload the Newsreader roman: only for pages that set their first screen in it */
+  serif?: boolean;
+}
+
+const { title, description, og = `${ASSETS}/shared/og.jpg`, page, experience, chrome = 'light', ground, current, arrival, serif = false } = Astro.props;
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname, site);
+const ogUrl = new URL(og, site).toString();
+const exp = experience ? findExperience(experience) : undefined;
+// Back without a trip goes to the front page's row; after a trip, chrome.js points it at the front page the visitor left
+const back = exp ? `${FRONT}#${exp.row}` : `${SITE}/`;
+const fonts = `${ASSETS}/shared/fonts`;
+// Preload only what the first screen uses: Switzer (the chrome) everywhere, and the Newsreader roman where a page
+// asks for it (serif). A room that sets its first screen in Newsreader adds those files through the head slot
+// (chemistry does). On a soft navigation, chrome.js drops preloads for files the visitor already has.
+const preloads = serif ? ['switzer-var.woff2', 'newsreader-var.woff2'] : ['switzer-var.woff2'];
+---
+<!doctype html>
+<html lang="en" transition:animate="none" style={ground ? `--page-ground:${ground}` : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={ground ?? '#F1F2EE'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {preloads.map((f) => <link rel="preload" href={`${fonts}/${f}`} as="font" type="font/woff2" crossorigin="anonymous" />)}
+    <script is:inline>
+      // State classes on <html>. The ClientRouter replaces <html> attributes on every swap,
+      // so the same function runs again on astro:after-swap.
+      (function () {
+        var d = document.documentElement;
+        function apply() {
+          var c = d.classList;
+          var mq = function (q) { return window.matchMedia(q).matches; };
+          c.add('js');
+          c.toggle('rm', mq('(prefers-reduced-motion: reduce)'));
+          c.toggle('fine', mq('(hover: hover) and (pointer: fine)'));
+          // no-gl: the browser has no WebGL2 at all. A test context would cost 100 ms or more inside the door's view
+          // transition, so it is not made here; a scene whose own context fails sets window.__r3gl = false itself.
+          if (window.__r3gl === undefined) window.__r3gl = 'WebGL2RenderingContext' in window;
+          c.toggle('no-gl', !window.__r3gl);
+        }
+        apply();
+        if (!window.__r3classes) {
+          window.__r3classes = apply;
+          document.addEventListener('astro:after-swap', apply);
+        }
+      })();
+    </script>
+    <slot name="head" />
+    <ClientRouter />
+  </head>
+  <body
+    data-page={page}
+    data-experience={exp?.id}
+    data-chrome={chrome}
+    data-arrival-stamp={arrival?.stamp}
+    data-arrival-tone={arrival ? (arrival.tone ?? 'faded') : undefined}
+    data-arrival-grain={arrival?.grain}
+    data-arrival-settle={arrival?.settle}
+  >
+    <a class="r3-skip" href="#main">Skip to content</a>
+
+    {exp ? (
+      <div class="r3-chrome r3-chrome--exp">
+        <a class="r3-back" href={back} aria-label="Back to Dawood Kamar" data-back={exp.id} data-row={exp.row} data-door-img={exp.glimpse} data-door-ground={ground ?? exp.ground} data-door-tone={exp.tone}>
+          <svg class="r3-back-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span><span class="r3-back-to">Back to </span>Dawood Kamar</span>
+          <kbd class="r3-kbd" aria-hidden="true">Esc</kbd>
+        </a>
+        <div class="r3-right">
+          <slot name="controls" />
+          <button class="r3-btn r3-sound" type="button" aria-pressed="false" data-r3-sound>
+            <span class="r3-sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="r3-sound-label">Sound</span>
+          </button>
+          <a class="r3-cv" href={`${SITE}/cv/`}>CV</a>
+        </div>
+      </div>
+    ) : (
+      <>
+        <header class="r3-bar">
+          <a class="r3-name" href={`${SITE}/`}>Dawood Kamar</a>
+          <nav class="r3-nav" aria-label="Main">
+            <a href={`${SITE}/#work`}>Work</a>
+            <a href={`${SITE}/#path`}>Path</a>
+            <a href={`${SITE}/#method`}>Method</a>
+            <a href={`${SITE}/thoughts/`} aria-current={current === 'thoughts' ? 'page' : undefined}>Thoughts</a>
+            <a href={`${SITE}/#contact`}>Contact</a>
+          </nav>
+        </header>
+        <div class="r3-chrome r3-chrome--site">
+          <div class="r3-right">
+            <a class="r3-cv" href={`${SITE}/cv/`} aria-current={current === 'cv' ? 'page' : undefined}>CV</a>
+            <button class="r3-menu" type="button" aria-expanded="false" aria-controls="r3-panel" data-menu>Menu</button>
+          </div>
+        </div>
+        <div class="r3-panel" id="r3-panel" inert>
+          <nav aria-label="Menu">
+            <a href={`${SITE}/`}>Home</a>
+            <a href={`${SITE}/#work`}>Work</a>
+            <a href={`${SITE}/#path`}>Path</a>
+            <a href={`${SITE}/#method`}>Method</a>
+            <a href={`${SITE}/thoughts/`}>Thoughts</a>
+            <a href={`${SITE}/#contact`}>Contact</a>
+            <a href={`${SITE}/cv/`}>CV</a>
+          </nav>
+          <button class="r3-menu r3-menu--close" type="button" data-menu-close>Close</button>
+        </div>
+      </>
+    )}
+
+    <slot />
+
+    <div class="r3-scrim" aria-hidden="true"></div>
+    <div id="r3-door" class="r3-door" aria-hidden="true" transition:persist="r3-door"></div>
+    <div class="r3-time" aria-hidden="true" transition:persist="r3-time"><div class="r3-tint"></div><div class="r3-grain"></div><div class="r3-flash"></div></div>
+    <div id="r3-stamp" class="r3-stamp" aria-hidden="true" transition:persist="r3-stamp"><span class="r3-stamp-text"></span></div>
+
+    <script>
+      import './chrome.js';
+    </script>
+  </body>
+</html>

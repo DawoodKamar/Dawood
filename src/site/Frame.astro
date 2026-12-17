@@ -1,0 +1,65 @@
+---
+import './type.css';
+import { role, roleAreas } from './site';
+interface Props { title?:string; description?:string; article?:boolean; cover?:boolean; image?:string; noindex?:boolean }
+const {
+  title = `Dawood Kamar · ${role}`,
+  description = `${role}. ${roleAreas}`,
+  article = false,
+  cover = false,
+  image = '/assets/og.jpg',
+  noindex = false,
+} = Astro.props;
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname, site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Dawood Kamar',
+  url: site.href,
+  image: new URL('/assets/portrait/portrait-graphite-600.webp', site).href,
+  jobTitle: 'Website & Product-Led Growth Lead',
+  worksFor: { '@type': 'Organization', name: 'Squirro', url: 'https://squirro.com' },
+  address: { '@type': 'PostalAddress', addressCountry: 'CH' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Toronto Metropolitan University' },
+  knowsAbout: ['Go-to-market strategy', 'Product-led growth', 'Sales enablement', 'Product positioning', 'Technical SEO', 'AI search visibility', 'Web development'],
+  sameAs: ['https://linkedin.com/in/dawood-kamar'],
+};
+---
+<!doctype html>
+<html lang="en" dir="ltr" id="top" data-edition="v15">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Dawood Kamar" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Dawood Kamar: Thoughts" href="/rss.xml" />
+    {!article && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <link rel="preload" href="/assets/type/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    {cover && <>
+      <link rel="preload" href="/assets/type/source-serif.woff2" as="font" type="font/woff2" crossorigin />
+      <script is:inline>
+        const query = new URLSearchParams(location.search);
+        document.documentElement.dataset.world =
+          query.get('view') === 'night' || query.has('project') ? 'night' : 'day';
+      </script>
+    </>}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
+
