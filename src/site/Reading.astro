@@ -16,6 +16,7 @@ const { article } = Astro.props;
   <footer>
     <a href={article ? href + 'thoughts/' : href}>{article ? text.all : text.home}</a>
     <a href={href + '#contact'}>{text.contact}</a>
+    <a href={href + 'privacy/'}>Privacy</a>
   </footer>
 </Frame>
 <style>

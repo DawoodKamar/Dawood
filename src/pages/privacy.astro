@@ -1,0 +1,35 @@
+---
+import Reading from '../site/Reading.astro';
+import { base, linkedin } from '../site/site';
+---
+<Reading title="Privacy · Dawood Kamar" description="What this site records about visits and contact messages, and where it goes.">
+  <h1>Privacy</h1>
+  <div class="prose">
+    <p>This is my personal site. I'm Dawood Kamar and I live in Switzerland. I keep a record of how the site is used and I read the messages you send through the form. Here is what that means.</p>
+
+    <h2>Visits</h2>
+    <p>I use PostHog, an analytics service, on its EU servers in Frankfurt. It sets no cookies and stores nothing in your browser, so there is no consent banner.</p>
+    <p>It records the pages you open, the links and buttons you press, how far you scroll, how fast pages load, the site that sent you, your browser, device type and screen size, and the country and city your connection comes from. The IP address is used to work out the location and is then thrown away. PostHog counts returning visitors with a code built from your connection and browser that changes every day, so it can't follow you from one day to the next or across other sites.</p>
+    <p>I look at these numbers to see which parts of the site people use. They aren't sold or shared for advertising.</p>
+
+    <h2>Messages</h2>
+    <p>When you write to me, the form sends your name, email address and message to Netlify, the company that hosts this site, and Netlify shows them to me. I use them only to read and answer your message. Netlify is based in the United States and may process the message there. I delete messages when they're no longer needed, or sooner if you ask.</p>
+
+    <h2>Hosting</h2>
+    <p>Netlify serves the pages. Like any web server it handles your IP address to deliver them and to block floods of automated requests.</p>
+
+    <h2>Your rights</h2>
+    <p>Under the Swiss data protection act and the GDPR you can ask what I hold about you, ask me to correct it or delete it. <a href={base + '#contact'}>Write to me</a> or message me on <a href={linkedin}>LinkedIn</a>.</p>
+    <p>To stop analytics in your browser, open <a href={base + '?ph=off'} rel="nofollow">this link</a>. It saves one setting in your browser that tells the site not to load PostHog. <a href={base + '?ph=on'} rel="nofollow">This link</a> undoes it.</p>
+
+    <p class="updated">Last updated 17 December 2026.</p>
+  </div>
+</Reading>
+<style>
+  h1 { font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.05; font-weight:620; }
+  .prose { margin-top:1.6rem; }
+  .prose h2 { font-family:inherit; font-size:1.3rem; font-weight:640; margin-top:2.2rem; }
+  .prose p { margin-top:.85rem; }
+  .prose a { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
+  .updated { color:var(--muted); font-size:.95rem; margin-top:2.4rem !important; }
+</style>

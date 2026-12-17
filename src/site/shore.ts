@@ -172,7 +172,7 @@ export function initShore(root: HTMLElement) {
   }
   function choose(key:Exhibit, first = false) {
     if (key === selected && !first) return;
-    if (!first) document.dispatchEvent(new Event("kite:project"));
+    if (!first) document.dispatchEvent(new CustomEvent("kite:project",{detail:{key}}));
     selected = key;
     if (key==='sites') requestImage(night.querySelector<HTMLImageElement>('[data-site-image]:not([hidden]) img'));
     if (key==='platform') requestImage(night.querySelector<HTMLImageElement>('[data-beacons] img'));

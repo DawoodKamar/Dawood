@@ -28,7 +28,7 @@ const {posts}=Astro.props;
   <Contact />
 </section>
 <footer class="page-width">
-  <div class="footlinks"><span>Dawood Kamar</span><button type="button" data-pause data-need-js>Stop the water</button><a href="#top">{t.top}</a></div>
+  <div class="footlinks"><span>Dawood Kamar</span><button type="button" data-pause data-need-js>Stop the water</button><a href={base+'privacy/'}>Privacy</a><a href="#top">{t.top}</a></div>
   <p class="credit" data-credit>
     <a data-photograph href={photo.link}>{photo.name}</a>
     by <span data-artist>{photo.author}</span><span data-license>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, colour adjusted and animated.</span>
@@ -63,6 +63,7 @@ const {posts}=Astro.props;
   .footlinks { display:flex; align-items:center; justify-content:space-between; gap:.85rem; font-size:1.03rem; font-weight:520; }
   .footlinks button { color:var(--muted); text-decoration:underline; text-underline-offset:.21em; font-weight:480; font-size:min(1rem,1em); margin-inline-start:auto; }
   .footlinks button:hover { text-decoration-thickness:2px; }
+  .footlinks a[href$="privacy/"] { color:var(--muted); font-weight:480; }
   .footlinks > a,.footlinks button { display:inline-flex; align-items:center; min-height:44px; }
   .credit { color:var(--muted); font-size:1rem; line-height:1.5; margin-top:1rem; }
   @media(max-width:47rem) { .closing { grid-template-columns:1fr; row-gap:1.45rem; } .closing p { max-width:38ch; } }

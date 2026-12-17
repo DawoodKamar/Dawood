@@ -63,6 +63,10 @@ const person = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <script>
+      import { startAnalytics } from './analytics';
+      startAnalytics();
+    </script>
   </body>
 </html>
 
