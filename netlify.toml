@@ -4,3 +4,28 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Bot protection (Free plan allows two rate-limit rules per site).
+# Netlify answers 429 once one visitor (IP) goes over the limit.
+# Form submissions post to /thanks/. A person sends one message; a bot sends hundreds.
+[[redirects]]
+  from = "/thanks/"
+  to = "/thanks/"
+  status = 200
+  [redirects.rate_limit]
+    action = "rate_limit"
+    window_limit = 6
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+# Everything else: a full visit to every page is well under 200 requests a minute.
+# Scrapers that hammer the site get cut off before they burn the monthly allowance.
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  status = 200
+  [redirects.rate_limit]
+    action = "rate_limit"
+    window_limit = 400
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
