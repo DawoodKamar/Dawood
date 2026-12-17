@@ -112,7 +112,7 @@ export function initShore(root: HTMLElement) {
     const project = query.get('project');
     const key = project === 'apps' ? 'mac' : ['sky','scg','musubi'].includes(project??'') ? 'sites' : project;
     return {
-      night:query.get('view')==='night'||query.has('project'),
+      night:query.get('view')==='night'||query.has('project')||location.hash==='#projects',
       key:exhibits.find(e => e.key === key)?.key ?? 'run' as Exhibit,
     };
   };
@@ -333,6 +333,15 @@ export function initShore(root: HTMLElement) {
       select(key);
     });
     light.addEventListener('keydown',event=>{
+      // The exhibit sits before the lights in the document. Tab from the
+      // chosen light goes into its exhibit first, then on through the lights.
+      if (event.key==='Tab' && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        const exhibit = night.querySelector<HTMLElement>(`[data-exhibit="${selected}"]`);
+        const target = exhibit && [...exhibit.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"])')]
+          .find(el => !el.closest('[hidden],[inert]') && el.getClientRects().length);
+        if (target) { event.preventDefault(); target.focus(); }
+        return;
+      }
       const direction = event.key==='ArrowRight' ? 1 : event.key==='ArrowLeft' ? -1 : 0;
       if (!direction) return;
       event.preventDefault();

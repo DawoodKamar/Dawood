@@ -56,7 +56,7 @@ export function mount(wall:HTMLElement){
     const sheet=tile.querySelector('img')!;
     paper.style.backgroundImage=sheet.currentSrc?'url("'+sheet.currentSrc+'")':'none';
     paper.style.backgroundSize=(sheet.naturalWidth/116||columns)*100+'% '+(sheet.naturalHeight/62||rows)*100+'%';
-    paper.style.backgroundPosition=(100*c/(columns-1))+'% '+(100*r/(rows-1))+'%';
+    paper.style.backgroundPosition=(columns>1?100*c/(columns-1):0)+'% '+(rows>1?100*r/(rows-1):0)+'%';
     image.src='/assets/wall/pages/'+page.i+'.webp';
     image.decode().then(()=>{
       if(seq!==revision)return;

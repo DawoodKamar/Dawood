@@ -1,9 +1,12 @@
 ---
 import Reading from '../../site/Reading.astro';
 import PostList from '../../site/PostList.astro';
-import { text } from '../../site/site';
+import { text, getPosts } from '../../site/site';
+// Until the first piece is published, keep the empty archive out of search results.
+const empty = (await getPosts()).length === 0;
 ---
-<Reading title={`${text.thoughts} · Dawood Kamar`}>
+<Reading title={`${text.thoughts} · Dawood Kamar`} description="Writing by Dawood Kamar on marketing, go-to-market and building with AI." noindex={empty}>
   <h1>{text.thoughts}</h1>
   <PostList archive />
+  {empty && <p>Until then, <a href="/">see my work</a> or <a href="/cv/">read my CV</a>.</p>}
 </Reading>

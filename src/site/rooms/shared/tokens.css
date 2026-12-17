@@ -406,3 +406,6 @@ body[data-chrome='dark'] .r3-stamp { color: #0D0F13; background: #F6F6F3; }
   .r3-chrome, .r3-bar, .r3-panel, .r3-door, .r3-skip, .r3-tint, .r3-grain, .r3-flash, .r3-stamp, .r3-scrim { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
 }
+
+/* On short phone screens the arrival stamp would sit over the opening lines. */
+@media (max-height: 760px) and (max-width: 720px) { .r3-stamp { display: none; } }

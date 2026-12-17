@@ -3,7 +3,9 @@ import Signature from './Signature.astro';
 import Panorama from './Panorama.astro';
 import Exhibit from './Exhibit.astro';
 
-import { cv, role } from './site';
+import { cv, role, getPosts } from './site';
+// The Thoughts link joins the navigation once a piece is published.
+const writing = (await getPosts()).length > 0;
 import { exhibits } from './gallery';
 
 // Fixed points on the sky, with a handful of brighter ones. shore.ts masks
@@ -30,7 +32,7 @@ const stars = [
       </span>
       <nav aria-label="Navigation">
         <a href="#work">Work</a>
-        <a href="#thoughts">Thoughts</a>
+        {writing && <a href="#thoughts">Thoughts</a>}
         <a href="#contact">Contact</a>
         <a href={cv}>CV</a>
       </nav>
@@ -45,7 +47,7 @@ const stars = [
         <source media="(max-width:720px)" srcset="/assets/portrait/portrait-graphite-600.webp" />
         <img src="/assets/portrait/portrait-graphite.webp" width="864" height="1152"
         srcset="/assets/portrait/portrait-graphite-600.webp 600w, /assets/portrait/portrait-graphite.webp 864w"
-        sizes="(max-width: 720px) 250px, 360px" alt="Dawood Kamar in ink" fetchpriority="high" />
+        sizes="(max-width: 720px) 250px, 360px" alt="Dawood Kamar in ink" />
       </picture>
     </div>
   </div>
@@ -58,7 +60,7 @@ const stars = [
     <header class="kite-nav">
       <nav aria-label="Night navigation">
         <a href="#more">More about me</a>
-        <a href="#thoughts">Thoughts</a>
+        {writing && <a href="#thoughts">Thoughts</a>}
         <a href="#contact">Contact</a>
         <a href={cv}>CV</a>
       </nav>

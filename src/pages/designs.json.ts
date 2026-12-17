@@ -9,7 +9,7 @@ notes.set('r7-kite-v11', {date:'2026-12-16',line:'The page wall now shows the bl
 notes.set('r7-kite-v12', {date:'2026-12-16',line:'Five lights along the shore, all things I build for myself and others.'});
 notes.set('r7-kite-v13', {date:'2026-12-16',line:'Earlier designs became a gallery of screenshots.'});
 notes.set('r7-kite-v14', {date:'2026-12-16',line:'The page wall opens with the new product, team and industry pages.'});
-notes.set('r7-kite-v15', {date:'2026-12-17',line:'The lake now waits for the whole photo before it starts to move.'});
+notes.set('r7-kite-v15', {date:'2026-12-17',line:'My day job by the lake, and my side projects after sunset.'});
 const archiveLines: Record<string,string> = {
   'r5-orion-v1':'I tried connecting a reservation and a work order with pins.',
   'r5-sol-v2':'Carbon copies led back to a printed launch record.',

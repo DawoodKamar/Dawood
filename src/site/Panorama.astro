@@ -83,7 +83,7 @@ import { exhibits } from './gallery';
   .shade { background:linear-gradient(transparent 60%,#03122727 68%,#01162e99 82%,#021327f2); }
   .lights {
     z-index:3; position:absolute; inset-inline:0; top:max(30px,var(--horizon) - var(--lift)); transform:translateY(-50%);
-    margin:auto; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); width:min(100%,68rem);
+    margin:auto; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); width:min(100%,68rem);
     text-align:center; opacity:0; will-change:opacity;
   }
   :global(html[data-world="night"]) .lights, :global(html[data-world="night"]) .grade { opacity:1; }

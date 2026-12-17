@@ -80,7 +80,7 @@ export const EXPERIENCES: Experience[] = [
   },
   {
     id: 'workshop',
-    name: 'Trucks',
+    name: 'The truck workshop',
     role: 'Licensed truck and trailer mechanic',
     years: '2018–2020',
     roomYears: '2018–2020',

@@ -63,7 +63,10 @@ const { id,label }=Astro.props;
         control.scrollIntoView({block:'start'});
       }
     }
-    reveal(false);
+    // Arriving at the note's own address (Back from a room goes to /#earlier) opens it.
+    const linked=()=>location.hash==='#'+body.id;
+    reveal(linked());
+    addEventListener('hashchange',()=>{ if(linked()) reveal(true); });
     control.addEventListener('click',()=>reveal(control.getAttribute('aria-expanded')!=='true'));
     note.addEventListener('keydown',e=>{
       if(e.key==='Escape' && control.getAttribute('aria-expanded')==='true'){

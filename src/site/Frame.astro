@@ -50,10 +50,13 @@ const person = {
     <link rel="preload" href="/assets/type/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     {cover && <>
       <link rel="preload" href="/assets/type/source-serif.woff2" as="font" type="font/woff2" crossorigin />
+      <!-- The lake is the largest thing on the first screen. Its <img> gets a src from a script, so announce it early. -->
+      <link rel="preload" as="image" href="/assets/lake/opera-phone.webp" media="(max-width:720px)" fetchpriority="high" />
+      <link rel="preload" as="image" href="/assets/lake/opera-wide.webp" media="(min-width:720.02px)" fetchpriority="high" />
       <script is:inline>
         const query = new URLSearchParams(location.search);
         document.documentElement.dataset.world =
-          query.get('view') === 'night' || query.has('project') ? 'night' : 'day';
+          query.get('view') === 'night' || query.has('project') || location.hash === '#projects' ? 'night' : 'day';
       </script>
     </>}
   </head>

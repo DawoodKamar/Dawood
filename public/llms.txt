@@ -26,8 +26,7 @@
 
 - [Home](https://dawoodkamar.com/): work, results and side projects
 - [CV](https://dawoodkamar.com/cv/): one-page CV
-- [Thoughts](https://dawoodkamar.com/thoughts/): writing
-- [Chemistry](https://dawoodkamar.com/chemistry/), [Field work](https://dawoodkamar.com/field-work/), [The workshop](https://dawoodkamar.com/workshop/): short interactive pieces about his earlier careers
+- [Chemistry](https://dawoodkamar.com/chemistry/), [Hazardous waste](https://dawoodkamar.com/field-work/), [The truck workshop](https://dawoodkamar.com/workshop/): short interactive pieces about his earlier careers
 
 ## Contact
 
