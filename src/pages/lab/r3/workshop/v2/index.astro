@@ -1,0 +1,357 @@
+---
+import Shell from '../../../../../lab/r3/shared/Shell.astro';
+import ExitDoors from '../../../../../lab/r3/shared/ExitDoors.astro';
+import { experience } from '../../../../../lab/r3/shared/experiences';
+import lqip from '../../../../../lab/r3/workshop-sierra-v2/lqip.json';
+import '../../../../../lab/r3/workshop-sierra-v2/styles.css';
+
+const A = '/lab/r3/workshop';
+const me = experience('workshop');
+const length = me?.length ?? 'about a minute';
+const Length = length.charAt(0).toUpperCase() + length.slice(1);
+const years = me?.roomYears ?? '2018–2020';
+
+// ---- the photographs: public/lab/r3/workshop/photo/, made by the image desk (its README lists them).
+// Every point below was measured on the 1344x756 originals and is written in percent of the picture.
+// rear: the middle of the van's back, the point the walk-up keeps still. beacon: the lamp on the roof.
+const P = `${A}/photo`;
+const shots = {
+  hero: { src: `${P}/hero.webp`, rear: [65.4, 52.6], beacon: [57.3, 16.2] },
+  approach: { src: `${P}/approach.webp`, rear: [66, 50.5], beacon: [57.3, 7.2] },
+  doors: { src: `${P}/open-doors.webp`, rear: [52.2, 51.3], beacon: [43.6, 11.6] },
+  call: { src: `${P}/call.webp`, flasher: [54.3, 49.2] },
+  diag: { src: `${P}/diagnosis.webp` },
+  close: { src: `${P}/close.webp`, beacon: [64, 44.9] },
+};
+// The walk-up. The hero is enlarged until the back of its van is the size it has in the closer photograph, and the
+// two are laid on each other there; the closer one carries on a little, then gives way to the open doors.
+// The three were taken from slightly different angles, so each match is a middle value between height and width.
+const walk = { hero: 1.1, approach: 1.05, doors: 1.08 };
+const walkZoom = walk.hero * walk.approach;
+const approachAt = +(Math.log(walk.hero) / Math.log(walkZoom)).toFixed(4);
+// the front-page window is a cut of the hero: these let the room open on that framing when someone comes through the door
+const glimpse = { x0: 38.69, w: 42.19 };
+// where the flashlight goes under the trailer: in along the air lines, down the fittings, onto the brake chamber
+const torchPath = [[86, 17], [62, 12], [44, 32], [38, 55]];
+const pos = (p: number[]) => `left:${p[0]}%;top:${p[1]}%`;
+
+// ---- the wheel: the hub photograph has its ten nuts on a circle 21.9% of its width out from dead centre,
+// the first at twelve o'clock. The overlay is drawn on the same square, 1000 units across.
+const R = 219;
+const nuts = Array.from({ length: 10 }, (_, k) => {
+  const a = -90 + k * 36;
+  const r = (a * Math.PI) / 180;
+  return { k, a, x: +(500 + R * Math.cos(r)).toFixed(2), y: +(500 + R * Math.sin(r)).toFixed(2) };
+});
+// star pattern: each nut, then the one across from it
+const seq = [0, 5, 2, 7, 4, 9, 6, 1, 8, 3];
+// A wheel-nut indicator: a plastic collar that snaps over a torqued nut, with a pointer. Each pointer is aimed
+// along the chord at the next nut round, so ten of them make one unbroken ring of arrows. Drawn pointing along +x.
+const IND = 'M24.8 -15L53 -2.600Q56.500 0 53 2.600L24.8 15A29 29 0 1 1 24.8 -15ZM22.500 0A22.500 22.500 0 1 0 -22.500 0A22.500 22.500 0 1 0 22.500 0Z';
+const aim = (a: number) => a + 108;
+// the scale on the wrench: fine graduations, every fifth one longer
+const grads = Array.from({ length: 16 }, (_, i) => ({ x: +(226 + i * 4.6).toFixed(1), long: i % 5 === 0 }));
+
+// ---- the work order: the same form on paper, in the app, and in other mechanics' hands.
+// What was written on a real job stays private, so the pen lines here say nothing: joined-up marks of the
+// right length, drawn from a fixed seed so they never change between builds.
+const seeded = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const f1 = (n: number) => n.toFixed(1);
+function scrawl(seed: number, width: number, lines = 1) {
+  const r = seeded(seed);
+  let d = '';
+  for (let l = 0; l < lines; l++) {
+    const base = 13 + l * 16;
+    const end = l === lines - 1 && lines > 1 ? width * (0.4 + r() * 0.3) : width * (0.72 + r() * 0.24);
+    let x = 1.5 + r() * 3;
+    while (x < end) {
+      const letters = 2 + Math.floor(r() * 6);
+      d += `M${f1(x)} ${f1(base + (r() - 0.5) * 1.6)}`;
+      for (let i = 0; i < letters && x < end; i++) {
+        const w = 3.4 + r() * 3, k = r();
+        const up = 4.2 + r() * 1.6 + (k < 0.18 ? 6.5 : 0);
+        if (k > 0.82) d += `q${f1(w * 0.3)} ${f1(up * 0.5)} ${f1(w * 0.5)} ${f1(-up * 0.5)}t${f1(w * 0.5)} ${f1(up * 0.5)}`;
+        else if (k > 0.6) d += `c${f1(w * 0.7)} ${f1(-up * 0.2)} ${f1(w * 0.6)} ${f1(-up * 1.1)} ${f1(w * 0.25)} ${f1(-up * 0.85)}s${f1(-w * 0.05)} ${f1(up * 0.95)} ${f1(w * 0.75)} ${f1(up * 0.85)}`;
+        else d += `q${f1(w * 0.3)} ${f1(-up)} ${f1(w * 0.55)} ${f1(-up * 0.18)}t${f1(w * 0.45)} ${f1(up * 0.18 + (r() - 0.5))}`;
+        x += w;
+      }
+      x += 4.5 + r() * 5;
+    }
+  }
+  return d;
+}
+// the typed version of the same marks: short bars, one per word
+const bars = (seed: number, n: number) => { const r = seeded(seed); return Array.from({ length: n }, () => Math.round(14 + r() * 26)); };
+const rows = [
+  { k: 'Unit', seed: 11, w: 124, lines: 1, n: 1, half: true },
+  { k: 'Odometer', seed: 23, w: 124, lines: 1, n: 1, half: true },
+  { k: 'Where', text: 'Highway shoulder' },
+  { k: 'Complaint', seed: 37, w: 262, lines: 1, n: 4 },
+  { k: 'Cause', seed: 41, w: 262, lines: 1, n: 3 },
+  { k: 'Correction', seed: 59, w: 262, lines: 2, n: 6 },
+  { k: 'Parts', seed: 67, w: 124, lines: 1, n: 2, half: true },
+  { k: 'Labour', seed: 73, w: 124, lines: 1, n: 1, half: true },
+];
+const signature = 'M6 30C12 8 22 6 20 22S8 40 22 30 36 10 40 20 34 36 46 28 58 14 62 22 56 34 70 26 88 18 96 24M30 38C60 33 96 34 128 30';
+// the same form in other hands: the row is cut by the edge of the screen, so there is no number of them to read
+const others = Array.from({ length: 9 }, (_, i) => ({ i: i + 1, rows: ['Complaint', 'Cause', 'Correction'].map((k, j) => ({ k, b: bars(101 + i * 7 + j, 2 + ((i + j) % 2)) })) }));
+
+---
+<Shell
+  title="The truck workshop: the shop was a van. Dawood Kamar"
+  description={`${Length} on a winter service call in Canada, 2018 to 2020: the van, the fix, the click of the torque wrench, and the work order that turned into software.`}
+  og={`${A}/og.jpg`}
+  page="workshop"
+  experience="workshop"
+  chrome="dark"
+  ground="#0B0F14"
+  arrival={{ stamp: `Canada, ${years}`, tone: 'cold', grain: 0.7, settle: 0 }}
+>
+  <link slot="head" rel="preload" href={`${A}/fonts/archivo-var.woff2`} as="font" type="font/woff2" crossorigin />
+  <link slot="head" rel="preload" as="image" href={shots.hero.src} fetchpriority="high" />
+
+  <div class="ws" data-ws>
+    <!-- snow in the air: one small canvas over the outdoor photographs. They were taken in falling snow,
+         so nothing is missing before the script runs, with reduced motion, or when the page rests. -->
+    <div class="ws-air" aria-hidden="true">
+      <canvas class="ws-snow" data-snow></canvas>
+    </div>
+
+    <main id="main" class="ws-main">
+      <!-- ============ arrival and beat 1: one camera. The hero is the van from a few steps back; scrolling walks
+           up to it, and its doors are open. Stacked (phones, no script) the order is picture, words, doors. ============ -->
+      <section class="beat beat--walk" aria-labelledby="ws-title" data-walk data-live data-zoom={walkZoom.toFixed(4)} data-doors-zoom={walk.doors} data-gx={glimpse.x0} data-gw={glimpse.w}>
+        <div class="pin">
+          <div class="stage stage--a" role="img" aria-label="A white high-roof service van parked on a snowy highway shoulder at night, seen from behind and to one side. A ladder rack runs along its roof and an amber beacon is lit above the back doors. Further up the shoulder stands the trailer of a stopped 18-wheeler.">
+            <div class="shot shot--hero shot--walk" data-shot-a data-step data-u="0" style={`--rx:${shots.hero.rear[0]}%;--ry:${shots.hero.rear[1]}%;z-index:2`}>
+              <img class="shot-base" src={shots.hero.src} width="1600" height="900" alt="" decoding="async" fetchpriority="high" style={`background-image:url(${lqip.hero})`} />
+              <i class="glow" style={pos(shots.hero.beacon)}></i>
+            </div>
+            {/* v2: the closer photograph is gone. It was taken from another angle, so swapping to it mid-scroll
+                made the van jump. The hero now carries the whole walk, enlarged about the back of the van. */}
+          </div>
+          <header class="ws-head" data-head>
+            <h1 class="ws-title" id="ws-title" data-door-title>The shop <br />was a van.</h1>
+            <div class="ws-open-foot">
+              <p class="ws-lede">I fixed 18-wheelers where they stopped: in yards and on highway shoulders, through Canadian winters, out of a van I fitted out myself.</p>
+              <dl class="ws-what">
+                <div><dt>The job</dt><dd>Truck and trailer mechanic, licensed</dd></div>
+                <div><dt>The years</dt><dd>2018 to 2020 on the tools, then mostly building the software, to 2024</dd></div>
+                <div><dt>This piece</dt><dd>{Length}</dd></div>
+              </dl>
+            </div>
+          </header>
+
+          <div class="beat-copy" aria-labelledby="ws-van" role="group">
+            <p class="beat-n"><span aria-hidden="true">1</span> The van</p>
+            <h2 class="beat-h" id="ws-van">Everything in its place.</h2>
+            <p class="beat-p">DK Services was my own business, and the van was the whole shop. I set it up and kept improving it: shelving, bins, every tool where my hand expected it. In the dark and the snow there is no time to go looking.</p>
+          </div>
+          <div class="stage stage--b" role="img" aria-label="The back of the van with both doors swung open on a lit workshop: steel shelving with rows of blue parts bins, a red tool chest, a rail of wrenches, a coiled yellow air hose, tire chains on the floor.">
+            <div class="shot shot--doors" data-shot-b style={`--rx:${shots.doors.rear[0]}%;--ry:${shots.doors.rear[1]}%`}>
+              <img class="shot-base" src={shots.doors.src} width="1600" height="900" alt="" loading="lazy" decoding="async" style={`background-image:url(${lqip.doors})`} />
+              <i class="glow" style={pos(shots.doors.beacon)}></i>
+            </div>
+          </div>
+          <div class="walk-scrim" aria-hidden="true"></div>
+
+        </div>
+      </section>
+
+      <!-- ============ 2. the call: the heading stands on plain night, then the picture ============ -->
+      <section class="beat beat--call" aria-labelledby="ws-call" data-call data-live>
+        <div class="call-head">
+          <p class="beat-n"><span aria-hidden="true">2</span> The call</p>
+          <h2 class="beat-h beat-h--xl" id="ws-call">A truck <br />is down.</h2>
+        </div>
+        <div class="call-pic">
+          <div class="stage" role="img" aria-label="Through a windshield at night, in falling snow: a two-lane highway between spruce, and ahead on the right shoulder a stopped 18-wheeler with its flashers on.">
+            <div class="shot shot--call">
+              <img class="shot-base" src={shots.call.src} width="1600" height="900" alt="" loading="lazy" decoding="async" style={`background-image:url(${lqip.call})`} />
+              <i class="glow glow--flasher" style={pos(shots.call.flasher)}></i>
+            </div>
+          </div>
+          <p class="beat-p">It starts with a call and half a description. The truck is in a yard or on a shoulder, and it stays there until I arrive.</p>
+        </div>
+      </section>
+
+      <section class="beat beat--diag" aria-label="The diagnosis" data-diag>
+        <div class="stage" role="img" aria-label="Under the trailer in the dark. A flashlight comes in along the air lines to their brass fittings and stops on an air-brake chamber, white with frost and road salt, its push rod and slack adjuster beside it.">
+          <div class="shot shot--d" data-path={JSON.stringify(torchPath)} style={`--fx:${torchPath[3][0] / 100};--fy:${torchPath[3][1] / 100};--tx:${torchPath[3][0]};--ty:${torchPath[3][1]}`}>
+            <img class="shot-base" src={shots.diag.src} width="1600" height="900" alt="" loading="lazy" decoding="async" style={`background-image:url(${lqip.diag})`} />
+            <div class="torch" data-torch></div>
+          </div>
+        </div>
+        <p class="diag-p">The other half I find myself, with a flashlight.</p>
+      </section>
+
+      <!-- ============ 3. the fix: the hands-on part ============ -->
+      <section class="beat beat--fix" aria-labelledby="ws-fix" data-fix>
+        <div class="wheel" data-wheel-box aria-hidden="true">
+          <img class="wheel-plate" src={`${A}/hub.webp`} width="1024" height="1024" alt="" loading="lazy" decoding="async" style={`background-image:url(${lqip.hub})`} />
+          <!-- what is drawn over the photograph: the order of the pattern, the indicators, and the wrench. The drawing
+               is half as wide again as the picture, so the wrench has room to stand off the wheel. -->
+          <svg class="wheel-svg" viewBox="-250 -250 1500 1500" focusable="false">
+            <defs>
+              <pattern id="w-knurl" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0H7M0 3.500H7" stroke="#EEF3F7" stroke-opacity=".5" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <g class="star">
+              {seq.slice(1).map((k, i) => {
+                const p = nuts[seq[i]], q = nuts[k];
+                return <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} pathLength="1" data-seg={i} />;
+              })}
+            </g>
+
+            {nuts.map((n) => (
+              <g transform={`translate(${n.x} ${n.y}) scale(1.5)`}>
+                <!-- the wheel-nut indicator: a plastic collar over the nut, its pointer aimed at the next nut round -->
+                <g class="ind" data-ind={n.k} style={`--i:${n.k}`}>
+                  <circle r="60" fill="none" />
+                  <g transform="translate(2.500 4)" opacity=".55"><path d={IND} fill-rule="evenodd" fill="#000" transform={`rotate(${aim(n.a)})`} /></g>
+                  <g transform={`rotate(${aim(n.a)})`}>
+                    <path class="ind-body" d={IND} fill-rule="evenodd" />
+                    <path class="ind-ridge" d="M30.500 0H50" />
+                  </g>
+                  <path class="ind-hi" d="M-22.400 -12.900A25.800 25.800 0 0 1 6.700 -24.900" />
+                  <g transform={`rotate(${aim(n.a)})`}><path class="ind-flash" d={IND} fill-rule="evenodd" /></g>
+                </g>
+              </g>
+            ))}
+
+            <!-- a click-type torque wrench, drawn as a diagram over the photograph: ratchet head, the scale on the tube,
+                 the handle that sets it, and its lock ring -->
+            <g class="wrench" data-wrench transform={`translate(${nuts[0].x} ${nuts[0].y}) rotate(-110)`}>
+              <g class="wrench-art">
+                <!-- tube, and the scale: its graduations and the line they are read against -->
+                <rect class="wr-body" x="52" y="-11" width="250" height="22" />
+                <path class="wr-fine" d={grads.map((g) => `M${g.x} -10v${g.long ? 8.5 : 5}`).join('')} />
+                <path class="wr-fine" d={grads.filter((_, i) => i % 2 === 0).map((g) => `M${g.x + 2.3} 10v${g.long ? -7 : -4.5}`).join('')} />
+                <path class="wr-fine" d="M220 .5H300M220 -11V11" />
+                <!-- head and neck, the drive, and the reversing lever on its back -->
+                <path class="wr-body" d="M0 -38A38 38 0 1 0 0 38C26 38 38 13 66 12V-12C38 -13 26 -38 0 -38Z" />
+                <circle class="wr-line" r="27" />
+                <g transform="rotate(-62)"><rect class="wr-line" x="-6.500" y="-23" width="13" height="32" rx="6.500" /></g>
+                <circle class="wr-dot" r="5" />
+                <!-- the thimble: its bevelled edge carries the fine marks, and one of them is set against the line -->
+                <path class="wr-body" d="M300 -11L312 -17V17L300 11Z" />
+                <path class="wr-fine" d="M303 -9.500H310M303 -5H308.500M303 5H308.500M303 9.500H310" />
+                <path class="wr-set" d="M301.500 .5H311" />
+                <!-- the grip, the lock ring and the end knob -->
+                <rect class="wr-body" x="312" y="-17" width="104" height="34" rx="2.500" />
+                <rect x="313" y="-16" width="102" height="32" rx="2" fill="url(#w-knurl)" />
+                <rect class="wr-body" x="416" y="-15.500" width="12" height="31" rx="1.500" />
+                <path class="wr-fine" d="M420 -15V15M424 -15V15" />
+                <rect class="wr-body" x="428" y="-11.500" width="13" height="23" rx="5" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="beat-copy">
+          <p class="beat-n"><span aria-hidden="true">3</span> The fix</p>
+          <h2 class="beat-h" id="ws-fix">Fix it to spec.</h2>
+          <p class="beat-p">Whatever it is, it gets dealt with right here. Take a wheel: ten nuts, a star pattern, each one pulled until the wrench clicks. Not as tight as I can. As tight as the spec says.</p>
+
+          <div class="tq" data-tq>
+            <div class="tq-gauge" aria-hidden="true">
+              <span class="tq-track"><span class="tq-fill" data-tq-fill></span></span>
+              <span class="tq-mark"><b>Spec</b></span>
+            </div>
+            <ol class="tq-tally" aria-hidden="true">
+              {seq.map(() => <li></li>)}
+            </ol>
+            <div class="tq-row">
+              <button class="tq-btn" type="button" data-tq-btn aria-describedby="tq-status">
+                <span class="tq-btn-fill" aria-hidden="true"></span>
+                <span class="tq-btn-label" data-tq-label>Hold to torque</span>
+              </button>
+              <button class="tq-reset" type="button" data-tq-reset hidden>Back the nuts off</button>
+            </div>
+            <p class="tq-status" id="tq-status" role="status" data-tq-status>0 of 10 torqued. Press and hold the button.</p>
+          </div>
+
+          <p class="beat-p beat-p--mark">Then a wheel-nut indicator snaps over each one, its arrow lined up with the next. If a nut ever moves, its arrow points out of line, and anyone walking past can see it.</p>
+        </div>
+      </section>
+
+      <!-- ============ 4. the work order: paper, then the app, then other mechanics ============ -->
+      <section class="beat beat--order" aria-labelledby="ws-order" data-order>
+        <div class="pin">
+          <div class="beat-copy">
+            <p class="beat-n"><span aria-hidden="true">4</span> The work order</p>
+            <h2 class="beat-h" id="ws-order">Then write it up.</h2>
+            <p class="beat-p">Complaint, cause, correction: every job ended on a work order. I built the van’s workflows and work-order systems to get the most out of my time.</p>
+            <p class="beat-p">Then I built the work order as an app, to run the business. It replaced the JotForm forms my business and a fleet maintenance company were both running on. All the operational data moved across with zero downtime.</p>
+            <p class="beat-p">Then other mechanics started running their work on it.</p>
+          </div>
+
+          <div class="wo-stage" data-wo-stage>
+            <div class="wo-wrap" data-wo-wrap>
+            <img class="wo-photo" src={`${A}/order.webp`} width="864" height="1152" alt="A clipboard with a blank work-order form and a pen, on the dashboard of a van at night, snow on the windshield." loading="lazy" decoding="async" style={`background-image:url(${lqip.order})`} />
+            <div class="wo" data-wo role="img" aria-label="The work order filled in by hand: unit, odometer, where, complaint, cause, correction, parts, labour, wheel nuts to spec with their indicators on, and a signature. As the page moves on it becomes the same form in an app.">
+              <div class="wo-head">
+                <p class="wo-title">Work order</p>
+                <p class="wo-co">DK Services</p>
+              </div>
+              <div class="wo-rows">
+                {rows.map((f) => (
+                  <div class={`wo-row${f.half ? ' wo-row--half' : ''}${f.lines === 2 ? ' wo-row--two' : ''}`}>
+                    <p class="wo-k">{f.k}</p>
+                    <p class="wo-v">
+                      {f.text
+                        ? <><span class="pen">{f.text}</span><span class="typed">{f.text}</span></>
+                        : <>
+                            <svg class="pen scr" viewBox={`0 0 ${f.w} ${f.lines === 2 ? 36 : 20}`} focusable="false"><path d={scrawl(f.seed!, f.w!, f.lines)} /></svg>
+                            <span class="typed bars">{bars(f.seed!, f.n!).map((w) => <i style={`width:${w}%`}></i>)}</span>
+                          </>}
+                    </p>
+                  </div>
+                ))}
+                <div class="wo-row"><p class="wo-k">Wheel nuts</p><p class="wo-v"><span class="pen" data-sheet-nuts>To spec, indicators on</span><span class="typed" data-sheet-nuts>To spec, indicators on</span></p></div>
+              </div>
+              <div class="wo-sign">
+                <p class="wo-k">Signed</p>
+                <svg class="wo-sig" viewBox="0 0 132 44" focusable="false"><path d={signature} /></svg>
+              </div>
+              <p class="wo-done"><span class="pen">Closed. Truck back on the road.</span><span class="typed">Closed. Truck back on the road.</span></p>
+            </div>
+            </div>
+
+            <div class="ovs" aria-hidden="true">
+              {others.map((o) => (
+                <div class="ov" style={`--i:${o.i}`}>
+                  <p class="ov-t">Work order</p>
+                  {o.rows.map((r) => <p class="ov-row"><span>{r.k}</span><b class="bars">{r.b.map((w) => <i style={`width:${w}%`}></i>)}</b></p>)}
+                  <p class="ov-done">Closed</p>
+                </div>
+              ))}
+            </div>
+            <p class="visually-hidden">The same work order form, open on other mechanics’ screens, one after another past the edge of the page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ the way out: the truck has gone, the sky is turning ============ -->
+      <div class="ws-end" data-end>
+        <section class="beat beat--close" aria-label="Today" data-live>
+          <div class="stage" role="img" aria-label="The same van alone on the shoulder as the sky starts to lighten. The trailer has gone, the road runs empty into the spruce, and the beacon is still lit.">
+            <div class="shot shot--z">
+              <img class="shot-base" src={shots.close.src} width="1600" height="900" alt="" loading="lazy" decoding="async" style={`background-image:url(${lqip.close})`} />
+              <span class="shot-dim"><i class="glow" style={pos(shots.close.beacon)}></i></span>
+            </div>
+          </div>
+          <p class="ws-close">The mechanic became the developer inside the same business, and I still build the way I worked on the shoulder: to spec, checked, and written up.</p>
+        </section>
+        <p class="ws-note">The pictures in this room are generated reconstructions, not photographs from the job.</p>
+        <div class="ws-exit"><ExitDoors id="workshop" /></div>
+      </div>
+    </main>
+  </div>
+</Shell>
+
+<script>
+  import '../../../../../lab/r3/workshop-sierra-v2/main.js';
+</script>

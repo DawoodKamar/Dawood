@@ -1,0 +1,24 @@
+---
+import Shell from '../../r6/kite/Shell.astro';
+import { role, person, type Edition } from './site';
+import './front.css';
+interface Props { home: Edition; description?: string }
+const { home, description } = Astro.props;
+---
+<Shell home={home} title={`${person(home)} — ${role}`} description={description}>
+  <Fragment slot="head">
+    <slot name="head" />
+    <script is:inline>
+      document.documentElement.dataset.world = new URLSearchParams(location.search).get('view') === 'night' ? 'night' : 'day';
+    </script>
+  </Fragment>
+  <slot />
+</Shell>
+
+<script>
+  import { mount } from './mount';
+  import { connectWorlds } from './world';
+  mount(() => {
+    connectWorlds();
+  });
+</script>

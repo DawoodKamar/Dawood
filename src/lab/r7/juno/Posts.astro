@@ -1,0 +1,19 @@
+---
+// Writing: every post in the collection, drafts labelled as drafts. Reads well with one or two.
+import { getPosts, fmtDate, LINKS } from './content';
+const posts = await getPosts();
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li class="post">
+      <p class="post-title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</p>
+      <p class="post-say">{p.description}</p>
+      <p class="post-meta">
+        <time datetime={p.date.toISOString().slice(0, 10)}>{fmtDate(p.date)}</time>
+        {p.minutes && <span>{p.minutes}</span>}
+        {p.draft && <span class="draft">Draft</span>}
+      </p>
+    </li>
+  ))}
+</ul>
+<p class="posts-all"><a href={LINKS.thoughts}>All thoughts</a></p>

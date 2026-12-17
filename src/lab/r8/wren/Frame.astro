@@ -1,0 +1,37 @@
+---
+import './wren.css';
+import { role } from './site';
+interface Props { title?: string; description?: string; article?: boolean; cover?: boolean }
+const {
+  title = `Dawood Kamar, ${role}`,
+  description = 'I help decide how Squirro goes to market, then I build it. I live in Switzerland.',
+  article = false,
+  cover = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" dir="ltr" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/lab/c/img/og.jpg', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/lab/r8/wren/fonts/excon.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/lab/r8/wren/fonts/gambetta.woff2" as="font" type="font/woff2" crossorigin />
+    {cover && <script is:inline>
+      const query = new URLSearchParams(location.search);
+      document.documentElement.dataset.world =
+        query.get('view') === 'night' || query.has('project') ? 'night' : 'day';
+    </script>}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

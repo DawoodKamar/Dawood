@@ -1,0 +1,246 @@
+---
+import Signature from '../v7/Signature.astro';
+import Panorama from '../v7/Panorama.astro';
+import Exhibit from './Exhibit.astro';
+
+import { cv, role } from './site';
+import { exhibits } from '../v7/gallery';
+
+// Fixed points on the sky, with a handful of brighter ones. shore.ts masks
+// any that would land on the current text, experiment or photograph.
+const stars = [
+  [1.9,22,1],[2.7,47],[1.6,63,1],[3.5,74],[98,17,1],[97.4,36],[98.2,52,1],[97.7,69],
+  [7,11],[12,16],[24,14],[45,8],[63,11],[70,12],[77,13],[82,10,1],[90,9],[92,14],
+  [9,19],[30,22],[54,19],[68,16],[74,19],[85,17],[89,21],[94,24],
+  [5,25],[10,28],[13,26],[29,31],[42,28],[58,24],[81,31],[87,30],[91,33],
+  [8,39],[18,37],[27,42],[43,40],[48,35],[56,38],[71,42],[93,39],[96,43],
+  [5,49],[11,51],[21,54],[25,49],[34,52],[44,48],[53,54],[76,49],[89,47],[94,54],
+  [10,59],[17,63],[23,61,1],[31,64],[37,58],[46,65],[59,60],[67,57],[74,65],[89,63],[94,60],
+  [7,69],[14,72],[33,71],[49,69],[54,72,1],[64,67],[71,73],[88,70],[92,74],
+];
+---
+<section class="scene" data-lake aria-label="Dawood Kamar">
+  <div class="plate paper" data-side="day" id="day" tabindex="-1">
+    <header class="kite-nav">
+      <span class="home">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18">
+          <rect width="18" height="18" rx="2" fill="#cc2d1b" /><path d="M9 3.5v11M3.5 9h11" stroke="white" stroke-width="3.4" />
+        </svg>
+        Switzerland
+      </span>
+      <nav aria-label="Navigation">
+        <a href="#work">Work</a>
+        <a href="#thoughts">Thoughts</a>
+        <a href="#contact">Contact</a>
+        <a href={cv}>CV</a>
+      </nav>
+    </header>
+    <div class="daylight">
+      <div class="intro">
+        <Signature />
+        <p class="role">{role}</p>
+        <p class="result">I help decide how Squirro goes to market, from messaging to demos.</p>
+      </div>
+      <picture class="portrait">
+        <source media="(max-width:720px)" srcset="/lab/r3/front/portrait-graphite-600.webp" />
+        <img src="/lab/r3/front/portrait-graphite.webp" width="864" height="1152"
+        srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w"
+        sizes="(max-width: 720px) 250px, 360px" alt="Dawood Kamar in ink" fetchpriority="high" />
+      </picture>
+    </div>
+  </div>
+  <div class="plate nocturne" data-side="night" id="projects" tabindex="-1" aria-label="Side projects">
+    <h1 class="visually-hidden">Dawood Kamar’s side projects</h1>
+    <div class="stars" aria-hidden="true" data-need-js>
+      {stars.map(([x,y,glow],i) => <i class:list={{glow}} hidden
+        style={`left:${x}%;top:${y}%;animation-delay:-${(i*.74)%6}s`} />)}
+    </div>
+    <header class="kite-nav">
+      <nav aria-label="Night navigation">
+        <a href="#more">More about me</a>
+        <a href="#thoughts">Thoughts</a>
+        <a href="#contact">Contact</a>
+        <a href={cv}>CV</a>
+      </nav>
+      <button type="button" class="open-history wide" data-history-open aria-haspopup="dialog" data-need-js>Earlier designs</button>
+    </header>
+    <div class="gallery">
+      <div class="projection" aria-live="polite">
+        {exhibits.map(({key,title,intro,credit},i) =>
+          <article data-exhibit={key} id={'exhibit-'+key} hidden={i !== 0}>
+            <div class="copy">
+              <h2>{title}</h2>
+              <p>{intro}</p>
+              {credit && <p class="credit">{credit}</p>}
+            </div>
+            <div class="artifact">
+              <Exhibit project={key} />
+            </div>
+          </article>
+        )}
+      </div>
+      <div class="closing">
+        <Signature signoff />
+        <button type="button" class="open-history narrow" data-history-open aria-haspopup="dialog" data-need-js>Earlier designs</button>
+      </div>
+    </div>
+  </div>
+  <Panorama />
+</section>
+<style>
+  .scene {
+    --accent:#1749b6; --pen:#184dc2; --horizon:59%; --sun-x:27%;
+    --height:max(42rem,100svh); --gallery-width:70rem;
+    --lake-height:clamp(15rem,35svh,31.5rem);
+    position:relative; isolation:isolate; display:grid; height:var(--height); overflow:clip;
+    grid-template-rows:minmax(0,1fr) var(--lake-height); background:white; color:#09283d;
+  }
+  /* One horizon, two independently sized plates. Neither a tall portrait nor
+     a longer caption can push the controls below the visible viewport. */
+  .plate {
+    grid-area:1/1/3/2; min-height:0; display:grid; grid-template-rows:max-content minmax(0,1fr);
+    align-items:center; padding-bottom:var(--lake-height);
+  }
+  .plate:focus { outline:none; }
+  .paper { isolation:isolate; background:white; }
+  .home { display:flex; align-items:center; gap:.5rem; }
+  .daylight,.gallery { width:min(100% - 2 * var(--gutter),var(--gallery-width)); margin-inline:auto; }
+  .daylight { max-width:61rem; display:grid; align-items:center; justify-content:center; grid-template-columns:minmax(0,1.37fr) minmax(0,1fr); gap:8%; }
+  .portrait { display:block; min-width:0; }
+  .portrait img { width:100%; }
+  .daylight .portrait { width:min(100%,39svh,23.5rem); justify-self:center; }
+  .intro { text-align:center; }
+  .role { font-size:clamp(1.1rem,1.68vw,1.52rem); font-weight:605; line-height:1.27; text-wrap:balance; margin:.85rem auto .65rem; }
+  .result { font-family:var(--reading); font-weight:400; margin:auto; max-width:43ch; font-size:clamp(1rem,1.4vw,1.3rem); line-height:1.4; text-wrap:balance; }
+  .nocturne {
+    --accent:#ffdf9f; --muted:#c5ddf2; --night:#0a2141; color:white;
+    position:relative; isolation:isolate; z-index:1;
+    /* Let the night sky meet the photograph behind the gallery. The day
+       sky stays as tall as the original, even above a wide projection. */
+    --extra:0px;
+    padding-bottom:calc(var(--lake-height) - var(--extra));
+    --join:calc(100% - var(--lake-height) + max(var(--extra),var(--lake-height) * .1));
+    background:linear-gradient(#051328,#092446 38%,#0c2a52 var(--join),transparent calc(var(--join) + clamp(2.375rem,var(--lake-height) * .26,6rem)));
+    pointer-events:none;
+    clip-path:circle(0 at 27% 85%); will-change:clip-path;
+  }
+  :global(html[data-world=night]) .nocturne { clip-path:circle(160vmax at 27% 85%); }
+  .nocturne .kite-nav { flex-direction:row-reverse; }
+  .nocturne :is(.kite-nav,.gallery) { pointer-events:auto; }
+  .open-history { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.27em; }
+  .open-history:hover { color:var(--accent); }
+  .open-history.narrow { display:none; }
+  .stars { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+  .stars i { width:2px; height:2px; position:absolute; border-radius:100%; background:white; opacity:.32; }
+  .stars i:nth-child(2n):not(.glow) { width:1px; height:1px; opacity:.64; }
+  .stars i.glow { box-shadow:0 0 6px #c3e8ff; }
+  @media(prefers-reduced-motion:no-preference) {
+    :global(html[data-world=night]) .scene:not(.paused) .stars .glow { animation:twinkle 4.7s ease-in-out infinite alternate; }
+    @keyframes twinkle { 0%,15% {opacity:.15} 80%,100% {opacity:.92} }
+  }
+  .gallery {
+    display:grid; align-self:stretch; gap:.8rem; padding-block:.55rem 1rem;
+    grid-template-rows:minmax(0,1fr) auto; min-height:0; transform:translateZ(0);
+  }
+  .projection { display:grid; grid-template-rows:minmax(0,1fr); min-height:0; }
+  .projection article {
+    grid-area:1/1; min-height:0; display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.2fr);
+    grid-template-rows:minmax(0,1fr); column-gap:5%; align-items:center;
+  }
+  .copy { align-self:start; margin-top:clamp(1rem,3.5svh,3rem); }
+  .copy h2 { font:595 clamp(2rem,3.65vw,3.3rem)/1.04 var(--font); margin-bottom:.9rem; letter-spacing:-.01em; }
+  .copy p { font-size:clamp(1.05rem,1.38vw,1.33rem); line-height:1.39; }
+  .copy .credit { font-weight:410; color:var(--muted); margin-top:.9rem; font-size:clamp(1rem,1.2vw,1.18rem); }
+  .artifact { display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr); align-items:center; min-width:0; width:100%; height:100%; min-height:0; align-content:center; }
+  .closing { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  @media (min-width:45.01rem) {
+    .scene { --lake-height:clamp(18rem,44svh,35rem); --horizon:65%; --lift:clamp(2.5rem,7.5svh,6rem); }
+    .nocturne { --extra:7svh; }
+    .daylight .portrait { width:min(100%,35svh,24rem); }
+    .gallery { gap:.68rem; }
+    .closing { width:fit-content; }
+  }
+  @media (min-width:45.01rem) and (max-height:55rem) {
+    .scene { --lake-height:clamp(16.5rem,39svh,20rem); --lift:2rem; }
+    .kite-nav { padding-block:.65rem; }
+    .gallery { padding-top:.4rem; }
+    .copy { margin-top:.7rem; }
+    .copy h2 { font-size:clamp(2rem,3.5vw,2.8rem); }
+    .copy p { font-size:1.1rem; }
+    .copy .credit { font-size:1rem; }
+  }
+  @media (max-width:56rem) {
+    .daylight { gap:3%; }
+    .copy p, .copy .credit { font-size:1rem; }
+  }
+  @media (max-width:45rem) {
+    .scene {
+      --height:max(40rem,100svh); --gallery-width:27rem;
+      --lake-height:clamp(9.7rem,calc(var(--height) - 30.95rem),min(35svh,23rem));
+      --horizon:calc(100% - clamp(4.75rem,12svh,8rem));
+      --lift:clamp(1.95rem,calc(35svh - 12.5rem),8rem);
+    }
+    @supports(height:100dvh) {
+      .scene {
+        --height:max(40rem,100dvh);
+        --lake-height:clamp(9.7rem,calc(var(--height) - 30.95rem),min(35dvh,23rem));
+        --horizon:calc(100% - clamp(4.75rem,12dvh,8rem));
+        --lift:clamp(1.95rem,calc(35dvh - 12.5rem),8rem);
+      }
+    }
+    .nocturne { --extra:clamp(1.4rem,calc(var(--height) * .18 - 6.1rem),3rem); }
+    .kite-nav { padding-block:clamp(.3rem,.8svh,.9rem); }
+    .home { gap:.32rem; }
+    .home svg { width:15px; height:15px; }
+    .daylight { grid-template-columns:minmax(0,1fr); gap:0; padding-block:0 .65rem; align-self:center; }
+    .daylight .portrait { width:clamp(13.4rem,28.6svh,18.5rem); order:-1; margin-block:-.95rem -1.18rem; }
+    .intro :global(.letters) { width:min(86%,19.5rem); }
+    .role { max-width:27ch; margin-block:.75rem .5rem; font-size:1.125rem; }
+    .result { max-width:39ch; }
+    .nocturne .kite-nav nav { width:100%; justify-content:space-between; gap:.5rem; margin-inline-end:0; }
+    .gallery { gap:clamp(.45rem,1.1svh,.85rem); padding-block:.875rem .75rem; }
+    .projection article { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:1rem; }
+    .copy { margin:0; }
+    .copy h2 { font-size:clamp(1.75rem,8.8vw,2.5rem); margin-bottom:.45rem; }
+    .copy p { font-size:1.055rem; line-height:1.35; }
+    .copy .credit { margin-top:.55rem; }
+    .open-history.narrow { display:inline-flex; font-size:.965rem; }
+    .open-history.wide { display:none; }
+  }
+  @media (max-width:45rem) and (max-height:51rem) {
+    .daylight .portrait { margin-block:-.9rem -1.25rem; }
+    .daylight { padding-bottom:.7rem; }
+    .copy p { font-size:1rem; }
+    .gallery { gap:.32rem; padding-block:.4rem .85rem; }
+    .projection article { gap:.75rem; }
+    .intro :global(.letters) { width:min(85%,17.75rem); }
+  }
+  @media (max-width:45rem) and (max-height:48.5rem) {
+    .kite-nav { padding-block:.2rem; }
+    .role { font-size:1.055rem; margin-block:.3rem .35rem; }
+    .result { line-height:1.32; }
+    .copy h2 { margin-bottom:.3rem; }
+    .copy .credit { margin-top:.4rem; }
+    .daylight .portrait { margin-block:-1.1rem -1.35rem; }
+  }
+  @media (max-width:45rem) and (max-height:43.5rem) {
+    .scene { --horizon:calc(100% - 4.125rem); --lift:2.625rem; }
+  }
+  :global(html:not([data-world])) .scene { height:auto; grid-template-rows:auto var(--lake-height) auto; }
+  :global(html:not([data-world])) .plate { grid-template-rows:auto auto; }
+  :global(html:not([data-world])) .nocturne { clip-path:none; grid-area:3/1; padding:2rem 0; }
+  :global(html:not([data-world])) .nocturne { background:#0c2a52; }
+  :global(html:not([data-world])) .gallery, :global(html:not([data-world])) .projection { display:block; }
+  :global(html:not([data-world])) .nocturne article { display:grid !important; grid-area:auto; margin-block:2rem 3rem; grid-template-rows:auto; }
+  :global(html:not([data-world])) .artifact { display:block; height:auto; }
+  @media(max-width:45rem) and (max-height:51rem){
+    .copy p { line-height:1.29; }
+    .copy h2 { font-size:clamp(1.68rem,8vw,2.16rem); }
+    .result { max-width:40ch; }
+  }
+</style>
+<script>
+  import { initShore } from './shore';
+  const root = document.querySelector<HTMLElement>('[data-lake]');
+  if (root) initShore(root);
+</script>

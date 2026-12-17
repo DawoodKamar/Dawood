@@ -1,0 +1,36 @@
+---
+import { getPosts, formatDate } from '../site';
+const posts = await getPosts();
+---
+<section id="thoughts" class="chapter" aria-labelledby="thoughts-title">
+  <div class="page thoughts">
+    <div>
+      <h2 id="thoughts-title">Thoughts</h2>
+      <p class="hand aside">I write now and then. {posts.every(post => post.data.draft) ? 'Nothing is published yet. These are drafts.' : ''}</p>
+    </div>
+    {posts.length > 0 ? (
+      <ul>
+        {posts.map(post => (
+          <li>
+            <a href={`/lab/r3/thoughts/${post.id}/`}>
+              <span class="name">{post.data.title}</span>
+              <span class="small">{post.data.draft ? 'Draft' : formatDate(post.data.date)}, {post.data.category}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : <p>Nothing here yet.</p>}
+  </div>
+</section>
+<style>
+  .thoughts { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7fr); gap: 1rem 6%; align-items: start; }
+  h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; }
+  .aside { margin-top: .6rem; font-size: clamp(1rem, .96rem + .2vw, 1.125rem); max-width: 18em; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { border-top: 1px solid var(--rule); }
+  li:last-child { border-bottom: 1px solid var(--rule); }
+  li a { display: grid; gap: .25rem; padding-block: 1rem; text-decoration: none; }
+  .name { font: 480 clamp(1.1875rem, 1.05rem + .6vw, 1.4375rem)/1.25 var(--head); letter-spacing: -.012em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .22em; text-decoration-thickness: .07em; transition: text-decoration-color .2s; }
+  li a:hover .name { text-decoration-color: var(--mark); }
+  @media (max-width: 45rem) { .thoughts { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Reading from '../../../../../../lab/r7/kite/v8/Reading.astro';
+import { formatDate, getPosts, base } from '../../../../../../lab/r7/kite/v8/site';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { data } = post;
+// Keep links inside this edition, even for drafts that don't exist on the public blog.
+// Omit production notes and private context in the two unfinished lab previews.
+const rendered = post.rendered && {
+  ...post.rendered,
+  html: post.rendered.html
+    .replace(/href="\/thoughts\/([^"#?]+?)\/?"/g, `href="${base}thoughts/$1/"`)
+    .replace(/<p>\[(?:recording|screenshot):[^\]]+\]<\/p>/g, '')
+    .replace(/\[PLACEHOLDER:[^\]]+\] /g, '')
+    .replace(/\bclient (calls|meeting|images)\b/g, '$1')
+    .replace(/NVIDIA(?:’|')s Parakeet model running on Apple(?:’|')s MLX/g, 'a speech model running on my Mac')
+    .replace(/Speech-to-text is Parakeet on MLX, the same model as my dictation tool,/g, 'Speech-to-text uses the same model as my dictation tool,')
+    .replace(/Summaries go through the Claude CLI by default\. There(?:’|')s an Ollama option/g, 'I can generate summaries locally')
+    .replace(/through the Claude CLI, or through a local Ollama model/g,'with a local option'),
+};
+const { Content, remarkPluginFrontmatter } = await render({ ...post, rendered });
+---
+<Reading title={`${data.title} · Dawood Kamar`} description={data.description} article>
+  <article dir="ltr" lang="en">
+    <p class="meta">
+      {data.draft && <strong>Draft</strong>}
+      <time datetime={data.date.toISOString()}>{formatDate(data.date, 'en')}</time>
+      <span>{remarkPluginFrontmatter.minutesRead}</span>
+    </p>
+    <h1>{data.title}</h1>
+    <div class="prose"><Content /></div>
+  </article>
+</Reading>

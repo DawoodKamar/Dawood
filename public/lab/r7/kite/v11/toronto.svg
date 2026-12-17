@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 226" width="1200" height="452" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="lit">
+      <stop stop-color="#ffde94" stop-opacity=".91"/>
+      <stop offset=".27" stop-color="#ffc767" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#fdb65a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="1" y2=".05">
+      <stop stop-color="#ffda94" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf76" stop-opacity="0"/>
+    </linearGradient>
+    <g id="star" stroke="#ffdb96" stroke-width="2.2"><path d="M-4 0H4M0-4V4"/></g>
+    <g id="wheel">
+      <circle r="10.8" fill="#081e38" stroke="#c8e6ff" stroke-width="2.65"/>
+      <circle r="4.3" fill="#184569" stroke="#9fc7e5" stroke-width="1.8"/>
+    </g>
+    <g id="tower" stroke="#7da6ca" stroke-width="2.35">
+      <path d="M0 1q6-21 8-68c-7-2-10-4-10-8l6-3 5-1 1-17 1-19 2 19 1 17 10 3q3 7-9 9Q16-43 23 0" fill="#0c2d4e"/>
+      <path d="M-1-74h24M11-122v-8M10-59 7-6" />
+      <path d="M1-72h19M11-131v.5" stroke="#ffe1a6" stroke-width="3"/>
+    </g>
+    <g id="tree" stroke="#73a3ce" stroke-width="2.5">
+      <path d="M0 0v-31M-9-5 0-21 10-6m-17-9 7-14 6 13"/>
+    </g>
+  </defs>
+  <!-- The familiar skyline fixes the scene in Toronto. The road is illustrative. -->
+  <g stroke="#6694bc" stroke-width="2.15">
+    <path d="M20 109h48V95l17-1v-9l16 1v19l13-2V74h18v12l18-1V66h23V48l14 1 1 35 14 1V61l12 1V49h16l1 24h15M280 76h8l1-19h24l1 32 17-1V61l14-2V48h10l1 34h21l1-9h18v23l13-1V68l13 1 1 34h16l4-18h17v23h12"/>
+    <path d="M28 115q82-3 134-3M334 113q47-1 87 2M37 120h57m222-12h31m-201 3q12-24 38-26t43 23q-26-16-52-12l-21 8-12 9Z" fill="#123758"/>
+    <path d="M153 112q15-23 47-19m-5-8q17 2 32 20M211 112h17m9-4h7m49-5h12"/>
+    <path d="M158 67v-6m24-15v-8m33 7h16v-6h-13v6m117 10v-9h13m-49 9v-7m119 18v-7"/>
+  </g>
+  <use href="#tower" transform="translate(249 113) scale(.81)"/>
+  <g fill="#081e38" stroke="#86afd3" stroke-width="2.35">
+    <path d="M299 105v-34h19v29l9-1 1-14 16 1v22M233 106V77h10v27M106 112V97l18 1 1 13"/>
+    <path d="M9 119q66 4 124 0M359 119q25 1 39 0" opacity=".65"/>
+  </g>
+  <path stroke="#a1c2da" stroke-width="2.3" d="M114 78h9m51-23h9m-9 5h9m-22 13h7m47-19h8m-7 6h8m68 3h13m38 4h7m-7 6h6m40 6h3m23-5h3m-3 5h3"/>
+  <path stroke="#ffe2a5" stroke-width="2.9" d="M116 87h3m59-19h4m38-1h4m84 14h3m-3 6h3m60 7h3m9-15h2m-21 20h3m51-16h2m-260-9h2"/>
+  <use href="#tree" transform="translate(43 112) scale(.82)"/>
+  <use href="#tree" transform="translate(28 113) scale(.6)"/>
+  <use href="#tree" transform="translate(389 116) scale(.93)"/>
+  <use href="#tree" transform="translate(376 116) scale(.62)"/>
+  <use href="#star" x="108" y="41"/><use href="#star" x="381" y="27"/>
+  <path d="M146 25v.2m150 4v.2m162 13v.2M574 69v.2M66 67v.2m289-31v.2" stroke="#d8efff" stroke-width="3.6"/>
+  <!-- Road and the parked tractor-trailer. -->
+  <path d="M12 174H69C135 174 150 139 213 139S258 174 320 174H592L592 193H320C258 193 276 158 213 158S135 193 69 193H12Z" fill="#102f50" />
+  <g stroke="#8dbbdf">
+    <path d="M12 174H69C135 174 150 139 213 139S258 174 320 174H592" stroke-width="2.8"/>
+    <path d="M12 193H69C135 193 150 158 213 158S258 193 320 193H592" stroke-width="2.2"/>
+    <path d="M15 183H69C135 183 150 148 213 148S258 183 320 183H590" stroke-dasharray="12 16" stroke-width="2.25"/>
+    <path d="M41 202h44m10-1 16-3m355 6h83m-110-2h13m-289-18 16-5m108-6 11 6m-79-10h16" stroke-width="1.8"/>
+  </g>
+  <g stroke="#c2e5ff" stroke-width="3">
+    <path d="M415 103q37-1 102 0v47q-34 2-102 0Z" fill="#12395a"/>
+    <path d="M421 110h90m-89 31h86m-87 13v8m9-8 72 1m-7 1v10m-7 2h15m21-17-4-18m4 20v-36l25-1 14 20 18 5 3 18h-63m2-28h27l-8-10h-12l-1 9" fill="#113553"/>
+    <path d="M533 138h7m-12 1v13m46-6h6m-4 6h5m5 8h-19M423 123h.1m10-7v18m6-18v18m59-18v19m6-19v19" stroke-width="1.8"/>
+    <path d="M499 153h22m22 5h13M476 150v10" />
+    <path d="M459 111v29m9-29v29" stroke="#4e7d9f" stroke-width="2"/>
+  </g>
+  <use href="#wheel" x="438" y="163"/><use href="#wheel" x="461" y="163"/>
+  <use href="#wheel" x="512" y="163"/><use href="#wheel" x="535" y="163"/>
+  <use href="#wheel" x="569" y="163"/>
+  <path d="M583 148l17-6v23l-17-11Z" fill="url(#beam)"/>
+  <path d="M581 151h1M416 145v-2m-21 20 5-13 6 13Zm-4 2h17" stroke="#ffd585" stroke-width="2.75"/>
+  <!-- A call for roadside service. -->
+  <circle cx="511" cy="51" r="50" fill="url(#lit)" opacity=".56"/>
+  <g stroke="#ffdc9a" stroke-width="3.3">
+    <path d="M510 91c-9-13-25-28-25-42 0-31 50-34 50 0 0 15-15 29-25 42Z" fill="#523e2d"/>
+    <circle cx="510" cy="49" r="9.4" fill="#fff4c8"/>
+    <path d="M475 49l-11-4m84 4 10-5m-12-13 5-6m-74 5-6-7" stroke-width="2.75"/>
+  </g>
+</svg>
+

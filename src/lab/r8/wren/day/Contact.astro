@@ -1,0 +1,80 @@
+---
+// A letter, not a form: it opens "Dear Dawood," and you sign it. The fields
+// still look like fields, with a fill and a boundary.
+import { base } from '../site';
+---
+<section id="contact" class="chapter contact" aria-labelledby="contact-title">
+  <div class="page layout">
+    <div class="invite">
+      <h2 class="title" id="contact-title">Write to me</h2>
+      <p class="lead">A role, a project, or a question about anything on this page. It comes straight to me.</p>
+    </div>
+    <form class="letter" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action={`${base}thanks/`}>
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="trap" hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <svg class="stamp" viewBox="0 0 64 76" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="72" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1.5 4.2" stroke-linecap="round" />
+        <rect x="9" y="9" width="46" height="58" fill="#d52b1e" />
+        <path d="M27 24h10v9h9v10h-9v9H27v-9h-9V33h9z" fill="#fff" />
+      </svg>
+      <p class="dear hand" aria-hidden="true">Dear Dawood,</p>
+      <div class="field">
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+      <div class="sign">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Your email, so I can reply</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+      </div>
+      <button class="press" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+<style>
+  .contact { --sheet: #fff; --field: #e9f1fa; --edge: #10263b8c; --ruled: #10263b1f; }
+  :global(html[data-world='night']) .contact { --sheet: #0c2342; --field: #07182f; --edge: #b9cde2b3; --ruled: #b9cde233; }
+  .layout { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7fr); gap: 2rem 6%; align-items: start; }
+  .lead { margin-top: 1.2rem; max-width: 17em; }
+  .letter {
+    position: relative; display: grid; gap: 1.25rem; padding: clamp(1.25rem, 3.4vw, 2.75rem);
+    background: var(--sheet); border-radius: 3px; rotate: -.6deg;
+    box-shadow: 0 0 0 1px var(--rule), 0 22px 44px -26px #10263b80;
+  }
+  /* A second sheet underneath, like the captures above. */
+  .letter::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: var(--sheet);
+    box-shadow: 0 0 0 1px var(--rule); rotate: 1.7deg; translate: .5rem .35rem;
+  }
+  .stamp { position: absolute; top: clamp(1rem, 2.6vw, 2rem); right: clamp(1rem, 2.6vw, 2rem); width: clamp(2.6rem, 5vw, 3.5rem); color: var(--quiet); rotate: 3deg; }
+  .dear { font-size: clamp(1.375rem, 1.2rem + .9vw, 1.875rem); line-height: 1.2; padding-right: 4.5rem; }
+  .field { display: grid; gap: .4rem; }
+  label { font: 500 .9375rem/1.3 var(--head); }
+  input, textarea {
+    width: 100%; padding: .8rem .95rem; border: 1.5px solid var(--edge); border-radius: .3rem; background: var(--field);
+    font: italic 400 1.1875rem/2rem var(--read); color: var(--mark);
+  }
+  input { height: 3.25rem; line-height: 1.3; }
+  /* Ruled like writing paper, one rule under each line of text. */
+  textarea {
+    display: block; resize: vertical; min-height: 9.6rem; padding-block: .5rem;
+    background:
+      repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--ruled) calc(2rem - 1px) 2rem) local content-box,
+      linear-gradient(var(--field), var(--field)) border-box;
+  }
+  input:hover, textarea:hover { border-color: var(--ink); }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; border-color: var(--mark); }
+  .sign { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
+  .press { justify-self: start; margin-top: .25rem; }
+  @media (max-width: 52rem) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .letter { rotate: 0deg; }
+    .letter::before { rotate: 1.2deg; translate: .25rem .3rem; }
+  }
+  @media (max-width: 36rem) { .sign { grid-template-columns: minmax(0, 1fr); } }
+</style>

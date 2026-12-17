@@ -1,0 +1,10 @@
+---
+// Tonight's moon, as a real photograph. The script picks the frame that matches today's phase.
+import { IMG, PHASES } from './content';
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: cls = '', size = 560 } = Astro.props;
+---
+<img class:list={['moon', cls]} data-moon data-phases={PHASES.join('|')} src={`${IMG}/moon/3.webp`} width={size} height={size} alt="" decoding="async" />

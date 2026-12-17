@@ -1,0 +1,159 @@
+---
+import Nav from './Nav.astro';
+import Icon from './Icon.astro';
+import { title } from './site';
+const views = [
+  { link:'#projects', action:'Side projects', pictures:['/lab/c/img/lake-800.webp','/portrait.webp'] },
+  { link:'#work', action:'See the work', pictures:['/lab/r3/front/shots/neo-1100.webp','/lab/r3/front/shots/demo-1100.webp'] },
+  { link:'#projects', action:'Side projects', pictures:['/lab/r2/kilo/work/musubi.webp','/lab/r2/kilo/work/scg.webp'] },
+  { link:'#van', action:'See the van', pictures:['/lab/r3/workshop/photo/hero.webp','/lab/r3/workshop/photo/open-doors.webp'] },
+];
+---
+<section class="windows" data-view="0" aria-labelledby="hello">
+  <Nav>
+    <a class="home" href="#top" aria-label="Dawood Kamar, Switzerland">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#d93a1e" d="M0 0h24v24H0z"/>
+        <path fill="white" d="M9.5 4.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" />
+      </svg>
+      <span>Switzerland</span>
+    </a>
+  </Nav>
+  <div class="composition wide">
+    <h1 id="hello">
+      <span class="sr">Dawood Kamar</span>
+      <svg class="first" viewBox="0 0 944 184" fill="currentColor" role="presentation" aria-hidden="true">
+        <path fill-rule="evenodd" d="M2 12h64c53 0 85 32 85 83s-32 83-85 83H2ZM38 44v102h26c34 0 51-19 51-51S98 44 64 44Z"/>
+        <path fill-rule="evenodd" d="M214 51q25 0 39 18V54h33v124h-33v-15q-14 18-39 18c-34 0-58-28-58-65s24-65 58-65Zm7 31c-18 0-31 14-31 34s13 34 31 34 32-14 32-34-14-34-32-34Z"/>
+        <path d="M293 54h35l19 78 20-78h29l20 78 19-78h33l-36 124h-33l-18-71-20 71h-33Z"/>
+        <circle cx="552" cy="94" r="71" stroke="currentColor" stroke-width="27" fill="none"/>
+        <circle cx="728" cy="94" r="71" stroke="currentColor" stroke-width="27" fill="none"/>
+        <path fill-rule="evenodd" d="M873 51q23 0 36 18V12h33v166h-33v-15q-13 18-36 18c-34 0-56-28-56-65s22-65 56-65Zm5 31c-18 0-29 14-29 34s11 34 29 34 31-14 31-34-13-34-31-34Z"/>
+      </svg>
+      <svg class="last" viewBox="0 0 717 184" fill="currentColor" role="presentation" aria-hidden="true">
+        <path d="M2 12h36v69l62-69h45L75 88l73 90h-46l-52-65-12 13v52H2Z"/>
+        <path id="letter-a" fill-rule="evenodd" d="M205 51q25 0 39 18V54h33v124h-33v-15q-14 18-39 18c-34 0-58-28-58-65s24-65 58-65Zm7 31c-18 0-31 14-31 34s13 34 31 34 32-14 32-34-14-34-32-34Z"/>
+        <path d="M292 54h33v15q13-18 37-18 26 0 37 22 14-22 42-22c29 0 46 20 46 49v78h-34v-70q0-26-21-26c-14 0-24 10-24 27v69h-34v-70q0-26-22-26c-14 0-26 10-26 27v69h-34Z"/>
+        <use href="#letter-a" x="350" />
+        <path d="M642 54h33v20q11-24 39-22v35h-6q-32 0-32 34v57h-34Z"/>
+      </svg>
+    </h1>
+    <button class="lens-pair" type="button" aria-label="Change the view through the two o’s in Dawood" disabled>
+      {views.map(({pictures}, i) => (
+        <span class:list={['pair', 'pair-'+i]} hidden={i!==0} aria-hidden="true">
+          <span class="lens">
+            <img src={pictures[0]} alt="" loading={i===0?'eager':'lazy'} />
+          </span>
+          <span class="lens">
+            <img src={pictures[1]} alt="" loading={i===0?'eager':'lazy'} />
+          </span>
+        </span>
+      ))}
+    </button>
+    <button class="change" type="button" disabled>
+      <Icon name="shuffle" size={25} />
+      <span>Change view</span>
+    </button>
+    <div class="about">
+      <div class="captions">
+        <p class="role">{title}</p>
+        <div aria-live="polite" aria-atomic="true">
+        {views.map(({ link,action },i) => (
+          <div class="caption" hidden={i!==0}>
+            {i===0 && <p>I run about 590 live pages. We launched Neo in December 2026 without a broken link.</p>}
+            {i===1 && <p>I look after about 590 live pages, the design system and the demos.</p>}
+            {i===2 && <p>I build AI agents and automations for Musubi and SCG/Sky Group.</p>}
+            {i===3 && <p>I used to fix trucks. Then I built the app I needed to keep track of the work.</p>}
+            <a href={link} class="inline" data-night={link==='#projects' ? '' : undefined}><Icon name={link === '#projects' ? 'moon' : 'down'} /> {action}</a>
+          </div>
+        ))}
+        </div>
+      </div>
+      <button class="start" type="button" data-tour-start hidden>
+        <Icon name="play" size={20} /><span>Tour my work</span>
+      </button>
+    </div>
+  </div>
+  <div class="scenes" aria-hidden="true">
+    <img src="/lab/c/img/lake-800.webp" width="800" height="390" alt="" />
+    <img src="/lab/r3/front/shots/neo-1100.webp" width="1100" height="565" alt="" />
+    <img src="/lab/r2/kilo/work/musubi.webp" width="1200" height="750" alt="" />
+    <img src="/lab/r3/workshop/photo/hero.webp" width="1600" height="900" alt="" />
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.windows')!;
+  const captions = root.querySelectorAll<HTMLElement>('.caption');
+  const pairs = root.querySelectorAll<HTMLElement>('.pair');
+  let view = 0;
+  function changeView(index:number) {
+    view = index;
+    root.dataset.view = String(view);
+    pairs.forEach((pair,i) => pair.hidden = captions[i].hidden = i !== view);
+  }
+  root.addEventListener('reset-view',()=>changeView(0));
+  root.querySelectorAll<HTMLButtonElement>('.lens-pair,.change').forEach(button => {
+    button.disabled = false;
+    button.addEventListener('click',()=>changeView((view+1) % pairs.length));
+  });
+</script>
+<style>
+  .windows{min-height:min(100svh,71rem);display:grid;grid-template-rows:auto 1fr;--sign:var(--accent)}
+  /* Keep the text and its paper on the same contrast pair throughout every view change. */
+  .windows[data-view="1"]{background:#e4f2f6;color:#0c3a4b}
+  .windows[data-view="2"]{background:var(--night);color:#e6f7f5;--sign:var(--gold);--outline:var(--gold)}
+  .windows[data-view="3"]{background:#1e2b38;color:#f7f2e7;--sign:#ffc479;--outline:var(--gold)}
+  .scenes{display:none}
+  .home{justify-content:flex-start;font-weight:490;letter-spacing:-.01em}
+  .home svg{margin-right:.28em}
+  .composition{position:relative;container-type:inline-size;align-self:center;width:min(var(--wide),64rem,113svh);margin-block:clamp(3rem,5vh,6rem) clamp(5rem,9vh,9rem)}
+  h1{position:relative;pointer-events:none;}
+  .first{width:100%}
+  .last{width:75.95%}
+  .lens-pair{position:absolute;top:0;left:49.52%;width:36.57%;aspect-ratio:345/184;display:block;border-radius:5px;}
+  .pair{display:flex;position:absolute;inset:0;justify-content:space-between;align-items:center;padding-top:1.15%}
+  .lens{overflow:hidden;isolation:isolate;position:relative;width:35.65%;aspect-ratio:1;margin-inline:6.65%;border-radius:50%;background:#a1c3de;}
+  .lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pair-0 .lens:first-child img{object-position:31% center}
+  .pair-0 .lens:last-child{background:linear-gradient(#6391c1,#bedcec)}
+  .pair-0 .lens:last-child img{object-fit:contain;width:118%;height:132%;left:-7%;top:5%;max-width:none;}
+  .pair-1 .lens:first-child img{object-position:75% center}
+  .pair-2 .lens:first-child img{object-position:7% center}
+  .pair-3 .lens:first-child img{object-position:80% center}
+  .change{position:absolute;right:1.4%;top:26cqw;width:18%;display:flex;align-items:center;justify-content:center;gap:.55em;font-size:clamp(.95rem,1.4vw,1.12rem);font-weight:480;color:var(--sign);min-height:44px;line-height:1.2;letter-spacing:-.01em;}
+  .change :global(svg){transition:transform .38s}
+  .change:hover :global(svg),.lens-pair:hover + .change :global(svg){transform:rotate(50deg)}
+  .about{margin-top:clamp(2rem,5.5vh,4rem);display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+  .role{font-size:clamp(1.15rem,1.65vw,1.55rem);line-height:1.35;font-weight:485;text-wrap:balance}
+  .caption p{font-size:clamp(1.0625rem,1.25vw,1.25rem);line-height:1.46;margin-top:.82rem;max-width:48ch;}
+  .caption a,.start{min-height:44px;display:inline-flex;align-items:center;gap:.48em;font-size:clamp(1rem,1.4vw,1.125rem);text-decoration:none;font-weight:475;letter-spacing:-.01em}
+  .caption a{margin-top:1.15rem}
+  .start{white-space:nowrap;}
+  .caption a:hover,.start:hover,.change:hover{text-decoration:underline;text-underline-offset:.28em;}
+  .start :global(.icon){fill:var(--sign);color:var(--sign)}
+  @media(prefers-reduced-motion:no-preference){
+    .change:active :global(svg){transform:rotate(180deg)}
+    .pair:not([hidden]) .lens:first-child{animation:exposure .52s cubic-bezier(.18,.8,.2,1) both;}
+    @keyframes exposure{from{clip-path:circle(0 at center)}to{clip-path:circle(51% at center)}}
+  }
+  @media (max-width:890px){.change{top:26cqw;right:0;flex-direction:column;width:21%;}}
+  @media (max-width:700px){
+    .windows{grid-template-rows:auto 1fr auto;}
+    .scenes{display:grid;height:clamp(10rem,25svh,52vw);overflow:hidden;}
+    .scenes img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:cover;opacity:0;transition:opacity .48s;}
+    .windows[data-view="0"] .scenes img:nth-child(1),
+    .windows[data-view="1"] .scenes img:nth-child(2),
+    .windows[data-view="2"] .scenes img:nth-child(3),
+    .windows[data-view="3"] .scenes img:nth-child(4){opacity:1;}
+    .home svg{margin:0}
+    .home span{display:none}
+    .composition{width:calc(100% - 2 * var(--edge));margin-block:2.25rem 2.5rem}
+    .about{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:2.5rem;position:relative}
+    .start{position:absolute;bottom:0;right:0;}
+    .role{font-size:clamp(1.2rem,5.15vw,1.45rem)}.caption p{font-size:1.0625rem;min-height:4.38em}
+    .caption a{margin-top:2rem}
+    .change{top:26cqw;right:-.6%;font-size:.8125rem;letter-spacing:0;line-height:1.2;gap:.3em;text-wrap:balance;width:23.5%}
+    .change :global(svg){width:20px;height:20px;}
+    .lens{width:37%;margin-inline:6%;}
+  }
+</style>

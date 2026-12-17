@@ -1,0 +1,53 @@
+---
+import Note from './Note.astro';
+---
+<section id="work" class="page-width market spread" aria-labelledby="market-title">
+  <div class="lead">
+    <h2 class="chapter" id="market-title">How we go to market</h2>
+    <p class="opening">At Squirro I wear many hats across marketing, sales, sales enablement and product.</p>
+    <p class="prose">I’m on the marketing team. I help decide what we say about Squirro and which campaigns we run. With the product team, I shape what we build for product-led growth.</p>
+    <p class="prose">For Squirro Neo, I wrote the web go-to-market strategy.</p>
+    <Note id="campaigns" label="22 campaign messages">
+      <p>Above the navigation I left room for a single message. Since May 2024 I’ve run 22 messages there, changing the invitation about once a month.</p>
+      <p>For the 14 agent pages, I rewrote the copy as direct answers to the questions people ask.</p>
+    </Note>
+  </div>
+  <div class="decision">
+    <h3>What should a buyer do next?</h3>
+    <p class="prose">When I joined in May 2024, there were several answers. By June I’d cut the site down to one goal. <strong>Book a Demo.</strong></p>
+    <figure class="trend">
+      <svg viewBox="0 0 460 126" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M17 109Q168 92 272 71T442 14V119H17Z" fill="url(#inkwash)"/>
+        <defs><linearGradient id="inkwash" x2="0" y2="1"><stop stop-color="#6c9de3" stop-opacity=".28"/><stop offset="1" stop-color="#6c9de3" stop-opacity=".015"/></linearGradient></defs>
+        <g stroke="#9caebe" stroke-width="1.3" stroke-dasharray="3 5"><path d="M272 71v45m170-98v98" /></g>
+        <path d="M17 109Q168 92 272 71T442 14" stroke="#184dc2" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#184dc2" stroke="white" stroke-width="2"><circle cx="17" cy="109" r="6.7"/><circle cx="272" cy="71" r="6.7"/><circle cx="442" cy="14" r="6.7"/></g>
+      </svg>
+      <dl>
+        <div><dt>Q2 2024</dt><dd>0.6%</dd></div>
+        <div><dt>Q1 2025</dt><dd>2.4%</dd></div>
+        <div><dt>Q3 2025</dt><dd>5.1%</dd></div>
+      </dl>
+      <figcaption>Conversion from page views to form submissions grew to about eight times the rate when I joined.</figcaption>
+    </figure>
+    <Note id="testing" label="What I kept testing">
+      <p>If you’ve come for a demo, you shouldn’t have to look for the form. I moved it above the fold, cleared the navigation off that page and put testimonials beside the form. Eight required fields became two steps. The first asks only for an email address.</p>
+      <p>I kept testing layouts, pictures, headlines, buttons and the form itself. There wasn’t one winning test.</p>
+    </Note>
+  </div>
+</section>
+<style>
+  .market { margin-top:var(--breath); }
+  .decision { padding-top:.4rem; }
+  .decision h3 { max-width:19ch; font-size:clamp(1.7rem,2.6vw,2.35rem); font-weight:575; }
+  .trend { margin-block:2.1rem .4rem; }
+  .trend svg { width:100%; height:clamp(7rem,9.7vw,8rem); }
+  .trend dl { display:flex; justify-content:space-between; position:relative; }
+  .trend dl div { position:relative; text-align:center; }
+  .trend dl div:nth-child(2) { position:absolute; left:59.13%; transform:translateX(-50%); }
+  .trend dt { font-size:clamp(.9rem,1.05vw,1.025rem); color:var(--muted); }
+  .trend dd { position:absolute; left:0; bottom:calc(100% + 2rem); font-size:clamp(1.35rem,2.04vw,2rem); line-height:1; font-weight:580; }
+  .trend dl div:nth-child(2) dd { bottom:calc(100% + clamp(4.25rem,5.1vw,5rem)); }
+  .trend dl div:last-child dd { bottom:calc(100% + clamp(6.6rem,9.25vw,7.8rem)); right:1.3rem; left:auto; color:var(--pen); }
+  figcaption { margin-top:.7rem; color:var(--muted); font-size:clamp(1rem,1.25vw,1.1rem); line-height:1.4; }
+</style>

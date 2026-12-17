@@ -12,3 +12,6 @@ public/bg-short.mp4
 *.pages
 
 public/IMG_8957.PNG
+
+# Crawl scratch from the round 8 studio (49 MB), never committed
+lab/r8/wren/raw/

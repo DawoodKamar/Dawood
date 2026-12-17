@@ -1,0 +1,127 @@
+---
+import { existsSync,statSync } from 'node:fs';
+import { VERSIONS } from '../../../versions';
+import Glyph from '../Glyph.astro';
+import { captions } from './archive';
+const records = VERSIONS.map(({id,route}) => {
+  const file = `public/lab/versions/shots/${id}`;
+  const preview = [390,1440].every(w=>existsSync(`${file}-${w}.webp`));
+  const details = captions.get(id);
+  const date = details?.date ?? (preview ? statSync(file+'-390.webp').mtime.toISOString().slice(0,10) : '');
+  return {id,route,preview,date,line:details?.line || 'Another way to explore my work.'};
+});
+const current = records.findIndex(record => record.id==='r7-kite-v6')+1;
+const total = records.length;
+---
+<div class="history" data-history data-current={current} data-records={JSON.stringify(records)}>
+  <button type="button" class="trigger" data-history-open aria-haspopup="dialog" aria-controls="past-designs" data-need-js>Site history</button>
+  <dialog id="past-designs" aria-labelledby="history-title">
+    <div class="head">
+      <h2 id="history-title">Site history</h2>
+      <button type="button" class="close" autofocus>Close</button>
+    </div>
+    <p>You’re reading version {current} of {total}.</p>
+    <div class="shots">
+      <img alt="Phone preview" width="390" height="844" />
+      <img alt="Desktop preview" width="1440" height="900" />
+    </div>
+    <div class="description" aria-live="polite" aria-atomic="true">
+      <div class="stamp"><output></output><time></time></div>
+      <p></p>
+    </div>
+    <div class="scrub">
+      <button type="button" data-step="-1" aria-label="Earlier version"><Glyph name="back" size={17} /></button>
+      <input type="range" aria-label="Choose a version" min="1" max={total} value={current} />
+      <button type="button" data-step="1" aria-label="Later version"><Glyph name="next" size={17} /></button>
+    </div>
+    <a href="/" data-astro-reload>Open this version</a>
+  </dialog>
+</div>
+<style>
+  .history { display:flex; align-items:center; }
+  .trigger,.close { text-decoration:underline; text-underline-offset:.24em; }
+  button,a { min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; }
+  dialog {
+    margin:auto; width:min(46rem,96%); max-width:none; max-height:92svh;
+    padding:clamp(.95rem,3vw,2.25rem); border:0; border-radius:.85rem;
+    background:#f3f6f9; color:#152437; --accent:#1746ac; overflow:auto; overscroll-behavior:contain; font-size:1rem;
+  }
+  dialog::backdrop { background:rgb(7 14 32/.52); }
+  .head,.scrub,.stamp { display:flex; align-items:center; justify-content:space-between; gap:.625rem; }
+  .head h2 { font-size:clamp(1.4rem,3vw,2rem); }
+  p { color:#415268; }
+  .shots { margin-block:1.25rem 1rem; display:grid; grid-template-columns:1fr 3.25fr; gap:2%; align-items:start; }
+  .shots img { width:100%; height:auto; background:white; border:1px solid #c7d3e1; }
+  .stamp { flex-wrap:wrap; }
+  output { color:var(--accent); font-size:1.125rem; font-weight:640; }
+  time { font-variant-numeric:tabular-nums; }
+  .description p { color:#172f43; margin-block:.35rem .7rem; min-height:3.25em; }
+  .scrub input { width:100%; min-width:0; height:44px; accent-color:#1746ac; cursor:pointer; }
+  .scrub button { border:1px solid #57748d; border-radius:50%; }
+  .scrub button:disabled { opacity:.4; cursor:default; }
+  a { color:var(--accent); }
+  @media(max-width:40rem) {
+    .description p { min-height:4.8em; }
+    time { font-size:.91rem; }
+  }
+</style>
+<script>
+  const area = document.querySelector<HTMLElement>('[data-history]')!;
+  const dialog = area.querySelector('dialog')!;
+  const input = area.querySelector('input')!;
+  const link = area.querySelector('a')!;
+  const out = area.querySelector('output')!;
+  const time = area.querySelector('time')!;
+  const note = area.querySelector<HTMLElement>('.description p')!;
+  const shots = area.querySelector<HTMLElement>('.shots')!;
+  const images = area.querySelectorAll('img');
+  const records: {id:string;route:string;date:string;line:string;preview:boolean}[] = JSON.parse(area.dataset.records!);
+  const steps = area.querySelectorAll<HTMLButtonElement>('[data-step]');
+  const format = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  let opener:HTMLButtonElement;
+  function show() {
+    const n=input.valueAsNumber;
+    const record=records[n-1];
+    out.value='Version '+n;
+    time.dateTime=record.date;
+    time.textContent=record.date ? 'Captured '+format.format(new Date(record.date)) : '';
+    note.textContent=record.line;
+    link.href=record.route;
+    link.textContent=n===Number(area.dataset.current) ? 'Return to this version' : 'Open this version';
+    shots.hidden=!record.preview;
+    if (record.preview) {
+      images[0].src='/lab/versions/shots/'+record.id+'-390.webp';
+      images[1].src='/lab/versions/shots/'+record.id+'-1440.webp';
+    }
+    input.setAttribute('aria-valuetext',out.value+' of '+records.length);
+    steps[0].disabled=n===1;
+    steps[1].disabled=n===records.length;
+  }
+  input.addEventListener('input',show);
+  for(const button of steps) button.addEventListener('click',()=>{
+    input.valueAsNumber+=Number(button.dataset.step);
+    show();
+  });
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-history-open]')) {
+    button.setAttribute('aria-controls',dialog.id);
+    button.addEventListener('click',()=>{
+      opener=button;
+      input.value=area.dataset.current!;
+      show();
+      dialog.showModal();
+      dialog.scrollTop=0;
+    });
+  }
+  link.addEventListener('click',event=>{
+    if (input.value===area.dataset.current && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  area.querySelector('.close')!.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+  dialog.addEventListener('click',event=>{
+    const r=dialog.getBoundingClientRect();
+    if (event.target===dialog && (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)) dialog.close();
+  });
+</script>

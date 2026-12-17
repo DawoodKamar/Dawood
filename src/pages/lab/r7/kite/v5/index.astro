@@ -1,0 +1,83 @@
+---
+import Front from '../../../../../lab/r7/kite/v5/Frame.astro';
+import Lake from '../../../../../lab/r7/kite/v5/Lake.astro';
+import Tour from '../../../../../lab/r7/kite/v5/Tour.astro';
+import Scale from '../../../../../lab/r7/kite/v5/Scale.astro';
+import Details from '../../../../../lab/r7/kite/v5/Details.astro';
+import Experiment from '../../../../../lab/r7/kite/v5/Experiment.astro';
+import Glyph from '../../../../../lab/r7/kite/Glyph.astro';
+import Ending from '../../../../../lab/r7/kite/v5/Ending.astro';
+import { copy } from '../../../../../lab/r7/kite/projects';
+import { base } from '../../../../../lab/r7/kite/v5/site';
+import '../../../../../lab/r7/kite/front.css';
+---
+<Front cover>
+  <main id="main">
+    <Lake />
+    <div data-scene="day">
+      <section id="work" class="scope page-width" aria-labelledby="role">
+        <div>
+          <h2 class="inner-title" id="role">I’m the web team</h2>
+          <p>I joined Squirro in May 2024 to rebuild the site. Today I run <a href="https://www.squirro.com">squirro.com</a>, the interactive demos and the design system.</p>
+          <Details title="How do I do it?">
+            <p>I decide the architecture and write the spec. I direct AI agents to write most of the code, then I test the work and approve what ships.</p>
+          </Details>
+          <Details title="What do my agents check?">
+            <p>Each week my agents audit about 220 pages and draft a report. They check changes on the live site after I deploy them.</p>
+          </Details>
+          <Details title="How did I get Neo ready?">
+            <p>I took a clickable prototype through 79 rounds of review. Before each release I checked every page against the prototype to within two pixels.</p>
+          </Details>
+          <Details title="What changed for mobile readers?">
+            <p>I made lighter templates for the blog. The main content went from taking 6.0 seconds to appear on a phone to 2.7 seconds.</p>
+          </Details>
+          <Details title="What difference has it made?">
+            <p>I cut the path to booking a demo and kept testing the layouts, forms and copy. The share of page views that led to a submission rose from 0.6% in Q2 2024 to 5.1% in Q3 2025.</p>
+          </Details>
+        </div>
+        <Scale />
+      </section>
+      <Tour />
+      <aside class="page-width turn" data-return-here>
+        <a class="action" href="#projects" data-go="night"><Glyph name="moon" size={26}/> See my side projects</a>
+        <p data-need-js>You can also pull the sun down to the lake.</p>
+      </aside>
+    </div>
+    <section class="page-width scope after" data-scene="night" id="more" aria-labelledby="agents">
+      <div>
+        <h2 class="inner-title" id="agents">Behind the sites</h2>
+        <p>I build AI agents and automations for Musubi and SCG/Sky Group. I also build tools to use myself.</p>
+        <Details title="How do I check the agents?">
+          <p>For any decision a model makes, I give it a set of cases to test against. I approve what ships.</p>
+        </Details>
+        <Details title="How does a French call work?">
+          <p>The agent introduces itself as AI, reads back the booking and asks staff to approve by text. In an independent experiment the models passed 52 of 60 test calls, with a median of 1.3 seconds per turn.</p>
+        </Details>
+        <Details title="What else runs on my Mac?">
+          <p>{copy.en.apps.detail}</p>
+          <a class="action" href={base + 'thoughts/'}>My writing</a>
+        </Details>
+        <Details title="How do I release the platform?">
+          <p>Every change has to pass type checks, lint, tests and a build. I also have a browser open every page before release.</p>
+        </Details>
+      </div>
+      <div>
+        <div data-need-js><Experiment project="agents" /></div>
+        <a class="action" data-go="day" href="#day"><Glyph name="sun" size={21} /> Back to my day job</a>
+      </div>
+    </section>
+    <Ending />
+  </main>
+</Front>
+<style>
+  .scope { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:6.5%; align-items:center; margin-top:var(--breath); scroll-margin-top:2rem; }
+  h2 + p { font-size:clamp(1.1rem,1.6vw,1.325rem); margin-block:1rem 1.3rem; }
+  .turn { padding-block:clamp(2rem,6vw,4rem); background:#e8f3fd; text-align:center; }
+  .turn a { font-size:clamp(1.25rem,2vw,1.675rem); gap:.75rem; }
+  .turn p { margin-top:.3rem; color:var(--muted); font-size:1rem; }
+  .after .action { margin-top:1.25rem; }
+  @media (max-width:50rem) {
+    .scope { grid-template-columns:minmax(0,1fr); max-width:35rem; gap:2rem; }
+    .turn { padding-inline:1.375rem; }
+  }
+</style>

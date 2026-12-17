@@ -1,0 +1,204 @@
+---
+// The web build, at its real size: every tile is a page of squirro.com.
+import data from './pages.json';
+const { cols, rows, sections, pages } = data as { cols: number; rows: number; sections: string[]; pages: [number, string][] };
+const dir = '/lab/r8/wren/pages/';
+const site = 'https://www.squirro.com';
+const counter = sections.map(() => 0);
+const tiles = pages.map(([s, path], i) => ({ s, path, i, n: ++counter[s] }));
+const notes = [
+  { id: 'style', say: 'one style guide', body: 'The squirro.com style guide. Every new page starts from it.' },
+  { id: 'neo', say: 'a relaunch in progress', body: 'Squirro Neo launched with 33 rebuilt pages in five weeks, after a 38-page clickable prototype and 79 recorded review rounds. Zero broken links at launch. The new look reaches every page by 2027.' },
+  { id: 'search', say: 'pages that AI search can read', body: 'Structured data on 31 templates, and the site’s first audit of how AI crawlers and answer engines read it. Visibility in AI answers rose from 8.2% to 10.8% in a month.' },
+  { id: 'access', say: 'an accessibility loop', body: 'An audit-and-fix loop took launch pages from 16 critical accessibility errors to 0, and the score from 92 to 97.' },
+  { id: 'chat', say: 'the site’s first AI chat', body: 'It has a renderer that turns streaming AI output into charts and page elements as it arrives.' },
+];
+---
+<section id="web" class="chapter web" aria-labelledby="web-title" data-notes>
+  <div class="page">
+    <h2 class="title" id="web-title">Then I build it</h2>
+    <p class="lead">I am the web team. squirro.com is about 590 live pages, and I run all of it: the pages, the demos, search visibility and the design system.</p>
+  </div>
+
+  <div class="page wall" data-wall>
+    <div class="filters" role="group" aria-label="Show one section of the site" data-need-js>
+      <button type="button" class="word" data-filter="-1" aria-pressed="true">Every page</button>
+      {sections.map((name, s) => <button type="button" class="word" data-filter={s} aria-pressed="false">{name}</button>)}
+    </div>
+    <div class="field">
+      <div class="tiles" role="group" aria-label="Pages of squirro.com. Use the arrow keys to move between them.">
+        {tiles.map(({ s, path, i, n }) => (
+          <button type="button" tabindex={i === 0 ? 0 : -1} data-s={s} data-path={path} aria-pressed="false"
+            aria-label={`${sections[s]}, page ${n}`} style={`--c:${i % cols};--r:${Math.floor(i / cols)}`}></button>
+        ))}
+      </div>
+      <div class="loupe" data-loupe hidden>
+        <a class="shot" href={site} rel="noopener" data-link tabindex="-1" aria-hidden="true">
+          <img width="480" height="360" alt="" data-preview decoding="async" />
+        </a>
+        <p class="where" data-where aria-live="polite"></p>
+        <div class="acts">
+          <a class="word" href={site} rel="noopener" data-link>Open on squirro.com</a>
+          <button type="button" class="word" data-prev>Previous</button>
+          <button type="button" class="word" data-next>Next</button>
+          <button type="button" class="word" data-close>Close</button>
+        </div>
+      </div>
+    </div>
+    <p class="small">Each tile is a real page from squirro.com’s public sitemap, captured in December 2026. <span data-need-js>Press one and it lifts out of the wall.</span> The whole site is about 590 live pages.</p>
+  </div>
+
+  <div class="page noted under">
+    <div class="row">
+      <p>Under those pages:
+        {notes.map((note, i) => (
+          <>{i === notes.length - 1 ? ' and ' : ' '}<button type="button" class="mark" aria-expanded="false" aria-controls={`web-${note.id}`}>{note.say}</button>{i < notes.length - 2 ? ',' : ''}</>
+        ))}.
+        The homepage got shorter too, from 13,080px to 8,309px, with no claims lost.</p>
+      <div class="margin">
+        {notes.map(note => <p class="note" id={`web-${note.id}`}>{note.body}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+<style define:vars={{ cols, rows }}>
+  .lead { margin-top: 1.4rem; }
+  .wall { margin-top: clamp(2rem, 4vw, 3.5rem); --across: 31; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-bottom: .6rem; }
+  .filters .word { color: var(--ink); text-decoration-color: transparent; }
+  .filters .word:hover { text-decoration-color: currentColor; }
+  .filters .word[aria-pressed='true'] { color: var(--pen); text-decoration-color: currentColor; }
+  .field { position: relative; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); gap: 3px; }
+  .tiles button {
+    aspect-ratio: 4 / 3; background-color: var(--wash); border-radius: 1.5px;
+    background-size: calc(var(--cols) * 100%) calc(var(--rows) * 100%);
+    background-position: calc(var(--c) / (var(--cols) - 1) * 100%) calc(var(--r) / (var(--rows) - 1) * 100%);
+    box-shadow: 0 0 0 1px #10263b1f;
+    transition: opacity .25s;
+  }
+  .wall.ready .tiles button, :global(html:not([data-world])) .tiles button { background-image: url('/lab/r8/wren/pages/all.webp'); }
+  .tiles button:hover, .tiles button[aria-pressed='true'] { position: relative; z-index: 1; box-shadow: 0 0 0 2.5px var(--pen); }
+  .tiles button:focus-visible { outline-offset: 2px; z-index: 3; position: relative; }
+  .tiles button.out { opacity: .14; }
+  /* The page that lifts out of the wall. */
+  .loupe {
+    position: absolute; z-index: 5; left: var(--x, 0); top: var(--y, 0); width: min(23rem, 100%);
+    display: grid; gap: .45rem; padding: .55rem .55rem .35rem; background: var(--paper); border-radius: 4px;
+    box-shadow: 0 0 0 1px #10263b33, 0 26px 50px -20px #10263bb3; rotate: -.7deg;
+  }
+  .loupe.peek { pointer-events: none; }
+  .loupe.peek .acts { visibility: hidden; }
+  .shot { display: block; border-radius: 2px; overflow: hidden; background: var(--wash); }
+  .shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+  .where { font: 500 .9375rem/1.3 var(--head); padding-inline: .2rem; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0 1.1rem; padding-inline: .2rem; }
+  .acts .word { font-size: .9375rem; min-height: 40px; }
+  .acts button.word { color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .loupe:not([hidden]) { animation: lift-out .28s cubic-bezier(.3, .8, .25, 1) both; }
+    @keyframes lift-out { from { opacity: 0; scale: .82; } }
+  }
+  .wall > .small { margin-top: 1rem; max-width: 44em; }
+  .under { margin-top: clamp(2.4rem, 5vw, 4rem); }
+  .under .row p { font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); line-height: 1.5; }
+  @media (max-width: 64rem) { .wall { --across: 24; } }
+  @media (max-width: 40rem) {
+    .wall { --across: 16; }
+    .tiles { gap: 2px; }
+    .loupe { width: min(19rem, 100%); }
+  }
+</style>
+<script>
+  for (const wall of document.querySelectorAll<HTMLElement>('[data-wall]')) {
+    const tiles = [...wall.querySelectorAll<HTMLButtonElement>('.tiles button')];
+    const grid = wall.querySelector<HTMLElement>('.tiles')!;
+    const field = wall.querySelector<HTMLElement>('.field')!;
+    const loupe = wall.querySelector<HTMLElement>('[data-loupe]')!;
+    const preview = wall.querySelector<HTMLImageElement>('[data-preview]')!;
+    const where = wall.querySelector<HTMLElement>('[data-where]')!;
+    const links = [...wall.querySelectorAll<HTMLAnchorElement>('[data-link]')];
+    const filters = [...wall.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    let chosen = -1, filter = -1;
+    // After Close, hovering stays quiet until the pointer has really moved on.
+    let quiet: { x: number; y: number } | null = null;
+    const visible = (i: number) => filter < 0 || tiles[i].dataset.s === String(filter);
+    // Put the lifted page beside its tile: below it in the top half of the wall, above it in the bottom half.
+    const place = (i: number) => {
+      preview.src = `/lab/r8/wren/pages/p/${i}.webp`;
+      where.textContent = tiles[i].getAttribute('aria-label');
+      links.forEach(link => { link.href = 'https://www.squirro.com' + tiles[i].dataset.path; });
+      loupe.hidden = false;
+      const tile = tiles[i], width = loupe.offsetWidth, height = loupe.offsetHeight;
+      const x = Math.max(0, Math.min(field.clientWidth - width, tile.offsetLeft + tile.offsetWidth / 2 - width / 2));
+      const below = tile.offsetTop + tile.offsetHeight / 2 < grid.offsetHeight / 2;
+      const y = below ? tile.offsetTop + tile.offsetHeight + 10 : tile.offsetTop - height - 10;
+      loupe.style.setProperty('--x', `${x}px`);
+      loupe.style.setProperty('--y', `${y}px`);
+    };
+    const close = (focus = false) => {
+      loupe.hidden = true;
+      if (chosen >= 0) { tiles[chosen].setAttribute('aria-pressed', 'false'); if (focus) tiles[chosen].focus(); }
+    };
+    const choose = (i: number, focus = false) => {
+      if (chosen >= 0) { tiles[chosen].setAttribute('aria-pressed', 'false'); tiles[chosen].tabIndex = -1; }
+      chosen = i;
+      tiles[i].setAttribute('aria-pressed', 'true'); tiles[i].tabIndex = 0;
+      loupe.classList.remove('peek');
+      place(i);
+      if (focus) tiles[i].focus({ preventScroll: true });
+      // Keep the lifted page on screen without jumping the page about.
+      const box = loupe.getBoundingClientRect();
+      if (box.bottom > innerHeight) scrollBy({ top: box.bottom - innerHeight + 16 });
+      else if (box.top < 0) scrollBy({ top: box.top - 16 });
+    };
+    const pinned = () => chosen >= 0 && tiles[chosen].getAttribute('aria-pressed') === 'true';
+    // Step to the nearest page in a direction, skipping any the filter has dimmed.
+    const walk = (from: number, by: number) => {
+      for (let i = from + by; i >= 0 && i < tiles.length; i += by) if (visible(i)) return i;
+      return from;
+    };
+    const across = () => getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', event => {
+        if (pinned() && chosen === i) { quiet = { x: event.clientX, y: event.clientY }; close(); } else choose(i);
+      });
+      tile.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse' || pinned()) return;
+        if (quiet && Math.hypot(event.clientX - quiet.x, event.clientY - quiet.y) < 60) return;
+        quiet = null;
+        loupe.classList.add('peek');
+        place(i);
+      });
+    });
+    grid.addEventListener('pointerleave', () => { quiet = null; if (!pinned()) loupe.hidden = true; });
+    grid.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && pinned()) { close(true); return; }
+      const step = ({ ArrowRight: 1, ArrowLeft: -1, ArrowDown: across(), ArrowUp: -across() } as Record<string, number>)[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const from = Math.max(chosen, 0);
+      let to = from + step;
+      if (to < 0 || to >= tiles.length) return;
+      if (!visible(to)) to = walk(from, Math.sign(step));
+      choose(to, true);
+    });
+    loupe.addEventListener('keydown', event => { if (event.key === 'Escape') close(true); });
+    wall.querySelector('[data-next]')!.addEventListener('click', () => choose(walk(chosen, 1)));
+    wall.querySelector('[data-prev]')!.addEventListener('click', () => choose(walk(chosen, -1)));
+    wall.querySelector('[data-close]')!.addEventListener('click', event => { const { clientX: x, clientY: y } = event as MouseEvent; quiet = { x, y }; close(true); });
+    filters.forEach(button => button.addEventListener('click', () => {
+      filter = Number(button.dataset.filter);
+      filters.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      tiles.forEach((tile, i) => tile.classList.toggle('out', !visible(i)));
+      if (filter >= 0) choose(tiles.findIndex((_, i) => visible(i)));
+      else if (pinned()) close();
+    }));
+    addEventListener('resize', () => { if (!loupe.hidden && chosen >= 0) place(chosen); });
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      wall.classList.add('ready');
+      observer.disconnect();
+    }, { rootMargin: '700px' }).observe(wall);
+  }
+</script>

@@ -1,0 +1,147 @@
+---
+// juno v2, round 7: "Questions". The headline writes its own detail in, the way an accepted edit arrives.
+// Under it, short answers to the questions a visitor has. A few lines open. Further down the page turns to night.
+import Head from '../../../../../lab/r7/juno/Head.astro';
+import Lines from '../../../../../lab/r7/juno/Lines.astro';
+import Field from '../../../../../lab/r7/juno/Field.astro';
+import Tour from '../../../../../lab/r7/juno/Tour.astro';
+import Posts from '../../../../../lab/r7/juno/Posts.astro';
+import NightBand from '../../../../../lab/r7/juno/NightBand.astro';
+import Contact from '../../../../../lab/r6/juno/Contact.astro';
+import { BASE, TITLE, NAME_AR, LINKS, WORK, BEFORE, ALSO, versionNumber } from '../../../../../lab/r7/juno/content';
+import '../../../../../lab/r7/juno/parts.css';
+import '../../../../../lab/r7/juno/common.css';
+import '../../../../../lab/r7/juno/v2/v2.css';
+
+const v = versionNumber('r7-juno-v2');
+const pick = (ids: string[]) => WORK.filter((l) => ids.includes(l.id));
+const INS = ', about 590 live pages.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="I run the web at Squirro: about 590 live pages, the product demos and the design system. After hours I build AI agents, apps and websites of my own."
+      fonts={['bricolage-latin.woff2']}
+    />
+    <noscript><style>.tour-go, .field-foot, .stars-note { display: none !important; } .ins i { opacity: 1 !important; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="top">
+      <button class="top-name" type="button" data-name data-ar={NAME_AR} data-en="Dawood Kamar" aria-live="polite" title="My name, in the two scripts I write it in">Dawood Kamar</button>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href={LINKS.cv}>CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-text">
+          <h1 class="hello" aria-label={`Hi, I’m Dawood. I run the web at Squirro${INS}`}>
+            <span aria-hidden="true">Hi, I’m Dawood. I run the web at Squirro<span class="ins" data-ins>{[...INS].map((ch) => <i>{ch}</i>)}</span></span>
+          </h1>
+          <p class="role">{TITLE}. Here since May 2024.</p>
+          <p class="hero-next">After hours I build AI agents, apps and sites of my own. <a href="#after">They are further down, after dark.</a></p>
+        </div>
+        <img class="hero-ink" src="/lab/r3/front/portrait-graphite.webp" srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w" sizes="(max-width: 48rem) 62vw, 25rem" width="864" height="1152" fetchpriority="high" alt="Ink portrait of Dawood Kamar, smiling" />
+      </section>
+
+      <section class="block wide" id="work" aria-labelledby="q-run">
+        <h2 id="q-run">How big is “the web at Squirro”?</h2>
+        <p class="block-lead">This big. One mark for each live page of squirro.com.</p>
+        <Field />
+        <div class="block-gap answer"><Lines items={pick(['site', 'relaunch'])} group="run" /></div>
+      </section>
+
+      <section class="block wide" aria-labelledby="q-page">
+        <h2 id="q-page">What does one of those pages look like?</h2>
+        <Tour />
+      </section>
+
+      <section class="block" aria-labelledby="q-done">
+        <h2 id="q-done">What has changed since you joined?</h2>
+        <Lines items={pick(['demos', 'rate'])} group="done" />
+        <p class="also-line">{ALSO}</p>
+      </section>
+
+      <section class="block" aria-labelledby="q-how">
+        <h2 id="q-how">How does one person run all that?</h2>
+        <p class="answer-say">AI agents write most of the code. I manage them the way I would manage a team, and I approve what ships.</p>
+        <Lines items={pick(['team'])} group="how" />
+      </section>
+
+      <NightBand heading="What do you build after hours?" />
+
+      <section class="block" id="writing" aria-labelledby="q-write">
+        <h2 id="q-write">Do you write about it?</h2>
+        <Posts />
+      </section>
+
+      <section class="block" aria-labelledby="q-before">
+        <h2 id="q-before">And before the web?</h2>
+        <Lines items={[BEFORE]} group="before" />
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="q-reach">
+        <h2 id="q-reach">How do I reach you?</h2>
+        <p class="block-lead">There is no public email address. This form comes straight to me.</p>
+        <Contact action={`${BASE}/v2/thanks/`} />
+        <p class="also"><a href={LINKS.cv}>Read the CV</a><a href={LINKS.linkedin}>LinkedIn</a></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar. {TITLE}. Switzerland.</p>
+      <p><a href={LINKS.versions}>This is version {v.n} of this page. The earlier ones are kept.</a></p>
+    </footer>
+
+    <script>
+      import { initLines, initField, initTour, initMoon, initStars } from '../../../../../lab/r7/juno/parts';
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      initLines();
+      initField();
+      initTour();
+      initMoon();
+      initStars(217);
+
+      // the headline's detail is written in, one letter at a time, already tinted
+      const ins = document.querySelector<HTMLElement>('[data-ins]');
+      if (ins) {
+        const letters = [...ins.children] as HTMLElement[];
+        if (calm) ins.classList.add('is-done');
+        else {
+          ins.classList.add('is-writing');
+          letters.forEach((l, i) => setTimeout(() => (l.style.opacity = '1'), 900 + i * 42));
+          const end = 900 + letters.length * 42 + 500;
+          setTimeout(() => ins.classList.add('is-done'), end);
+          // once the tint has faded, the sentence is plain text again
+          setTimeout(() => {
+            ins.classList.remove('is-writing', 'is-done');
+            letters.forEach((l) => l.removeAttribute('style'));
+          }, end + 1800);
+        }
+      }
+
+      // my name, in the two scripts I write it in
+      const name = document.querySelector<HTMLButtonElement>('[data-name]');
+      name?.addEventListener('click', () => {
+        const ar = name.lang !== 'ar';
+        name.textContent = ar ? name.dataset.ar! : name.dataset.en!;
+        name.lang = ar ? 'ar' : 'en';
+        name.dir = ar ? 'rtl' : 'ltr';
+        name.classList.remove('is-written');
+        void name.offsetWidth;
+        name.classList.add('is-written');
+      });
+
+      console.info('You opened the console. No errors in here: a check opens every page before I ship it.');
+    </script>
+  </body>
+</html>

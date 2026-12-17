@@ -1,0 +1,57 @@
+---
+import Contact from './Contact.astro';
+import History from './History.astro';
+import PostList from './PostList.astro';
+import { text as t, linkedin,base } from './site';
+import { initialView, views } from './photos';
+const photo=views[initialView];
+---
+<section id="thoughts" class="page-width closing" aria-labelledby="writing">
+  <div>
+    <h2 class="chapter" id="writing"><a href={base+'thoughts/'}>Thoughts</a></h2>
+    <p>What I learned building the tools I use myself.</p>
+    <a class="action" href={base+'thoughts/'}>All writing</a>
+  </div>
+  <PostList />
+</section>
+<section id="contact" class="page-width closing" aria-labelledby="write">
+  <div>
+    <h2 id="write" class="chapter">Write to me</h2>
+    <p>Curious about something I’ve built? Send me a note or find me on <a href={linkedin}>LinkedIn</a>.</p>
+  </div>
+  <Contact />
+</section>
+<footer class="page-width">
+  <div class="footlinks"><span>Dawood Kamar</span><History /><a href="#top">{t.top}</a></div>
+  <p class="credit" data-credit>
+    <a data-photograph href={photo.link}>{photo.name}</a>
+    by <span data-artist>{photo.author}</span><span data-license>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, colour adjusted and animated.</span>
+  </p>
+</footer>
+<script is:inline define:vars={{views}}>
+  (() => {
+    const key=document.documentElement.dataset.photo;
+    const photo=views[key];
+    if(!photo)return;
+    const credit=document.querySelector('[data-credit]');
+    const link=credit.querySelector('[data-photograph]');
+    link.href=photo.link;
+    link.textContent=photo.name;
+    credit.querySelector('[data-artist]').textContent=photo.author;
+    credit.querySelector('[data-license]').hidden=key==='stack';
+  })();
+</script>
+<style>
+  .closing { display:grid; grid-template-columns:minmax(0, .82fr) minmax(0,1.6fr); gap:2rem 7%; margin-top:var(--breath); scroll-margin-top:3rem; }
+  .closing p { font:400 clamp(1.08rem,1.55vw,1.33rem)/1.54 var(--reading); max-width:29ch; margin-block:1rem .5rem; }
+  .closing p a,.action { color:var(--accent); }
+  .action { text-decoration:underline; text-underline-offset:.25em; }
+  h2 a { text-decoration:none; }
+  h2 a:hover { text-decoration:underline; }
+  footer { padding-block:4rem 2rem; }
+  .footlinks { display:flex; align-items:center; justify-content:space-between; gap:.85rem; font-size:1.03rem; font-weight:520; }
+  .footlinks > a { display:inline-flex; align-items:center; min-height:44px; }
+  .credit { color:var(--muted); font-size:1rem; line-height:1.5; margin-top:1rem; }
+  @media(max-width:47rem) { .closing { grid-template-columns:1fr; row-gap:1.45rem; } .closing p { max-width:38ch; } }
+  @media(max-width:38rem) { .footlinks { font-size:.9rem; gap:.4rem; flex-wrap:wrap; } footer { padding-top:2.5rem; } .credit { max-width:35ch; } }
+</style>

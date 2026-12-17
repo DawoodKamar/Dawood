@@ -1,0 +1,152 @@
+---
+// juno v3, round 7: "One of 590". The first screen shows one real page of squirro.com, then pulls back
+// until it is one mark among about 590. Scale, shown rather than stated.
+import Head from '../../../../../lab/r7/juno/Head.astro';
+import Lines from '../../../../../lab/r7/juno/Lines.astro';
+import Field from '../../../../../lab/r7/juno/Field.astro';
+import Tour from '../../../../../lab/r7/juno/Tour.astro';
+import Posts from '../../../../../lab/r7/juno/Posts.astro';
+import NightBand from '../../../../../lab/r7/juno/NightBand.astro';
+import Contact from '../../../../../lab/r6/juno/Contact.astro';
+import { BASE, IMG, TITLE, LINKS, WORK, BEFORE, ALSO, versionNumber } from '../../../../../lab/r7/juno/content';
+import '../../../../../lab/r7/juno/parts.css';
+import '../../../../../lab/r7/juno/common.css';
+import '../../../../../lab/r7/juno/v3/v3.css';
+
+const v = versionNumber('r7-juno-v3');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="I run the web at Squirro: about 590 live pages, the product demos and the design system. After hours I build AI agents, apps and websites of my own."
+      fonts={['syne-latin.woff2', 'hanken-latin.woff2']}
+    />
+    <noscript><style>.stage-shot, .stage-again, .tour-go, .field-foot, .stars-note { display: none !important; } .stage .field i:first-child { background: var(--field-off); }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="top">
+      <a class="top-name" href={`${BASE}/v3/`}>Dawood Kamar</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href={LINKS.cv}>CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="work" aria-label="Introduction">
+        <div class="hero-text">
+          <img class="hero-ink" src="/lab/r3/front/portrait-graphite-600.webp" width="600" height="800" fetchpriority="high" alt="Ink portrait of Dawood Kamar, smiling" />
+          <div>
+            <h1>I run the web at Squirro.</h1>
+            <p class="role">{TITLE}. Here since May 2024.</p>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <div class="stage" data-stage>
+            <Field first="none" />
+            <img class="stage-shot" data-stage-shot src={`${IMG}/home-1100.webp`} srcset={`${IMG}/home-640.webp 640w, ${IMG}/home-1100.webp 1100w, ${IMG}/home-1800.webp 1800w`} sizes="(max-width: 60rem) 92vw, 48rem" width="1800" height="1000" alt="The squirro.com homepage" />
+          </div>
+          <script is:inline>
+            // the opening starts on the one page; without scripts, or with reduced motion, the settled view stands
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('[data-stage]').classList.add('is-start');
+          </script>
+          <p class="stage-say" aria-live="polite"><span class="say-a">This is one page of squirro.com: the homepage.</span><span class="say-b">It is one of about 590 live pages. I run all of them.</span></p>
+          <button class="stage-again" type="button" data-stage-again hidden>Play that again</button>
+        </div>
+      </section>
+
+      <section class="block wide" aria-labelledby="tour-h">
+        <h2 id="tour-h">One more of those pages, up close.</h2>
+        <Tour />
+      </section>
+
+      <section class="block" aria-labelledby="done-h">
+        <h2 id="done-h">What I’ve delivered across them.</h2>
+        <Lines items={WORK} group="work" />
+        <p class="also-line">{ALSO}</p>
+      </section>
+
+      <NightBand heading="After hours, I build my own." />
+
+      <section class="block" id="writing" aria-labelledby="writing-h">
+        <h2 id="writing-h">Writing</h2>
+        <Posts />
+      </section>
+
+      <section class="block" aria-label="Before the web">
+        <Lines items={[BEFORE]} group="before" />
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Write to me</h2>
+        <p class="block-lead">There is no public email address. This form comes straight to me.</p>
+        <Contact action={`${BASE}/v3/thanks/`} />
+        <p class="also"><a href={LINKS.cv}>Read the CV</a><a href={LINKS.linkedin}>LinkedIn</a></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar. {TITLE}. Switzerland.</p>
+      <p><a href={LINKS.versions}>This page is one of {v.total > v.n ? v.total : v.n} too: it is version {v.n}. The earlier ones are kept.</a></p>
+    </footer>
+
+    <script>
+      import { initLines, initField, initTour, initMoon, initStars, showField } from '../../../../../lab/r7/juno/parts';
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      initLines();
+      initField();
+      initTour();
+      initMoon();
+      initStars(217);
+
+      // the first screen: one real page, then the pull back to all of them
+      const stage = document.querySelector<HTMLElement>('[data-stage]');
+      if (stage) {
+        const wrap = stage.querySelector('[data-field-wrap]');
+        const field = stage.querySelector<HTMLElement>('[data-field]')!;
+        const again = document.querySelector<HTMLButtonElement>('[data-stage-again]')!;
+        let timers: number[] = [];
+
+        // where the capture comes to rest: on the first mark, at the mark's size
+        const measure = () => {
+          const mark = field.firstElementChild as HTMLElement;
+          stage.style.setProperty('--s', String(mark.offsetWidth / stage.offsetWidth));
+        };
+        measure();
+        new ResizeObserver(measure).observe(stage);
+
+        const settle = () => {
+          stage.classList.remove('is-start');
+        };
+        const play = () => {
+          timers.forEach(clearTimeout);
+          showField(wrap, 'none');
+          again.hidden = true;
+          stage.classList.add('is-start', 'no-anim');
+          void stage.offsetWidth;
+          stage.classList.remove('no-anim');
+          timers = [
+            window.setTimeout(settle, 1500),
+            window.setTimeout(() => showField(wrap, 'neo'), 3600),
+            window.setTimeout(() => { again.hidden = false; }, 5200),
+          ];
+        };
+        if (calm) {
+          settle();
+          showField(wrap, 'neo');
+          again.hidden = true;
+        } else play();
+        again.addEventListener('click', play);
+      }
+
+      console.info('You opened the console. No errors in here: a check opens every page before I ship it.');
+    </script>
+  </body>
+</html>

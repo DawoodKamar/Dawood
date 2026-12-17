@@ -1,0 +1,200 @@
+---
+import { sites } from '../site';
+import { freelance, type Exhibit } from './gallery';
+interface Props { project: Exhibit }
+const { project }=Astro.props;
+---
+{project==='run' && <figure class="workpiece run">
+  <svg viewBox="0 0 530 252" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <pattern id="mesh" width="8" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+        <path d="M0 0h1 M4 3.5h1" stroke="#abcff8" stroke-width="1.15" opacity=".55" />
+      </pattern>
+      <linearGradient id="upper" x2=".8" y2=".9"><stop stop-color="#255587"/><stop offset="1" stop-color="#0a2043"/></linearGradient>
+      <linearGradient id="sole" x2="0" y2="1"><stop stop-color="#ffe9b5"/><stop offset="1" stop-color="#d3a963"/></linearGradient>
+    </defs>
+    <g stroke="#89bae4" stroke-width="1.15">
+      <path d="M44 118q-9-1-24 1m62-27H31m47 12H53m27 37H34m41 12H54M85 178H64" />
+      <path d="M262 221q92 5 155 1m-96 8h56m-142-13h-19" opacity=".65"/>
+    </g>
+    <g transform="rotate(7 270 144)">
+      <path d="M108 101Q81 51 89 48t28 43l-2 12M108 92l-9-29" stroke-width="3"/>
+      <path d="M87 140Q99 92 106 80c7-16 17-17 31-4 31 27 48 31 88-10l-7-23q-3-12 14-8l13 15q58 39 98 59 18 8 42 13l50 6q41 5 46 30 11 23-43 34l-302 8q-73-13-49-60Z" fill="url(#upper)" stroke="#c8e6ff" stroke-width="2.7"/>
+      <path d="M113 82q11-2 23 8 42 34 96-30l22 14-56 45-77-1Z" fill="#071c38" stroke="none"/>
+      <path d="M94 124l40-19 91 18 96-9 109 17q30 2 41 18l-65 20-217 4Z" fill="url(#mesh)" stroke="none"/>
+      <path d="M97 109q36-19 80 11l51 44-12 13q-52-23-93-20l-36-9Z" fill="#153458" stroke="#91badd" stroke-width="1.7"/>
+      <path d="M105 118q34-19 70 10l30 24M167 151l-18-14-47-7" stroke="#b0d9fb" stroke-width="1.6" stroke-dasharray="3 5"/>
+      <path d="M135 94q24 19 48 12l25-10M197 137l38 32 32-3-46-46m32-22 60 64m-73-13 24-24 29 28" stroke="#8ebce3" stroke-width="2.2"/>
+      <path d="M208 83q10-18 24-24l99 58-19 14-63-29-29 12" fill="#1e456e" stroke="#bfe0ff" stroke-width="2"/>
+      <path d="M221 75q15-13 18-25m-11 22Q216 5 186 26q-19 17 57 34 19 6 41-31 3-9-7-9-18 1-39 38 0 18-49 22m47-20q41-5 50 7" stroke-width="2.5"/>
+      {Array.from({length:6},(_,i)=><g transform={`translate(${234+i*15},${76+i*8.9})`}>
+        <circle cy="5" r="4.7" stroke="#87aed4" stroke-width="1.4" fill="#091e3f"/>
+        <path d="M0 5q-2-11 15-18" stroke-width="3.5"/>
+      </g>)}
+      <path d="M343 112q-20 7-27 23m34-18-14 22m22-10-13 22m41-21-8 21m11-17q20 5 32 13m-37 15q44-19 83-15" stroke="#97c3eb" stroke-width="1.6"/>
+      <path d="M71 134Q88 156 135 154c44-2 80 21 117 23 67 7 100-45 170-23q33 10 58-4 21 28-20 41-59 18-132 8c-76-11-95 21-149 8L87 188q-25-8-16-54Z" fill="url(#sole)" stroke-width="2.4"/>
+      <path d="M78 161q11 9 39 10l59 5 40 12m75 2q59-29 119-23 24-1 45 4l22-8m-374 20 84 16m162-12q47-6 88 2" stroke="#735537" stroke-width="1.9"/>
+      <path d="M75 181l14 13 27 6 4-6 31 8 1 6 40 8 26-2m67-6q29-7 47-4l12 4 28 1 3-5 16 1 4 5 32-3 2-6 24-2 4-7m-235 21 35-1" stroke-width="3"/>
+      <path d="M196 210l-4-11m25 13 7-15m29 11 16-13m-5-42 20 2" stroke-width="1.7"/>
+    </g>
+    <path d="M441 139q42-9 73 1m-61-11 44-1" stroke-width="1.2" stroke="#89bae4" />
+  </svg>
+  <figcaption class="plan"><span>Week 1</span><span class="weeks" aria-hidden="true">{Array.from({length:28},()=> <i />)}</span><span>Week 28</span></figcaption>
+</figure>}
+{project==='server' && <figure class="workpiece backup">
+  <svg viewBox="0 0 540 195" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+    <g stroke="#9dcdf9"><path d="M159 90h55c44 0 43-54 92-54h70M159 103h215m-215 13h53c46 0 47 52 94 52h69" stroke-dasharray="1 8"/>
+      <rect x="44" y="39" width="115" height="115" rx="19" fill="#102d4f"/>
+      <path d="M55 53h92M55 60h92M55 67h92M59 131h18m-18 8h18M133 130v10"/>
+      <circle cx="102" cy="98" r="15"/><circle cx="102" cy="98" r="6" fill="#ffdb96" stroke="none"/>
+    </g>
+    {[10,76,142].map((y,i)=><g transform={`translate(380 ${y})`} stroke="currentColor">
+      <rect width="120" height="44" rx="6" fill="#0c2546"/>
+      <path d="M13 15h40m-40 7h40m-40 7h40"/>
+      <path d="m83 21 7 8 15-17" stroke-width="4"/>
+      {i>0&&<path d="m-38 16 10 6-10 6" />}
+    </g>)}
+  </svg>
+  <figcaption>Three encrypted backups every night. I’ve tested restoring all three.</figcaption>
+</figure>}
+{project==='mac' && <div class="workpiece dictation" data-dictation data-need-js>
+  <div class="message">
+    <span class="demo-label">Dictation demo <span>Microphone off</span></span>
+    <p aria-live="polite" aria-atomic="true" data-transcript>Hold the key to type a sentence.</p>
+  </div>
+  <button type="button" data-speak aria-label="Hold to try dictation or tap to play the sample">
+    <kbd>⌥</kbd><span data-key-text>Hold or tap to try</span>
+    <span class="sound" aria-hidden="true">{[5,15,24,10,30,16,7,20,28,16,6,13,4].map((h,i)=><i style={`height:${h}px;animation-delay:-${i*.12}s`}/>)}</span>
+  </button>
+</div>}
+{project==='platform' && <figure class="workpiece builds">
+  <div class="bar before" style={`--extent:${707/1628*100}%`}>707</div>
+  <div class="bar">1,628</div>
+  <figcaption>Passing tests, four weeks apart</figcaption>
+</figure>}
+{project==='phone' && <figure class="workpiece calls">
+  <div class="waveform" aria-hidden="true">
+    {Array.from({length:60},(_,i)=><i class:list={{passed:i<52}} style={`height:${12+83*Math.sin(i/60*Math.PI)**2*(.26+.74*Math.cos(i*1.8)**2)}%`}/>)}
+  </div>
+  <figcaption><strong>52 of 60</strong> test calls passed.<br/>The median turn took 1.3 seconds.</figcaption>
+</figure>}
+{project==='sites' && <div class="workpiece websites" data-websites>
+  <div role="group" aria-label="Choose a website" data-need-js>
+    {freelance.map(({id,label},i)=><button type="button" aria-pressed={String(i===0)} data-site={id}>{label}</button>)}
+  </div>
+  <div class="samples" aria-live="polite">
+    {freelance.map(({id,label,story},i)=>
+      <div data-site-image={id} hidden={i!==0}>
+        <p>{story}</p>
+        <a href={sites[id].href}>
+          <img src={sites[id].image+'-1100.webp'} alt={label} width="1100" height={sites[id].height} fetchpriority="low" />
+          <span>Visit {new URL(sites[id].href).hostname} ↗</span>
+        </a>
+      </div>)}
+  </div>
+</div>}
+<style>
+  .workpiece { width:100%; min-height:0; max-height:100%; color:var(--accent); }
+  .workpiece svg { width:100%; height:auto; max-height:calc(100% - 2.25rem); }
+  .run,.backup { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.85rem; }
+  .backup svg { max-height:calc(100% - 4.6rem); }
+  figcaption { color:var(--muted); font-size:clamp(1rem,1.25vw,1.24rem); text-align:center; line-height:1.32; }
+  .plan { width:90%; display:flex; align-items:center; justify-content:center; gap:.85rem; white-space:nowrap; }
+  .weeks { flex:auto; display:flex; justify-content:space-between; align-items:center; }
+  .weeks i,.sound i { width:2px; height:9px; border-radius:2px; background:currentColor; }
+  .weeks i:nth-child(4n+1),.weeks i:last-child { height:18px; color:var(--accent); }
+  .dictation { margin:auto; width:min(100%,30rem); }
+  .message { color:#102d40; background:#edf5fb; border-radius:.6rem; padding:1rem 1.25rem 1.3rem; min-height:8.5rem; }
+  .demo-label { color:#37536b; font:550 .95rem/1.3 var(--font); display:flex; justify-content:space-between; margin-bottom:.6rem; }
+  [data-transcript] { font:400 clamp(1.25rem,2vw,1.55rem)/1.3 var(--reading); }
+  [data-transcript]::after { content:''; display:inline-block; width:2px; height:1em; vertical-align:-.13em; background:#184dc2; margin-left:.16em; }
+  [data-speak] { display:flex; gap:1rem; align-items:center; padding-block:1.2rem .65rem; min-height:54px; width:100%; touch-action:none; user-select:none; -webkit-user-select:none; font-size:1.06rem; font-weight:580; }
+  kbd { display:grid; place-items:center; width:4rem; height:3rem; background:#fff; color:#0b253d; border-radius:.5rem; box-shadow:0 5px #97a9c2,0 9px #07172c; font:500 1.65rem/1 var(--font); }
+  .playing kbd { background:var(--accent); transform:translateY(4px); box-shadow:0 2px #946834; }
+  .sound { margin-left:auto; display:flex; gap:4px; align-items:center; height:32px; }
+  .sound i { background:var(--muted); }
+  .playing .sound i { background:var(--accent); animation:sound .34s ease-in-out infinite alternate; }
+  @keyframes sound { from {transform:scaleY(.3)} to {transform:scaleY(1.1)} }
+  .bar { width:var(--extent,100%); background:var(--accent); color:#081e38; text-align:end; font-weight:660; font-size:1.18rem; padding:.6rem .85rem; }
+  .bar.before { background:#a1bedb; margin-bottom:.58rem; }
+  .builds figcaption { text-align:left; margin-top:.95rem; }
+  .waveform { height:clamp(4rem,11vw,8rem); display:flex; align-items:center; justify-content:space-between; margin-bottom:1.1rem; }
+  .waveform i { width:1%; background:#7893ae; border-radius:1rem; }
+  .waveform i.passed { background:var(--accent); }
+  .calls strong { font-size:1.4em; color:var(--accent); }
+  .websites { display:grid; grid-template-rows:auto minmax(0,1fr); height:100%; }
+  .websites [role=group] { display:flex; justify-content:flex-start; gap:1.65rem; }
+  .websites button { min-height:44px; font-weight:570; font-size:1.06rem; min-width:44px; color:#e3f0ff; }
+  .websites button[aria-pressed=true] { color:var(--accent); text-decoration:underline; text-underline-offset:.3em; }
+  .samples { min-height:0; }
+  .samples > div { display:grid; grid-template-rows:auto minmax(0,1fr); gap:1rem; height:100%; }
+  .samples p { font-size:clamp(1rem,1.24vw,1.18rem); line-height:1.3; color:var(--muted); }
+  .samples a { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; min-height:0; text-decoration:none; }
+  .samples span { display:flex; align-items:center; min-height:36px; font-size:1rem; text-decoration:underline; }
+  .samples img { width:auto; height:auto; max-height:calc(100% - 2.25rem); object-fit:contain; flex:none; outline:1px solid #c9e5ff69; outline-offset:3px; }
+  @media (max-width:45rem) {
+    .workpiece { font-size:1rem; }
+    .run,.backup { gap:.5rem; }
+    .backup svg { max-height:calc(100% - 3.6rem); }
+    .plan { width:100%; font-size:.91rem; }
+    .message { padding:.8rem 1rem; min-height:6.8rem; }
+    [data-transcript] { font-size:1.2rem; }
+    [data-speak] { gap:.75rem; padding-block:1rem .6rem; font-size:1rem; }
+    .sound { gap:3px; }
+    [data-speak] kbd { width:3.2rem; height:2.8rem; }
+    .websites button { font-size:1rem; }
+    .websites [role=group] { gap:1.25rem; }
+    .samples > div { gap:.725rem; }
+    .samples span { font-size:.93rem; }
+  }
+  @media (max-width:45rem) and (max-height:48rem) {
+    .message { min-height:5.9rem; padding:.65rem .85rem; }
+    .demo-label { font-size:.85rem; margin-bottom:.4rem; }
+    [data-transcript] { font-size:1.1rem; }
+    [data-speak] { padding-block:.7rem .4rem; }
+  }
+  :global(html:not([data-world])) .workpiece { height:auto; }
+  :global(html:not([data-world])) .samples > div { display:block!important; margin:1rem 0 2rem; }
+  :global(html:not([data-world])) .samples img { margin-top:1.25rem; }
+</style>
+<script>
+  const dictation=document.querySelector<HTMLElement>('[data-dictation]')!;
+  const key=dictation.querySelector<HTMLButtonElement>('[data-speak]')!;
+  const caption=dictation.querySelector<HTMLElement>('[data-key-text]')!;
+  const paper=dictation.querySelector<HTMLElement>('[data-transcript]')!;
+  const words='I had a list. Most engineers have one.'.split(' ');
+  let timer=0;
+  function run() {
+    clearInterval(timer);
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let cursor=reduce?words.length:1;
+    dictation.classList.add('playing');
+    caption.textContent='Typing the sample…';
+    paper.setAttribute('aria-busy','true');
+    function write(){
+      paper.textContent=words.slice(0,cursor).join(' ');
+      if(cursor++>=words.length){
+        clearInterval(timer);
+        paper.removeAttribute('aria-busy');
+        dictation.classList.remove('playing');
+        caption.textContent='Try it again';
+      }
+    }
+    if(!reduce)timer=window.setInterval(write,220);
+    write();
+  }
+  key.addEventListener('pointerdown',e=>{if(e.button===0)run()});
+  key.addEventListener('click',e=>{if(!e.detail)run()});
+  key.addEventListener('contextmenu',e=>e.preventDefault());
+  const wall=document.querySelector<HTMLElement>('[data-websites]')!;
+  const tabs=[...wall.querySelectorAll<HTMLButtonElement>('[data-site]')];
+  const previews=wall.querySelectorAll<HTMLElement>('[data-site-image]');
+  function showSite(id:string){
+    tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(id===tab.dataset.site)));
+    previews.forEach(site=>site.hidden=site.dataset.siteImage!==id);
+    wall.dispatchEvent(new Event('kite:photo',{bubbles:true}));
+  }
+  tabs.forEach(tab=>tab.addEventListener('click',()=>showSite(tab.dataset.site!)));
+  const requested=new URLSearchParams(location.search).get('project');
+  if(requested&&tabs.some(tab=>tab.dataset.site===requested))showSite(requested);
+</script>

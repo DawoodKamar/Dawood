@@ -1,0 +1,16 @@
+---
+// Three websites launched in 2026 as freelance work, shown as they are: real captures, real addresses.
+import { SITES, IMG } from './content';
+---
+<ul class="sites">
+  {SITES.map((s) => (
+    <li class="site">
+      <a class="site-shot" href={s.href} aria-label={`${s.name}: ${s.domain}`}>
+        <img src={`${IMG}/${s.id}-640.webp`} srcset={`${IMG}/${s.id}-640.webp 640w, ${IMG}/${s.id}-1100.webp 1100w`} sizes="(max-width: 48rem) 92vw, 24rem" width="1100" height="611" loading="lazy" alt={s.alt} />
+      </a>
+      <p class="site-name"><a href={s.href}>{s.domain}</a></p>
+      <p class="site-when">{s.when}</p>
+      <p class="site-say">{s.say}</p>
+    </li>
+  ))}
+</ul>

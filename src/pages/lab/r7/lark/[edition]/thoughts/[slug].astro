@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Reader from '../../../../../../lab/r7/lark/Reader.astro';
+import { editions, getPosts, dateText, base } from '../../../../../../lab/r7/lark/site';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return editions.flatMap(edition => posts.map(post => ({ params:{edition,slug:post.id}, props:{edition,post} })));
+}
+const { edition, post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+---
+<Reader edition={edition} title={post.data.title + ' | Dawood Kamar'} description={post.data.description} article>
+  <article>
+    <p class="meta">
+      <time datetime={post.data.date.toISOString()}>{dateText(post.data.date)}</time>
+      {remarkPluginFrontmatter.minutesRead && <span>{remarkPluginFrontmatter.minutesRead}</span>}
+      {post.data.draft && <strong>Draft</strong>}
+    </p>
+    <h1>{post.data.title}</h1>
+    <div class="prose" data-root={base(edition)}><Content /></div>
+  </article>
+</Reader>
+<script>
+  const prose = document.querySelector<HTMLElement>('.prose[data-root]');
+  prose?.querySelectorAll<HTMLAnchorElement>('a[href^="/thoughts/"]').forEach(a => {
+    a.href = prose.dataset.root + a.pathname.slice(1).replace(/\/?$/, '/');
+  });
+</script>

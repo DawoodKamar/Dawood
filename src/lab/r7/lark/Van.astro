@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+---
+<section id="van" class="van wide" aria-labelledby="before">
+  <div class="road">
+    <div class="plates">
+      <img width="1600" height="900" loading="lazy" src="/lab/r3/workshop/photo/hero.webp" alt="A reconstruction of a service van on a snowy night in Canada" />
+      <img width="1600" height="900" loading="lazy" src="/lab/r3/workshop/photo/open-doors.webp" alt="The open van with tools and drawers, a reconstruction" aria-hidden="true" />
+    </div>
+    <button type="button" aria-expanded="false" aria-controls="work-order" hidden><Icon name="plus" size={20} /><span>Look inside</span></button>
+  </div>
+  <div class="van-copy">
+    <h2 id="before">Why a van?</h2>
+    <p>From 2018 to 2020 I spent most of my time fixing trucks in Canada. My workshop went with me, out to the yards and onto the highway.</p>
+    <div id="work-order">
+      <p>From 2020 to 2024 I mostly worked on the app I’d built to keep my work orders straight. Other mechanics started using it, too.</p>
+      <a href="/lab/r3/workshop/" class="inline">Visit the workshop <Icon name="upRight" /></a>
+    </div>
+  </div>
+</section>
+<script>
+  const van = document.querySelector<HTMLElement>('#van')!;
+  const control = van.querySelector('button')!;
+  const story = van.querySelector<HTMLElement>('#work-order')!;
+  story.hidden = true;
+  control.hidden = false;
+  control.addEventListener('click',()=>{
+    const isOpen = story.hidden;
+    story.hidden = !isOpen;
+    control.setAttribute('aria-expanded',String(isOpen));
+    control.querySelector('span')!.textContent = isOpen ? 'Close the doors' : 'Look inside';
+    van.classList.toggle('open',isOpen);
+    van.querySelectorAll('img').forEach((img,index)=>img.setAttribute('aria-hidden',String(index!==Number(isOpen))));
+  });
+</script>
+<style>
+  .van{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,5vw,5.5rem);align-items:center;margin-block:var(--gap);max-width:72rem}
+  .plates{position:relative;isolation:isolate}
+  .plates img{width:100%;height:auto;}
+  .plates img+img{position:absolute;inset:0;opacity:0;transition:opacity .48s}
+  .open .plates img+img{opacity:1}
+  .road{position:relative;}
+  .road button{position:absolute;bottom:1.1rem;left:1.1rem;background:var(--paper);color:var(--ink);display:flex;align-items:center;gap:.45rem;padding:.65em 1em;font-size:1rem;min-height:44px;}
+  .road button :global(.icon){transition:transform .25s}
+  .open button :global(.icon){transform:rotate(45deg)}
+  .road button:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px var(--ink)}
+  h2{font-size:clamp(2.125rem,4vw,3.25rem)}
+  .van-copy p{margin-top:1em;}
+  .van-copy a{margin-top:.85em;min-height:44px;color:var(--accent);}
+  @media(max-width:840px){
+    .van{grid-template-columns:1fr;max-width:36rem;gap:1.85rem;}
+    .road button{bottom:.8rem;left:.8rem;padding:.5rem .8rem;}
+  }
+</style>

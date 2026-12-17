@@ -1,0 +1,23 @@
+---
+import Demo from '../Experiment.astro';
+import Room from './Room.astro';
+interface Props { project: 'agents' | 'phone' | 'platform' | 'mac' }
+const { project } = Astro.props;
+---
+{project === 'platform' ? (
+  <figure class="builds">
+    <div dir="ltr">
+      <div class="bar before" style={`--extent:${707/1628*100}%`}><span>707</span></div>
+      <div class="bar after"><span>1,628</span></div>
+    </div>
+    <figcaption>Passing tests, four weeks apart</figcaption>
+  </figure>
+) : project === 'mac' ? <Room /> : <Demo home="v3" project={project} />}
+<style>
+  .bar {
+    width:var(--extent,100%); color:#081e38; background:var(--accent); padding:.42rem .8rem;
+    font-size:1.18rem; font-weight:680; text-align:end;
+  }
+  .bar.before { background:#a1bedb; margin-bottom:.52rem; }
+  figcaption { color:var(--muted); font-size:1rem; margin-top:.625rem; }
+</style>

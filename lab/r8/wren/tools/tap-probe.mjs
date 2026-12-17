@@ -1,0 +1,18 @@
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const pw = require('/home/devood/.nvm/versions/node/v24.20.0/lib/node_modules/@playwright/cli/node_modules/playwright-core');
+const b = await pw.chromium.launch();
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const p = await c.newPage();
+await p.goto('http://127.0.0.1:4321/lab/r8/wren/v1/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(1500);
+await p.evaluate(() => { window.__log = []; const l = document.querySelector('[data-switch]'); for (const t of ['pointerdown', 'pointerup', 'click']) l.addEventListener(t, e => window.__log.push(t + ':' + e.detail + ':' + e.pointerType), true); });
+const world = () => p.evaluate(() => document.documentElement.dataset.world + ' ' + location.search);
+await p.evaluate(() => document.querySelector('[data-return-here] [data-go=night]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+await p.waitForTimeout(300);
+await p.tap('[data-return-here] [data-go=night]'); await p.waitForTimeout(3600); console.log('1', await world(), await p.evaluate(() => scrollY));
+await p.tap('.lights button:nth-of-type(6)'); await p.waitForTimeout(900); console.log('light', await world());
+await p.tap('.edges [data-switch]'); await p.waitForTimeout(3600); console.log('2', await world(), await p.evaluate(() => scrollY));
+await p.waitForTimeout(1500); console.log('2b', await world(), await p.evaluate(() => scrollY));
+console.log(await p.evaluate(() => window.__log.join(' ')));
+await b.close();

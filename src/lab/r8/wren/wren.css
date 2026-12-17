@@ -1,0 +1,181 @@
+@font-face {
+  font-family: Excon;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/lab/r8/wren/fonts/excon.woff2') format('woff2');
+}
+@font-face {
+  font-family: Gambetta;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/lab/r8/wren/fonts/gambetta.woff2') format('woff2');
+}
+@font-face {
+  font-family: Gambetta;
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/lab/r8/wren/fonts/gambetta-italic.woff2') format('woff2');
+}
+:root {
+  --paper: #ffffff;
+  --ink: #10263b;
+  --pen: #1a4fc4;
+  --wash: #e9f1fa;
+  --night: #07182f;
+  --lamp: #ffd58a;
+  --quiet: #52677a;
+  /* The current hand: pen by day, lamp by night. */
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.2C18 4.4 34 7.6 52 5.6S84 4.6 99 6.4' fill='none' stroke='%231a4fc4' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --wash-mark: #e9f1fa;
+  --mark: var(--pen);
+  --ground: var(--paper);
+  --rule: #10263b26;
+  --head: Excon, 'Avenir Next', 'Segoe UI', sans-serif;
+  --read: Gambetta, 'Iowan Old Style', Georgia, serif;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --page: 74rem;
+  --measure: 34rem;
+  --breath: clamp(5.5rem, 11vw, 10rem);
+  color-scheme: light;
+  font-synthesis-weight: none;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-world='night'] {
+  --ink: #f4f8ff;
+  --quiet: #b9cde2;
+  --wash: #12294a;
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.2C18 4.4 34 7.6 52 5.6S84 4.6 99 6.4' fill='none' stroke='%23ffd58a' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --wash-mark: #ffd58a24;
+  --mark: var(--lamp);
+  --ground: var(--night);
+  --rule: #cfe2ff33;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, figure, blockquote, ol, ul, dl, dd { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 clamp(1.0625rem, .98rem + .3vw, 1.25rem)/1.58 var(--read);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+h1, h2, h3, h4 { font-family: var(--head); font-weight: 480; line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .06em; }
+a:hover { text-decoration-thickness: .12em; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { border: 0; padding: 0; background: transparent; cursor: pointer; }
+button, a, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; border-radius: 2px; }
+[id] { scroll-margin-block-start: 2rem; }
+::selection { color: var(--ground); background-color: var(--mark); }
+.skip-link {
+  position: fixed; z-index: 30; top: 1rem; inset-inline-start: 1rem; padding: .75rem 1rem;
+  transform: translateY(-200%); background: var(--paper); color: #10263b; font-family: var(--head);
+}
+.skip-link:focus { transform: none; }
+.visually-hidden { position: absolute; height: 1px; width: 1px; clip-path: inset(50%); white-space: nowrap; overflow: hidden; }
+[hidden], astro-dev-toolbar { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Day and night are ordinary consecutive chapters without JavaScript. */
+html[data-world='day'] [data-scene='night'],
+html[data-world='night'] [data-scene='day'],
+html:not([data-world]) [data-need-js] { display: none !important; }
+
+.page { width: min(100% - var(--gutter) * 2, var(--page)); margin-inline: auto; }
+.chapter { margin-top: var(--breath); }
+.title { font-size: clamp(2.125rem, 1.1rem + 4.3vw, 3.875rem); }
+.lead { font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); line-height: 1.45; max-width: 31em; }
+.small { font-size: clamp(.875rem, .85rem + .1vw, .9375rem); line-height: 1.45; color: var(--quiet); font-family: var(--head); font-weight: 400; letter-spacing: 0; }
+/* A margin note in the current hand. */
+.hand { font-style: italic; color: var(--mark); }
+/* Text controls: a word with a drawn underline. */
+.word {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  font: 500 1rem/1.2 var(--head); color: var(--mark); text-decoration: underline;
+  text-decoration-thickness: .09em; text-underline-offset: .32em;
+}
+.word:hover { text-decoration-thickness: .16em; }
+/* Solid controls. */
+.press {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .7rem 1.35rem;
+  background: var(--mark); color: var(--ground); border-radius: .35rem;
+  font: 560 1rem/1.15 var(--head); text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--mark) 55%, black);
+}
+.press:hover { transform: translateY(-1px); box-shadow: 0 3px 0 color-mix(in srgb, var(--mark) 55%, black); }
+.press:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
+.press[disabled] { background: transparent; color: var(--quiet); box-shadow: inset 0 0 0 1.5px var(--rule); cursor: default; transform: none; }
+
+.wren-nav, .wren-nav nav { display: flex; align-items: center; }
+.wren-nav {
+  position: relative; z-index: 3; justify-content: space-between;
+  width: min(100% - var(--gutter) * 2, 89rem); margin-inline: auto;
+  padding-block: clamp(.6rem, 1.6vw, 1.6rem);
+  font: 500 clamp(.875rem, .8rem + .35vw, 1.0625rem)/1.2 var(--head);
+}
+.wren-nav nav { gap: clamp(.85rem, 3vw, 2.75rem); }
+.wren-nav a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.wren-nav a:hover { text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .32em; }
+@media (max-width: 40rem) {
+  .wren-nav nav { gap: clamp(.3rem, 2vw, .8rem); margin-inline-end: -.5rem; }
+}
+@media (forced-colors: active) {
+  button, summary { outline: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+
+/* Margin notes. A phrase underlined in pen is a button. Pressing it writes a
+   note in the margin beside it. Without JavaScript every note is simply there. */
+.noted { display: grid; gap: 1.15em; }
+.noted .row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: .8rem 9%; align-items: start; }
+.noted .row > p, .noted .row > .text { grid-column: 1; max-width: 33em; }
+.noted .margin { grid-column: 2; display: grid; gap: .9rem; align-content: start; }
+.mark {
+  display: inline; padding: .08em .12em .16em; margin: -.08em -.12em -.16em; border-radius: .2em;
+  color: inherit; text-align: inherit;
+  background: var(--stroke) no-repeat 0 100% / 100% .42em;
+  transition: background-color .25s;
+}
+.mark:hover, .mark[aria-expanded='true'] { background-color: var(--wash-mark); }
+.mark::after {
+  content: '+'; display: inline-block; margin-left: .22em; font: 560 .78em/1 var(--head); color: var(--mark);
+  transition: rotate .3s cubic-bezier(.3, .8, .25, 1);
+}
+.mark[aria-expanded='true']::after { rotate: 45deg; }
+.note {
+  position: relative; padding-left: 1.15rem; max-width: 24em;
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem); line-height: 1.5; font-style: italic; color: var(--mark);
+}
+.note::before {
+  content: ''; position: absolute; left: 0; top: .2em; bottom: .2em; width: 2px; border-radius: 2px; background: var(--mark);
+  transform-origin: 50% 0;
+}
+.note a { font-style: normal; font-family: var(--head); font-weight: 500; font-size: .92em; white-space: nowrap; }
+html[data-world] .note:not(.open) { display: none; }
+html:not([data-world]) .mark::after { content: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .note.open { animation: note-in .45s cubic-bezier(.3, .8, .25, 1) both; }
+  .note.open::before { animation: note-rule .5s cubic-bezier(.4, 0, .2, 1) both; }
+  @keyframes note-in { from { opacity: 0; translate: -.5rem 0; } }
+  @keyframes note-rule { from { scale: 1 0; } }
+}
+@media (max-width: 52rem) {
+  .noted .row { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .noted .margin { grid-column: 1; }
+  .noted .margin:not(:has(.open)) { display: none; }
+  html:not([data-world]) .noted .margin { display: grid; }
+}
+
+/* Without JavaScript the night demos are still pictures, so their buttons step aside. */
+html:not([data-world]) [data-thing] button { display: none; }

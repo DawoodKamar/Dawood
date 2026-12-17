@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { cv } from './site';
+---
+<header class="topbar">
+  <slot />
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#thoughts">Thoughts</a>
+    <a href="#contact">Contact</a>
+    <a class="cv" href={cv}>CV <Icon name="upRight" weight={2.15} /></a>
+  </nav>
+</header>

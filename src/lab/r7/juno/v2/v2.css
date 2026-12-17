@@ -1,0 +1,77 @@
+/* juno v2, round 7: "Questions". One family, Bricolage Grotesque. White, ink, and the green of an accepted edit. */
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/lab/r7/juno/fonts/bricolage-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alexandria';
+  src: url('/lab/r7/juno/fonts/alexandria-arabic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+:root {
+  --paper: #ffffff;
+  --ink: #17202e;
+  --muted: #515c6b;
+  --line: #e1e5ea;
+  --line-strong: #8d97a5;
+  --accent: #19703e;
+  --tint: #d9f1de;
+  --field-off: #dde2e8;
+  --field-on: #19703e;
+  --tour-ring: #19703e;
+  --field-bg: #f5f7f9;
+  --field-edge: #7b8593;
+  --send: #17202e;
+  --send-ink: #ffffff;
+  --gutter: 1.25rem;
+  --text: 'Bricolage', 'Alexandria', system-ui, sans-serif;
+}
+body { font: 400 1.0625rem/1.6 var(--text); font-optical-sizing: auto; }
+
+.top-name[lang='ar'] { font-family: 'Alexandria', system-ui, sans-serif; font-weight: 500; font-size: 1.125rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .top-name.is-written { animation: name-ltr 0.9s cubic-bezier(0.5, 0, 0.2, 1) both; }
+  .top-name[lang='ar'].is-written { animation-name: name-rtl; }
+  @keyframes name-ltr { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% -5%); } }
+  @keyframes name-rtl { from { clip-path: inset(-20% 0 -20% 100%); } to { clip-path: inset(-20% -5% -20% -5%); } }
+}
+
+/* ------------------------------------------------------------ first screen */
+.hero { display: grid; gap: 0.5rem; max-width: calc(70rem + 2 * var(--gutter)); margin: 0 auto; padding: 1.75rem var(--gutter) 0; align-content: start; }
+.hello { font-size: clamp(2.125rem, 9.2vw, 4.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.ins i { font-style: normal; }
+.ins.is-writing i { opacity: 0; transition: opacity 0.12s; }
+/* the words arrive already tinted, then the tint fades */
+.ins.is-writing i[style] { background: var(--tint); box-shadow: 0 0.08em 0 var(--tint), 0 -0.08em 0 var(--tint); transition: opacity 0.12s, background-color 1.2s 0.2s, box-shadow 1.2s 0.2s; }
+.ins.is-done i { opacity: 1; background: transparent !important; box-shadow: none !important; }
+.role { margin-top: 1.25rem; font-size: 1.0625rem; font-weight: 500; }
+.hero-next { margin-top: 0.5rem; max-width: 30rem; color: var(--muted); }
+.hero-next a { color: var(--accent); text-underline-offset: 0.22em; }
+.hero-ink { display: block; justify-self: end; width: 62vw; max-width: 19rem; height: auto; margin: 0.5rem -0.5rem 0 0; }
+
+/* ------------------------------------------------------------ questions and answers */
+.block > h2, .night h2 { font-size: clamp(1.75rem, 5.4vw, 2.625rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.block { padding-top: 5rem; }
+.hero + .block { padding-top: 2rem; }
+.answer-say { margin-bottom: 1.25rem; font-size: 1.1875rem; line-height: 1.45; }
+.answer { max-width: 44rem; }
+.lines { --ln-size: 1.1875rem; --ln-weight: 500; }
+.night-sub { font-weight: 600; }
+.ty h1 { font-size: clamp(2rem, 8vw, 3.25rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+  body { font-size: 1.125rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); align-items: center; align-content: center; gap: 2rem; min-height: calc(100svh - 3.75rem); padding-top: 0; padding-bottom: 4rem; }
+  .hero-ink { width: 100%; max-width: none; margin: 0; }
+  .role { font-size: 1.1875rem; }
+  .hero-next { font-size: 1.125rem; }
+  .block { padding-top: 8rem; }
+  .hero + .block { padding-top: 3rem; }
+  .lines { --ln-size: 1.375rem; }
+  .answer-say { font-size: 1.375rem; }
+}

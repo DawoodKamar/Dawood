@@ -1,0 +1,95 @@
+/* Round 7, juno: section styles v2 and v3 share. Colours and type come from each version's variables. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 0 0.5rem; padding: 0.5rem var(--gutter) 0; max-width: calc(var(--page, 70rem) + 2 * var(--gutter)); margin: 0 auto; font-size: 0.9375rem; }
+.top nav ul { display: flex; gap: clamp(0.25rem, 2vw, 1.75rem); }
+.top a, .top-name { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0 0.3rem; text-decoration: none; white-space: nowrap; }
+.top a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.top-name { margin-left: -0.3rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+
+.block { max-width: calc(var(--page, 70rem) + 2 * var(--gutter)); margin: 0 auto; padding: 4.5rem var(--gutter) 0; }
+.block:not(.wide) > * { max-width: var(--col, 44rem); }
+.block > h2 { margin-bottom: 1rem; }
+.block-lead { max-width: 38rem; margin-bottom: 1.75rem; color: var(--muted); }
+.block-gap { margin-top: 2.5rem; }
+.also-line { margin-top: 1.25rem; max-width: 38rem; color: var(--muted); }
+.stars-note { margin-top: 0.25rem; max-width: 38rem; color: var(--muted); }
+
+/* the night band */
+.night {
+  position: relative;
+  margin-top: 5rem;
+  --paper: #081c38;
+  --ink: #eef4fb;
+  --muted: #b3c6da;
+  --line: #213d5c;
+  --line-strong: #6f8cab;
+  --accent: #a9d2ff;
+  --tint: rgba(169, 210, 255, 0.18);
+  --moonlight: #ffe3a6;
+  background: linear-gradient(180deg, #040d1f 0%, #061630 28rem, #081c38 60rem);
+  color: var(--ink);
+}
+.night-stars { position: absolute; inset: 0 0 auto 0; width: 100%; height: min(100%, 46rem); pointer-events: none; }
+.night-in { position: relative; max-width: calc(var(--page, 70rem) + 2 * var(--gutter)); margin: 0 auto; padding: 4rem var(--gutter) 5rem; }
+.night-head { display: grid; gap: 1.5rem; }
+.night-moon { width: min(52vw, 13rem); justify-self: end; }
+.night-moon .moon { filter: brightness(1.12) drop-shadow(0 0 2.2rem rgba(190, 220, 255, 0.28)); }
+.night-name { margin-top: 1rem; max-width: 34rem; font-size: 1.1875rem; line-height: 1.45; }
+.night-phase { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
+.night-sub { margin: 4rem 0 1.5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.night .lines { max-width: 44rem; }
+.night :focus-visible { outline-color: #a9d2ff; }
+
+.sites { display: grid; gap: 2.5rem; }
+.site-shot { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.6); }
+.site-shot img { display: block; width: 100%; height: auto; }
+.site-name { margin-top: 0.9rem; font-weight: 600; }
+.site-name a { color: var(--accent); text-underline-offset: 0.22em; }
+.site-when { font-size: 0.9375rem; color: var(--muted); }
+.site-say { margin-top: 0.4rem; }
+
+.calls { margin: 0.5rem 0 0; max-width: 24rem; }
+.calls-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; }
+.calls-dots i { aspect-ratio: 1; border-radius: 50%; background: var(--moonlight, var(--accent)); }
+.calls-dots i.no { background: none; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.calls figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+
+.post { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.post:last-child { border-bottom: 1px solid var(--line); }
+.post-title { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.post-title a { text-decoration-color: var(--accent); text-underline-offset: 0.22em; }
+.post-say { margin-top: 0.3rem; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; align-items: center; margin-top: 0.45rem; font-size: 0.9375rem; color: var(--muted); }
+.post-meta .draft { color: var(--ink); }
+.posts-all { margin-top: 1rem; }
+.posts-all a, .also a { color: var(--accent); text-underline-offset: 0.22em; }
+.also { display: flex; gap: 1.5rem; margin-top: 1.25rem; }
+.also a, .ty a, .posts-all a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.foot { margin-top: 6rem; padding: 2rem var(--gutter) 2.5rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); text-align: center; }
+.foot p + p { margin-top: 0.4rem; }
+.foot a { text-underline-offset: 0.22em; }
+
+.ty { min-height: 100svh; display: grid; align-content: center; gap: 1rem; padding: 2rem var(--gutter); max-width: 36rem; margin: 0 auto; }
+.ty a { color: var(--accent); text-underline-offset: 0.22em; }
+
+@media (min-width: 48rem) {
+  .top { padding-top: 1rem; font-size: 1rem; }
+  .block { padding-top: 7rem; }
+  .night { margin-top: 8rem; }
+  .night-in { padding-block: 6rem 7rem; }
+  .night-head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; }
+  .night-moon { grid-column: 2; grid-row: 1; width: min(24vw, 18rem); }
+  .night-intro { grid-column: 1; grid-row: 1; }
+  .night-name { font-size: 1.375rem; }
+  .sites { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .foot { margin-top: 9rem; }
+}

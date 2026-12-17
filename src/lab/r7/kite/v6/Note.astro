@@ -1,0 +1,76 @@
+---
+interface Props { id:string; label:string }
+const { id,label }=Astro.props;
+---
+<div class="note" data-ink-note>
+  <noscript><strong>{label}</strong></noscript>
+  <button type="button" data-need-js aria-controls={id} aria-expanded="false">
+    <svg class="pen" viewBox="0 0 25 25" width="23" height="23" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M6.5 9Q13 6 17 4l4 4q-2 4-5 10L2 23 6.5 9ZM17 4l3-3.1 4.2 4.3L21 8m-7-2.5 5.5 5.6M2 23l8.1-8.3" stroke-width="1.6" stroke-linejoin="round" />
+      <circle cx="11.5" cy="13.2" r="2" stroke-width="1.5" />
+    </svg>
+    <span>{label}
+      <svg class="swoop" viewBox="0 0 240 12" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M3 8c42-3 165-8 234-2q-64-2-118 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1" />
+      </svg>
+    </span>
+  </button>
+  <div id={id} role="note" aria-label={label} class="aside">
+    <div class="clip">
+      <div class="body">
+        <svg class="bracket" viewBox="0 0 30 145" preserveAspectRatio="none" aria-hidden="true" fill="none">
+          <path d="M22 3Q7 3 8 13C9 56 4 101 8 134q1 8 18 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/>
+        </svg>
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .note { margin-top:.52rem; }
+  button { display:inline-flex; align-items:center; gap:.64rem; min-height:44px; color:var(--accent); font:560 clamp(1rem,1.26vw,1.17rem)/1.25 var(--font); text-align:left; scroll-margin-top:clamp(1.25rem,12svh,6rem); }
+  button span { position:relative; }
+  .pen { transition:transform .28s; flex:none; }
+  .swoop { position:absolute; inset-inline:0; width:100%; height:.61rem; top:calc(100% - .06rem); overflow:visible; }
+  .swoop path { stroke-dasharray:1; stroke-dashoffset:.47; transition:stroke-dashoffset .45s; }
+  button[aria-expanded=true] .pen { transform:rotate(18deg) translate(-3px,2px); }
+  button:hover .swoop path,button[aria-expanded=true] .swoop path { stroke-dashoffset:0; }
+  .aside { display:grid; grid-template-rows:1fr; transition:grid-template-rows .36s cubic-bezier(.28,.54,.3,1),visibility 0s; }
+  :global(html[data-world]) button[aria-expanded=false] + .aside { grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .27s ease,visibility 0s .27s; }
+  .clip { overflow:hidden; }
+  .body { position:relative; padding:.88rem .3rem .5rem 2.05rem; color:var(--ink); font:400 clamp(1rem,1.3vw,1.13rem)/1.53 var(--reading); max-width:55ch; }
+  .bracket { position:absolute; top:.7rem; left:.12rem; height:calc(100% - 1rem); width:1.55rem; color:var(--accent); }
+  .bracket path { stroke-dasharray:1; }
+  button[aria-expanded=true]+.aside path { animation:draw .43s ease both; }
+  button[aria-expanded=true]+.aside .body { animation:read .28s .09s ease-out backwards; }
+  @keyframes draw { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+  @keyframes read { from {opacity:0;transform:translateX(-.65rem)} to {opacity:1;transform:none} }
+  .body :global(p + p) { margin-top:.7rem; }
+  .body :global(a) { color:var(--accent); }
+</style>
+<script>
+  for (const note of document.querySelectorAll<HTMLElement>('[data-ink-note]')) {
+    const control=note.querySelector('button')!;
+    const body=note.querySelector<HTMLElement>('[role=note]')!;
+    function reveal(visible:boolean) {
+      body.inert=!visible;
+      control.setAttribute('aria-expanded',String(visible));
+      if (!visible) return;
+      // Leave enough room to read the opening lines of a note at the fold.
+      // A button further up the page shouldn't move under the reader's hand.
+      const bottom=control.getBoundingClientRect().bottom;
+      if (bottom>0 && bottom<=innerHeight+22 && innerHeight-bottom<128) {
+        control.scrollIntoView({block:'start'});
+      }
+    }
+    reveal(false);
+    control.addEventListener('click',()=>reveal(control.getAttribute('aria-expanded')!=='true'));
+    note.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && control.getAttribute('aria-expanded')==='true'){
+        e.preventDefault();
+        reveal(false);
+        control.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,22 @@
+---
+const paths = {
+  agents: 'M12 6a4 4 0 1 1 8 0a4 4 0 1 1-8 0 M4 23a4 4 0 1 1 8 0a4 4 0 1 1-8 0 M20 23a4 4 0 1 1 8 0a4 4 0 1 1-8 0 M14 10l-5 9m9-9 5 9M12 23h8',
+  apps: 'M4 7h6l11 18h7M21 7h7',
+  phone: 'M6 4c-2 1-4 4-3 8 2 7 10 15 18 17 4 1 7-2 8-5l-7-6-4 3c-3-1-6-4-7-7l3-4-6-7-2 1z M20 4c5 1 7 4 8 8M20 10c1 0 2 1 2 2',
+  sites: 'M5 5h22q2 0 2 2v18q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM3 11h26M7 8h.1M10 8h.1M7 16h7v7H7zM18 17h6m-6 5h4',
+  platform: 'M3 10l13-7 13 7-13 7z M3 16l13 7 13-7M3 22l13 7 13-7',
+  sun: 'M9 16a7 7 0 1 1 14 0a7 7 0 1 1-14 0M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3',
+  moon: 'M28 19A13 13 0 1 1 13 4a12 12 0 0 0 15 15Z',
+  pen: 'M5 27l2-7L24 3l5 5-17 17-7 2zM20 7l5 5M7 20l5 5',
+  check: 'M5 16l7 7 15-15',
+  loop: 'M6 9a12 12 0 1 1-1 12M5 3v8h8',
+  aglow: 'M16 1Q16 16 30 16Q16 16 16 31Q16 16 2 16Q16 16 16 1Z',
+  next: 'M11 5l11 11-11 11',
+  back: 'M21 5 10 16l11 11',
+};
+interface Props { name: keyof typeof paths; size?: number }
+const { name, size = 24 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  <path d={paths[name]} />
+</svg>

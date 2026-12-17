@@ -1,0 +1,161 @@
+---
+import { projects, type Edition } from './site';
+import ProjectStory from './ProjectStory.astro';
+import Icon from './Icon.astro';
+interface Props { edition: Edition }
+const { edition } = Astro.props;
+const initial = edition === 'v1' ? 'sites' : edition === 'v2' ? 'mac' : 'agents';
+// The lit edge grows from crescent to full as the reader moves along the arc.
+const phases = [
+  'M32 10A22 22 0 0 1 32 54C49 44 49 20 32 10Z',
+  'M32 10A22 22 0 0 1 32 54C40 44 40 20 32 10Z',
+  'M32 10A22 22 0 0 1 32 54Z',
+  'M32 10A22 22 0 0 1 32 54C13 48 13 16 32 10Z',
+  'M32 10A22 22 0 1 1 32 54A22 22 0 1 1 32 10Z',
+];
+const stars = Array.from({length:147},(_,i) => {
+  const d = Math.abs(Math.sin(i * 79.523) * 1283.137);
+  const v = Math.abs(Math.cos(i * 323.4372) * 3.218);
+  return { x:(d%1)*1400, y:(v%1)*900, r:.65+((i * 127)%31)/29, opacity:.22+((i*31)%23)/38 };
+});
+---
+<section id="projects" tabindex="-1" aria-labelledby="after" class:list={['projects','night',edition]} data-start={initial}>
+  {edition === 'v1' && (
+    <svg class="stars" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {stars.map(({x,y,r,opacity},i)=> <circle cx={x} cy={y} r={r} opacity={opacity} fill="white" class:list={{bright:i%9===0}} />)}
+    </svg>
+  )}
+  <div class="night-content wide">
+    <div class="night-head">
+      <h2 id="after">{edition === 'v1' ? 'After hours' : edition === 'v2' ? 'My other keys' : 'Side projects'}</h2>
+      <a href="#top" class="sun" data-day><Icon name="sun" size={20} /> Daylight</a>
+    </div>
+    <p class="invitation">
+      {edition === 'v1' ? 'I build apps for myself, and AI agents and automations for Musubi and SCG/Sky Group.' :
+        edition === 'v2' ? 'I build tools I want on my Mac. I also build AI agents and automations for Musubi and SCG/Sky Group.' :
+        'I build tools for myself, a platform for multiple sites and a phone agent that speaks French.'}
+    </p>
+    <div class="project-list" role="group" aria-label={edition === 'v1' ? 'Choose a side project. Tap or slide across the moons, or use the arrow keys.' : 'Choose a side project'}>
+      {edition === 'v1' && (
+        <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true" class="phase-arc">
+          <path d="M100 73Q500 -1 900 73" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-dasharray="2 5" stroke-linecap="round"/>
+        </svg>
+      )}
+      {projects.map(({key,title,label,icon},index) => (
+        <a class="project-key" href={`#project-${key}`} data-project-key={key} aria-label={title} draggable="false">
+          <span class="glyph">
+            {edition === 'v1' ? (
+              <svg viewBox="0 0 64 64" aria-hidden="true" fill="none">
+                <circle class="halo" cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.15" />
+                <circle cx="32" cy="32" r="22" fill="#1e315f" stroke="#94afe1" stroke-width="1.15" />
+                <path d={phases[index]} fill="currentColor"/>
+                <g fill="#111e48" opacity=".17">
+                  <circle cx="41" cy="23" r="3.75" />
+                  <circle cx="46" cy="30" r="1.8" />
+                  <circle cx="24" cy="39" r="5" />
+                  <circle cx="18" cy="32" r="2" />
+                  <circle cx="31" cy="46" r="2.6" />
+                </g>
+                <path class="glint" d="M53 0Q54 10 62 10Q54 11 53 20Q52 11 44 10Q52 9 53 0Z" fill="currentColor" />
+              </svg>
+            ) : <Icon name={icon} size={31} />}
+          </span>
+          <span>{label}</span>
+        </a>
+      ))}
+    </div>
+    <div class="selected">
+      {projects.map(({key,title}) => (
+        <article id={`project-${key}`} aria-label={title} data-project={key}>
+          <ProjectStory project={key} edition={edition} />
+        </article>
+      ))}
+    </div>
+    <a href="#thoughts" class="to-writing">Thoughts <Icon name="down" size={18} /></a>
+  </div>
+</section>
+<script>
+  import './night';
+</script>
+<style>
+  .projects{position:relative;display:grid;align-items:center;isolation:isolate;min-height:min(100svh,73rem);padding-block:clamp(3.75rem,6.8vw,7rem) clamp(2rem,3.5vw,3.5rem);}
+  .v1{--gold:#ffc746;background:radial-gradient(ellipse at 20% 123%,#314f9a 0%,#162e64 37%,transparent 73%),linear-gradient(155deg,#101c46,#0c1937 90%);}
+  .stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to bottom,#000 0%,#0004 11%,#0004 25%,#000 36%,#0005 60%,#0003 80%,#000 100%);}
+  .night-content{max-width:67rem;}
+  .night-head{display:flex;align-items:center;justify-content:space-between;gap:1em;}
+  .night-head h2{font-size:clamp(2.5rem,5.3vw,4.65rem);}
+  .sun,.to-writing{display:inline-flex;gap:.5em;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;}
+  .sun{font-size:clamp(1rem,1.5vw,1.2rem);color:var(--gold);}
+  .sun:hover,.to-writing:hover{text-decoration:underline}
+  .invitation{margin-top:1.15rem;color:var(--starlight);font-size:clamp(1.1rem,1.6vw,1.43rem);max-width:50ch;line-height:1.47;}
+  .project-list{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;justify-content:space-between;isolation:isolate;margin-block:clamp(2rem,4vw,3.25rem) clamp(2rem,4.35vw,4rem);font-weight:520;}
+  .project-key{text-align:center;display:flex;flex-direction:column;gap:.55rem;align-items:center;justify-content:center;text-decoration:none;min-height:44px;min-width:44px;font-size:clamp(.9375rem,1.28vw,1.175rem);line-height:1.15;color:var(--starlight);}
+  .project-key[aria-pressed=true],.project-key:hover{color:var(--gold);}
+  .project-key[aria-pressed=true] span+span{text-decoration:underline;text-underline-offset:.28em;}
+  .glyph{display:grid;place-items:center;transition:transform .28s cubic-bezier(.2,.65,.4,1.35);}
+  .glyph svg{grid-area:1/1;}
+  .phase-arc{position:absolute;inset:0;width:100%;height:140px;z-index:-1;color:#adc5ed;opacity:.65;}
+  .v1 .project-list{height:140px;margin-block:1.9rem 2rem;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:ew-resize;}
+  .v1 .project-key{margin-top:calc(var(--y) - 33px);justify-self:center;padding-inline:.35em;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;}
+  .v1 .project-key:is(:nth-of-type(1),:nth-of-type(5)){--y:73px}
+  .v1 .project-key:is(:nth-of-type(2),:nth-of-type(4)){--y:45.25px}
+  .v1 .project-key:nth-of-type(3){--y:36px}
+  .v1 .glyph{width:66px;height:66px;}
+  .v1 .glyph svg{width:100%;height:100%;overflow:visible;pointer-events:none;}
+  .v1 .glyph :is(.halo,.glint){opacity:0;transition:opacity .18s;}
+  .v1 .project-key:is(:hover,[aria-pressed=true]) .glyph{transform:scale(1.1);}
+  .v1 .project-key[aria-pressed=true] .glyph :is(.halo,.glint){opacity:1;}
+  .v1 .project-key[aria-pressed=true] .glyph{background:radial-gradient(closest-side,#ffc9584f,transparent);}
+  .v2{background:radial-gradient(ellipse at 40% 27%,#353b46,transparent 75%),#1c1f25;}
+  .v2 .project-list{width:min(100%,38rem);margin:3rem auto 3.8rem;gap:clamp(.45rem,1.15vw,.85rem);}
+  .v2 .project-key{gap:1.25rem;}
+  .v2 .glyph{position:relative;isolation:isolate;aspect-ratio:1.14;width:100%;border-radius:14%;background:linear-gradient(120deg,#555960,#32363f);color:white;box-shadow:inset 0 1px 1px #fff5,0 5px 0 #11131a,0 8px 13px #090b11a6;transition:transform .18s,box-shadow .18s;}
+  .v2 .glyph::before{content:"";position:absolute;z-index:-1;inset:3% 4% 9%;border-radius:13%;background:linear-gradient(145deg,#63676e,#43464b);box-shadow:inset 0 1px 1px #fff4,0 1px 2px #181b2280;}
+  .v2 .project-key:is([aria-pressed=true],:active) .glyph{transform:translateY(4px);background:#af360a;box-shadow:0 2px 0 #882402,0 4px 10px #08090e55;}
+  .v2 .project-key:is([aria-pressed=true],:active) .glyph::before{background:linear-gradient(150deg,#f55120,#d13d08);}
+  .v2 .glyph :global(svg){transform:translateY(-7%);}
+  .v3 .project-list{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;justify-content:space-between;border-block:1px solid #b5d9d455;padding-block:1.2rem;}
+  .v3 .project-key{flex-direction:row;gap:.65rem;}
+  .v3 .glyph :global(svg){width:1.3em;height:1.3em}
+  article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(2.5rem,5vw,5rem);min-width:0;}
+  article+article{margin-top:4rem;}
+  [data-active] article+article{margin:0;}
+  .selected{min-height:23rem;display:grid;align-content:center;}
+  .to-writing{margin-top:2.5rem;color:var(--starlight);font-size:1rem;}
+  @media(prefers-reduced-motion:no-preference){
+    .projects.waking .bright{animation:shimmer 1.3s ease-in-out 3 alternate;}
+    @keyframes shimmer{50%{opacity:.9}}
+    .projects.waking .project-key .glyph svg{animation:wake .8s ease both;}
+    @keyframes wake{from{opacity:.55;transform:rotate(-18deg) scale(.72)}}
+    [data-active] article:not([hidden]){animation:breathe .33s ease;}
+    @keyframes breathe{from{opacity:.65}}
+  }
+  @media(max-width:760px){
+    .projects{padding-block:2.25rem 2rem;align-items:start;min-height:100svh;}
+    .night-content{width:min(var(--wide),31rem);margin-inline:auto;}
+    .night-head{gap:.45rem}
+    .night-head h2{font-size:clamp(1.85rem,8.4vw,2.65rem);}
+    .sun{font-size:.9375rem;}
+    .invitation{font-size:1.0625rem;line-height:1.44;margin-top:.7rem;}
+    .project-key{font-size:clamp(.8125rem,3.36vw,.9375rem);line-height:1.2;gap:.35rem;}
+    .v1 .project-list{margin-block:1.15rem 1.35rem;height:108px;}
+    .v1 .project-key{margin-top:calc(var(--y) * .78 - 24px);padding-inline:0;}
+    .v1 .glyph{height:48px;width:48px;}
+    .v1 .phase-arc{height:109px;}
+    .v1 .project-key span+span,.v2 .project-key span+span{white-space:nowrap;}
+    .v2 .project-list,.v3 .project-list{margin-block:1.75rem 2rem;}
+    .v2 .project-key {gap:.92rem;}
+    .v2 .glyph :global(svg){width:1.62em;height:1.62em;}
+    .v3 .project-list{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding-block:.9rem;}
+    .v3 .project-key{flex-direction:column;gap:.5rem;}
+    .v3 .glyph :global(svg){width:1.65em;height:1.65em;}
+    article{grid-template-columns:minmax(0,1fr);gap:1.45rem;}
+    .selected{min-height:0;align-content:start;}
+    .to-writing{margin-top:1.45rem;}
+  }
+  @media(max-width:390px){
+    .project-list{margin-inline:-.45rem;}
+    .v2 .project-list{width:calc(100% + .9rem);margin-inline:-.45rem;}
+    .v2 .night-head h2{font-size:1.8rem;}
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import Glyph from '../Glyph.astro';
+import Stories from '../Stories.astro';
+import { cv, labels, language, person, type Edition } from '../site';
+import { copy } from '../projects';
+import { words } from './words';
+import Receiver from './Receiver.astro';
+interface Props { home: Edition }
+const { home } = Astro.props;
+const lang = language(home);
+const text = labels[lang];
+const t = copy[lang];
+const dial = ['phone', 'agents', 'apps', 'platform','sites'] as const;
+---
+<section id="projects" data-scene="night" data-picker tabindex="-1" aria-label={t.title}>
+  <header class="kite-nav">
+    <a href="#day" data-go="day" class="home-link"><Glyph name="sun" size={21} />{t.exit}</a>
+    <nav aria-label={text.nav}>
+      <a href="#thoughts">{text.thoughts}</a>
+      <a href="#contact">{text.contact}</a>
+      <a href={cv}>{text.cv}</a>
+    </nav>
+  </header>
+  <div class="station page-width">
+    <div class="device" data-projects-start tabindex="-1">
+      <h1>{t.title}</h1>
+      <p data-need-js>{words[lang].line}</p>
+      <div class="switchboard" data-need-js>
+        <div class="grille" aria-hidden="true"></div>
+        <div class="speaker"><span>{person(home)}</span><span class="lamp" aria-hidden="true"></span></div>
+        <div class="keys">
+          {dial.map(key => (
+            <button type="button" data-project={key} aria-controls={'story-'+key} aria-pressed="false">
+              <Glyph name={key} size={30} />
+              <span>{t[key].label}</span>
+            </button>
+          ))}
+          <a class="hang" href="#day" data-go="day" aria-label={words[lang].back} title={words[lang].back}>
+            <Glyph name="phone" size={26} /><span>{t.exit}</span>
+          </a>
+        </div>
+      </div>
+      <a href="#day" data-go="day" data-need-js class="receiver" aria-label={words[lang].back} title={words[lang].back}>
+        <Receiver suffix="night" />
+      </a>
+    </div>
+    <Stories home={home} />
+  </div>
+</section>
+<style>
+  #projects {
+    --ink:white;
+    --muted:#d3d6e4;
+    --accent:#ffbd81;
+    background:radial-gradient(ellipse 49% 66% at 25% 45%,#464451,var(--night));
+    color:var(--ink);
+    min-height:min(100svh,65rem);
+    padding-bottom:3.25rem;
+  }
+  #projects:lang(ar) { background:radial-gradient(ellipse 49% 66% at 75% 45%,#464451,var(--night)); }
+  .station {
+    --measure:74rem; display:grid; align-items:start;
+    grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr); gap:12%;
+    margin-block-start:clamp(2rem, 6svh, 6rem);
+  }
+  .device { width:min(100%,28rem); margin-inline:auto; text-align:center; }
+  .device h1 { font-size:clamp(2rem,3.5vw,3.35rem); line-height:1.12; font-weight:640; letter-spacing:-.01em; }
+  .device p { margin-block:.55rem 1.85rem; font-size:1rem; color:var(--muted); }
+  .switchboard {
+    background:linear-gradient(133deg,#f9f6ee 0%,#d3cec4 80%);
+    border:1px solid #d7d3cc;
+    border-radius:2.35rem;
+    box-shadow:inset 0 3px 2px #fff, inset 0 -4px 6px #59554666,0 7px #99958b,0 10px #625f5b, 0 18px 32px #0c0a1388,0 28px 74px #0a050e40;
+    padding:clamp(1.125rem,2.1vw,2rem);
+  }
+  .grille {
+    width:32%; height:17px; margin:auto;
+    background:radial-gradient(circle,#252128 1.45px,#6f6c64 1.7px,#fff9 2.03px,transparent 2.7px) 0 0/7.5px 7.5px;
+  }
+  .speaker {
+    min-height:3rem; margin-block:1.2rem 1.35rem;
+    background:linear-gradient(176deg,#3e362b,#25201e 50%,#342620);
+    border:1px solid #5e5c52;
+    border-radius:.55rem;
+    padding:.55rem 1rem;
+    display:flex; justify-content:space-between; align-items:center;
+    color:#ffcf91;
+    font-size:1.15rem;
+    font-weight:530;
+    box-shadow:inset 0 4px 8px #0008,0 2px 1px #fff;
+    text-shadow:0 0 12px #ffc88475;
+  }
+  .lamp { width:10px; height:10px; border-radius:50%; background:#ffbe74; box-shadow:0 0 5px #ff962e,0 0 16px #ff832b; }
+  .keys { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem .7rem; padding:.05rem 0 .45rem;}
+  .keys button, .hang {
+    border-radius:.85rem;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:.5rem;
+    min-height:clamp(4.7rem,6.8vw,6.5rem);
+    background:linear-gradient(180deg,#f9f8f4,#eae8e0);
+    box-shadow:0 4px #aaa69d,0 6px #76736a,0 8px 5px #19171555,inset 0 2px 1px white,inset 0 -2px 3px #6f65573b;
+    color:#20222a;
+    font-weight:620;
+    font-size:clamp(.8125rem,1.13vw,.975rem);
+    line-height:1.15;
+    padding:.55rem .24rem;
+    transition:transform .105s,box-shadow .105s;
+    text-decoration:none;
+  }
+  .keys span { text-wrap:balance; }
+  .keys button[aria-pressed=true], .keys button:active, .hang:active {
+    transform:translateY(4px);
+    box-shadow:0 2px #736558,inset 0 2px 4px #47200d38,0 3px 2px #21171245;
+  }
+  .keys button[aria-pressed=true] { background:#ffd293; color:#572409; }
+  .keys :is(a,button):focus-visible { outline-color:#174ec6; outline-offset:3px; }
+  .hang { background:linear-gradient(#d43718,#ac1d0c); color:white; box-shadow:0 4px #811a0c,0 6px #63140a,0 8px 5px #19171555,inset 0 2px 3px #ffc79266; }
+  .hang :global(svg) { transform:rotate(135deg); }
+  .receiver { display:block; width:61%; margin:1.7rem auto 0; transform:rotate(-6deg); filter:drop-shadow(0 10px 6px #0005); }
+  .station :global(.stories) { padding-block-start:clamp(3.75rem, 7vw,7rem); }
+  @media (max-width:58rem) {
+    .station { gap:6%; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); }
+    .keys { gap:.95rem .48rem; }
+  }
+  @media (max-width:48rem) {
+    .station { display:block; max-width:34rem; margin-top:1.25rem; }
+    .device { max-width:24rem; }
+    .device p { margin-block:.35rem 1.4rem; }
+    .switchboard { padding:1rem; border-radius:1.6rem; }
+    .speaker { min-height:2.5rem; font-size:1rem; margin:.55rem 0 1rem; padding-block:.35rem; }
+    .grille { height:8px; }
+    .keys button, .hang { min-height:4.2rem; gap:.34rem; font-size:.8125rem; }
+    .keys :global(svg) { width:23px; height:23px; }
+    .receiver { display:none; }
+    .station :global(.stories) { padding-top:3.1rem; }
+  }
+  .device h1:lang(ar), .keys :lang(ar) { line-height:1.5; letter-spacing:normal; }
+</style>

@@ -1,0 +1,57 @@
+---
+import { text, base } from './site';
+import Signature from './Signature.astro';
+---
+<form name="contact" method="POST" data-astro-reload data-netlify="true" netlify-honeypot="bot-field" action={base+'thanks/'}>
+  <input type="hidden" name="form-name" value="contact" />
+  <label hidden>Leave this field empty<input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  <div class="address">
+    <span>To</span><Signature signoff />
+    <svg class="flight" viewBox="0 0 235 87" width="235" height="87" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 52c35-43 103-8 72 15-29 22-38-16 4-28 37-11 67 18 98-7" stroke-width="1.8" stroke-dasharray="3 6"/>
+      <path d="M166 19Q193 18 229 4L199 57l-7-20-17 6 7-12-16-12Z" fill="#f7fbff" stroke-width="2.3"/>
+      <path d="M182 31 229 4 192 37l-17 6Z" fill="#b8d5f6" stroke-width="1.9"/>
+    </svg>
+  </div>
+  <label>Your name<input autocomplete="name" name="name" dir="auto" required /></label>
+  <label>Your email<input type="email" autocomplete="email" name="email" dir="ltr" required /></label>
+  <label class="message">Your message<textarea name="message" dir="auto" required rows="4"></textarea></label>
+  <button type="submit">{text.send}
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true">
+      <path d="m2 9 20-7-7 20-4-9-9-4Zm9 4L22 2" />
+    </svg>
+  </button>
+</form>
+<style>
+  form {
+    display:grid; grid-template-columns:1fr 1fr; gap:1.05rem 1.4rem;
+    --accent:var(--pen); color:#102d40; background:#edf5fb;
+    padding:clamp(1.3rem,3.5vw,3.25rem); border-radius:.375rem;
+    box-shadow:0 1px 1px #102d4024, 0 18px 38px -28px #0a2b4e7d;
+    position:relative;
+  }
+  form::before { content:''; position:absolute; top:0; inset-inline:0; height:5px; border-radius:.375rem .375rem 0 0; background:repeating-linear-gradient(-55deg,#2558b3 0 11px,transparent 11px 24px,#94badc 24px 35px,transparent 35px 48px); }
+  .address { grid-column:1/-1; display:flex; align-items:center; gap:1.1rem; font-size:1rem; font-weight:550; padding-block:.25rem .85rem; }
+  .address :global(.letters) { color:var(--pen); width:min(12.5rem,47%); }
+  .flight { margin-left:auto; width:min(38%,13.5rem); height:auto; color:var(--pen); }
+  label { display:grid; min-width:0; gap:.35rem; font-size:1rem; font-weight:560; }
+  input,textarea {
+    width:100%; min-width:0; min-height:3.1rem; padding:.7rem .85rem;
+    border:1px solid #768ea3; border-radius:.22rem; background:white;
+    color:#102d40; font-size:1.08rem; font-weight:440; appearance:none;
+  }
+  input:focus,textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .message { grid-column:1/-1; }
+  textarea { font:400 1.12rem/2rem var(--reading); background:white repeating-linear-gradient(transparent 0 calc(2rem - 1px),#e0eaf4 calc(2rem - 1px) 2rem) 0 .7rem; resize:vertical; min-height:8rem; }
+  button { display:flex; align-items:center; justify-content:center; gap:.9rem; grid-column:1/-1; justify-self:end; min-height:3.15rem; padding:.7rem 1.15rem; font-size:1.055rem; font-weight:570; background:var(--pen); color:white; border-radius:.25rem; }
+  button:hover { background:#083b9d; }
+  button svg { transition:transform .25s; }
+  button:hover svg { transform:translate(2px,-2px); }
+  @media(max-width:37rem) {
+    form { grid-template-columns:1fr; gap:1rem; }
+    .address { gap:.7rem; padding-bottom:.45rem; }
+    .address :global(.letters) { width:49%; }
+    .flight { width:32%; }
+    button { justify-self:stretch; }
+  }
+</style>

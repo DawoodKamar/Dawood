@@ -1,0 +1,184 @@
+---
+// juno, round 8, v1: "The pen keeps going".
+// Day side: go-to-market decisions marked up in pen, the Demo Center, the site map, how I work, how I got here.
+// Night side (lower the sun): six side projects, led by what interests him.
+import '../../../../../lab/r8/juno/juno.css';
+import Head from '../../../../../lab/r8/juno/Head.astro';
+import Signature from '../../../../../lab/r8/juno/Signature.astro';
+import Market from '../../../../../lab/r8/juno/Market.astro';
+import Demo from '../../../../../lab/r8/juno/Demo.astro';
+import SiteMap from '../../../../../lab/r8/juno/SiteMap.astro';
+import Noted from '../../../../../lab/r8/juno/Noted.astro';
+import Night from '../../../../../lab/r8/juno/Night.astro';
+import Letter from '../../../../../lab/r8/juno/Letter.astro';
+import { BASE, IMG, LINKS, METHOD, PATH, STOPS, TITLE, getPosts, fmtDate } from '../../../../../lab/r8/juno/content';
+
+const posts = await getPosts();
+---
+<!doctype html>
+<html lang="en" data-side="day">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="I help decide how Squirro goes to market, what it says and what it asks a buyer to do. Then I build it, across about 590 live pages."
+    />
+    <script is:inline>
+      // Set the side before first paint so a shared night link opens at night.
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        var night = /[?&]side=night/.test(location.search) || /^#(stops|running|server|mac|platform|phone|sites)$/.test(location.hash);
+        if (night) r.dataset.side = 'night';
+      })();
+    </script>
+    <noscript>
+      <style>
+        .night-only { display: revert !important; }
+        .note[hidden], .player-cap[hidden], .map-fig[hidden], .flow-lines[hidden] { display: block !important; }
+        .lake-switch, .lake-arrow, .player-ctl, [data-fix-go], [data-flow-go], [data-speed-go], .dictate, .shot-switch, .relaunch, .flow-say { display: none !important; }
+        .shot-frame { aspect-ratio: auto !important; display: grid; gap: .75rem; container-type: normal !important; }
+        .shot-plane .scrawl { left: auto !important; right: 4%; }
+        .lights { display: none !important; }
+        .shot-plane { position: static !important; width: 100% !important; visibility: visible !important; opacity: 1 !important; }
+        .player-frame { aspect-ratio: auto !important; display: grid; gap: .75rem; container-type: normal !important; }
+        .player-plane { position: static !important; width: 100% !important; visibility: visible !important; opacity: 1 !important; }
+        .player-go { display: none; }
+        .night-band { background: #071a33; color: #eaf1fa; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the work</a>
+
+    <header class="top">
+      <a class="top-where" href="#top" aria-label="Dawood Kamar, Switzerland. Back to the top">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect width="16" height="16" rx="2.5" fill="#d52b1e" /><path d="M6.5 3.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="#fff" /></svg>
+        Switzerland
+      </a>
+      <nav class="top-nav" aria-label="Main">
+        <a class="day-only" href="#market">Work</a>
+        <a class="day-only wide-only" href="#demos">Demos</a>
+        <a class="night-only" href="#stops">Projects</a>
+        <a class="wide-only" href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+        <a href={LINKS.cv}>CV</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="first" id="top" aria-label="Introduction">
+        <div class="who">
+          <img class="who-face day-only" src="/lab/r3/front/portrait-graphite-600.webp" srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 1200w"
+            sizes="(min-width: 60rem) 26rem, 14rem" alt="Ink portrait of Dawood Kamar, smiling, looking to the left" width="600" height="750" fetchpriority="high" />
+          <div class="who-text">
+            <Signature />
+            <div class="who-day day-only">
+              <p class="who-title">{TITLE}</p>
+              <p class="who-line">I help decide how Squirro goes to market: what it says, and what it asks a buyer to do. Then I build it.</p>
+            </div>
+            <div class="who-night night-only">
+              <p class="who-title">After work I build things I want to use.</p>
+              <p class="who-line">Six side projects, none of them for the day job. Pick a light on the shore.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lake" data-lake>
+          <img class="lake-img lake-day" src={`${IMG}/lake-day-1200.webp`} srcset={`${IMG}/lake-day-1200.webp 1200w, ${IMG}/lake-day-2000.webp 2000w, ${IMG}/lake-day-3000.webp 3000w`}
+            sizes="(max-aspect-ratio: 3/2) 180vw, 100vw" alt="Lake Zurich on a clear day, looking across the water to the shore and the wooded hill behind it" width="3000" height="1550" fetchpriority="high" />
+          <img class="lake-img lake-night" src={`${IMG}/lake-night-1200.webp`} srcset={`${IMG}/lake-night-1200.webp 1200w, ${IMG}/lake-night-2000.webp 2000w, ${IMG}/lake-night-3000.webp 3000w`}
+            sizes="(max-aspect-ratio: 3/2) 180vw, 100vw" alt="" width="3000" height="1550" loading="lazy" decoding="async" />
+          <div class="lake-warm" aria-hidden="true"></div>
+          <div class="lake-sky">
+            <div class="sun" data-sun role="slider" tabindex="0" aria-orientation="vertical" aria-label="The sun. Lower it for my side projects"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Day: the day job"><span></span></div>
+          </div>
+          <svg class="lake-arrow day-only" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 14C38 2 82 6 104 34" pathLength="1" /><path d="M92 30L105 36L107 21" pathLength="1" /></svg>
+          <button type="button" class="lake-switch" data-switch>
+            <span class="day-only">Lower the sun <small>for my side projects</small></span>
+            <span class="night-only">Raise the sun <small>back to the day job</small></span>
+          </button>
+          <nav class="lights night-only" aria-label="Side projects">
+            {STOPS.map((s, i) => <a href={`#${s.id}`} style={`--i:${i}`} aria-label={s.light}><i aria-hidden="true"></i><span class="l-full" aria-hidden="true">{s.light}</span><span class="l-short" aria-hidden="true">{s.short}</span></a>)}
+          </nav>
+        </div>
+      </section>
+
+      <div class="day-only" data-day>
+        <Market />
+        <Demo />
+        <SiteMap />
+
+        <section class="sec method" id="method" aria-labelledby="method-h">
+          <h2 class="sec-h" id="method-h">How one person runs all of it</h2>
+          <Noted notes={METHOD} open="m-roles" class="manifesto">
+            <p>I manage AI agents the way I would manage a team. I write the spec and decide the architecture. They do the work.</p>
+            <p>Every agent has a job. A change to the website passes through <span class="pen" role="button" tabindex="0" data-note="m-roles">nine roles</span> before it reaches me.</p>
+            <p>Autonomy is earned behind gates: tests, <span class="pen" role="button" tabindex="0" data-note="m-pages">a check that opens every page</span> before a release, and evaluation sets for anything a model decides.</p>
+            <p>The AI proposes. A person applies. <span class="pen" role="button" tabindex="0" data-note="m-ships">I approve what ships.</span></p>
+            <p>The playbook is written down, in <span class="pen" role="button" tabindex="0" data-note="m-skills">about 20 skills</span>. Mistakes go into it. After <span class="pen" role="button" tabindex="0" data-note="m-outage">a 37-minute outage</span> I added the check that would have caught it.</p>
+            <p>Every week the agents <span class="pen" role="button" tabindex="0" data-note="m-audit">audit about 220 pages</span> and draft the report. I read it.</p>
+            <p>The limit, said out loud: agents write most of my code. I specify it, direct it, test it and ship it.</p>
+          </Noted>
+        </section>
+
+        <section class="sec path" id="path" aria-labelledby="path-h">
+          <h2 class="sec-h sec-h-small" id="path-h">How I got here</h2>
+          <Noted notes={PATH} class="lead">
+            <p>
+              Sideways. <span class="pen" role="button" tabindex="0" data-note="p-chem">A chemistry degree</span>, then
+              <span class="pen" role="button" tabindex="0" data-note="p-haz">hazardous-waste field work</span>, then
+              <span class="pen" role="button" tabindex="0" data-note="p-shop">a truck workshop on wheels</span>, where I built a work-order app to run my own jobs and ended up writing software for a living. Squirro since May 2024.
+            </p>
+          </Noted>
+        </section>
+      </div>
+
+      <div class="night-only night-band" data-night>
+        <Night />
+      </div>
+
+      <section class="sec writing" id="writing" aria-labelledby="writing-h">
+        <h2 class="sec-h sec-h-small" id="writing-h">Writing</h2>
+        <ul class="posts">
+          {posts.map((p) => (
+            <li class="post">
+              <p class="post-title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</p>
+              <p class="post-say">{p.description}</p>
+              <p class="post-meta">
+                <time datetime={p.date.toISOString().slice(0, 10)}>{fmtDate(p.date)}</time>
+                {p.minutes && <span>{p.minutes}</span>}
+                {p.draft && <span class="draft">Draft</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p class="posts-all"><a href={LINKS.thoughts}>All thoughts</a></p>
+      </section>
+
+      <section class="sec contact" id="contact" aria-labelledby="contact-h">
+        <h2 class="sec-h" id="contact-h">Write to me</h2>
+        <div class="contact-grid">
+          <Letter action={`${BASE}/thanks/`} />
+          <div class="contact-also">
+            <p>If you are hiring for marketing, growth or go-to-market, or you want to know how any of this was done, I would like to hear from you.</p>
+            <p class="contact-links"><a href={LINKS.cv}>Read the CV</a><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <Signature as="p" />
+      <p class="foot-line">Dawood Kamar. {TITLE}. Switzerland.</p>
+      <p class="foot-small">
+        Lake photograph: <a href={LINKS.photo} target="_blank" rel="noopener">Jean Housen, Wikimedia Commons</a>, CC BY-SA 4.0, cropped. The night view is the same photograph, darkened and lit for this page.
+      </p>
+      <p class="foot-small"><a href={LINKS.versions}>Every version of this site</a></p>
+    </footer>
+
+    <script>
+      import '../../../../../lab/r8/juno/juno.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+// The meeting transcriber's accuracy by room, on a full 0 to 100% scale. The glass-walled room is the hard case.
+const rooms = [
+  { name: 'Normal rooms', a: 90, b: 95 },
+  { name: 'A glass-walled room', a: 64, b: 90 },
+];
+---
+<figure class="rooms">
+  <div class="rooms-rows" role="img" aria-label="Transcriber accuracy: 90 to 95% in normal rooms, 64 to 90% in a glass-walled room">
+    {rooms.map((r) => (
+      <div class="room">
+        <span>{r.name}</span>
+        <span class="room-n">{r.a} to {r.b}%</span>
+        <div class="room-bar"><i style={`--a:${r.a};--b:${r.b}`}></i></div>
+      </div>
+    ))}
+  </div>
+  <figcaption>How accurate the transcriber is, by room. Glass walls are the hard case.</figcaption>
+</figure>

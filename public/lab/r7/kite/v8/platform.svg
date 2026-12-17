@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 155" width="500" height="155" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="cool"><stop stop-color="#d3e9ff"/><stop offset=".18" stop-color="#9dd3ff" stop-opacity=".69"/><stop offset=".55" stop-color="#8ac2f9" stop-opacity=".19"/><stop offset="1" stop-color="#5ca7ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm"><stop stop-color="#fff6cb"/><stop offset=".17" stop-color="#ffdf8d" stop-opacity=".83"/><stop offset=".52" stop-color="#ffcd79" stop-opacity=".3"/><stop offset="1" stop-color="#ffb65e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g stroke="#83bdee" stroke-width="2">
+    <path d="M17 103Q55 98 144 100l-35 2M51 113l47-1m-24 13 21-2-12 3m-8 10 16-1m-12 10h7"/>
+    <path d="m18 115 21-1m76-2 43-2m31 4 53-1m-102 10 17-1m124-11 32-1m141 0 29-1m-253 18 42-1m35 10 27-1" opacity=".55"/>
+  </g>
+  <g stroke="#ffda90" stroke-width="2.6">
+    <path d="M285 103q86-7 200-5l-49 4m-123 13 36-2m83-2 18 1m-79 3 26-1-23 3m-2 10 34-2m-21 4-11 1m4 9 18-1m-12 10h4"/>
+    <path d="M158 62C205 94 252 84 279 34m-25 7 26-9-1 27" stroke-width="3.9"/>
+  </g>
+  <circle cx="81" cy="100" r="34" fill="url(#cool)"/><circle cx="81" cy="100" r="5" fill="#ebf8ff"/>
+  <circle cx="386" cy="98" r="47" fill="url(#warm)"/><circle cx="386" cy="98" r="6.3" fill="#fffae2"/>
+  <path stroke="#ffdd91" stroke-width="2.6" d="m376 88-7-9m17 3-1-9m13 14 7-9"/>
+</svg>

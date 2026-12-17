@@ -1,0 +1,13 @@
+---
+import Reader from '../../../../../../lab/r7/lark/Reader.astro';
+import Posts from '../../../../../../lab/r7/lark/Posts.astro';
+import { editions } from '../../../../../../lab/r7/lark/site';
+export function getStaticPaths() {
+  return editions.map(edition => ({ params:{edition}, props:{edition} }));
+}
+const { edition } = Astro.props;
+---
+<Reader edition={edition} title="Thoughts by Dawood Kamar" description="On the tools I use, the tests I write and what happens when I take them into a real room.">
+  <h1>Thoughts</h1>
+  <Posts edition={edition} all />
+</Reader>

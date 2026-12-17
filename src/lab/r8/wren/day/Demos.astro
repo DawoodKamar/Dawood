@@ -1,0 +1,182 @@
+---
+// The Demo Center: what it is, why it exists, and a short replay of a real
+// guided demo, built from captures of the live thing.
+import { ring, tick } from './pen';
+const dir = '/lab/r8/wren/demo/';
+const real = 'https://www.squirro.com/demo-center';
+// Ring positions are the real button in each capture: [cx, cy, rx, ry].
+const frames = [
+  { id: 'center', say: 'This is the Demo Center. Anyone can walk in. Press “Take the tour”.', alt: 'The Squirro Demo Center: a list of guided demos by product, industry and team, with a Take the tour button.', desk: [462, 295, 84, 28], phone: [102, 351, 80, 28] },
+  { id: 'intro', say: 'Every demo opens by saying what you will see and how long it takes.', alt: 'A guided demo opens with a card: about five minutes, four chapters, and a Start the tour button.', desk: [771, 623, 84, 28], phone: [195, 580, 168, 29] },
+  { id: '1', say: 'A coach mark says what to do. Do it yourself, or press Next and the demo does it for you.', alt: 'Step 1 of 6. A coach mark titled Ask Neo about your work points at the message box.', desk: [921, 673, 38, 23], phone: [346, 250, 38, 25] },
+  { id: '2', say: 'One step, one idea. The same coach mark runs in every demo.', alt: 'Step 2 of 6. The question has been answered, and a coach mark titled Connected to the tools you use points at the plus menu.', desk: [599, 680, 38, 23], phone: [346, 250, 38, 25] },
+  { id: '3', say: 'It shows the work on sample data, then points at the part worth opening.', alt: 'Step 4 of 6. A coach mark titled Neo plans the work points at the list of steps behind the answer.', desk: [924, 353, 38, 23], phone: [346, 686, 38, 25] },
+  { id: '4', say: 'The demo waits for you. No sign-up, and nobody on the other end.', alt: 'Step 5 of 6. A coach mark titled Every claim links to its source points at a footnote in the answer.', desk: [421, 408, 38, 23], phone: [346, 686, 38, 25] },
+  { id: '5', say: 'That is chapter one of four. Press again to start over, or open the real one.', alt: 'Step 6 of 6. The source document opens at the exact passage, and the coach mark offers the next chapter.', desk: [645, 483, 138, 25], phone: [195, 244, 184, 25] },
+];
+---
+<section id="demos" class="chapter demos" aria-labelledby="demos-title">
+  <div class="page opening">
+    <div>
+      <h2 class="title" id="demos-title">The Demo Center</h2>
+      <p class="lead">Buyers want to try a product before they talk to anyone. So I built the place where they can: guided demos on sample data, with no sign-up and no sales call. It brings in more qualified leads.</p>
+    </div>
+    <p class="hand aside">This is the product-led growth half of my title. It was a go-to-market decision first and a React build second.</p>
+  </div>
+
+  <div class="page taste" data-taste>
+    <div class="screen">
+      {frames.map((frame, i) => (
+        <button type="button" class="frame" data-frame={i} hidden={i > 0} aria-label={i === frames.length - 1 ? 'Start the replay again' : 'Go to the next step'}>
+          <picture>
+            <source media="(max-width: 52rem)" srcset={`${dir}phone-${frame.id}.webp`} width="780" height="1440" />
+            <img src={`${dir}desk-${frame.id}-1000.webp`} srcset={`${dir}desk-${frame.id}-1000.webp 1000w, ${dir}desk-${frame.id}.webp 1600w`}
+              sizes="(max-width: 52rem) 390px, min(100vw - 3rem, 72rem)" width="1600" height="1000" alt={frame.alt} loading="lazy" decoding="async" />
+          </picture>
+          <svg class="desk" viewBox="0 0 1280 800" aria-hidden="true" fill="none"><path d={ring(frame.desk[0], frame.desk[1], frame.desk[2], frame.desk[3], 30 + i)} pathLength="1" /></svg>
+          <svg class="phone" viewBox="0 0 390 720" aria-hidden="true" fill="none"><path d={ring(frame.phone[0], frame.phone[1], frame.phone[2], frame.phone[3], 50 + i)} pathLength="1" /></svg>
+        </button>
+      ))}
+    </div>
+    <div class="guide">
+      <p class="small count" data-need-js>Step <span data-now>1</span> of {frames.length}</p>
+      <p class="say hand" data-say aria-live="polite">{frames[0].say}</p>
+      <div class="controls" data-need-js>
+        <button type="button" class="press" data-next>Next step</button>
+        <button type="button" class="word" data-back disabled>Back</button>
+      </div>
+      <p class="small">A replay of a real demo, made from captures of it. Everything in it is sample data. <a href={real} rel="noopener">Open the real Demo Center</a></p>
+    </div>
+    <script type="application/json" data-lines set:html={JSON.stringify(frames.map(f => f.say))}></script>
+  </div>
+
+  <div class="page pair">
+    <div class="fleet" data-fleet>
+      <h3>One system under 19 demos</h3>
+      <p>I moved 19 demos onto one shared guided-tour system. Fix a step once and every demo has it.</p>
+      <ul aria-hidden="true">
+        {Array.from({ length: 19 }, (_, i) => (
+          <li style={`--i:${i}`}>
+            <svg viewBox="0 0 40 30" fill="none">
+              <rect x="1" y="1" width="38" height="28" rx="3" class="sheet" />
+              <rect x="20" y="15" width="15" height="10" rx="1.5" class="coach" />
+              <path d={tick(11, 7, 14)} pathLength="1" class="done" />
+            </svg>
+          </li>
+        ))}
+      </ul>
+      <div class="ship">
+        <button type="button" class="press" data-ship data-need-js>Ship one fix</button>
+        <p class="small" role="status" data-shipped>19 demos. One place to fix them.</p>
+      </div>
+    </div>
+    <div class="sellers">
+      <h3>A demo made for one meeting</h3>
+      <p>The same system works for sales enablement. I built an AI skill for our sellers: they describe a prospect meeting, and get back a tailored, clickable demo.</p>
+      <p class="hand hat">Marketing built it. Sales uses it. Product shows up in it.</p>
+      <a class="word" href={real} rel="noopener">Open the real Demo Center</a>
+    </div>
+  </div>
+</section>
+<style>
+  .opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem 9%; align-items: end; }
+  .lead { margin-top: 1.4rem; }
+  .aside { font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.5; max-width: 23em; padding-left: 1.1rem; border-left: 2px solid var(--pen); }
+
+  .taste { margin-top: clamp(2.4rem, 5vw, 4.5rem); display: grid; gap: 1.4rem; }
+  .screen { display: grid; border-radius: 5px; background: #f4f7fb; box-shadow: 0 0 0 1px #10263b2e, 0 22px 44px -26px #10263b80; overflow: hidden; aspect-ratio: 1600 / 1000; }
+  .frame { grid-area: 1/1; position: relative; display: block; width: 100%; cursor: pointer; }
+  .frame:focus-visible { outline-offset: -5px; }
+  .frame img { width: 100%; height: auto; }
+  .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  /* A paper-white edge keeps the pen legible on dark screens. */
+  .frame svg { filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff); }
+  .frame path { stroke: var(--pen); stroke-width: 3.4px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .frame .phone { display: none; }
+  .guide { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 2rem; align-items: start; }
+  .count { grid-column: 1; }
+  .say { grid-column: 1; font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); line-height: 1.4; max-width: 28em; min-height: 2.8em; }
+  .controls { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: row-reverse; align-items: center; gap: 1.4rem; align-self: center; }
+  .controls .word[disabled] { color: var(--quiet); text-decoration-color: transparent; cursor: default; }
+  .guide > .small:last-of-type { grid-column: 1 / -1; margin-top: .4rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    .frame:not([hidden]) path { animation: circle .7s cubic-bezier(.4, 0, .2, 1) .45s both; }
+    @keyframes circle { to { stroke-dashoffset: 0; } }
+    .frame:not([hidden]) img { animation: arrive .35s ease-out both; }
+    @keyframes arrive { from { opacity: .35; } }
+  }
+
+  .pair { margin-top: clamp(3rem, 6vw, 5.5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 9%; align-items: start; }
+  h3 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; margin-bottom: .9rem; }
+  .fleet ul { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: .55rem; max-width: 30rem; }
+  .fleet svg { width: 100%; height: auto; overflow: visible; }
+  .sheet { fill: #fff; stroke: #10263b66; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+  .coach { fill: var(--wash); stroke: #10263b66; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+  .done { stroke: var(--pen); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  .fleet.shipped .done { stroke-dashoffset: 0; }
+  .fleet.shipped .coach { fill: #c9dcf6; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fleet.shipped .done { transition: stroke-dashoffset .32s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 45ms); }
+    .fleet.shipped .coach { transition: fill .2s calc(var(--i) * 45ms); }
+  }
+  .ship { margin-top: 1.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+  .hat { margin-top: .9rem; font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); }
+  .sellers .word { margin-top: .7rem; }
+
+  @media (max-width: 52rem) {
+    .opening, .pair { grid-template-columns: minmax(0, 1fr); }
+    .aside { margin-top: .6rem; }
+    .screen { aspect-ratio: 390 / 720; width: min(100%, 24.375rem); }
+    .frame .desk { display: none; }
+    .frame .phone { display: block; }
+    .guide { grid-template-columns: minmax(0, 1fr); }
+    .controls { grid-column: 1; grid-row: auto; justify-content: flex-end; margin-block: .3rem; }
+    .say { min-height: 4.2em; }
+  }
+  @media (min-width: 38rem) and (max-width: 52rem) {
+    .taste { grid-template-columns: 24.375rem minmax(0, 1fr); align-items: center; }
+  }
+</style>
+<script>
+  for (const taste of document.querySelectorAll<HTMLElement>('[data-taste]')) {
+    const frames = [...taste.querySelectorAll<HTMLButtonElement>('[data-frame]')];
+    const lines: string[] = JSON.parse(taste.querySelector('[data-lines]')!.textContent!);
+    const say = taste.querySelector<HTMLElement>('[data-say]')!;
+    const now = taste.querySelector<HTMLElement>('[data-now]')!;
+    const next = taste.querySelector<HTMLButtonElement>('[data-next]')!;
+    const back = taste.querySelector<HTMLButtonElement>('[data-back]')!;
+    let at = 0;
+    const show = (to: number, focus = false) => {
+      at = (to + frames.length) % frames.length;
+      frames.forEach((frame, i) => { frame.hidden = i !== at; });
+      say.textContent = lines[at];
+      now.textContent = String(at + 1);
+      back.disabled = at === 0;
+      next.textContent = at === frames.length - 1 ? 'Start again' : 'Next step';
+      if (focus) frames[at].focus({ preventScroll: true });
+    };
+    frames.forEach(frame => frame.addEventListener('click', () => show(at + 1, true)));
+    next.addEventListener('click', () => show(at + 1));
+    back.addEventListener('click', () => show(at - 1));
+    // Fetch the later frames just before they are needed, so each step is instant.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      taste.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+      observer.disconnect();
+    }, { rootMargin: '400px' }).observe(taste);
+  }
+  for (const fleet of document.querySelectorAll<HTMLElement>('[data-fleet]')) {
+    const status = fleet.querySelector<HTMLElement>('[data-shipped]')!;
+    const button = fleet.querySelector<HTMLButtonElement>('[data-ship]')!;
+    let fixes = 0;
+    button.addEventListener('click', () => {
+      fixes++;
+      fleet.classList.remove('shipped');
+      void fleet.offsetWidth;
+      fleet.classList.add('shipped');
+      status.textContent = fixes === 1 ? 'One fix shipped. All 19 demos have it.' : `${fixes} fixes shipped. All 19 demos have each one.`;
+      button.textContent = 'Ship another';
+    });
+  }
+</script>

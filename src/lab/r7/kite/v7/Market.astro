@@ -1,0 +1,179 @@
+---
+import Mark from './Mark.astro';
+import Pen from './Pen.astro';
+import Margins from './Margins.astro';
+// All dates are dates of captures. In particular the April CTA rename
+// predated Dawood. The one-goal decision is documented in June.
+const studies = [
+  { id:'goal', name:'One goal', lead:'A free trial and a sales call ask for different commitments.',
+    copy:'By June 2024, a month after I joined, I’d made “Book a Demo” the one goal for the site.',
+    sides:[
+      {date:'March 2024',caption:'A trial and a demo in the header.',w:376,h:84,
+       alt:'Two header buttons, Start for Free and Get a Demo.',line:'M30 71Q99 65 183 69M201 72Q275 66 346 70'},
+      {date:'December 2024',caption:'One booking button in the header.',w:360,h:74,
+       alt:'One Book a Demo button beside About Us.',line:'M277 4C238 -1 153 4 159 34C165 76 351 75 345 32C343 8 298 2 256 3',light:true}
+    ]},
+  { id:'proof',name:'Show the proof', lead:'I wanted buyers to see why a conversation was worth their time.',
+    copy:'I took the navigation off the demo page and moved the form above the fold, with logos and testimonials. I later split eight required fields on one screen into two steps. Only email comes first.',
+    sides:[
+      {date:'December 2024',caption:'Company and country on the same form.',w:448,h:208,
+       alt:'Company name and country were both required on the single-screen form.',line:'M35 9Q6 4 8 21C9 84 3 161 9 194Q11 204 43 201'},
+      {date:'December 2026',caption:'Email first. A second step follows.',w:474,h:226,
+       alt:'An Email field and a Proceed to Schedule button.',line:'M73 11C-2 6 5 35 13 47C25 67 96 56 88 32C84 16 57 10 36 15M95 32Q117 35 120 72m-10 -10 10 12 7 -15',light:true}
+    ]},
+  { id:'try',name:'Try it first',lead:'A buyer can learn a lot by asking the product one question.',
+    copy:'We put guided demos on the homepage. By December 2026, the main button opened the Demo Center. Booking a call was still an option.',
+    sides:[
+      {date:'December 2024',caption:'The main button introduced the platform.',w:450,h:101,
+       alt:'Explore Our Platform followed by Book a Demo.',line:'M29 84Q145 75 248 83L172 87',light:true},
+      {date:'December 2026',caption:'The main button opens the Demo Center.',w:470,h:107,
+       alt:'Explore the Demo Center followed by Book a Demo.',line:'M200 13C72 -1 9 10 11 56C12 105 276 106 279 56C281 20 209 10 163 11'}
+    ]}
+];
+const notes=[
+  {id:'messaging',label:'Messaging',text:'After checking how answer engines read our site, I rewrote the 14 agent pages as direct answers to the questions people ask.'},
+  {id:'campaigns',label:'Campaigns',text:'I’ve run 22 messages above the navigation since May 2024. That space changed about once a month, from webinar invitations to a link straight into a product tour.'},
+];
+---
+<section id="work" aria-labelledby="market-title" class="page-width market">
+  <h2 class="chapter" id="market-title">How we take Squirro to market</h2>
+  <Margins notes={notes}>
+    <p class="opening">I’m on Squirro’s marketing team. I wear many hats across sales, sales enablement and product.</p>
+    <p class="prose">I help decide <Pen id="messaging">what we say</Pen> about Squirro. I work with product on what to build for product-led growth and with my team on <Pen id="campaigns">which campaigns we run</Pen>. For Squirro Neo, I wrote the web go-to-market strategy.</p>
+  </Margins>
+  <div class="studies">
+    {studies.map(({id,name,lead,copy,sides},i)=>
+      <article class="decision" aria-labelledby={id+'-title'}>
+        <div class="argument">
+          <h3 id={id+'-title'}><span aria-hidden="true">{i+1}.</span> {name}</h3>
+          <p class="reason">{lead}</p>
+          <p class="prose">{copy}</p>
+        </div>
+        <figure class="proof" data-proof={id} aria-label={name+' before and after'}>
+          <div class="choices" data-need-js>
+            <div role="group" aria-label={'Compare captures for '+name}>
+              {['Before','After'].map((word,n)=><button class="choice" type="button" data-pick={n} aria-pressed={String(n===1)} aria-controls={id+'-sheet'}>{word}</button>)}
+            </div>
+            <span class="source">squirro.com</span>
+          </div>
+          <button type="button" class="leaves" data-turn id={id+'-sheet'} aria-describedby={id+'-caption'} aria-label={'Show the earlier capture for '+name}>
+            {sides.map(({w,h,alt,line,light},n)=>
+              <span class="leaf" data-leaf={n} hidden={n===0}>
+                <span class="crop">
+                  <img width={w} height={h} alt={alt} loading="lazy" decoding="async"
+                    data-deferred={'/lab/r7/kite/v7/market/'+id+'-'+(n===0?'before':'after')+'.webp'} />
+<noscript><img width={w} height={h} alt={alt} loading="lazy" decoding="async"
+                    src={'/lab/r7/kite/v7/market/'+id+'-'+(n===0?'before':'after')+'.webp'} /></noscript>
+                  <Mark view={'0 0 '+w+' '+h} line={line} light={light} />
+                </span>
+              </span>)}
+          </button>
+          <figcaption id={id+'-caption'} aria-live="polite">
+            {sides.map(({date,caption},n)=><span data-line={n} hidden={n===0}><strong>{date}</strong> {caption}</span>)}
+          </figcaption>
+        </figure>
+      </article>)}
+  </div>
+  <div class="conversion">
+    <div class="interpret">
+      <h3>The submission rate</h3>
+      <p class="prose">I kept testing headlines, images, layouts, buttons and forms. By Q3 2025, the share of page views that led to a form submission was about eight times what it was when I joined.</p>
+    </div>
+    <dl aria-label="Page views that led to a form submission">
+      {[['Q2 2024','0.6%'],['Q1 2025','2.4%'],['Q3 2025','5.1%']].map(([quarter,rate],i)=>
+        <div class="stat" style={'--col:'+(i*2+1)}>
+          <dt>{quarter}</dt><dd>{rate}</dd>
+          {i<2&&<svg class="arrow" viewBox="0 0 68 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d={i?'M3 25Q34 30 63 8M45 8l18-1-7 17':'M3 9Q27 2 63 23m-18 3 18-3-9-16'}/></svg>}
+        </div>)}
+    </dl>
+  </div>
+</section>
+<style>
+  .market { margin-top:var(--breath); }
+  .chapter { max-width:20ch; font-size:clamp(2.42rem,5.1vw,4.5rem); }
+  .opening,.prose,.reason { max-width:54ch; }
+  .opening { margin-top:1.4rem; font:400 clamp(1.35rem,1.92vw,1.73rem)/1.36 var(--reading); }
+  .prose { margin-top:1rem; font-size:clamp(1.075rem,1.4vw,1.22rem); line-height:1.5; }
+  .reason { margin-top:.85rem; font:400 clamp(1.18rem,1.6vw,1.42rem)/1.36 var(--reading); }
+  .studies { margin-top:clamp(2.9rem,5.25vw,5.3rem); display:grid; gap:clamp(3.3rem,6.1vw,5.8rem); }
+  .decision,.conversion { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:1.2rem 9%; align-items:center; }
+  h3 { font-size:clamp(1.9rem,2.82vw,2.62rem); font-weight:570; }
+  h3 span { letter-spacing:normal; font:400 .95em var(--reading); color:var(--pen); margin-right:.22em; }
+  .proof { min-width:0; }
+  .choices { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+  .choices [role=group] { display:inline-flex; background:#edf3f9; border-radius:.45rem; padding:3px; }
+  .choice { display:flex; align-items:center; justify-content:center; min-height:44px; padding-inline:1.1rem; border-radius:.32rem; font-weight:540; font-size:1rem; }
+  .choice[aria-pressed=true] { background:var(--pen); color:#fff; box-shadow:0 2px 6px #102d4024; }
+  .choice:hover:not([aria-pressed=true]) { background:#dce8f6; }
+  .source { font:400 1rem var(--reading); color:var(--muted); }
+  .leaves { position:relative; isolation:isolate; display:block; width:100%; text-align:left; perspective:48rem; }
+  .leaf,.leaves::before,.leaves::after {
+    background:white; border:1px solid #c6d5df; border-radius:.35rem;
+    box-shadow:0 10px 22px -16px #0e335557,0 3px 8px -6px #0f2e4345;
+  }
+  .leaves::before,.leaves::after { position:absolute; content:''; inset:0 2%; z-index:-1; transform:rotate(-2deg) translateY(-.3rem); }
+  .leaves::after { transform:rotate(1.8deg) translateY(-.28rem); background:#f5f9fc; z-index:-2; }
+  .leaf { display:grid; align-items:center; min-height:clamp(6.7rem,10vw,9rem); width:100%; padding:clamp(.48rem,1vw,.94rem); transform-origin:100% 0; }
+  .crop { position:relative; display:block; }
+  img { width:100%; height:auto; border-radius:.15rem; }
+  .leaves:hover .leaf { border-color:#7097bc; }
+  figcaption { margin-top:.95rem; min-height:2.7em; color:var(--muted); font-size:clamp(.97rem,1.18vw,1.08rem); line-height:1.38; }
+  figcaption strong { color:var(--ink); font-weight:590; margin-right:.38rem; }
+  .conversion { margin-top:clamp(3.5rem,6vw,5.8rem); }
+  dl { display:grid; grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr) max-content; min-width:0; align-items:center; row-gap:.3rem; }
+  .stat { display:contents; text-align:center; }
+  dt { grid-area:2/var(--col); color:var(--muted); font-size:clamp(.9rem,1.17vw,1.08rem); }
+  dd { grid-area:1/var(--col); font:400 clamp(2.2rem,3.9vw,3.65rem)/1.05 var(--reading); letter-spacing:-.01em; }
+  .stat:last-child dd,.arrow { color:var(--pen); }
+  .arrow { grid-area:1/calc(var(--col) + 1); width:min(79%,4rem); justify-self:center; }
+  :global(html:not([data-world])) .leaves { pointer-events:none; }
+  :global(html:not([data-world])) .leaf { display:grid!important; margin-top:.6rem; }
+  :global(html:not([data-world])) [data-line] { display:block!important; }
+  @media(max-width:50rem) {
+    .market { max-width:36rem; }
+    .opening { margin-top:1.1rem; }
+    .decision,.conversion { grid-template-columns:1fr; gap:1.45rem; align-items:start; }
+    .decision .prose { margin-top:.7rem; }
+    .choices { margin-bottom:1.1rem; }
+    .leaf { min-height:5.8rem; }
+    figcaption { margin-top:.8rem; min-height:auto; }
+    dd { font-size:clamp(2rem,9.4vw,2.9rem); }
+  }
+</style>
+<script>
+  import { requestImage } from './defer';
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const observer=new IntersectionObserver(events=>events.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting)return;
+    (target as HTMLElement).dataset.draw='on';
+    observer.unobserve(target);
+  }),{threshold:.32});
+  for(const figure of document.querySelectorAll<HTMLElement>('[data-proof]')){
+    const turn=figure.querySelector<HTMLButtonElement>('[data-turn]')!;
+    const choices=[...figure.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const sides=[...figure.querySelectorAll<HTMLElement>('[data-leaf]')];
+    const captions=[...figure.querySelectorAll<HTMLElement>('[data-line]')];
+    observer.observe(figure);
+    let current=1;
+    const compare=(n:number)=>{
+      if(n===current)return;
+      current=n;
+      requestImage(sides[n].querySelector('img'));
+      choices.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+      sides.forEach((side,i)=>{side.hidden=i!==n;captions[i].hidden=i!==n});
+      turn.setAttribute('aria-label','Show '+(n?'the earlier':'the later')+' capture for '+figure.closest('article')!.querySelector('h3')!.innerText);
+      if(!reduced.matches) {
+        sides[n].getAnimations().forEach(a=>a.cancel());
+        sides[n].animate([{opacity:.4,transform:'translateY(-7px) rotateX(-13deg) rotate(-1deg)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.24,.8,.25,1)'});
+      }
+    };
+    choices.forEach((control,n)=>control.addEventListener('click',()=>compare(n)));
+    turn.addEventListener('click',()=>compare(1-current));
+    figure.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();compare(1-current);
+        if(e.target!==turn)choices[current].focus({preventScroll:true});
+      }
+    });
+  }
+</script>

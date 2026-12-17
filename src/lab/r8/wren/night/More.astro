@@ -1,0 +1,47 @@
+---
+// The night side below the lake: the rest of what he builds, with notes in lamp light.
+const notes = [
+  { id: 'agents', body: 'For Musubi and for SCG and Sky Group I build AI agents and automations as well as the sites. The French reservation agent and the voice receptionist on my platform come from the same work.' },
+  { id: 'market', body: 'It sends licensed mobile truck mechanics to drivers and dispatchers around Toronto. React Native, Supabase with PostGIS, Stripe Connect and 319 database security assertions. It launched and was used for a while.' },
+  { id: 'room', body: 'The meeting transcriber is 90 to 95% accurate in normal rooms and 64 to 90% in a glass-walled one. I wrote the second number down too.' },
+  { id: 'family', body: 'A meal planner and a French phrase trainer. Small, and used at home.' },
+  { id: 'sites', body: 'For SCG I cut the homepage’s first visit from 11.6 MB to 0.8 MB and rebuilt a Figma water effect as a 2 KB WebGL shader. For Sky Group I merged seven company websites into one of about 50 pages. Outside designers drew both. Musubi is bilingual, French and English, with photos and illustrations by others.' },
+];
+---
+<section id="more" class="chapter more" aria-labelledby="more-title" data-notes>
+  <div class="page">
+    <h2 class="title" id="more-title">Why I build after hours</h2>
+    <div class="noted">
+      <div class="row">
+        <p class="first">I build practical things that solve my own problems. Then I keep using them.</p>
+      </div>
+      <div class="row">
+        <p>The six lights on the lake are the ones I’d show first. There is more behind them:
+          <button type="button" class="mark" aria-expanded="false" aria-controls="more-agents">AI agents and automations</button> for the businesses I build sites for,
+          <button type="button" class="mark" aria-expanded="false" aria-controls="more-market">a marketplace app</button> that came straight out of my years as a truck mechanic, and
+          <button type="button" class="mark" aria-expanded="false" aria-controls="more-family">two apps for my family</button>.</p>
+        <div class="margin">
+          {notes.filter(n => ['agents', 'market', 'family'].includes(n.id)).map(n => <p class="note" id={`more-${n.id}`}>{n.body}</p>)}
+        </div>
+      </div>
+      <div class="row">
+        <p>The same rules apply at night as in the day job. I write the spec, agents write most of the code, and I approve what ships. I measure things, including
+          <button type="button" class="mark" aria-expanded="false" aria-controls="more-room">the unflattering numbers</button> and
+          <button type="button" class="mark" aria-expanded="false" aria-controls="more-sites">the weight of a page</button>.</p>
+        <div class="margin">
+          {notes.filter(n => ['room', 'sites'].includes(n.id)).map(n => <p class="note" id={`more-${n.id}`}>{n.body}</p>)}
+        </div>
+      </div>
+    </div>
+    <p class="back" data-need-js><a class="word" href="?" data-go="day">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" /></svg>
+      Raise the sun and go back to the day job
+    </a></p>
+  </div>
+</section>
+<style>
+  .noted { margin-top: clamp(1.6rem, 3vw, 2.6rem); }
+  .row p { font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); line-height: 1.5; }
+  .row p.first { font-family: var(--head); font-weight: 440; letter-spacing: -.014em; line-height: 1.32; font-size: clamp(1.3125rem, 1.1rem + 1vw, 1.75rem); }
+  .back { margin-top: 1.6rem; }
+</style>

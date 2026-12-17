@@ -1,0 +1,38 @@
+---
+// The results, said once and briefly. Figures in the heading face, underlined in pen.
+import { stroke } from './pen';
+const rows = [
+  { figure: '0.6% to 5.1%', what: 'of page views end in a demo request. About eight times the rate when I joined.', how: 'The form above the fold, one goal, a two-step form and constant testing.' },
+  { figure: 'More qualified leads', what: 'from the Demo Center. Buyers try the product before they talk to sales.', how: 'There is no public number for this, so I don’t give one.' },
+  { figure: 'About 590', what: 'live pages on squirro.com, run by a one-person web team.', how: '' },
+  { figure: 'By 2027', what: 'the Neo relaunch reaches every page of the site.', how: 'The first 33 pages went live in December 2026.' },
+  { figure: '6.0s to 2.7s', what: 'for the main content of a blog post to appear on a phone.', how: 'A lighter template system. The mobile performance score went from 58 to 92.' },
+];
+---
+<section id="results" class="chapter" aria-labelledby="results-title">
+  <div class="page">
+    <h2 class="title" id="results-title">In short</h2>
+    <dl>
+      {rows.map(({ figure, what, how }, i) => (
+        <div class="entry">
+          <dt>
+            <span>{figure}</span>
+            <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" fill="none"><path d={stroke(2, 7, 198, 5, 40 + i, .012)} pathLength="1" /></svg>
+          </dt>
+          <dd>{what}{how && <span class="how"> {how}</span>}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<style>
+  dl { margin-top: clamp(1.4rem, 3vw, 2.4rem); display: grid; }
+  .entry { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7fr); gap: .5rem 6%; align-items: baseline; padding-block: clamp(1rem, 1.8vw, 1.5rem); border-top: 1px solid var(--rule); }
+  .entry:last-child { border-bottom: 1px solid var(--rule); }
+  dt { position: relative; justify-self: start; font: 480 clamp(1.5rem, 1.1rem + 1.7vw, 2.375rem)/1.1 var(--head); letter-spacing: -.025em; padding-bottom: .32em; }
+  dt svg { position: absolute; left: -1%; bottom: 0; width: 102%; height: .34em; overflow: visible; }
+  dt path { stroke: var(--pen); stroke-width: 2.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  dd { max-width: 31em; }
+  .how { color: var(--quiet); }
+  @media (max-width: 45rem) { .entry { grid-template-columns: minmax(0, 1fr); } }
+</style>

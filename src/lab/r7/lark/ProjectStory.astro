@@ -1,0 +1,206 @@
+---
+import { base, sites, type Project, type Edition } from './site';
+import Icon from './Icon.astro';
+interface Props { project: Project; edition: Edition }
+const { project, edition } = Astro.props;
+---
+{project === 'mac' && (
+  <>
+    <div class="art room" data-glass="false">
+      <div class="voices" aria-hidden="true">
+        {[0,1].map(row => (
+          <div>
+            {Array.from({length:43}, (_,i) => (
+              <i style={`--h:${6 + Math.round(Math.abs(Math.sin(.25 * i + row) * Math.cos(i * .58 + row * .43)) * 88)}%;--i:${i}`}></i>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p role="status" class="room-stat">90 to 95% <span>in a normal room</span></p>
+      <button class="room-change" type="button" hidden><Icon name="swap" size={18} /><span>Try a glass-walled room</span></button>
+    </div>
+    <div class="project-text">
+      <h3>Can my Mac tell us apart?</h3>
+      <p>I built a meeting transcriber to tell me who said what. I tested how often it picked the right speaker. The room mattered.</p>
+      <details>
+        <summary>What else is on my Mac? <Icon name="plus" /></summary>
+        <p>I also built dictation, read-aloud, a clipboard manager and an image converter. Everything runs on my Mac. I built the apps around other people’s speech models.</p>
+      </details>
+      <a href={base(edition) + 'thoughts/meeting-room-microphone/'} class="inline">Read the draft <Icon name="upRight" /></a>
+    </div>
+  </>
+)}
+{project === 'phone' && (
+  <>
+    <div class="art calls">
+      <div class="dial">
+        <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+          {Array.from({length:60}, (_,i) => (
+            <path transform={`rotate(${i*6} 120 120)`} d="M120 13v16" stroke={i<52?'var(--gold)':'#7b95ac'} stroke-width="4.5" stroke-linecap="round" />
+          ))}
+        </svg>
+        <div><Icon name="phone" size={27} /><strong>52 of 60</strong><span>test calls passed</span></div>
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Can it take a booking in French?</h3>
+      <p>I built a French-speaking phone agent for restaurant reservations. It passed 52 of 60 test calls, with a median of 1.3 seconds per turn.</p>
+      <details>
+        <summary>Who confirms the booking? <Icon name="plus" /></summary>
+        <p>It introduces itself as AI, reads the booking back and waits for staff to approve by text. My live demo took ten real calls in French.</p>
+      </details>
+      <p class="quiet">It’s a demo. It has no customers.</p>
+    </div>
+  </>
+)}
+{project === 'agents' && (
+  <>
+    <div class="art deck" aria-hidden="true">
+      {[sites[1],sites[2],sites[0]].map(site => (
+        <img width="1200" height="750" loading="lazy" src={`/lab/r2/kilo/work/${site.key}.webp`} alt="" />
+      ))}
+    </div>
+    <div class="project-text">
+      <h3>What do the agents do?</h3>
+      <p>I build AI agents and automations for my side projects, including Musubi and SCG/Sky Group. I write the instructions and review the changes.</p>
+      <details>
+        <summary>How do I check them? <Icon name="plus" /></summary>
+        <p>For anything a model decides, I write an evaluation set. Before a release, I have a check open every page. I approve what ships.</p>
+      </details>
+      <a href="#project-sites" data-show-sites class="inline">See the freelance work <Icon name="right" /></a>
+    </div>
+  </>
+)}
+{project === 'platform' && (
+  <>
+    <div class="art tests">
+      <div class="checks" aria-hidden="true">
+        {Array.from({length:7},(_,row)=>(
+          <svg viewBox="0 0 620 20">
+            {Array.from({length:31},(_,col)=><path d="m4 10 4 4 8-8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" opacity={.6+.4*((col*5+row*3)%7)/6} transform={`translate(${20*col})`} />)}
+          </svg>
+        ))}
+      </div>
+      <p><strong>217 pull requests</strong><span>merged in ten weeks</span></p>
+    </div>
+    <div class="project-text">
+      <h3>What runs underneath?</h3>
+      <p>I built and run a multi-tenant platform on Next.js, Postgres and Vercel. It includes an AI voice receptionist that takes table bookings.</p>
+      <details>
+        <summary>What has to pass? <Icon name="plus" /></summary>
+        <p>Every change goes through type checks, linting, tests, a build and a check that opens every page. In four weeks I took the passing tests from 707 to 1,628.</p>
+      </details>
+    </div>
+  </>
+)}
+{project === 'sites' && (
+  <div class="freelance">
+    <div class="sites-switch" role="group" aria-label="Freelance websites" hidden>
+      {sites.map(({name},i)=><button type="button" data-site={i} aria-pressed={i===0}>{name}</button>)}
+    </div>
+    <div class="site-stories" aria-live="polite">
+      {sites.map(({href,name,date,key,text},i) => (
+        <div class="site-story" data-site-story={i}>
+          <a href={href} class="site-art">
+            <img src={`/lab/r2/kilo/work/${key}.webp`} width="1200" height="750" loading="lazy" alt={`Visit the ${name} website`} />
+          </a>
+          <div class="project-text">
+            <h3>{name}</h3>
+            <p class="date">Freelance work, {date}</p>
+            <p>{text}</p>
+            <a class="inline" href={href}>Visit {name} <Icon name="upRight" /></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+<script>
+  const room = document.querySelector<HTMLElement>('.room')!;
+  const roomChange = room.querySelector<HTMLButtonElement>('.room-change')!;
+  const stat = room.querySelector<HTMLElement>('.room-stat')!;
+  roomChange.hidden = false;
+  roomChange.addEventListener('click',()=>{
+    const glass = room.dataset.glass !== 'true';
+    room.dataset.glass = String(glass);
+    stat.replaceChildren(glass ? '64 to 90% ' : '90 to 95% ', document.createElement('span'));
+    stat.querySelector('span')!.textContent = glass ? 'in a glass-walled room' : 'in a normal room';
+    roomChange.querySelector('span')!.textContent = glass ? 'Back to a normal room' : 'Try a glass-walled room';
+  });
+  const siteBtns = document.querySelectorAll<HTMLButtonElement>('[data-site]');
+  const siteStories = document.querySelectorAll<HTMLElement>('[data-site-story]');
+  const select = (next:number) => {
+    siteBtns.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===next)));
+    siteStories.forEach((story,i)=>story.hidden = next!==i);
+  };
+  select(0);
+  document.querySelector<HTMLElement>('.sites-switch')!.hidden = false;
+  siteBtns.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+</script>
+<style>
+  .art{width:100%;display:grid;align-items:center;justify-items:center;align-content:center;position:relative;isolation:isolate;min-height:12rem;text-align:center;}
+  .project-text{min-width:0;}
+  .project-text h3{font-size:clamp(1.85rem,3.05vw,2.85rem);line-height:1.13;}
+  .project-text p{color:var(--starlight);margin-top:.85em;max-width:43ch;}
+  .project-text p.date,.project-text .quiet{font-size:1rem;margin-top:.7rem;}
+  .project-text a, summary, .room-change{min-height:44px;min-width:44px;color:var(--gold);font-weight:520;line-height:1.32;}
+  .project-text a {margin-top:.55rem;}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:.62em 0;border-block-end:1px solid #fff4;}
+  summary:hover,.room-change:hover{text-decoration:underline;text-underline-offset:.22em}
+  summary :global(.icon){flex-shrink:0;transition:transform .25s;}
+  details[open] summary :global(.icon){transform:rotate(45deg)}
+  details{margin-top:.55rem;}
+  details p{font-size:1.0625rem;}
+  .room-stat{display:grid;font-size:clamp(1.75rem,2.4vw,2.5rem);font-family:var(--display);font-weight:560;line-height:1.2;margin-top:.4rem;}
+  .room-stat :global(span){font:var(--weight) 1rem/1.4 var(--text);margin-top:.22rem;color:var(--starlight)}
+  .room-change{font-size:1rem;display:inline-flex;align-items:center;gap:.45rem;margin-top:.48rem}
+  .voices{display:grid;position:relative;gap:.85em;width:90%;height:clamp(7rem,10vw,10rem);margin-bottom:1.25em;}
+  .voices>div{display:flex;align-items:center;justify-content:space-around;color:var(--gold);transition:transform .55s cubic-bezier(.3,.1,.12,1);}
+  .voices>div+div{color:#83cfff;}
+  .voices i{display:block;flex:none;width:1.05%;height:var(--h);border-radius:4px;background:currentColor;}
+  .room[data-glass=true] .voices>div:first-child{transform:translateY(38%)}
+  .room[data-glass=true] .voices>div:nth-child(2){transform:translate(1.3%,-38%)}
+  .dial{position:relative;display:grid;align-items:center;justify-items:center;width:min(100%,19rem);aspect-ratio:1;text-align:center}
+  .dial > svg,.dial>div{grid-area:1/1;}
+  .dial > svg{width:100%;}
+  .dial>div{display:grid;justify-items:center;gap:.35rem;line-height:1.28;font-size:1rem}
+  .dial>div :global(svg){color:var(--gold)}
+  .dial strong,.tests strong{font-family:var(--display);font-weight:530;font-size:clamp(1.8rem,2.7vw,2.4rem);}
+  .deck{aspect-ratio:1.52;}
+  .deck img{position:absolute;box-shadow:0 20px 40px #0004,0 0 0 1px #fff4;width:74%;border-radius:.5rem;}
+  .deck img:first-child{transform:translate(-15%,-14%) rotate(-8deg);}
+  .deck img:nth-child(2){transform:translate(15%,-4%) rotate(8deg);}
+  .deck img:last-child{transform:translate(-2%,15%) rotate(-3deg);}
+  .tests .checks{width:100%;color:#a0e6bf;margin-bottom:1.5rem}
+  .tests p{display:grid;gap:.25rem;line-height:1.3;}
+  .tests p span{font-size:1rem;color:var(--starlight)}
+  .checks svg{width:100%}
+  .freelance{grid-column:1/-1;}
+  .site-story{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(2.5rem,5vw,5rem)}
+  .site-story+.site-story{margin-top:2.25rem}
+  .sites-switch:not([hidden])+.site-stories .site-story+.site-story{margin:0}
+  .site-art{display:block;position:relative;}
+  .site-art img{width:100%;height:auto;border-radius:var(--radius);box-shadow:0 1rem 3rem #0004,0 0 0 1px #fff4;}
+  .sites-switch{display:flex;gap:1.55rem;align-items:center;justify-content:flex-start;margin-bottom:1rem;}
+  .sites-switch button{min-width:44px;min-height:44px;font-size:1rem;font-weight:500}
+  .sites-switch button[aria-pressed=true],.sites-switch button:hover{color:var(--gold);text-decoration:underline;text-underline-offset:.35em;}
+  @media(max-width:760px){
+    .site-story{grid-template-columns:1fr;gap:1.6rem}
+    .art{min-height:0}
+    .project-text h3{font-size:clamp(1.7rem,6.8vw,2.125rem)}
+    .project-text p{margin-top:.65em}
+    .voices{height:5rem;gap:.6rem;margin-bottom:.8rem}
+    .room-stat{margin-top:0;font-size:1.55rem}
+    .room-change{margin-top:.15rem;}
+    .dial{width:13rem}
+    .dial strong{font-size:1.55rem}
+    .dial>div{font-size:.875rem;}
+    .dial>div :global(svg){width:1.25rem;height:1.25rem;}
+    .sites-switch{margin-bottom:.65rem;justify-content:center;}
+    .tests{padding-block:1.5rem}
+    .checks{max-width:23rem}
+    .tests .checks{margin-bottom:1rem}
+    .deck{max-width:24rem;justify-self:center;}
+    .site-art{width:min(100%,25rem);justify-self:center;}
+  }
+</style>

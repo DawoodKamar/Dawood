@@ -1,0 +1,152 @@
+---
+import { captures, work, type Edition } from './site';
+import Tour from './Tour.astro';
+import PageField from './PageField.astro';
+import Icon from './Icon.astro';
+interface Props { edition: Edition }
+const { edition } = Astro.props;
+---
+<section id="work" aria-labelledby="what" class:list={['work',edition]}>
+  <div class="overview wide">
+    <div class="scope">
+      <h2 id="what">{edition === 'v1' ? 'What do I look after?' : edition === 'v2' ? 'Who’s on the web team?' : 'What’s behind squirro.com?'}</h2>
+      {edition === 'v1' ? (
+        <>
+          <p>I live in Switzerland. I joined Squirro in May 2024 to rebuild the website. Today I run the site, the interactive demos and the design system we start each new page with.</p>
+          <p>I’m leading the Neo relaunch across the whole site. We’re aiming for 2027.</p>
+        </>
+      ) : edition === 'v2' ? (
+        <>
+          <p>It’s me. I live in Switzerland and joined Squirro in May 2024. I run the website, build the product demos and look after the design system.</p>
+          <p>I direct the AI agents that check the site every week. I approve what ships. Next up is the site-wide Neo rollout, planned for 2027.</p>
+        </>
+      ) : (
+        <>
+          <p>I joined Squirro in May 2024. I run the site from Switzerland, including the demos and the design system behind each new page.</p>
+          <p>Now I’m leading the site-wide Neo relaunch. We’re aiming for 2027.</p>
+        </>
+      )}
+    </div>
+    <PageField edition={edition} />
+  </div>
+  <div class="questions wide">
+    <div class="evidence" id="captures" tabindex="-1">
+      {edition === 'v3' && <Tour />}
+      <div class="tabs" aria-label="Squirro pages" role="group" hidden>
+        {captures.map(({short, image, width, height},i) => (
+          <button type="button" aria-pressed={i===0} data-screen={i}>
+            {edition !== 'v3' && <img src={image} width={width} height={height} loading="lazy" alt="" />}
+            <span>{short}</span>
+          </button>
+        ))}
+      </div>
+      <div class="shots" aria-live="polite">
+        {captures.map(({image,alt,width,height,link,url,note},i)=> (
+          <figure class="shot" data-capture={i}>
+            <a class="preview" href={url} aria-label={link}>
+              <span class="plate">
+                <img loading="lazy" src={image} width={width} height={height} alt={alt} />
+                <svg class="annotation" viewBox="0 0 220 76" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M177 13C124 0 6 5 5 39S147 74 197 58C237 45 203 6 140 5" pathLength="1" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+            </a>
+            <figcaption><p>{note}</p><a href={url} class="inline">{link} <Icon name="upRight" /></a></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="answers">
+      <h3>{edition === 'v1' ? 'A closer look' : edition === 'v2' ? 'What changed?' : 'The details'}</h3>
+      {work.map(({label,copy,key}) => (
+        <details id={`answer-${key}`}>
+          <summary><span>{label}</span><Icon name="plus" size={21} /></summary>
+          <div><p>{copy}</p></div>
+        </details>
+      ))}
+      {edition !== 'v2' && <p class="method">I direct the AI agents that write most of the code. I test their work and approve what ships.</p>}
+    </div>
+  </div>
+</section>
+<script>
+  const stage = document.querySelector<HTMLElement>('#captures')!;
+  const controls = stage.querySelector<HTMLElement>('.tabs')!;
+  const tabs = stage.querySelectorAll<HTMLButtonElement>('[data-screen]');
+  const shots = stage.querySelectorAll<HTMLElement>('.shot');
+  const select = (index: number) => {
+    shots.forEach((shot, i) => shot.hidden = i !== index);
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+    stage.dataset.current = String(index);
+  };
+  select(0);
+  controls.hidden = false;
+  tabs.forEach((tab,i)=>tab.addEventListener('click',()=>select(i)));
+  stage.addEventListener('show-capture',e=>select((e as CustomEvent<number>).detail));
+</script>
+<style>
+  .work { padding-block:var(--gap); scroll-margin-block-start:0; }
+  .overview,.questions { display:grid;align-items:center;gap:clamp(3.25rem,7.5vw,7.5rem);max-width:72rem; }
+  .overview { grid-template-columns:.92fr 1.08fr; }
+  .questions { grid-template-columns:1.1fr .9fr;align-items:start;margin-top:clamp(5rem,9vw,8rem); }
+  h2 { font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.06; }
+  .scope p { margin-top:1.2em;max-width:46ch; }
+  .scope h2 + p { margin-top:1.45em; }
+  .v1 { background:linear-gradient(var(--wash),var(--paper) 64%); }
+  .v2 { background:white; }
+  .v2 .overview { grid-template-columns:1.05fr .95fr; }
+  .v2 .scope{grid-area:1/2;}
+  .v2 .questions{grid-template-columns:.9fr 1.1fr;}
+  .v2 .evidence{grid-area:1/2;}
+  .v3 { background:var(--wash); }
+  .v3 .overview { grid-template-columns:.8fr 1.2fr; }
+  .v3 .questions { grid-template-columns:1.2fr .8fr;gap:clamp(2.5rem,5vw,5rem); }
+  .answers h3{margin-bottom:1.15rem;font-size:clamp(1.8rem,2.6vw,2.35rem);}
+  details { position:relative;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent); }
+  details>div{font-size:clamp(1.0625rem,1.22vw,1.23rem);line-height:1.54;padding:.1rem .1rem 1.5rem 0;}
+  details>div p{max-width:48ch}
+  summary{min-height:60px;padding-block:1.05rem;display:flex;gap:.75em;align-items:center;justify-content:space-between;font-size:clamp(1.125rem,1.4vw,1.36rem);font-weight:510;line-height:1.32;}
+  summary :global(.icon){color:var(--accent);transition:transform .25s}
+  summary:hover span{text-decoration:underline;text-underline-offset:.2em;}
+  details[open] summary :global(.icon){transform:rotate(45deg)}
+  details[open] summary span{background-image:linear-gradient(#c7eedc,#c7eedc);background-size:100% .45em;background-position:left bottom;background-repeat:no-repeat;animation:mark .38s ease both;}
+  @keyframes mark { from{background-size:0 .45em} }
+  .method{margin-top:1.7rem;color:var(--muted);font-size:1.0625rem;max-width:45ch}
+  .evidence{min-width:0;}
+  .tabs { display:flex;align-items:baseline;gap:clamp(1.25rem,3vw,2.75rem);margin:0 0 1rem; }
+  .tabs button{min-height:44px;min-width:44px;color:var(--muted);font-weight:500;position:relative;font-size:clamp(1rem,1.35vw,1.25rem);}
+  .tabs button[aria-pressed=true],.tabs button:hover{color:var(--accent)}
+  .tabs button[aria-pressed=true]::after { content:"";position:absolute;bottom:.15rem;left:0;right:0;height:2px;background:currentColor; }
+  .v1 .tabs,.v2 .tabs{max-width:26rem;gap:clamp(.85rem,2vw,1.4rem);margin-bottom:1.55rem;}
+  .v1 .tabs button,.v2 .tabs button{flex:1;display:grid;gap:.56rem;justify-items:center;padding-bottom:.4rem;font-size:1rem;}
+  .tabs button img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#fff;border-radius:5px;box-shadow:0 0 0 1px #77809492;}
+  .tabs button:is([aria-pressed=true],:hover) img{box-shadow:0 0 0 2px var(--accent);}
+  .v1 .tabs button::after,.v2 .tabs button::after{display:none;}
+  .v1 .tabs button[aria-pressed=true] span,.v2 .tabs button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:.24em;}
+  .shot+.shot{margin-top:2rem;}
+  [data-current] .shot+.shot{margin-top:0}
+  .preview { display:grid;align-items:center;width:100%;aspect-ratio:1.6;background:#fff;overflow:hidden;border-radius:var(--radius);box-shadow:0 .9rem 2.65rem -.65rem #17334526,0 0 0 1px #445f782c; }
+  .preview img{width:100%;}
+  .plate{display:block;position:relative;}
+  .annotation{position:absolute;left:38.2%;top:40.8%;width:23.7%;height:11.6%;pointer-events:none;color:var(--accent);}
+  .shot[data-capture="1"] .annotation{left:1.55%;top:81.25%;width:21.05%;height:12.9%;}
+  .shot[data-capture="2"] .annotation{left:25.8%;top:34.5%;width:12.6%;height:8.9%;color:#ffce68;}
+  .v3 .shot[data-capture="0"] .annotation,.v3 .shot[data-capture="1"] .annotation{color:#074843;}
+  .annotation path{stroke-dasharray:1 1;animation:circle-action .53s ease-out both;}
+  @keyframes circle-action{from{stroke-dashoffset:1;opacity:0}3%{opacity:1}}
+
+  .v2 .preview{border-radius:1rem;box-shadow:0 0 0 .5rem #e5e8ed,0 1rem 2.75rem -.5rem #10172825}
+  .v3 .preview{border-radius:0;box-shadow:0 0 0 1px #43746d54}
+  figcaption { padding-top:1.9rem;max-width:50ch;line-height:1.5;font-size:clamp(1.0625rem,1.27vw,1.21rem); }
+  figcaption a { min-height:44px;color:var(--accent);font-weight:520;margin-top:.35em; }
+  .v2 .scope p + p{color:var(--muted)}
+  @media(min-width:901px) and (min-height:740px){.evidence{position:sticky;top:clamp(2rem,8vh,5rem)}}
+  @media(max-width:900px){
+    .work .overview,.work .questions{grid-template-columns:minmax(0,1fr);width:min(var(--wide),37rem);gap:3rem;}
+    .work .scope,.work .evidence{grid-area:auto;}
+    .work .scope p{margin-top:1.1em}
+    .questions{margin-top:4rem;}
+    figcaption{padding-top:1.25rem;}
+    .tabs{gap:1.8rem;}
+    .method{margin-top:1.4rem;}
+  }
+</style>

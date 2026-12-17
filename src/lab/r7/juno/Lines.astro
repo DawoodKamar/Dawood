@@ -1,0 +1,41 @@
+---
+// Skimmable lines. Each one is a full sentence and a button: press it and the detail opens underneath.
+import type { Line } from './content';
+import { IMG } from './content';
+interface Props {
+  items: Line[];
+  /** unique prefix for ids, so a page can hold several lists */
+  group: string;
+}
+const { items, group } = Astro.props;
+// a page can hand in extra content for a line, in a slot named after the line's id
+const extras: Record<string, string> = {};
+for (const l of items) extras[l.id] = Astro.slots.has(l.id) ? await Astro.slots.render(l.id) : '';
+---
+<ul class="lines" data-lines={group}>
+  {items.map((l) => (
+    <li class="ln" data-line={l.id}>
+      <button class="ln-say" type="button" aria-expanded="false" aria-controls={`${group}-${l.id}`}>
+        <span class="ln-text">{l.say}</span>
+        <span class="ln-mark" aria-hidden="true"></span>
+      </button>
+      <div class="ln-more" id={`${group}-${l.id}`}>
+        <div class="ln-in">
+          <div class="ln-copy">
+            {l.more.map((p) => <p><span class="ln-t" set:html={p} /></p>)}
+            {l.link && <p class="ln-link"><a href={l.link.href}>{l.link.text}</a></p>}
+          </div>
+          {l.shot && (
+            <figure class="ln-shot">
+              <a href={l.shot.href} aria-label={l.shot.label}>
+                <img src={`${IMG}/${l.shot.src}-640.webp`} srcset={`${IMG}/${l.shot.src}-640.webp 640w, ${IMG}/${l.shot.src}-1100.webp 1100w`} sizes="(max-width: 48rem) 92vw, 34rem" width="1100" height="611" loading="lazy" alt={l.shot.alt} />
+              </a>
+              {l.shot.label && <figcaption><a href={l.shot.href}>{l.shot.label}</a></figcaption>}
+            </figure>
+          )}
+          {extras[l.id] && <Fragment set:html={extras[l.id]} />}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>

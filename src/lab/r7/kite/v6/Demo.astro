@@ -1,0 +1,134 @@
+---
+import Note from './Note.astro';
+const studio='/lab/r7/kite/v6/demo/';
+const url='https://www.squirro.com/demo-center';
+// Three training notes and their corresponding rows from the public
+// Squirro Neo for any team demo, chapter 2. Keep these as sample data.
+const actions=[
+  {title:'Train the trainer',task:'Train-the-trainer session for team leads',owner:'Lea Vogel',date:'Tue 29 Dec'},
+  {title:'How-to videos',task:'How-to videos for the five most common tasks',owner:'Lea Vogel',date:'Thu 31 Dec'},
+  {title:'Update quick-reference card',task:'Update the CRM quick-reference card',owner:'Not on the note',date:'Not on the note'},
+];
+---
+<section id="demo" class="page-width spread demo" aria-labelledby="demo-title">
+  <div class="lead">
+    <h2 class="chapter" id="demo-title">The Demo Center</h2>
+    <p class="opening">Then we changed the invitation. The main button on our homepage now lets buyers try Squirro for themselves.</p>
+    <p class="prose">I built the Demo Center so people can use the product on sample data before they talk to sales. That brings us more qualified leads.</p>
+    <p class="prose">For sales, I built an AI skill that turns a seller’s description of a prospect meeting into a tailored, clickable demo.</p>
+    <Note id="seller" label="One fix for all 19 demos">
+      <p>I built the Demo Center in React and TypeScript. I moved 19 tours onto one guided-demo system. Now I can fix a step once and ship the change to every demo.</p>
+    </Note>
+  </div>
+  <div class="viewer" data-demo>
+    <button class="launch" type="button" aria-expanded="false" aria-controls="example" data-need-js>
+      <img src={studio+'center.webp'} alt="The Squirro Demo Center" width="1700" height="975" loading="eager" fetchpriority="low" />
+      <span><svg viewBox="0 0 25 25" width="23" height="23" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+        <path d="m9 8 5 15 2-6 6-2-13-7Zm-3-3L3 2m8 2 1-3M5 10l-4 1" /></svg>Try the whiteboard demo</span>
+    </button>
+    <div id="example" hidden>
+      <div class="top"><span>Squirro Neo · Sample data</span><button type="button" data-end>Close demo</button></div>
+      <h3>From notes to an action plan</h3>
+      <p class="cue">Choose a note to see how Neo read it.</p>
+      <div class="exercise">
+        <div class="board" role="group" aria-label="Workshop notes">
+          <img src={studio+'training.webp'} width="486" height="1050" alt="Three notes on a workshop whiteboard" loading="lazy"/>
+          {actions.map(({title},i)=><button type="button" class="pick" style={`--position:${.3+i*34}%`}
+            aria-label={title} aria-controls="reading" aria-pressed="false"><span>{i+1}</span></button>)}
+        </div>
+        <div class="answer" aria-live="polite" id="reading">
+          <div class="first">
+            <svg viewBox="0 0 116 55" width="116" height="55" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M110 48C90 6 43 31 65 39Q93 45 82 18 73 0 9 15m12-12L6 15l18 10" /></svg>
+            <p>Who takes the task, and when is it due?</p>
+          </div>
+          {actions.map(({task,owner,date},i)=><div class="reading" hidden>
+            <h4>{task}</h4>
+            <dl><dt>Owner</dt><dd>{owner}</dd><dt>Due</dt><dd>{date}</dd></dl>
+            {i===2&&<p>Neither was on the board, so both stay open.</p>}
+          </div>)}
+        </div>
+      </div>
+      <a href="https://squirro.com/squirro-neo/demo/quick-tour" class="original">Try the full Neo tour ↗</a>
+    </div>
+    <a class="visit" href={url}>Visit the Demo Center ↗</a>
+  </div>
+</section>
+<style>
+  .demo { align-items:center; }
+  .launch { display:block; width:100%; position:relative; overflow:hidden; color:white; background:var(--pen); border-radius:.65rem; box-shadow:0 18px 38px -19px #18365551,0 0 0 1px #0e305b25; }
+  .launch img { width:100%; height:auto; }
+  .launch span { display:flex; align-items:center; justify-content:center; gap:.8rem; min-height:3.7rem; font-size:clamp(1rem,1.3vw,1.15rem); font-weight:540; }
+  .launch:hover { background:#083b9d; }
+  .launch svg { transition:transform .22s; }
+  .launch:hover svg { transform:rotate(-8deg) translate(-2px,-2px); }
+  .visit,.original,.top button { display:inline-flex; align-items:center; min-height:44px; color:var(--pen); text-decoration:underline; text-underline-offset:.23em; font-weight:540; font-size:1rem; }
+  .visit { margin-top:.5rem; }
+  .viewer { min-width:0; scroll-margin-top:1.4rem; }
+  #example { padding:.5rem clamp(.85rem,2vw,1.75rem) .85rem; border-radius:.6rem; border:1px solid #afc7dd; background:#f7fafc; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.7rem; }
+  .top span,.top button { font-size:clamp(.85rem,1.23vw,1rem); }
+  .top span { color:var(--muted); }
+  h3 { font-size:clamp(1.5rem,2.25vw,2.15rem); }
+  .cue { font-size:1rem; line-height:1.35; margin-top:.4rem; }
+  .exercise { display:grid; grid-template-columns:minmax(7.25rem,10.75rem) minmax(0,1fr); gap:clamp(1rem,3vw,2.6rem); margin-block:1rem .4rem; }
+  .board { position:relative; align-self:start; margin-right:.2rem; }
+  .board img { width:100%; }
+  .pick { position:absolute; top:var(--position); left:0; width:98%; height:31.5%; border-radius:3px; }
+  .pick span { position:absolute; right:-7%; top:32%; display:grid; place-items:center; width:1.68rem; height:1.68rem; color:white; border-radius:50%; background:var(--pen); box-shadow:0 0 0 2px white; font:560 .94rem/1 var(--font); }
+  .pick:hover,.pick[aria-pressed="true"] { outline:2px solid var(--pen); }
+  .pick:focus-visible { outline:3px solid #112e47; outline-offset:3px; }
+  .answer { align-self:center; }
+  .first { color:var(--pen); max-width:17ch; font:420 clamp(1.06rem,1.7vw,1.36rem)/1.4 var(--reading); }
+  .first svg { width:55%; height:auto; margin-bottom:1rem; }
+  h4 { font-size:clamp(1.04rem,1.7vw,1.4rem); line-height:1.2; font-weight:600; }
+  dl { margin-top:1.1rem; }
+  dt { color:var(--muted); font-size:.86rem; }
+  dd { font:480 clamp(1rem,1.5vw,1.25rem)/1.23 var(--reading); }
+  dd + dt { margin-top:.8rem; }
+  .reading p { margin-top:1rem; font-size:1rem; line-height:1.35; color:var(--muted); }
+  @media(max-width:34rem) {
+    .exercise { grid-template-columns:46% minmax(0,1fr); }
+    .launch span { min-height:3.25rem; }
+    .reading p { font-size:1rem; }
+    .pick span { width:1.36rem; height:1.36rem; font-size:.84rem; }
+    .original { font-size:.95rem; }
+    .top { margin-bottom:.45rem; }
+  }
+</style>
+<script>
+  for(const viewer of document.querySelectorAll<HTMLElement>('[data-demo]')){
+    const start=viewer.querySelector<HTMLButtonElement>('.launch')!;
+    const example=viewer.querySelector<HTMLElement>('#example')!;
+    const end=viewer.querySelector<HTMLButtonElement>('[data-end]')!;
+    const notes=[...viewer.querySelectorAll<HTMLButtonElement>('.pick')];
+    const results=[...viewer.querySelectorAll<HTMLElement>('.reading')];
+    const first=viewer.querySelector<HTMLElement>('.first')!;
+    function read(index:number){
+      first.hidden=index>=0;
+      notes.forEach((button,i)=>{
+        button.setAttribute('aria-pressed',String(index===i));
+        results[i].hidden=index!==i;
+      });
+      if(index>=0&&!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        results[index].animate([{opacity:.35,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+      }
+    }
+    function setOpen(open:boolean,focus=true){
+      start.hidden=open;
+      start.setAttribute('aria-expanded',String(open));
+      example.hidden=!open;
+      read(-1);
+      if(!focus)return;
+      (open?notes[0]:start).focus({preventScroll:true});
+      const rect=viewer.getBoundingClientRect();
+      if(rect.top<0||rect.bottom>innerHeight)viewer.scrollIntoView({block:'start'});
+    }
+    start.addEventListener('click',()=>setOpen(true));
+    end.addEventListener('click',()=>setOpen(false));
+    notes.forEach((note,i)=>note.addEventListener('click',()=>read(i)));
+    viewer.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!example.hidden){event.preventDefault();setOpen(false)}
+    });
+    document.addEventListener('kite:world',()=>setOpen(false,false));
+  }
+</script>

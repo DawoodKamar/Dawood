@@ -1,0 +1,12 @@
+---
+import Reader from '../../../../../lab/r7/lark/Reader.astro';
+import { editions } from '../../../../../lab/r7/lark/site';
+export function getStaticPaths() {
+  return editions.map(edition => ({ params:{edition}, props:{edition} }));
+}
+const { edition } = Astro.props;
+---
+<Reader edition={edition} title="Message sent | Dawood Kamar" description="Thank you for getting in touch with Dawood Kamar.">
+  <h1>Thanks for writing.</h1>
+  <p>Your message is on its way to me.</p>
+</Reader>

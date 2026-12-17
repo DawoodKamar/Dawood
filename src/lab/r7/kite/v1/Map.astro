@@ -1,0 +1,113 @@
+---
+import Stories from '../Stories.astro';
+import { copy } from '../projects';
+import { cv } from '../site';
+import Glyph from '../Glyph.astro';
+
+// Coordinates within five small constellations. The full label is a button too.
+const constellations = [
+  { key: 'agents', left: 5, top: 13, nodes: [[11,30],[54,8],[86,35],[44,49],[23,72],[74,73]], route: 'M11 30 54 8 86 35 44 49 11 30 M54 8 44 49 23 72 M44 49 74 73' },
+  { key: 'apps', left: 67, top: 4, nodes: [[4,14],[30,14],[64,70],[95,70],[65,14],[95,14]], route:'M4 14H30L64 70 95 70 M65 14 95 14' },
+  { key: 'phone', left: 36, top: 38, nodes: [[12,17],[26,6],[42,24],[35,37],[55,55],[69,45],[89,62],[76,75],[35,59]], route:'M12 17 26 6 42 24 35 37 55 55 69 45 89 62 76 75 35 59Z' },
+  { key: 'platform', left: 4, top: 66, nodes: [[10,23],[49,6],[90,24],[47,40],[14,47],[49,65],[86,48]], route:'M10 23 49 6 90 24 47 40Z M14 47 49 65 86 48 M10 23 14 47 M90 24 86 48' },
+  { key: 'sites', left: 69, top: 65, nodes: [[10,12],[93,10],[84,66],[15,72],[12,30],[90,26],[29,21]], route:'M10 12 93 10 84 66 15 72Z M12 30 90 26' },
+] as const;
+const t = copy.en;
+---
+<section id="projects" data-scene="night" data-picker tabindex="-1" aria-label="Side projects">
+  <div class="sky" aria-hidden="true">
+    <canvas data-stars></canvas>
+  </div>
+  <div class="kite-nav">
+    <a href="#day" data-go="day" class="home-link"><Glyph name="sun" size={21} /> Day job</a>
+    <nav aria-label="Night navigation">
+      <a href="#thoughts">Thoughts</a><a href="#contact">Contact</a><a href={cv}>CV</a>
+    </nav>
+  </div>
+  <div class="observatory page-width">
+    <div class="atlas" data-projects-start tabindex="-1">
+      <div class="topline">
+        <h1>Side projects</h1>
+        <p data-need-js>Choose a constellation.</p>
+      </div>
+      <div class="map" data-need-js>
+        <svg aria-hidden="true" viewBox="0 0 520 458" class="chart" fill="none">
+          <circle cx="258" cy="226" r="206" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 8" />
+          <ellipse cx="256" cy="227" rx="243" ry="147" stroke="currentColor" stroke-width=".5" transform="rotate(-30 256 227)" />
+          <path d="M15 44Q230 370 511 290 M52 260Q243 72 466 121" stroke="currentColor" stroke-width=".5" />
+        </svg>
+        {constellations.map(({ key,left,top,nodes,route }) => (
+          <button type="button" data-project={key} aria-controls={'story-'+key} aria-pressed="false" style={`left:${left}%;top:${top}%`}>
+            <svg class="constellation" viewBox="0 0 100 82" aria-hidden="true">
+              <path d={route} stroke="currentColor" fill="none" stroke-width="1.1" stroke-linejoin="round" pathLength="1" />
+              {nodes.map(([cx,cy],i) => (
+                <g>
+                  <circle cx={cx} cy={cy} r={i===0?8:5.2} fill="currentColor" opacity=".16" />
+                  <circle cx={cx} cy={cy} r={i===0?3.8:2.6} fill="currentColor" />
+                  {i===0 && <path d={`M${cx-11} ${cy}h22M${cx} ${cy-11}v22`} fill="none" stroke-width=".85" stroke="currentColor" />}
+                </g>
+              ))}
+            </svg>
+            <span>{t[key].label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <Stories home="v1" />
+  </div>
+</section>
+<style>
+  #projects {
+    --night:#0b1945;
+    --ink:white;
+    --muted:#c3d7ff;
+    --accent:#ffe2a1;
+    position:relative;
+    isolation:isolate;
+    color:var(--ink);
+    background:linear-gradient(180deg, #061331, #0b1945);
+    padding-bottom:3rem;
+  }
+  .sky {
+    position:absolute; inset:0 0 auto; height:min(100svh,58rem); z-index:-1;
+    background:radial-gradient(ellipse 52% 62% at 26% 49%, #264f9da6,transparent);
+    mask-image:linear-gradient(black 76%, transparent);
+    overflow:hidden;
+  }
+  canvas { width:100%; height:100%; }
+  .observatory {
+    --measure:78rem; display:grid;
+    grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);
+    align-items:start; column-gap:8%;
+    min-height:min(80svh,55rem); padding-top:clamp(2.5rem,6.5svh,6rem);
+  }
+  .atlas { scroll-margin:2rem; }
+  .topline { text-align:center; }
+  h1 { font-size:clamp(2rem,3.8vw,3.5rem); font-weight:560; letter-spacing:-.01em; }
+  .topline p { color:var(--muted); margin-top:.5rem; font-size:1rem; }
+  .map { aspect-ratio:1.18; margin-top:1rem; position:relative; width:100%; }
+  .chart { width:100%; height:100%; opacity:.32; }
+  .map button { position:absolute; width:28%; display:grid; place-items:center; gap:.55rem; color:#eef6ff; }
+  .map span { white-space:nowrap; font-size:clamp(.875rem, 1.32vw, 1.1rem); font-weight:560; }
+  .constellation { width:65%; overflow:visible; transition:transform .3s; }
+  .map button:is([aria-pressed="true"],:hover) { color:var(--accent); }
+  .map button[aria-pressed="true"] .constellation { transform:scale(1.12); filter:drop-shadow(0 0 7px #ffde9585); }
+  .map button[aria-pressed="true"] .constellation > path { stroke-dasharray:1 1; animation:connect .77s backwards; }
+  .map button[aria-pressed="true"] span { text-decoration:underline; text-underline-offset:.27em; }
+  @keyframes connect { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  .observatory :global(.stories) { padding-top:clamp(3rem, 6vw, 5.8rem); }
+  @media (max-width: 52rem) {
+    .observatory { display:block; max-width:34rem; min-height:0; padding-top:1.45rem; }
+    .map { margin: .5rem auto 0; max-width:27rem; }
+    .map span { font-size:clamp(.8125rem,3.6vw,1rem); }
+    .map button { gap:.38rem; }
+    .observatory :global(.stories) { padding-top:2.75rem; }
+    .sky { background:radial-gradient(ellipse 85% 46% at 46% 38%, #29539db0, transparent); }
+    .atlas { scroll-margin:5rem; }
+  }
+</style>
+<script>
+  import { sky } from './stars';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-stars]');
+  if (canvas) sky(canvas);
+</script>

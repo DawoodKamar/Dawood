@@ -1,0 +1,164 @@
+---
+import examples from './examples.json';
+const groups=[
+  ['blog','Blog',12,1447,531,'squirro-blog'],
+  ['podcast','Podcast',12,1447,129,'squirro-podcast'],
+  ['solutions','Solutions',6,721,129,'solutions'],
+  ['agents','Agent catalog',6,721,129,'agent-catalog'],
+] as const;
+const count=Object.values(examples).reduce((sum,pages)=>sum+pages.length,0);
+---
+<section class="page-width spread scale" id="scale" aria-labelledby="scale-title">
+  <div class="lead">
+    <h2 id="scale-title" class="chapter">About 590 live pages</h2>
+    <p class="opening">I run squirro.com and built the design system behind it.</p>
+    <p class="prose">I’m leading the site-wide relaunch. The first 33 Neo pages went live in December 2026. We expect the new design to reach the whole site by 2027.</p>
+    <p class="prose">I built a 38-page prototype first. I staged each launch page, audited it and compared it with the prototype. We launched with no broken links.</p>
+    <a class="action" href="https://www.squirro.com/neo">See Squirro Neo <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="wall" data-wall>
+    <figcaption><strong>{count} examples</strong> <span>Open a section.</span></figcaption>
+    <div class="contact-sheet">
+      {groups.map(([key,name,cols,w,h,slug])=>
+        <a class="group" data-section={key} data-cols={cols} data-name={name} href={'https://squirro.com/'+slug}>
+          <span class="group-name">{name} <span class="count">{examples[key].length}</span>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h15m-6-6 6 6-6 6"/></svg>
+          </span>
+          <img data-deferred={'/lab/r7/kite/v7/scale/'+key+'.webp'} alt="" width={w} height={h} loading="lazy" decoding="async" fetchpriority="low"/>
+<noscript><img src={'/lab/r7/kite/v7/scale/'+key+'.webp'} alt="" width={w} height={h} loading="lazy" decoding="async" fetchpriority="low"/></noscript>
+        </a>)}
+    </div>
+    <dialog aria-labelledby="selection" data-gallery>
+      <div class="head">
+        <h3 id="selection"></h3>
+        <button type="button" autofocus data-close>Close</button>
+      </div>
+      <label for="page-choice">Choose a page</label>
+      <select id="page-choice"></select>
+      <a class="destination" href="https://squirro.com/">
+        <span class="window"><img alt="" width="640" height="360" decoding="async" /></span>
+        <span class="visit">Open on squirro.com <span aria-hidden="true">↗</span></span>
+      </a>
+      <div class="steps">
+        <button type="button" data-prev><span aria-hidden="true">←</span> Previous</button>
+        <output aria-live="polite"></output>
+        <button type="button" data-more>Next <span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+  </figure>
+</section>
+<style>
+  .scale { align-items:center; }
+  .lead { min-width:0; }
+  .wall { min-width:0; }
+  .action { display:inline-flex; align-items:center; gap:.4rem; margin-top:.9rem; color:var(--pen); min-height:44px; text-decoration:underline; }
+  figcaption { font-size:1rem; color:var(--muted); line-height:1.38; margin-bottom:1rem; }
+  figcaption strong { font-size:1.08rem; color:var(--ink); margin-right:.5rem; font-weight:575; }
+  .contact-sheet { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.05rem 1.2rem; }
+  .group { display:flex; flex-direction:column; gap:.43rem; color:var(--pen); text-decoration:none; min-height:54px; }
+  .group:nth-child(-n+2) { grid-column:1/-1; }
+  .group-name { display:flex; align-items:center; gap:.46rem; font-size:1.075rem; font-weight:545; }
+  .group-name svg { margin-left:auto; transition:transform .25s; }
+  .count { font-size:.925rem; color:var(--muted); font-weight:430; }
+  .group img { width:100%; height:auto; box-shadow:0 0 0 1px #1a38522b; transition:box-shadow .24s,transform .24s; }
+  .group:hover img,.group:focus-visible img { box-shadow:0 0 0 2px var(--pen),0 11px 15px -10px #17365654; transform:translateY(-2px); }
+  .group:hover .group-name svg { transform:translateX(.17rem); }
+  dialog {
+    width:min(96vw,44rem); margin:auto; max-width:none; max-height:94svh; padding:clamp(1rem,2.7vw,1.9rem);
+    overscroll-behavior:contain; background:white; color:var(--ink); border:none; border-radius:.55rem; text-align:left;
+  }
+  dialog::backdrop { background:#00162dbf; }
+  .head,.steps { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  dialog h3 { font-size:clamp(1.65rem,3vw,2.35rem); }
+  dialog button, .visit { min-height:44px; min-width:44px; display:inline-flex; align-items:center; gap:.3rem; color:var(--pen); text-decoration:underline; text-underline-offset:.24em; font-weight:540; font-size:1rem; }
+  label { display:block; font-size:1rem; margin:.85rem 0 .25rem; }
+  select { background:white; color:var(--ink); width:100%; font:460 1rem/1.3 var(--font); padding:.55rem .65rem; border:1px solid #7894ac; border-radius:.25rem; min-height:46px; }
+  .destination { display:block; text-decoration:none; margin-top:1.1rem; }
+  .window { display:block; aspect-ratio:640/360; background:#edf5fb; }
+  .window img { width:100%; height:100%; object-fit:contain; }
+  .visit { margin-top:.36rem; }
+  .steps { border-top:1px solid #c6d8e7; padding-top:.5rem; margin-top:.65rem; }
+  output { font-size:1rem; color:var(--muted); }
+  @media(max-width:50rem){
+    .scale { gap:0; }
+    .lead { display:contents; }
+    .chapter { order:-2; }
+    .wall { order:-1; margin:1.3rem 0 .5rem; }
+    .scale .action { justify-self:start; }
+    .contact-sheet { gap:.98rem 1rem; }
+    .group-name { font-size:1rem; }
+    dialog .head { gap:.5rem; }
+    .steps { gap:.4rem; }
+  }
+  @media(max-width:24rem){
+    .contact-sheet { column-gap:.74rem; }
+    .group-name { gap:.24rem; font-size:.96rem; }
+    .group-name svg { width:16px; }
+    .count { font-size:.87rem; }
+  }
+</style>
+<script>
+  type Entries=(typeof import('./examples.json'))['default'];
+  type Example=Entries[keyof Entries][number];
+  const wall=document.querySelector<HTMLElement>('[data-wall]')!;
+  const modal=wall.querySelector<HTMLDialogElement>('[data-gallery]')!;
+  const pages=modal.querySelector<HTMLSelectElement>('select')!;
+  const title=modal.querySelector('h3')!;
+  const output=modal.querySelector('output')!;
+  const view=modal.querySelector<HTMLAnchorElement>('.destination')!;
+  const image=view.querySelector('img')!;
+  let catalog:Promise<Entries>|undefined;
+  const load=()=>catalog??=import('./examples.json').then(m=>m.default);
+  let trigger:HTMLAnchorElement;
+  let entries:Example[]=[];
+  let index=0;
+  function choose(n:number){
+    index=(n+entries.length)%entries.length;
+    const page=entries[index];
+    view.href='https://squirro.com'+page.path;
+    image.alt=page.title;
+    image.src='/lab/r7/kite/v7/scale/pages/'+page.i+'.webp';
+    pages.selectedIndex=index;
+    output.value=(index+1)+' of '+entries.length;
+  }
+  for(const group of wall.querySelectorAll<HTMLAnchorElement>('[data-section]')){
+    group.setAttribute('aria-haspopup','dialog');
+    group.addEventListener('click',async e=>{
+      if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+      e.preventDefault();
+      trigger=group;
+      const key=group.dataset.section as keyof Entries;
+      const rect=group.querySelector('img')!.getBoundingClientRect();
+      const colCount=Number(group.dataset.cols);
+      try{entries=(await load())[key];}
+      catch{location.assign(group.href);return}
+      if(trigger!==group||modal.open)return;
+      title.textContent=group.dataset.name!;
+      pages.replaceChildren(...entries.map(page=>new Option(page.title)));
+      let initial=0;
+      // A coarse tap on the contact sheet can open near the pointer. Every
+      // entry is also reachable precisely with a full-size native picker.
+      if(e.target===group.querySelector('img')&&e.detail){
+        const col=Math.floor(colCount*(e.clientX-rect.left)/rect.width);
+        const row=Math.floor((entries.length/colCount)*(e.clientY-rect.top)/rect.height);
+        initial=Math.max(0,Math.min(entries.length-1,row*colCount+col));
+      }
+      choose(initial);
+      modal.showModal();
+      modal.scrollTop=0;
+    });
+  }
+  pages.addEventListener('change',()=>choose(pages.selectedIndex));
+  modal.querySelector('[data-close]')!.addEventListener('click',()=>modal.close());
+  modal.querySelector('[data-prev]')!.addEventListener('click',()=>choose(index-1));
+  modal.querySelector('[data-more]')!.addEventListener('click',()=>choose(index+1));
+  modal.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
+  modal.addEventListener('click',event=>{
+    const r=modal.getBoundingClientRect();
+    if(event.target===modal&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))modal.close();
+  });
+  modal.addEventListener('keydown',e=>{
+    if(e.target===pages)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(index+(e.key==='ArrowLeft'?-1:1))}
+  });
+</script>

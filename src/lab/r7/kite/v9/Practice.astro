@@ -1,0 +1,41 @@
+---
+import Margins from '../v7/Margins.astro';
+import Pen from '../v7/Pen.astro';
+const notes=[
+  {id:'checks',label:'Release checks',text:'I check model decisions against a set of examples. On my own platform, a browser opens every page before a release. When a side project went down for 37 minutes, I added the check that would have caught it.'},
+  {id:'tickets',label:'Jira in one click',text:'A colleague can file a Jira ticket in one click using the Chrome extension I built. It includes a prompt an agent can use to work on the fix.'},
+];
+---
+<section class="page-width craft" aria-labelledby="approach">
+  <h2 class="chapter" id="approach">I approve what ships</h2>
+  <Margins notes={notes}>
+    <p class="opening">I’m a web team of one. I choose the architecture, write the spec and set the standards.</p>
+    <p class="prose">I’ve written about 20 skills for my AI agents. They handle the manual steps, from auditing about 220 pages a week to checking changes on the live site. That lets me move faster.</p>
+    <p class="prose">I set the <Pen id="checks">release checks</Pen>, review what my agents propose and decide what goes live. At Squirro I deploy by hand. My colleagues can report problems with <Pen id="tickets">one click</Pen>.</p>
+    <div class="speed" slot="extra">
+      <div class="marks">
+        <span>6.0s</span>
+        <svg viewBox="0 0 92 40" width="92" height="40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.5"><path d="M4 8Q31 39 86 21M68 12l19 8-13 14"/></svg>
+        <strong>2.7s</strong>
+      </div>
+      <p>I built lighter blog templates. On mobile, Largest Contentful Paint fell by more than half.</p>
+    </div>
+  </Margins>
+</section>
+<style>
+  .craft { margin-top:var(--breath); }
+  .opening { margin-top:1.35rem; font:400 clamp(1.32rem,1.95vw,1.72rem)/1.37 var(--reading); }
+  .prose { margin-top:1.05rem; font-size:clamp(1.09rem,1.41vw,1.235rem); line-height:1.5; }
+  .speed { margin:1.4rem 0 1.1rem; }
+  .marks { display:flex; gap:.95rem; align-items:center; font:400 clamp(2.25rem,3.7vw,3.5rem)/1 var(--reading); }
+  .marks svg { width:clamp(2.7rem,5vw,4.7rem); }
+  .marks strong { font-weight:400; }
+  .marks svg,.marks strong { color:var(--pen); }
+  .speed p { margin-top:.8rem; font-size:clamp(1.05rem,1.3vw,1.2rem); max-width:38ch; }
+  @media(max-width:50rem){
+    .craft { max-width:36rem; }
+    .speed { margin:2rem 0 0; }
+    .marks { font-size:clamp(2.48rem,10.8vw,3.2rem); }
+  }
+</style>
+

@@ -1,0 +1,22 @@
+---
+// Where the letter lands after Netlify accepts it.
+import '../../../../../lab/r8/juno/juno.css';
+import Head from '../../../../../lab/r8/juno/Head.astro';
+import Signature from '../../../../../lab/r8/juno/Signature.astro';
+import { BASE } from '../../../../../lab/r8/juno/content';
+---
+<!doctype html>
+<html lang="en" data-side="day">
+  <head>
+    <Head title="Sent. Dawood Kamar" description="Your letter is on its way to Dawood Kamar." />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main class="ty">
+      <h1 class="ty-h">Sent <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 24l11 12L39 8" pathLength="1" /></svg></h1>
+      <p>Thank you. Your letter is on its way to me, and I reply by email.</p>
+      <p><a href={`${BASE}/`}>Back to the page</a></p>
+      <Signature as="p" />
+    </main>
+  </body>
+</html>

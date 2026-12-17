@@ -1,0 +1,33 @@
+---
+// The site at its real size: one small page mark for each of about 590 live pages.
+// Buttons light up real subsets. The marks are counted, not decorated.
+import { PAGES } from './content';
+interface Props {
+  /** show the buttons that light up subsets */
+  controls?: boolean;
+  id?: string;
+  /** which subset lights up when the field is first seen; 'none' leaves that to the page */
+  first?: string;
+}
+const { controls = true, id = 'field', first } = Astro.props;
+const marks = Array.from({ length: PAGES }, (_, i) => i);
+const VIEWS = [
+  { key: 'neo', label: 'Relaunched so far', say: 'The first to carry the new look. They went live with the Squirro Neo launch in December 2026.' },
+  { key: 'all', label: 'By 2027', say: 'The relaunch reaches every page of squirro.com by 2027.' },
+  { key: 'audit', label: 'Audited every week', say: 'An agent workflow audits about 220 pages every week. I read the report.' },
+  { key: 'answers', label: 'Rewritten for AI answers', say: 'I rewrote the 14 agent pages as direct answers, so AI answer engines can quote them.' },
+];
+---
+<div class="field-wrap" data-field-wrap data-first={first}>
+  <div class="field" data-field id={id} role="img" aria-label={`About ${PAGES} small page marks, one for each live page of squirro.com`}>
+    {marks.map((i) => <i style={`--i:${i}`}></i>)}
+  </div>
+  {controls && (
+    <div class="field-foot">
+      <div class="field-views" role="group" aria-label="Light up part of the site">
+        {VIEWS.map((v) => <button type="button" class="field-view" data-view={v.key} data-say={v.say} aria-pressed="false">{v.label}</button>)}
+      </div>
+      <p class="field-say" data-field-say aria-live="polite">Each mark is one live page. Press a label to light some up.</p>
+    </div>
+  )}
+</div>

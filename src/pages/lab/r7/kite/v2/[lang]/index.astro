@@ -1,0 +1,8 @@
+---
+import Hello from '../../../../../../lab/r7/kite/v2/Hello.astro';
+export function getStaticPaths() {
+  return (['ar', 'fr'] as const).map(lang => ({ params:{ lang }, props:{ lang } }));
+}
+const { lang } = Astro.props;
+---
+<Hello home={`v2/${lang}`} />

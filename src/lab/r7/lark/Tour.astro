@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="tour" role="group" aria-label="Guided tour of squirro.com" hidden>
+  <div class="status" aria-live="polite">Home, 1 of 3</div>
+  <div class="controls">
+    <button type="button" data-back disabled aria-label="Previous stop"><Icon name="left" size={19} /><span>Back</span></button>
+    <button type="button" data-next><span>Next</span><Icon name="right" size={19} /></button>
+    <button type="button" data-exit><Icon name="cross" size={17} /> Exit</button>
+  </div>
+</div>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('[data-tour-start]')!;
+  const region = document.querySelector<HTMLElement>('#captures')!;
+  const tabs = region.querySelector<HTMLElement>('.tabs')!;
+  const bar = region.querySelector<HTMLElement>('.tour')!;
+  const status = bar.querySelector<HTMLElement>('.status')!;
+  const next = bar.querySelector<HTMLButtonElement>('[data-next]')!;
+  const prev = bar.querySelector<HTMLButtonElement>('[data-back]')!;
+  const quit = bar.querySelector<HTMLButtonElement>('[data-exit]')!;
+  const labels = Array.from(tabs.querySelectorAll('button'),b=>b.textContent!.trim());
+  const last = labels.length - 1;
+  let stop = 0;
+  function go(i: number) {
+    if(i < 0 || i > last) return;
+    stop = i;
+    region.dispatchEvent(new CustomEvent('show-capture',{detail:stop}));
+    status.textContent = labels[stop] + ', ' + (stop + 1) + ' of ' + labels.length;
+    next.querySelector('span')!.textContent = stop === last ? 'Write to me' : 'Next';
+    if(stop === 0 && document.activeElement === prev) next.focus({preventScroll:true});
+    prev.disabled = stop === 0;
+  }
+  function end(write = false) {
+    bar.hidden = true;
+    tabs.hidden = false;
+    if (write) {
+      const contact = document.querySelector<HTMLElement>('#contact')!;
+      contact.querySelector<HTMLInputElement>('input[name=name]')!.focus({preventScroll:true});
+      contact.scrollIntoView({block:'start'});
+    } else {
+      const current = tabs.querySelector<HTMLButtonElement>('[aria-pressed=true]')!;
+      current.focus({preventScroll:true});
+      if(current.getBoundingClientRect().bottom < 0 || current.getBoundingClientRect().top > innerHeight) {
+        current.blur();
+      }
+    }
+  }
+  trigger.hidden = false;
+  trigger.addEventListener('click',()=>{
+    tabs.hidden = true;
+    bar.hidden = false;
+    go(0);
+    region.scrollIntoView({block:'start'});
+    next.focus({preventScroll:true});
+  });
+  next.addEventListener('click',()=>stop === last ? end(true) : go(stop + 1));
+  prev.addEventListener('click',()=>go(stop-1));
+  quit.addEventListener('click',()=>end());
+  bar.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+    e.preventDefault();
+    go(stop + (e.key==='ArrowRight' ? 1 : -1));
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !bar.hidden) {
+      const focusInBar = bar.contains(document.activeElement);
+      if(focusInBar) end();
+      else { bar.hidden = true; tabs.hidden = false; }
+    }
+  });
+</script>
+<style>
+  .tour{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap;font-size:clamp(.875rem,1.5vw,1rem);font-weight:490;}
+  .controls{display:flex;align-items:center;gap:clamp(.5rem,1vw,.8rem)}
+  button{display:inline-flex;gap:.22rem;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);font-weight:510;}
+  button:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+  button:disabled{opacity:.52;}
+  button[data-exit]{color:var(--accent);}
+  @media(max-width:525px){button[data-back] span{display:none;}.controls{gap:.35rem}.tour{font-size:.875rem;}}
+  @media(max-width:380px){.controls{gap:.25rem}button[data-next] :global(.icon){display:none}}
+</style>

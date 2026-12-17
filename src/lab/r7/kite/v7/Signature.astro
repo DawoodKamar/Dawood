@@ -1,0 +1,25 @@
+---
+import { strokes } from './ink';
+interface Props { signoff?:boolean }
+const { signoff = false } = Astro.props;
+const Tag = signoff ? 'span' : 'h1';
+---
+<Tag class:list={['letters',{signoff}]} data-signature={signoff ? 'night' : 'day'}>
+  <span class="visually-hidden" data-name>Dawood Kamar</span>
+  <svg viewBox="0 -10 850 214" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" data-script="en">
+    <g transform="rotate(-4 425 102)">
+      {strokes.map(([width,delay,duration,d]) =>
+        <path d={d} stroke-width={width} pathLength="1" style={`--wait:${delay}ms;--draw:${duration}ms`} />)}
+    </g>
+  </svg>
+</Tag>
+<style>
+  .letters { position:relative; display:block; width:100%; margin-inline:auto; color:var(--pen,#184dc2); line-height:1; }
+  [data-script] { width:100%; aspect-ratio:850/214; height:auto; overflow:visible; }
+  .signoff { color:var(--accent); width:clamp(8.6rem,13.75vw,12.5rem); margin:0; }
+  .signoff path { stroke-width:7; }
+  @media(prefers-reduced-motion:no-preference) {
+    .letters:not(.signoff) path { stroke-dasharray:1 1; animation:write var(--draw) linear var(--wait) both; }
+    @keyframes write { 0% { stroke-dashoffset:1; opacity:0; } 1% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+  }
+</style>

@@ -1,0 +1,43 @@
+@font-face {
+  font-family:Bricolage; font-style:normal; font-weight:300 800; font-display:swap;
+  src:url('/lab/r7/kite/v7/type/bricolage.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Source Serif 4'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/lab/r7/kite/v7/type/source-serif.woff2') format('woff2');
+}
+:root[data-edition="v13"] {
+  --ink:#102d40; --accent:#184dc2; --pen:#184dc2; --muted:#425e74; --wash:#edf5fb; --night:#081e38;
+  --star:#ffdb96; --paper:#fff; --field-ink:#102d40; --measure:69rem; --gutter:clamp(1.375rem,5vw,5.125rem);
+  --breath:clamp(5.25rem,9vw,9.5rem); --font:Bricolage,Arial,sans-serif; --reading:'Source Serif 4',Georgia,serif;
+  --weight:450; font-synthesis:none; -webkit-text-size-adjust:100%;
+}
+*,*::before,*::after { box-sizing:border-box; }
+body,h1,h2,h3,h4,p,figure,blockquote,ol,ul,dl,dd { margin:0; }
+body {
+  color:var(--ink); background:var(--paper); font:var(--weight) clamp(1.0625rem,.91rem + .32vw,1.25rem)/1.48 var(--font);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4 { font-family:var(--font); font-weight:610; line-height:1.075; letter-spacing:-.01em; text-wrap:balance; }
+p { text-wrap:pretty; }
+img,svg,canvas { display:block; max-width:100%; }
+img { height:auto; }
+a { color:inherit; text-underline-offset:.21em; text-decoration-thickness:.065em; }
+a:hover { text-decoration-thickness:.12em; }
+button,input,textarea { font:inherit; color:inherit; letter-spacing:inherit; }
+button { border:0; padding:0; background:transparent; cursor:pointer; }
+button,a,summary { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+summary { cursor:pointer; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+[id] { scroll-margin-block-start:1.75rem; }
+::selection { color:white; background:var(--accent); }
+.skip-link { position:fixed; z-index:20; top:1rem; inset-inline-start:1rem; padding:.75rem 1rem; transform:translateY(-170%); background:white; color:var(--ink); }
+.skip-link:focus { transform:none; }
+.visually-hidden { position:absolute; height:1px; width:1px; clip-path:inset(50%); white-space:nowrap; overflow:hidden; }
+[hidden],astro-dev-toolbar { display:none !important; }
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
+img[data-deferred]:not([src]) { visibility:hidden; }
+html:not([data-world]) img[data-deferred] { display:none; }

@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import type { Edition } from './site';
+interface Props { edition: Edition }
+const { edition } = Astro.props;
+---
+<figure class:list={['field',edition]} data-field={edition}>
+  <div class="map">
+    <canvas aria-hidden="true"></canvas>
+    <a class="capture" href="https://www.squirro.com/neo">
+      <img src="/lab/r3/front/shots/neo-1100.webp" width="1100" height="565" loading="lazy" alt="Visit the Squirro Neo page" />
+    </a>
+  </div>
+  <figcaption>
+    <p aria-live="polite" data-count>One mark for each of about 590 live pages.</p>
+    <button type="button" hidden>
+      <Icon name="shuffle" size={18} /> <span>Show the weekly audit</span>
+    </button>
+  </figcaption>
+</figure>
+<script>
+  import { createPageField } from './page-field';
+  document.querySelectorAll<HTMLElement>('[data-field]').forEach(createPageField);
+</script>
+<style>
+  .field{width:100%;position:relative;}
+  .map{position:relative;aspect-ratio:1.22;display:grid;place-items:center;}
+  canvas{position:absolute;width:100%;height:100%;inset:0;}
+  .capture{display:block;position:relative;isolation:isolate;width:45%;border-radius:.45rem;box-shadow:0 1rem 2.5rem -1rem #25366940,0 0 0 1px #26385b22;transition:transform .35s ease}
+  .capture:hover{transform:scale(1.045)}
+  .capture img{width:100%;border-radius:inherit}
+  figcaption{text-align:center;display:grid;justify-items:center;margin:1.3rem auto 0;gap:.25rem;font-size:1rem}
+  figcaption p{color:var(--muted);line-height:1.42;text-wrap:balance;}
+  button{display:inline-flex;gap:.45em;align-items:center;justify-content:center;min-height:44px;color:var(--accent);font-weight:540;}
+  button:hover{text-decoration:underline;text-underline-offset:.25em}
+  .v2 .map{aspect-ratio:1.23}
+  .v2 .capture{width:74%;align-self:start;margin-top:4%;border:.32rem solid #fff;box-shadow:0 1.5rem 3rem -1.4rem #32343d50,0 0 0 1px #37415230;}
+  .v3 .map{aspect-ratio:2;}
+  .v3 .capture{width:49%;border-radius:2px}
+  @media(max-width:820px){
+    .field{width:min(100%,30rem);margin-inline:auto;}
+    .v3.field{width:min(100%,38rem)}
+    .v3 .map{aspect-ratio:1.5}
+    .v3 .capture{width:50%}
+    figcaption{margin-top:1rem;}
+  }
+</style>

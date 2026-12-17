@@ -1,0 +1,74 @@
+// Sample behind laid-out text, including captions on the lake and phone keys.
+// Text paint is suppressed only in the test page. Decorative stars may cross
+// individual pixels, so report the fifth percentile as well as the minimum.
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {realpathSync} from 'node:fs';
+import sharp from 'sharp';
+const cli=realpathSync(execFileSync('which',['playwright-cli'],{encoding:'utf8'}).trim());
+const {chromium}=createRequire(cli)('playwright-core');
+const browser=await chromium.launch();
+const base=(process.argv[2] || 'http://127.0.0.1:4321')+'/lab/r7/kite/';
+const lin=Array.from({length:256},(_,i)=>{const v=i/255; return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+const y=(r,g,b)=>lin[r]*.2126+lin[g]*.7152+lin[b]*.0722;
+const failures=new Set();
+let total=0;
+async function inspect(p,name) {
+  const rows=await p.evaluate(async()=>{
+    await document.fonts.ready;
+    const nodes=[];
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    for(let text; (text=walker.nextNode());) {
+      const el=text.parentElement;
+      if(!text.nodeValue.trim() || !el || el.closest('[inert],.visually-hidden,.skip-link,script,style,svg,astro-dev-toolbar,noscript'))continue;
+      const css=getComputedStyle(el);
+      if(!el.getClientRects().length||css.visibility!=='visible')continue;
+      const range=document.createRange();range.selectNodeContents(text);
+      const size=parseFloat(css.fontSize);
+      const rgb=css.color.match(/[0-9.]+/g).slice(0,3).map(Number);
+      for(const r of range.getClientRects())if(r.width>3&&r.height>3) nodes.push({s:text.nodeValue.trim().slice(0,35),fg:rgb,large:size>=24||size>=18.66&&parseInt(css.fontWeight)>=700,x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height,tilt:el.matches('.greeting,.keys *')});
+    }
+    return nodes;
+  });
+  const image=await p.screenshot({fullPage:true,style:'*:not(svg) { -webkit-text-fill-color:transparent !important; text-decoration-color:transparent !important; text-shadow:none !important; }'});
+  const {data,info}=await sharp(image).removeAlpha().raw().toBuffer({resolveWithObject:true});
+  for(const r of rows) {
+    const ratios=[];
+    const fg=y(...r.fg);
+    const pad=r.tilt?.22:.13;
+    for(let j=Math.max(0,Math.ceil(r.y+r.h*pad));j<Math.min(info.height,r.y+r.h*(1-pad));j+=2) {
+      for(let x=Math.max(0,Math.ceil(r.x+r.w*pad*.6));x<Math.min(info.width,r.x+r.w*(1-pad*.6));x+=2) {
+        const i=(j*info.width+x)*3;
+        const bg=y(data[i],data[i+1],data[i+2]);
+        ratios.push((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05));
+      }
+    }
+    if(!ratios.length)continue;
+    total++;
+    ratios.sort((a,b)=>a-b);
+    const low=ratios[Math.floor(.05*ratios.length)];
+    if(low<(r.large?3:4.5))failures.add([name,r.s,'min',ratios[0].toFixed(2),'fifth',low.toFixed(2)].join(' '));
+  }
+}
+try {
+  for(const width of [360,390,768,1440]) {
+    const ctx=await browser.newContext({viewport:{width,height:width<500?844:900},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
+    const p=await ctx.newPage();
+    if(process.env.KITE_NO_HMR) await p.routeWebSocket('**/*',()=>{});
+    for(const home of ['v4']) {
+      const name=home+' '+width;
+      await p.goto(base+home+'/');
+      await p.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
+      await inspect(p,name);
+      await p.locator(home==='v4'?'[data-switch]':'[data-go=night]').first().click();
+      await p.waitForSelector('html[data-world=night]');
+      for(const key of home==='v4'?['musubi','sky','scg','phone','mac','platform']:['agents','phone','mac','platform','sites']) {
+        await p.locator((home==='v4'?'[data-light=':'[data-project=')+key+']').click();
+        await inspect(p,name+' '+key);
+      }
+    }
+    await ctx.close();
+  }
+} finally { await browser.close(); }
+console.log({total,failures:[...failures]});
+if(failures.size)process.exitCode=1;

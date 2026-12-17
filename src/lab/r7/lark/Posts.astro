@@ -1,0 +1,38 @@
+---
+import { getPosts, dateText, base, type Edition } from './site';
+import Icon from './Icon.astro';
+interface Props { edition: Edition; all?: boolean; }
+const { edition, all = false } = Astro.props;
+const posts = await getPosts();
+const list = all ? posts : posts.slice(0, 3);
+const home = base(edition) + 'thoughts/';
+---
+{list.length ? (
+  <ol class="lark-posts" role="list">
+    {list.map(({ id, data }) => (
+      <li>
+        <a href={home + id + '/'}>
+          <span class="date">
+            <time datetime={data.date.toISOString()}>{dateText(data.date)}</time>
+            {data.draft && <strong>Draft</strong>}
+          </span>
+          <span class="post-name">{data.title}</span>
+          <Icon name="upRight" />
+          {all && <span class="summary">{data.description}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+) : <p>I’m still working on the first piece.</p>}
+{posts.length > list.length && <a href={home}>All thoughts</a>}
+<style>
+  .lark-posts { list-style:none; padding:0; display:grid; gap:2.3rem; }
+  .lark-posts a { display:grid; grid-template-columns:1fr auto; gap:.35em 1.2em; align-items:baseline; text-decoration:none; }
+  .date,.summary { grid-column:1/-1; color:var(--muted); }
+  .date { font-size:.95rem; display:flex; gap:1em; align-items:baseline; }
+  .date strong { color:var(--accent); font-weight:620; }
+  .post-name { font:var(--bold) clamp(1.45rem,2.15vw,2.125rem)/1.17 var(--display); letter-spacing:-.01em; text-wrap:pretty; }
+  .lark-posts a:is(:hover,:focus-visible) .post-name { text-decoration:underline; text-decoration-thickness:.065em; }
+  .lark-posts :global(svg) { color:var(--accent); }
+  ol + a { display:inline-block; margin-top:1.5rem; }
+</style>

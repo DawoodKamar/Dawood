@@ -1,0 +1,42 @@
+---
+import Signature from '../Signature.astro';
+---
+<div class="mark">
+  <Signature heading />
+  <a class="crescent" href="#projects" data-go="night" aria-label="Follow the moon to my side projects" title="See my side projects">
+    <svg viewBox="0 0 115 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="draw" stroke-width="4.3" pathLength="1" d="M16 84C7 63 24 24 55 20C61 18 54 22 51 28C31 63 60 91 91 72C99 68 95 75 92 79C66 116 19 99 16 84Q14 81 12 73" />
+      <path class="spark" stroke-width="3.3" d="M84 14Q83 32 98 32Q81 32 81 51Q82 33 67 33Q82 33 84 14Z" />
+      <path class="spark two" stroke-width="3" d="M107 48v14m-7-7h13" />
+    </svg>
+  </a>
+</div>
+<style>
+  .mark {
+    width:min(100%, 39.5rem);
+    position:relative;
+    padding-right:min(10vw,4.86rem);
+    margin-inline:auto;
+    color:var(--accent);
+  }
+  .mark :global(h1) { width:100%; }
+  .crescent {
+    position:absolute;
+    display:grid; place-items:center;
+    right:0; top:1%;
+    width:14%;
+    min-height:44px;
+    min-width:44px;
+    transform:rotate(7deg);
+  }
+  svg { width:89%; height:auto; overflow:visible; transition:transform .5s cubic-bezier(.2,.85,.36,1.35); }
+  .crescent:is(:hover,:focus-visible) svg { transform:rotate(-16deg) scale(1.12); }
+  .spark { transform-origin:center; transform-box:fill-box; }
+  @media(prefers-reduced-motion:no-preference) {
+    .draw { stroke-dasharray:1 1; animation:arc .36s 1.71s ease-out both; }
+    .spark { animation:star .42s 2s cubic-bezier(.32,.8,.36,1.45) backwards; }
+    .two { animation-delay:2.17s; }
+    @keyframes arc { 0% { stroke-dashoffset:1; opacity:0; } 1% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+    @keyframes star { from { transform:scale(0) rotate(-36deg); } to { transform:scale(1) rotate(0); } }
+  }
+</style>

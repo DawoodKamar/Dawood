@@ -1,0 +1,124 @@
+---
+const scene='/lab/r7/kite/v11/toronto.svg';
+---
+<div class="dispatch" data-road data-stage="ready">
+  <div class="road-picture">
+    <img data-reflect data-deferred={scene} width="600" height="226" loading="lazy" decoding="async" alt="A service van and a truck stopped by the road in Toronto." />
+    <noscript><img src={scene} width="600" height="226" loading="lazy" alt="A service van and a truck stopped by the road in Toronto." /></noscript>
+    <svg data-road-ink width="600" height="226" viewBox="0 0 600 226" aria-hidden="true" fill="none" stroke="#ffda8b" stroke-linecap="round" stroke-linejoin="round">
+      <path data-trip d="M69 174C135 174 150 139 213 139S258 174 320 174" stroke-width="4.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <g data-van transform="translate(69 174)" stroke-width="3.2">
+        <path d="M-49-16v-38q0-5 6-5h55l13 4 15 22 11 5 4 15-5 2h-99Z" fill="#3f382f"/>
+        <path d="M13-52h10l11 18H13Zm-3 19V-12m7-15h6m26 6 3 .4m-98-6h3m-3 5h3" fill="#112c49" stroke-width="2.55"/>
+        <path d="M-36-59v-7h37v7m-25-6v5m12-5v6m31-1v-3m-1 0h3" stroke-width="2.6"/>
+        <path d="m-28-25 12-12q-2-5 2-9 3-3 8-2l-6 6 5 5 6-6q1 11-9 11l-12 12q-6 3-6-5Z" fill="#ffda8b" stroke-width="1.9"/>
+        <g stroke-width="3" fill="#102940">
+          <circle cx="-30" cy="-10" r="10.5"/><circle cx="35" cy="-10" r="10.5"/>
+          <path d="M-31-10h2m63 0h2" stroke-width="5"/>
+        </g>
+        <path d="M54-21l21-4m-19 9 19 2" stroke="#ffe6ba" stroke-width="2.6"/>
+      </g>
+      <g data-arrived visibility="hidden" stroke="#ffda93">
+        <circle cx="510" cy="49" r="19" fill="#312d32" stroke="none"/>
+        <path d="M500 48l7 8 14-16" stroke-width="5"/>
+      </g>
+    </svg>
+    <img hidden data-ink-copy alt="" />
+  </div>
+  <div class="dispatch-line" data-need-js>
+    <span role="status" data-road-status>Sample trip</span>
+    <button type="button" data-dispatch aria-describedby="trip-note"><span>Send the van</span> <span aria-hidden="true">→</span></button>
+  </div>
+  <span class="visually-hidden" id="trip-note">A demonstration of a mechanic travelling to a driver. This will not request roadside assistance.</span>
+</div>
+<style>
+  .dispatch { min-width:0; min-height:0; width:100%; height:100%; max-height:min(21rem,calc(37.667cqw + 62px)); display:grid; grid-template-rows:minmax(0,1fr) auto; gap:clamp(.15rem,1.3svh,.92rem); }
+  .road-picture { width:100%; height:100%; position:relative; }
+  .road-picture img,.road-picture svg { position:absolute; inset:0; object-fit:contain; width:100%; height:100%; }
+  .dispatch-line { display:flex; align-items:center; justify-content:space-between; gap:.3rem; margin-inline:auto; width:min(100%,28rem); }
+  [data-road-status] { font-size:clamp(.94rem,1.3vw,1.12rem); color:var(--muted); }
+  button { padding-inline:.15rem; color:var(--accent); display:inline-flex; gap:.5rem; align-items:center; min-height:44px; min-width:44px; font:550 clamp(1rem,1.45vw,1.2rem)/1.25 var(--font); }
+  button span:first-child { text-decoration:underline; text-underline-offset:.25em; }
+  button:hover span:first-child { text-decoration-thickness:2px; }
+  @media (max-width:45rem) and (max-height:48rem) { .dispatch { gap:0; } }
+  :global(html:not([data-world])) .dispatch { height:auto; }
+  :global(html:not([data-world])) .road-picture { aspect-ratio:600/226; }
+</style>
+<script>
+  const root=document.querySelector<HTMLElement>('[data-road]')!;
+  const ink=root.querySelector<SVGSVGElement>('[data-road-ink]')!;
+  const road=ink.querySelector<SVGPathElement>('[data-trip]')!;
+  const van=ink.querySelector<SVGGElement>('[data-van]')!;
+  const parked=ink.querySelector<SVGGElement>('[data-arrived]')!;
+  const reflection=root.querySelector<HTMLImageElement>('[data-ink-copy]')!;
+  const button=root.querySelector<HTMLButtonElement>('[data-dispatch]')!;
+  const label=button.querySelector('span')!;
+  const message=root.querySelector<HTMLElement>('[data-road-status]')!;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  let raf=0, distance=0;
+  // The lake reuses the art at either endpoint. No raster work on each driving frame.
+  const images=new Map<string,string>();
+  function mirror(){
+    const pose=root.dataset.stage!;
+    if(!images.has(pose)){
+      const copy=ink.cloneNode(true) as SVGSVGElement;
+      copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      images.set(pose,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy)));
+    }
+    reflection.src=images.get(pose)!;
+  }
+  function position(fraction:number){
+    const d=fraction*distance;
+    // The two axles follow the grade. The chassis keeps its wheelbase.
+    const at=(n:number)=>n<0?{x:69+n,y:174}:n>distance?{x:320+n-distance,y:174}:road.getPointAtLength(n);
+    const front=at(d+35),rear=at(d-30);
+    const level=fraction===0||fraction===1;
+    const tilt=level?0:Math.atan2(front.y-rear.y,front.x-rear.x)*180/Math.PI;
+    const x=level?(fraction?320:69):rear.x+(front.x-rear.x)*30/65;
+    const y=level?174:rear.y+(front.y-rear.y)*30/65;
+    van.setAttribute('transform','translate('+x+' '+y+') rotate('+tilt+')');
+    road.setAttribute('stroke-dashoffset',String(1-fraction));
+  }
+  function finish(arrived:boolean){
+    cancelAnimationFrame(raf);
+    raf=0;
+    root.dataset.stage=arrived?'arrived':'ready';
+    position(arrived?1:0);
+    parked.setAttribute('visibility',arrived?'visible':'hidden');
+    message.textContent=arrived?'Mechanic arrived':'Sample trip';
+    label.textContent=arrived?'Reset trip':'Send the van';
+    mirror();
+  }
+  function reset(){if(root.dataset.stage!=='ready')finish(false)}
+  button.addEventListener('click',()=>{
+    if(root.dataset.stage==='arrived'){reset();return}
+    if(!distance)distance=road.getTotalLength();
+    if(raf||reduce.matches){finish(true);return}
+    root.dataset.stage='moving';
+    message.textContent='On the way';
+    label.textContent='Skip ahead';
+    const start=performance.now();
+    const drive=(time:number)=>{
+      const t=Math.max(0,Math.min(1,(time-start)/1650));
+      if(t>=1){finish(true);return}
+      position(t*t*(3-2*t));
+      raf=requestAnimationFrame(drive);
+    };
+    raf=requestAnimationFrame(drive);
+  });
+  button.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&root.dataset.stage!=='ready'){
+      e.preventDefault();
+      reset();
+    }
+  });
+  reduce.addEventListener('change',()=>{if(raf)finish(true)});
+  document.addEventListener('kite:world',reset);
+  document.addEventListener('kite:project',reset);
+  const picture=root.querySelector<HTMLImageElement>('[data-reflect]')!;
+  if(picture.naturalWidth)mirror();
+  else picture.addEventListener('load',mirror,{once:true});
+</script>
+
+
+

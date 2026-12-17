@@ -1,0 +1,13 @@
+---
+import { strokes } from './ink';
+interface Props { as?: 'h1' | 'p'; }
+const { as: Tag = 'h1' } = Astro.props;
+---
+<Tag class="sig">
+  <span class="vh">Dawood Kamar</span>
+  <svg viewBox="0 -10 850 214" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-4 425 102)">
+      {strokes.map(([width, delay, duration, d]) => <path d={d} stroke-width={width} pathLength="1" style={`--wait:${delay}ms;--draw:${duration}ms`} />)}
+    </g>
+  </svg>
+</Tag>

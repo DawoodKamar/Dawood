@@ -1,0 +1,35 @@
+---
+import Frame from '../../../../../lab/r8/wren/Frame.astro';
+import Scene from '../../../../../lab/r8/wren/lake/Scene.astro';
+import Market from '../../../../../lab/r8/wren/day/Market.astro';
+import Demos from '../../../../../lab/r8/wren/day/Demos.astro';
+import Web from '../../../../../lab/r8/wren/day/Web.astro';
+import How from '../../../../../lab/r8/wren/day/How.astro';
+import Ledger from '../../../../../lab/r8/wren/day/Ledger.astro';
+import Path from '../../../../../lab/r8/wren/day/Path.astro';
+import Thoughts from '../../../../../lab/r8/wren/day/Thoughts.astro';
+import Turn from '../../../../../lab/r8/wren/day/Turn.astro';
+import Contact from '../../../../../lab/r8/wren/day/Contact.astro';
+import Foot from '../../../../../lab/r8/wren/day/Foot.astro';
+import More from '../../../../../lab/r8/wren/night/More.astro';
+---
+<Frame cover>
+  <main id="main">
+    <Scene />
+    <div data-scene="day">
+      <Market />
+      <Demos />
+      <Web />
+      <How />
+      <Ledger />
+      <Path />
+      <Turn />
+    </div>
+    <div data-scene="night">
+      <More />
+    </div>
+    <Thoughts />
+    <Contact />
+  </main>
+  <Foot />
+</Frame>

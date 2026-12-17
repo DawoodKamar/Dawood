@@ -1,0 +1,150 @@
+---
+import Front from '../../../../../lab/r7/kite/Front.astro';
+import Mark from '../../../../../lab/r7/kite/v1/Mark.astro';
+import Map from '../../../../../lab/r7/kite/v1/Map.astro';
+import Capture from '../../../../../lab/r7/kite/Capture.astro';
+import Scale from '../../../../../lab/r7/kite/Scale.astro';
+import Details from '../../../../../lab/r7/kite/Details.astro';
+import Ending from '../../../../../lab/r7/kite/Ending.astro';
+import Glyph from '../../../../../lab/r7/kite/Glyph.astro';
+import { cv, role, sites } from '../../../../../lab/r7/kite/site';
+---
+<Front home="v1">
+  <main id="main">
+    <div id="day" data-scene="day" tabindex="-1">
+      <div class="cover">
+        <header class="kite-nav">
+          <span class="place"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true">
+            <rect width="18" height="18" rx="2" fill="#ce2a1d" />
+            <path d="M9 3.5v11M3.5 9h11" stroke="white" stroke-width="3.4" />
+          </svg>Switzerland</span>
+          <nav aria-label="Navigation">
+            <a href="#work">Work</a>
+            <a href="#thoughts">Thoughts</a>
+            <a href="#contact">Contact</a>
+            <a href={cv}>CV</a>
+          </nav>
+        </header>
+        <div class="hello">
+          <img class="portrait" width="864" height="1152" src="/lab/r3/front/portrait-graphite.webp"
+            srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w"
+            sizes="(max-width:600px) 75vw, 380px" alt="Dawood Kamar, drawn in ink" fetchpriority="high" />
+          <Mark />
+          <p class="role">{role}</p>
+          <p class="proof">I look after <a href="#work">about 590 live pages</a>. We launched Neo in December&nbsp;2026 with no broken links.</p>
+          <a class="action" href="#projects" data-go="night"><Glyph name="moon" size={20}/> Side projects</a>
+        </div>
+      </div>
+      <section id="work" aria-labelledby="mywork" class="scope page-width">
+        <div class="bio">
+          <h2 id="mywork" class="inner-title">A web team of one</h2>
+          <p>I run <a href="https://www.squirro.com">squirro.com</a>, from the page you find in search to the demo you try for yourself.</p>
+          <p>I joined in May 2024 to rebuild the site and took my current role in November 2026.</p>
+          <Details title="How do I run it?">
+            <p>I write the spec, choose the architecture and direct AI agents to write most of the code. I set the tests, check the result and approve what ships.</p>
+          </Details>
+          <Details title="What can the agents do on their own?">
+            <p>They run a weekly site audit, draft a report and check changes on the live page. I still deploy manually.</p>
+          </Details>
+        </div>
+        <Scale home="v1" />
+      </section>
+      <section class="neo" aria-labelledby="relaunch">
+        <div class="overview page-width">
+          <a class="shot" href={sites.neo.href} aria-label="Visit the Squirro Neo page"><Capture id="neo" /></a>
+          <div>
+            <h2 id="relaunch" class="inner-title">One design system for the whole site</h2>
+            <p>I’m leading the <a href={sites.neo.href}>Squirro Neo</a> relaunch. The first pages went live in December 2026. I’m working towards a site-wide rollout by 2027.</p>
+            <Details title="What went into the launch?">
+              <p>I built a clickable prototype and took it through 79 rounds of review. Across four releases from 6 November to 9 December, I checked each page against it to within two pixels.</p>
+            </Details>
+            <Details title="What can you try yourself?">
+              <p>Try a product in the <a href="https://www.squirro.com/demo-center">Demo Center</a> I built in React and TypeScript. I moved 19 tours onto a shared system so a fix reaches all of them at once.</p>
+            </Details>
+            <Details title="Did the changes work?">
+              <p>I simplified the demo page and tested layouts, headlines, buttons and forms. The share of page views that led to a form submission grew from 0.6% in Q2 2024 to 5.1% in Q3 2025.</p>
+            </Details>
+          </div>
+        </div>
+      </section>
+      <aside class="invitation page-width" data-return-here>
+        <a href="#projects" data-go="night">
+          <Glyph name="moon" size={50} />
+          <span>My side projects</span>
+        </a>
+        <p>I build apps for myself. I also build AI agents and automations for Musubi and SCG/Sky Group.</p>
+      </aside>
+    </div>
+    <Map />
+    <Ending home="v1" />
+  </main>
+</Front>
+<style>
+  #day { --accent:#154bd2; --ink:#172737; color:var(--ink); }
+  .place { display:flex; gap:.55rem; align-items:center; }
+  .cover { min-height:clamp(40rem, 96svh, 68rem); display:flex; flex-direction:column; }
+  .hello {
+    display:grid;
+    flex:1;
+    align-content:center;
+    justify-items:center;
+    padding:0 var(--gutter) clamp(1.9rem,5svh,4.75rem);
+    text-align:center;
+  }
+  .portrait { width:min(73vw, max(13.5rem, 33.5svh), 24rem); margin-bottom:-.6rem; }
+  .role { margin-top:.65rem; font-weight:660; font-size:clamp(1.08rem, 1.6vw, 1.45rem); line-height:1.4; text-wrap:balance; }
+  .proof { margin-top:.85rem; width:min(100%, 42ch); font-size:clamp(1rem, 1.35vw, 1.25rem); line-height:1.48; text-wrap:balance; }
+  .hello .action { margin-top:.9rem; font-size:1rem; }
+  #day p a { text-decoration-color:var(--accent); }
+  #day p a:hover { color:var(--accent); }
+  .scope, .overview {
+    display:grid;
+    align-items:center;
+    grid-template-columns:minmax(0, .87fr) minmax(0, 1.13fr);
+    column-gap:7%;
+    row-gap:2rem;
+  }
+  .scope { padding-block:clamp(3rem, 7vw, 6rem) var(--breath); scroll-margin-top:1rem; }
+  .inner-title { font-size:clamp(2.1rem, 3.45vw, 3rem); font-weight:570; }
+  h2 + p, p + p { margin-top:1.15rem; }
+  .bio > p:first-of-type { font-size:clamp(1.225rem, 1.8vw, 1.55rem); line-height:1.39; letter-spacing:-.01em; }
+  .bio > p:last-of-type { margin-bottom:.75rem; }
+  .neo { background:#f0f5fe; padding-block:clamp(4rem, 8vw, 8rem); }
+  .overview { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); --measure:76rem; }
+  .shot { display:block; position:relative; background:white; box-shadow:0 1.5rem 3rem #15367525,0 0 0 1px #18386510; }
+  .shot :global(img) { width:100%; }
+  .overview > div > p { margin-bottom:1rem; }
+  .invitation {
+    margin-block:var(--breath); text-align:center;
+    padding:clamp(2.75rem, 6vw, 5.25rem) var(--gutter);
+    max-width:64rem; color:white;
+    background:
+      radial-gradient(circle at 15% 47%,#fff9 1px,transparent 1.8px) 0 0/126px 142px,
+      radial-gradient(circle at 78% 8%,#afcaff99 .5px,transparent 1.5px) 0 0/83px 117px,
+      radial-gradient(ellipse at 50% 50%, #1a3a7d, #0a1b49 79%);
+  }
+  .invitation a {
+    display:inline-grid; justify-items:center; gap:.85rem; color:var(--star); font-size:clamp(1.625rem, 3vw, 2.5rem); font-weight:550; letter-spacing:-.01em;
+    text-decoration-thickness:1px; text-underline-offset:.31em;
+  }
+  .invitation a:focus-visible { outline-color:white; }
+  .invitation p { margin:1.65rem auto 0; max-width:41ch; text-wrap:balance; }
+  @media (max-width:50rem) {
+    .scope,.overview { grid-template-columns:minmax(0,1fr); max-width:35rem; }
+    .scope { padding-block:2.25rem 4.25rem; }
+    .shot { order:2; }
+  }
+  @media (max-width:36rem) {
+    .cover { min-height:clamp(37rem,97svh,56rem); }
+    .portrait { margin-bottom:.45rem; }
+    .role { width:min(100%,30ch); margin-top:1.15rem; }
+    .proof { width:min(100%,35ch); }
+    .place { gap:.4rem; }
+    .place svg { width:15px; height:15px; }
+  }
+  @media (max-width:36rem) and (max-height:45rem) {
+    .portrait { width:min(72vw,31svh); margin-bottom:0; }
+    .role, .proof, .hello .action { margin-top:.65rem; }
+    .hello { padding-bottom:1rem; }
+  }
+</style>

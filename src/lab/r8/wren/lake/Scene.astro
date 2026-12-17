@@ -1,0 +1,222 @@
+---
+import Signature from './Signature.astro';
+import Panorama from './Panorama.astro';
+import Thing from '../night/Thing.astro';
+import { cv, role, versions } from '../site';
+import { exhibits } from '../night/exhibits';
+
+// Fixed points on the sky, a handful brighter. stars.ts hides any that would
+// land on the current text or demo.
+const stars = [
+  [1.9,22,1],[2.7,47],[1.6,63,1],[3.5,74],[98,17,1],[97.4,36],[98.2,52,1],[97.7,69],
+  [7,11],[12,16],[24,14],[45,8],[63,11],[70,12],[77,13],[82,10,1],[90,9],[92,14],
+  [9,19],[30,22],[54,19],[68,16],[74,19],[85,17],[89,21],[94,24],
+  [5,25],[10,28],[13,26],[29,31],[42,28],[58,24],[81,31],[87,30],[91,33],
+  [8,39],[18,37],[27,42],[43,40],[48,35],[56,38],[71,42],[93,39],[96,43],
+  [5,49],[11,51],[21,54],[25,49],[34,52],[44,48],[53,54],[76,49],[89,47],[94,54],
+  [10,59],[17,63],[23,61,1],[31,64],[37,58],[46,65],[59,60],[67,57],[74,65],[89,63],[94,60],
+  [7,69],[14,72],[33,71],[49,69],[54,72,1],[64,67],[71,73],[88,70],[92,74],
+];
+---
+<section class="scene" data-lake aria-label="Dawood Kamar">
+  <div class="plate paper" data-side="day" id="day" tabindex="-1">
+    <header class="wren-nav">
+      <span class="home">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18">
+          <rect width="18" height="18" rx="2" fill="#cc2d1b" /><path d="M9 3.5v11M3.5 9h11" stroke="white" stroke-width="3.4" />
+        </svg>
+        Switzerland
+      </span>
+      <nav aria-label="Navigation">
+        <a href="#market">Work</a>
+        <a href="#thoughts">Thoughts</a>
+        <a href="#contact">Contact</a>
+        <a href={cv}>CV</a>
+      </nav>
+    </header>
+    <div class="daylight">
+      <div class="intro">
+        <Signature />
+        <p class="role">{role}</p>
+        <p class="line">I help decide how Squirro goes to market. Then&nbsp;I&nbsp;build&nbsp;it.</p>
+      </div>
+      <img src="/lab/r3/front/portrait-graphite.webp" width="864" height="1152"
+        srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w"
+        sizes="(max-width: 720px) 250px, 360px" alt="Dawood Kamar, drawn in ink" fetchpriority="high" />
+    </div>
+  </div>
+  <div class="night-back" data-night-back aria-hidden="true"><canvas data-night-town></canvas></div>
+  <div class="plate nocturne" data-side="night" id="projects" tabindex="-1" aria-label="Side projects">
+    <h1 class="visually-hidden">Dawood Kamar’s side projects</h1>
+    <div class="stars" aria-hidden="true" data-need-js>
+      {stars.map(([x, y, glow], i) => <i class:list={{ glow }} hidden
+        style={`left:${x}%;top:${y}%;animation-delay:-${(i * .74) % 6}s`} />)}
+    </div>
+    <header class="wren-nav">
+      <span class="home after">After hours</span>
+      <nav aria-label="Night navigation">
+        <a href="#more">More</a>
+        <a href="#thoughts">Thoughts</a>
+        <a href="#contact">Contact</a>
+        <a href={versions}>Versions</a>
+      </nav>
+    </header>
+    <div class="gallery">
+      <div class="projection">
+        {exhibits.map(({ key, title, intro, small }, i) =>
+          <article data-exhibit={key} id={'exhibit-' + key} hidden={i !== 0}>
+            <div class="copy">
+              <h2>{title}</h2>
+              <p>{intro}</p>
+              {small && <p class="fine">{small}</p>}
+            </div>
+            <div class="artifact"><Thing project={key} /></div>
+          </article>
+        )}
+      </div>
+    </div>
+  </div>
+  <Panorama />
+</section>
+<style>
+  .scene {
+    --water: 34%; --sun-x: 27%; --sun-y: 12%; --rise: 5.5rem; --fade: 34%;
+    --height: max(42rem, 100svh); --gallery-width: 72rem;
+    --lake-height: clamp(15rem, 35svh, 31.5rem);
+    position: relative; isolation: isolate; display: grid; height: var(--height); overflow: clip;
+    grid-template-rows: minmax(0, 1fr) var(--lake-height); background: white; color: #10263b;
+  }
+  /* One horizon, two independently sized plates. Neither a tall portrait nor
+     a longer caption can push the controls below the visible viewport. */
+  .plate {
+    grid-area: 1/1/3/2; min-height: 0; display: grid; grid-template-rows: max-content minmax(0, 1fr);
+    align-items: center; padding-bottom: var(--lake-height);
+  }
+  .plate:focus { outline: none; }
+  /* The town at night, on its own layer above the paper. It opens with the
+     same circle as the night plate, so the towers stand in a dark sky and the
+     circle wipes over the day plate exactly as the sky does. */
+  .night-back {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: circle(0 at 27% 85%); will-change: clip-path;
+    background: linear-gradient(transparent calc(100% - var(--lake-height) - var(--rise) - 1px), #0c2a52 0);
+  }
+  .night-back canvas { position: absolute; inset: auto 0 0; width: 100%; height: calc(var(--lake-height) + var(--rise)); }
+  :global(html[data-world='night']) .night-back { clip-path: circle(160vmax at 27% 85%); }
+  :global(html:not([data-world])) .night-back { display: none; }
+  /* The paper sits above the photograph, so nothing ever covers the portrait. */
+  .paper { position: relative; z-index: 1; pointer-events: none; }
+  .paper > * { pointer-events: auto; }
+  .home { display: flex; align-items: center; gap: .5rem; }
+  .daylight, .gallery { width: min(100% - 2 * var(--gutter), var(--gallery-width)); margin-inline: auto; }
+  .daylight { max-width: 61rem; display: grid; align-items: center; justify-content: center; grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr); gap: 8%; pointer-events: none; }
+  .daylight img { width: min(100%, 39svh, 23.5rem); justify-self: center; }
+  .intro { text-align: center; }
+  .role { font: 520 clamp(1.0625rem, 1.5vw, 1.375rem)/1.25 var(--head); letter-spacing: -.012em; text-wrap: balance; margin: .9rem auto .6rem; }
+  .line { margin: auto; max-width: 30ch; font-size: clamp(1.0625rem, 1.45vw, 1.35rem); line-height: 1.38; text-wrap: balance; }
+  .nocturne {
+    --mark: var(--lamp); color: white;
+    position: relative; isolation: isolate; z-index: 2;
+    /* The night sky meets the photograph behind the gallery. */
+    --extra: 0px;
+    padding-bottom: calc(var(--lake-height) - var(--extra));
+    --join: calc(100% - var(--lake-height) - var(--rise));
+    background: linear-gradient(#051328, #092446 38%, #0c2a52 var(--join), transparent calc(var(--join) + 3.5rem));
+    pointer-events: none;
+    clip-path: circle(0 at 27% 85%); will-change: clip-path;
+  }
+  :global(html[data-world='night']) .nocturne { clip-path: circle(160vmax at 27% 85%); }
+  .nocturne :is(.wren-nav, .gallery) { pointer-events: auto; }
+  .after { color: var(--lamp); }
+  .stars { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .stars i { width: 2px; height: 2px; position: absolute; border-radius: 100%; background: white; opacity: .32; }
+  .stars i:nth-child(2n):not(.glow) { width: 1px; height: 1px; opacity: .64; }
+  .stars i.glow { box-shadow: 0 0 6px #c3e8ff; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-world='night']) .scene:not(.paused) .stars .glow { animation: twinkle 4.7s ease-in-out infinite alternate; }
+    @keyframes twinkle { 0%, 15% { opacity: .15; } 80%, 100% { opacity: .92; } }
+  }
+  .gallery { display: grid; align-self: stretch; padding-block: .55rem 1rem; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+  .projection { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+  .projection article {
+    grid-area: 1/1; min-height: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr); column-gap: 6%; align-items: center;
+  }
+  .copy h2 { font: 330 clamp(2rem, 3.6vw, 3.5rem)/1.04 var(--head); letter-spacing: -.03em; margin-bottom: .9rem; }
+  .copy p { font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.42; max-width: 31em; }
+  .copy .fine { color: #b9cde2; margin-top: .8rem; font: 400 clamp(.9375rem, 1.1vw, 1.0625rem)/1.45 var(--head); }
+  .artifact { min-width: 0; width: 100%; min-height: 0; align-self: center; }
+  @media (min-width: 45.01rem) {
+    .scene { --lake-height: clamp(18rem, 43svh, 35rem); --water: calc(var(--lake-height) * .53); --lift: 2.1rem; --rise: 6rem; }
+    .nocturne { --extra: 7svh; }
+    .daylight img { width: min(100%, 35svh, 24rem); }
+  }
+  @media (min-width: 45.01rem) and (max-height: 55rem) {
+    .scene { --lake-height: clamp(16.5rem, 40svh, 21rem); }
+    .wren-nav { padding-block: .65rem; }
+    .gallery { padding-top: .4rem; }
+    .copy h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); margin-bottom: .6rem; }
+    .copy p { font-size: 1.0625rem; }
+    .copy .fine { font-size: .9375rem; margin-top: .55rem; }
+  }
+  @media (max-width: 56rem) {
+    .daylight { gap: 3%; }
+  }
+  @media (max-width: 45rem) {
+    .scene {
+      --height: max(40rem, 100svh); --gallery-width: 27rem; --rise: 5rem; --fade: 30%; --sun-y: 4%;
+      --lake-height: clamp(8.25rem, calc(var(--height) - 32.625rem), min(32svh, 22rem));
+      --water: clamp(5.25rem, 14.5svh, 9rem);
+      --lift: 1.9rem;
+    }
+    @supports (height: 100dvh) {
+      .scene {
+        --height: max(40rem, 100dvh);
+        --lake-height: clamp(8.25rem, calc(var(--height) - 32.625rem), min(32dvh, 22rem));
+        --water: clamp(5.25rem, 14.5dvh, 9rem);
+      }
+    }
+    .nocturne { --extra: clamp(0px, calc(var(--height) * .18 - 8.1rem), 1.75rem); }
+    .wren-nav { padding-block: clamp(.3rem, .8svh, .9rem); }
+    .home { gap: .32rem; }
+    .home svg { width: 15px; height: 15px; }
+    .daylight { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 .65rem; align-self: center; }
+    .daylight img { width: clamp(13.6rem, 28.6svh, 18.5rem); order: -1; margin-block: -.95rem -1.18rem; }
+    .intro :global(.letters) { width: min(86%, 19.5rem); }
+    .role { max-width: 27ch; margin-block: .5rem .45rem; }
+    .line { max-width: 31ch; }
+    .nocturne .wren-nav nav { gap: .35rem; }
+    .gallery { padding-block: .4rem .75rem; }
+    .projection article { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .8rem; align-items: start; }
+    .copy h2 { font-size: clamp(1.7rem, 7.8vw, 2.2rem); margin-bottom: .4rem; }
+    .copy p { font-size: 1.0625rem; line-height: 1.36; }
+    .copy .fine { font-size: .9375rem; margin-top: .45rem; line-height: 1.38; }
+    .artifact { align-self: start; }
+  }
+  @media (max-width: 45rem) and (max-height: 51rem) {
+    .daylight img { margin-block: -.9rem -1.25rem; }
+    .daylight { padding-bottom: .7rem; }
+    .gallery { padding-block: .25rem .85rem; }
+    .projection article { gap: .6rem; }
+    .intro :global(.letters) { width: min(85%, 17.75rem); }
+    .copy p { font-size: 1rem; }
+    .copy .fine { display: none; }
+  }
+  @media (max-width: 45rem) and (max-height: 48.5rem) {
+    .wren-nav { padding-block: .2rem; }
+    .role { font-size: 1.03rem; margin-block: .3rem .35rem; }
+    .line { line-height: 1.32; }
+    .copy h2 { margin-bottom: .3rem; }
+    .daylight img { margin-block: -1.1rem -1.35rem; }
+  }
+  :global(html:not([data-world])) .scene { height: auto; grid-template-rows: auto var(--lake-height) auto; }
+  :global(html:not([data-world])) .plate { grid-template-rows: auto auto; }
+  :global(html:not([data-world])) .nocturne { clip-path: none; grid-area: 3/1; padding: 2rem 0; background: #0c2a52; }
+  :global(html:not([data-world])) .gallery, :global(html:not([data-world])) .projection { display: block; }
+  :global(html:not([data-world])) .nocturne article { display: grid !important; grid-area: auto; margin-block: 2rem 3rem; grid-template-rows: auto; }
+</style>
+<script>
+  import { initShore } from './shore';
+  import '../night/things';
+  const root = document.querySelector<HTMLElement>('[data-lake]');
+  if (root) initShore(root);
+</script>

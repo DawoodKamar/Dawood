@@ -1,0 +1,26 @@
+---
+// His name in blue pen. The strokes are kite's original wordmark (r6/r7).
+import { strokes } from './ink';
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+const Tag = small ? 'span' : 'h1';
+---
+<Tag class:list={['letters', { small }]}>
+  <span class="visually-hidden">Dawood Kamar</span>
+  <svg viewBox="0 -10 850 214" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-4 425 102)">
+      {strokes.map(([width, delay, duration, d]) =>
+        <path d={d} stroke-width={width} pathLength="1" style={`--wait:${delay}ms;--draw:${duration}ms`} />)}
+    </g>
+  </svg>
+</Tag>
+<style>
+  .letters { display: block; width: 100%; margin-inline: auto; color: var(--pen); line-height: 1; }
+  svg { width: 100%; aspect-ratio: 850/214; height: auto; overflow: visible; }
+  .small { width: clamp(8.5rem, 14vw, 12rem); margin: 0; color: var(--mark); }
+  .small path { stroke-width: 6.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .letters:not(.small) path { stroke-dasharray: 1 1; animation: write var(--draw) linear var(--wait) both; }
+    @keyframes write { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+  }
+</style>

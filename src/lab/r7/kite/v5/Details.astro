@@ -1,0 +1,31 @@
+---
+interface Props { title: string; initial?: boolean; id?: string }
+const { title, initial = false, id } = Astro.props;
+---
+<details open={initial} id={id}>
+  <summary><span>{title}</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.7">
+    <path d="M2 10h16"/><path class="up" d="M10 2v16" />
+  </svg></summary>
+  <div><slot /></div>
+</details>
+<style>
+  details { border-bottom:1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+  details[open] {
+    background:linear-gradient(105deg, color-mix(in srgb, #6fc99a 15%, transparent), transparent);
+  }
+  summary {
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    list-style:none; line-height:1.32; min-height:3.25rem;
+    padding-block:1.05rem; font-size:clamp(1.12rem,1.75vw,1.45rem);
+    font-weight:615; letter-spacing:-.01em;
+  }
+  summary:lang(ar) { line-height:1.6; letter-spacing:normal; }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover, details[open] summary, svg { color:var(--accent); }
+  svg { flex-shrink:0; }
+  .up { transition:transform .25s; transform-origin:10px 10px; }
+  details[open] .up { transform:rotate(90deg); }
+  div { padding-bottom:1.5rem; text-wrap:pretty; }
+  div :global(p + p) { margin-top:.85rem; }
+  div :global(a) { color:var(--accent); }
+</style>

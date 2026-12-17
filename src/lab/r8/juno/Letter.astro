@@ -1,0 +1,30 @@
+---
+// The contact form, written as a letter. The Netlify contract is fixed: name="contact", form-name, the bot-field honeypot, fields name/email/message.
+interface Props { action: string; }
+const { action } = Astro.props;
+---
+<form class="letter" name="contact" method="POST" action={action} data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="letter-hp" hidden>
+    <label>Leave this one empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <p class="letter-dear" aria-hidden="true">Dear Dawood,</p>
+  <p class="letter-field letter-body">
+    <label for="lt-message">Your message</label>
+    <textarea id="lt-message" name="message" rows="6" required></textarea>
+  </p>
+  <div class="letter-from">
+    <p class="letter-field">
+      <label for="lt-name">From</label>
+      <input id="lt-name" name="name" type="text" required autocomplete="name" placeholder="Your name" />
+    </p>
+    <p class="letter-field">
+      <label for="lt-email">Reply to</label>
+      <input id="lt-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Your email address" />
+    </p>
+  </div>
+  <p class="letter-foot">
+    <button class="btn" type="submit">Send the letter</button>
+    <span class="letter-note">It comes straight to me. I reply by email.</span>
+  </p>
+</form>

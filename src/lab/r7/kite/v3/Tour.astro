@@ -1,0 +1,129 @@
+---
+import Capture from '../Capture.astro';
+import { sites } from '../site';
+const stops = [
+  {
+    title: 'One place for a campaign',
+    text: 'I put a single campaign above the navigation. Starting in May 2024, I ran 22 messages there, changing the invitation about once a month.',
+    rect: [0,0,100,5.5],
+  },
+  {
+    title: 'A shorter route to a demo',
+    text: 'I cut the site to one booking goal in June 2024. The form eventually went from eight required fields to two steps, starting with just an email address.',
+    rect: [66,5.5,30,9.2],
+  },
+  {
+    title: 'Try the product yourself',
+    text: 'The orange button opens my Demo Center. I built it with React and TypeScript and moved 19 tours onto one system. A fix reaches them all.',
+    rect: [2,78,33,15],
+  },
+];
+---
+<section class="tour page-width" data-tour aria-labelledby="look">
+  <h2 class="inner-title" id="look">What changed with Neo?</h2>
+  <p class="short">I led the web launch from 6 November to 9 December 2026. Now I’m rolling out the design system across all of squirro.com, with the full relaunch expected by 2027.</p>
+  <figure>
+    <div class="orientation">
+      <button class="start" type="button" data-need-js aria-expanded="false" aria-controls="tour-notes">Take a short tour</button>
+      <a href={sites.neo.href}>Visit Squirro Neo</a>
+      <button class="exit" type="button" hidden>End tour</button>
+    </div>
+    <div class="image">
+      <Capture id="neo" size="(max-width: 900px) 92vw, 860px" />
+      {stops.map(({rect:[x,y,w,h]}) => <span aria-hidden="true" style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%;`} hidden />)}
+    </div>
+    <figcaption id="tour-notes" hidden>
+      <div class="tour-notes" aria-live="polite" aria-atomic="true">
+        {stops.map((stop,i) => (
+          <div class="stop" hidden>
+            <h3><span>{i+1} of {stops.length}</span> {stop.title}</h3>
+            <p>{stop.text}</p>
+            {i === 2 && <a href="https://www.squirro.com/demo-center">Try a demo</a>}
+          </div>
+        ))}
+      </div>
+      <div class="steps">
+        <button class="prev" type="button" disabled>Previous</button>
+        <button class="next" type="button">Next</button>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+<style>
+  .tour { max-width:54rem; margin-block:var(--breath); }
+  .short { margin-top:1rem; max-width:58ch; font-size:clamp(1.1rem,1.6vw,1.325rem); }
+  figure { margin-top:1.4rem; scroll-margin-block-start:.9rem; }
+  .orientation, .steps { display:flex; align-items:center; gap:1.5rem; font-size:1rem; }
+  .orientation { margin-bottom:.7rem; }
+  .orientation a { margin-inline-end:auto; }
+  button, a { display:inline-flex; align-items:center; min-height:44px; font-weight:585; color:var(--accent); }
+  .start, .next { padding:.5rem 1.125rem; background:var(--ink); color:white; border-radius:.35rem; }
+  .exit, .prev { text-decoration:underline; text-underline-offset:.24em; }
+  .image { position:relative; box-shadow:0 1rem 2.5rem #10375420,0 0 0 1px #dce3eb; }
+  .image :global(img) { width:100%; }
+  .image span { position:absolute; border:2px solid #0961cc; box-shadow:inset 0 0 0 1px white,0 0 0 1px white; border-radius:3px; }
+  figcaption { margin-top:1.7rem; }
+  .stop h3 { font-size:clamp(1.2rem,2vw,1.5rem); display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem 1.125rem; }
+  .stop span { font-size:1rem; color:var(--muted); }
+  .stop p { max-width:62ch; margin-top:.65rem; }
+  .steps { margin-top:1rem; }
+  .prev[disabled] { color:var(--muted); text-decoration:none; cursor:default; }
+  @media(max-width:40rem) { .orientation { gap:1rem; font-size:.935rem; } .start { padding-inline:.875rem; } }
+</style>
+<script>
+  for (const area of document.querySelectorAll<HTMLElement>('[data-tour]')) {
+    const frame = area.querySelector('figure')!;
+    const start = area.querySelector<HTMLButtonElement>('.start')!;
+    const end = area.querySelector<HTMLButtonElement>('.exit')!;
+    const next = area.querySelector<HTMLButtonElement>('.next')!;
+    const prev = area.querySelector<HTMLButtonElement>('.prev')!;
+    const notes = area.querySelector('figcaption')!;
+    const copy = area.querySelectorAll<HTMLElement>('.stop');
+    const shapes = area.querySelectorAll<HTMLElement>('.image span');
+    let index = 0;
+    function show(i: number) {
+      index = i;
+      prev.disabled = index === 0;
+      next.textContent = i < copy.length - 1 ? 'Next' : 'Write to me';
+      copy.forEach((element, j) => element.hidden = shapes[j].hidden = j !== i);
+      if (frame.getBoundingClientRect().top < 0 || frame.getBoundingClientRect().bottom > window.innerHeight) {
+        frame.scrollIntoView({block:'start'});
+      }
+      if (prev.disabled && document.activeElement === prev) next.focus({preventScroll:true});
+    }
+    function leave(focus = true) {
+      end.hidden = notes.hidden = true;
+      start.hidden = false;
+      start.setAttribute('aria-expanded','false');
+      shapes.forEach(el => el.hidden = true);
+      if (focus) start.focus();
+    }
+    start.addEventListener('click', () => {
+      end.hidden = notes.hidden = false;
+      start.hidden = true;
+      start.setAttribute('aria-expanded','true');
+      show(0);
+      next.focus({preventScroll:true});
+    });
+    end.addEventListener('click', () => leave());
+    next.addEventListener('click', () => {
+      if (index < copy.length - 1) show(index + 1);
+      else {
+        leave(false);
+        const field = document.querySelector<HTMLInputElement>('#contact input[name="name"]')!;
+        field.focus({preventScroll:true});
+        field.scrollIntoView({block:'center'});
+      }
+    });
+    prev.addEventListener('click', () => show(index-1));
+    document.addEventListener('keydown', event => {
+      if (notes.hidden || document.querySelector('dialog[open]')) return;
+      if (event.key === 'Escape') leave();
+      if (frame.contains(document.activeElement)) {
+        if (event.key === 'ArrowLeft' && index) show(index-1);
+        if (event.key === 'ArrowRight' && index < copy.length-1) show(index+1);
+      }
+    });
+    document.addEventListener('kite:world', () => leave(false));
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import { cv, linkedin, versions, lakeCredit } from '../site';
+---
+<footer class="foot">
+  <div class="page">
+    <nav aria-label="Elsewhere">
+      <a href={cv}>CV</a>
+      <a href={linkedin} rel="noopener">LinkedIn</a>
+      <a href="https://www.squirro.com" rel="noopener">squirro.com</a>
+      <a href={versions}>Earlier versions</a>
+      <a href="#top">Back to the lake</a>
+    </nav>
+    <p class="small">Lake photograph: Zürichsee from Utoquai, by <a href={lakeCredit.source} rel="noopener">{lakeCredit.author}</a> on Wikimedia Commons, <a href={lakeCredit.licenceUrl} rel="noopener license">{lakeCredit.licence}</a>. Cropped and graded for this page, and shared under the same licence. Type: Excon and Gambetta, from the Indian Type Foundry.</p>
+    <p class="small">Screens of squirro.com are of the public site. Dawood Kamar, Switzerland.</p>
+  </div>
+</footer>
+<style>
+  .foot { margin-top: var(--breath); padding-bottom: clamp(2rem, 5vw, 4rem); }
+  nav { display: flex; flex-wrap: wrap; gap: 0 clamp(1.2rem, 3vw, 2.4rem); font: 500 1rem/1.2 var(--head); margin-bottom: 1rem; }
+  nav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: .32em; text-decoration-thickness: .09em; }
+  .small { max-width: 46em; }
+  .small + .small { margin-top: .5rem; }
+</style>

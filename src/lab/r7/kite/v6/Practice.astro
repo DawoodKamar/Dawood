@@ -1,0 +1,38 @@
+---
+import Note from './Note.astro';
+---
+<section class="page-width spread craft" aria-labelledby="approach">
+  <div class="lead">
+    <h2 class="chapter" id="approach">I approve what ships</h2>
+    <p class="opening">I’m a web team of one. I decide the architecture and write the spec. My AI agents write most of the code.</p>
+    <p class="prose">I decide what the work has to prove. For code, I set the tests. For decisions a model makes, I build a set of cases to check its answers against. The agent proposes a change. A person applies it.</p>
+    <Note id="checks" label="My release checks">
+      <p>On my own platform, every pull request has to pass type checks, lint, tests and a build. Then a browser opens every page. At Squirro, I still deploy by hand.</p>
+      <p>Once, a project of mine went down for 37 minutes. I added the check that would have caught the mistake.</p>
+    </Note>
+  </div>
+  <div class="execution">
+    <h3>How I keep up with the site</h3>
+    <p class="prose">I’ve written about 20 reusable skills. My agents audit about 220 pages every week, draft the progress report and check changes on the live site.</p>
+    <Note id="tickets" label="From a colleague to a fix">
+      <p>I built a Chrome extension so a colleague can file a Jira ticket in one click. The ticket comes with a prompt an agent can use to work on the fix.</p>
+    </Note>
+    <div class="speed">
+      <div class="marks" aria-label="Largest Contentful Paint went from 6.0 seconds to 2.7 seconds">
+        <span>6.0s</span>
+        <svg viewBox="0 0 92 40" width="92" height="40" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.5"><path d="M4 8Q31 39 86 21M68 12l19 8-13 14"/></svg>
+        <strong>2.7s</strong>
+      </div>
+      <p class="prose">I built lighter blog templates. On mobile, Largest Contentful Paint fell by more than half.</p>
+    </div>
+  </div>
+</section>
+<style>
+  h3 { font-size:clamp(1.7rem,2.55vw,2.4rem); }
+  .speed { margin-top:2rem; }
+  .marks { display:flex; gap:1rem; align-items:center; font:430 clamp(2.6rem,4.2vw,3.8rem)/1 var(--reading); }
+  .marks svg { width:clamp(3.5rem,5.8vw,5.5rem); }
+  .marks strong { font-weight:490; }
+  .marks svg,.marks strong { color:var(--pen); }
+  .speed p { font-size:1.045rem; max-width:42ch; }
+</style>

@@ -1,0 +1,37 @@
+---
+// How he got here: one quiet sentence. Each stop opens a note with a door to its room.
+const stops = [
+  { id: 'chem', say: 'a chemistry degree', body: 'A B.Sc. in Chemistry at Toronto Metropolitan University.', href: '/lab/r3/chemistry/', door: 'Step into the lab' },
+  { id: 'waste', say: 'hazardous waste', body: 'Two years packing, moving and documenting hazardous waste for recycling across Ontario, with spill response and site safety inspections.', href: '/lab/r3/hazmat/', door: 'See the field work' },
+  { id: 'trucks', say: 'eighteen-wheelers', body: 'A licensed truck and trailer mechanic with my own service van, mainly 2018 to 2020. Service calls in yards and on highways, through Canadian winters.', href: '/lab/r3/workshop/', door: 'Visit the workshop' },
+  { id: 'app', say: 'a work-order app', body: 'From 2020 to 2024 I mostly built software in that same business. The app ran my own work orders first, then I rolled it out to other mechanics.', href: '', door: '' },
+];
+---
+<section id="path" class="chapter" aria-labelledby="path-title" data-notes>
+  <div class="page">
+    <h2 id="path-title">How I got here</h2>
+    <div class="noted">
+      <div class="row">
+        <p>By way of
+          <button type="button" class="mark" aria-expanded="false" aria-controls="path-chem">a chemistry degree</button>,
+          <button type="button" class="mark" aria-expanded="false" aria-controls="path-waste">hazardous waste</button>,
+          <button type="button" class="mark" aria-expanded="false" aria-controls="path-trucks">eighteen-wheelers</button>
+          and <button type="button" class="mark" aria-expanded="false" aria-controls="path-app">a work-order app</button>.
+          Few web leads have handled hazardous waste or run a workshop floor. It explains the gates.</p>
+        <div class="margin">
+          {stops.map(stop => (
+            <p class="note" id={`path-${stop.id}`}>{stop.body}{stop.href && <> <a href={stop.href}>{stop.door}</a></>}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; }
+  .noted { margin-top: 1rem; }
+  .row p { font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); line-height: 1.5; }
+</style>
+<script>
+  // notes.ts is initialised once, by the "How I work" chapter above.
+</script>

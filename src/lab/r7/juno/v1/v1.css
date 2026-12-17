@@ -1,0 +1,264 @@
+/* juno v1, round 7: "Kamar". A day side and a night side under tonight's real moon. One family, Alexandria, in both scripts. */
+@font-face {
+  font-family: 'Alexandria';
+  src: url('/lab/r7/juno/fonts/alexandria-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alexandria';
+  src: url('/lab/r7/juno/fonts/alexandria-arabic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+:root {
+  --paper: #ffffff;
+  --ink: #0c2340;
+  --muted: #48607a;
+  --line: #dbe4ee;
+  --line-strong: #8fa3b8;
+  --accent: #1b5a9c;
+  --tint: #dcebfa;
+  --field-off: #d3deea;
+  --field-on: #1b5a9c;
+  --panel: #0c2340;
+  --panel-ink: #ffffff;
+  --field-bg: #f4f7fb;
+  --field-edge: #76879a;
+  --send: #0c2340;
+  --send-ink: #ffffff;
+  --sky: linear-gradient(180deg, #e3eefa 0%, #f3f8fd 34%, #ffffff 68%);
+  --gutter: 1.25rem;
+  --col: 44rem;
+  --text: 'Alexandria', system-ui, sans-serif;
+  color-scheme: light;
+}
+html[data-side='night'] {
+  --paper: #081c38;
+  --ink: #eef4fb;
+  --muted: #b3c6da;
+  --line: #213d5c;
+  --line-strong: #6f8cab;
+  --accent: #a9d2ff;
+  --tint: rgba(169, 210, 255, 0.18);
+  --field-bg: #0f2a4d;
+  --field-edge: #86a2c0;
+  --field-ink: #eef4fb;
+  --panel: #f3f7fc;
+  --panel-ink: #0c2340;
+  --send: #f3f7fc;
+  --send-ink: #0c2340;
+  --sky: linear-gradient(180deg, #040d1f 0%, #061630 45%, #081c38 100%);
+  --moonlight: #ffe3a6;
+  color-scheme: dark;
+}
+html[data-side='day'] [data-night],
+html[data-side='night'] [data-day] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 300 1.0625rem/1.6 var(--text);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+/* the new side opens out of the moon */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* ------------------------------------------------------------ sky */
+.sky { position: absolute; z-index: 0; inset: 0 0 auto 0; height: max(100svh, 46rem); background: var(--sky); pointer-events: none; }
+.sky canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+html[data-side='night'] .sky canvas { opacity: 1; }
+.top, main, .foot { position: relative; z-index: 1; }
+
+/* ------------------------------------------------------------ top */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding: 0.5rem var(--gutter) 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.here { white-space: nowrap; }
+.here time { font-variant-numeric: tabular-nums; }
+.top nav ul { display: flex; gap: clamp(0.25rem, 2vw, 1.75rem); }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0 0.3rem; text-decoration: none; white-space: nowrap; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+/* on a phone the work is the next thing down, so its link gives way to the clock */
+@media (max-width: 29.99rem) { .top nav li:first-child { display: none; } }
+
+/* ------------------------------------------------------------ first screen */
+.hero {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-height: calc(max(100svh, 46rem) - 3.25rem);
+  padding: 0.25rem var(--gutter) 2.5rem;
+}
+.hero-art { position: relative; min-height: 13rem; }
+.hero-ink { display: block; width: 58vw; max-width: 17rem; height: auto; margin-left: -3vw; }
+
+/* the moon: by day a round window onto the night side, by night the moon itself */
+.hero-moon {
+  position: absolute;
+  right: 0;
+  top: 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 30vw;
+  max-width: 9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.moon-window {
+  display: block;
+  width: 100%;
+  padding: 11%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 18% 28%, #fff 0 0.6px, transparent 1px),
+    radial-gradient(circle at 82% 22%, #cfe3ff 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 74% 84%, #fff 0 0.6px, transparent 1px),
+    radial-gradient(circle at 24% 80%, #ffe9c4 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 50% 40%, #0d2b52, #040d1f);
+  box-shadow: 0 0.6rem 1.6rem -0.6rem rgba(8, 28, 56, 0.55);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hero-moon:hover .moon-window { transform: scale(1.04); }
+.hero-moon:focus-visible { outline: none; }
+.hero-moon:focus-visible .moon-window { outline: 2px solid var(--accent); outline-offset: 4px; }
+.moon-label { font-size: 0.9375rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.28em; white-space: nowrap; }
+html[data-side='night'] .hero-art { min-height: 0; display: grid; justify-items: end; }
+html[data-side='night'] .hero-moon { position: static; width: min(54vw, 15rem); max-width: none; margin-top: 0.75rem; }
+html[data-side='night'] .moon-window { padding: 0; background: none; box-shadow: none; }
+html[data-side='night'] .moon { filter: brightness(1.12) drop-shadow(0 0 2.2rem rgba(190, 220, 255, 0.28)); }
+
+.name { font-size: clamp(2.5rem, 12.2vw, 6.5rem); font-weight: 300; line-height: 1.02; letter-spacing: -0.01em; }
+.name-ar { margin-top: 0.1em; font-size: clamp(2rem, 9.4vw, 4.75rem); font-weight: 300; line-height: 1.3; text-align: left; width: fit-content; color: var(--accent); }
+.role { margin-top: 0.9rem; font-size: 1rem; font-weight: 400; color: var(--muted); }
+.lede { margin-top: 0.75rem; max-width: 31rem; font-size: 1.25rem; line-height: 1.42; font-weight: 300; letter-spacing: -0.01em; text-wrap: pretty; }
+.evening, .moon-note { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* one load moment: the Arabic name is written from the right, as the moon comes up */
+  .name-ar { animation: write 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.35s both; }
+  .moon-window { animation: rise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes write { from { clip-path: inset(-30% 0 -30% 100%); } to { clip-path: inset(-30% 0 -30% -5%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+}
+
+/* ------------------------------------------------------------ blocks */
+/* every block shares one left edge; text keeps a readable measure inside it */
+.block { max-width: calc(70rem + 2 * var(--gutter)); margin: 0 auto; padding: 4.5rem var(--gutter) 0; }
+.block:not(.wide) > * { max-width: var(--col); }
+.block > h2, .about-text h2, .dusk h2 { font-size: clamp(1.625rem, 4.6vw, 2.375rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.block > h2 { margin-bottom: 1rem; }
+.block-lead { max-width: 38rem; margin-bottom: 1.75rem; color: var(--muted); }
+
+.also-line { margin-top: 1.25rem; max-width: 38rem; color: var(--muted); }
+
+.lines { --ln-size: 1.1875rem; --ln-weight: 400; }
+.stars-note { margin-top: 0.25rem; max-width: 38rem; color: var(--muted); }
+
+/* the strip between the two sides */
+.dusk { margin-top: 5rem; background: linear-gradient(180deg, #0a2344 0%, #06162c 100%); color: #eef4fb; }
+.dusk-in { max-width: calc(70rem + 2 * var(--gutter)); margin: 0 auto; padding: 3.5rem var(--gutter); }
+.dusk p { margin-top: 0.75rem; color: #b3c6da; }
+.dusk-go {
+  margin-top: 1.5rem;
+  min-height: 2.75rem;
+  padding: 0.85rem 1.3rem;
+  border: 0;
+  border-radius: 8px;
+  background: #f3f7fc;
+  color: #0c2340;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.dusk-go:focus-visible { outline: 2px solid #a9d2ff; outline-offset: 3px; }
+.dusk-go-day { background: var(--ink); color: var(--paper); }
+.back-day { margin-top: 1rem; }
+
+/* ------------------------------------------------------------ night: sites, calls */
+.sites { display: grid; gap: 2.5rem; }
+.site-shot { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.6); }
+.site-shot img { display: block; width: 100%; height: auto; }
+.site-name { margin-top: 0.9rem; font-weight: 500; }
+.site-name a { color: var(--accent); text-underline-offset: 0.22em; }
+.site-when { font-size: 0.9375rem; color: var(--muted); }
+.site-say { margin-top: 0.4rem; }
+
+.calls { margin: 0.5rem 0 0; max-width: 24rem; }
+.calls-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; }
+.calls-dots i { aspect-ratio: 1; border-radius: 50%; background: var(--moonlight, #1b5a9c); }
+.calls-dots i.no { background: none; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.calls figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+
+/* ------------------------------------------------------------ writing, contact, foot */
+.post { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.post:last-child { border-bottom: 1px solid var(--line); }
+.post-title { font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.post-title a { text-decoration-color: var(--accent); text-underline-offset: 0.22em; }
+.post-say { margin-top: 0.3rem; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; align-items: center; margin-top: 0.45rem; font-size: 0.9375rem; color: var(--muted); }
+.post-meta .draft { color: var(--ink); }
+.posts-all { margin-top: 1rem; }
+.posts-all a, .also a { color: var(--accent); text-underline-offset: 0.22em; }
+.also { display: flex; gap: 1.5rem; margin-top: 1.25rem; }
+.also a, .ty a, .posts-all a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.foot { margin-top: 6rem; padding: 2rem var(--gutter) 2.5rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); text-align: center; }
+.foot p + p { margin-top: 0.4rem; }
+.foot a { text-underline-offset: 0.22em; }
+
+.ty { min-height: 100svh; display: grid; align-content: center; gap: 1rem; padding: 2rem var(--gutter); max-width: 36rem; margin: 0 auto; }
+.ty h1 { font-size: clamp(2rem, 8vw, 3.25rem); font-weight: 300; letter-spacing: -0.01em; line-height: 1.1; }
+.ty a { color: var(--accent); text-underline-offset: 0.22em; }
+
+/* ------------------------------------------------------------ wider screens */
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+  body { font-size: 1.125rem; }
+  .top { padding-top: 1.6rem; font-size: 1rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); align-content: center; align-items: center; gap: 3rem; padding-bottom: 5rem; }
+  .hero-text { grid-column: 1; grid-row: 1; }
+  .hero-art { grid-column: 2; grid-row: 1; min-height: 30rem; display: grid; align-items: end; }
+  .hero-ink { width: 21rem; max-width: 100%; margin-left: -1rem; }
+  .hero-moon { top: 0; right: -1.5rem; width: 8.5rem; max-width: none; }
+  html[data-side='night'] .hero-art { justify-items: center; align-items: center; }
+  html[data-side='night'] .hero-moon { width: min(26vw, 22rem); margin-top: 0; }
+  .lede { font-size: 1.4375rem; }
+  .block { padding-top: 7rem; }
+  .lines { --ln-size: 1.375rem; }
+  .sites { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .dusk { margin-top: 8rem; }
+  .dusk-in { padding-block: 5.5rem; }
+  .foot { margin-top: 9rem; }
+}
+@media (min-width: 72rem) {
+  .hero, .top { padding-inline: max(var(--gutter), calc((100vw - 70rem) / 2)); }
+}

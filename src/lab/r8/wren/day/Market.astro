@@ -1,0 +1,207 @@
+---
+// How Squirro goes to market: three decisions, each shown as two real captures
+// stacked like sheets of paper, marked up in his pen.
+import { ring, stroke, bracket } from './pen';
+const dir = '/lab/r8/wren/market/';
+type Sheet = { file: string; when: string; says: string; alt: string; marks: string[] };
+const decisions: { key: string; title: string; body: string[]; before: Sheet; after: Sheet }[] = [
+  {
+    key: 'one', title: 'One ask',
+    body: [
+      'When I joined in May 2024, the site asked a visitor for several things at once: a free trial, a demo, a newsletter, a page of prices.',
+      'A page that asks for everything gets very little. By June 2024 we had cut it to one goal: Book a Demo.',
+    ],
+    before: {
+      file: 'one-before', when: 'March 2024', says: 'Start for Free, Get a Demo and a link to prices share one header.',
+      alt: 'The Squirro homepage in March 2024. The header has a link to prices, a Start for Free button and a Get a Demo button. The hero has two more buttons.',
+      marks: [stroke(556, 46, 634, 38, 1), stroke(992, 50, 1172, 36, 2), stroke(108, 664, 352, 650, 3)],
+    },
+    after: {
+      file: 'one-after', when: 'December 2024', says: 'One ask in the header, and the same one in the hero.',
+      alt: 'The Squirro homepage in December 2024. The only button in the header is Book a Demo, and the hero repeats it.',
+      marks: [ring(1238, 85, 108, 44, 4), ring(835, 643, 104, 42, 5)],
+    },
+  },
+  {
+    key: 'proof', title: 'Proof first, then ask for less',
+    body: [
+      'Buyers of enterprise software don’t take a claim on trust. So the demo page lost its navigation and its long pitch, and gained customer logos, named testimonials and analyst recognition beside the form.',
+      'Then we asked for less. The form went from eight required fields in one step to an email address on step one.',
+    ],
+    before: {
+      file: 'proof-before', when: 'December 2024', says: 'Eight required fields before anyone could book a demo.',
+      alt: 'The demo request form in December 2024, with eight required fields: first name, last name, email, phone, company, country, date and how you heard about Squirro.',
+      marks: [bracket(462, 64, 806, 30, 6)],
+    },
+    after: {
+      file: 'proof-after', when: 'Today', says: 'Proof on the left. One field on the right.',
+      alt: 'The demo page today. Two proof points sit on the left. The form on the right asks only for an email address.',
+      marks: [ring(1101, 478, 246, 58, 7), bracket(44, 512, 700, 26, 8)],
+    },
+  },
+  {
+    key: 'try', title: 'Let them try it',
+    body: [
+      'From May 2024 the bar above the navigation carried a new campaign about once a month: 22 messages, from case studies to analyst reports.',
+      'The message that stayed is the one that asks for nothing. Hands-on demos, no sign-up, no sales call. The Demo Center is now the main button on the homepage, and Book a Demo sits beside it.',
+    ],
+    before: {
+      file: 'try-before', when: 'September 2025', says: 'The page leads with a claim and a demo request.',
+      alt: 'The Squirro homepage in September 2025. A campaign bar promotes an analyst report, the headline is a claim about results, and the main button is Book a Demo.',
+      marks: [stroke(196, 34, 1244, 30, 9, .004), ring(156, 750, 122, 44, 10)],
+    },
+    after: {
+      file: 'try-after', when: 'Today', says: 'The main button opens the Demo Center.',
+      alt: 'The Squirro homepage today. The bar reads: hands-on demos, no sign-up, no sales call. The main button is Explore the Demo Center, with Book a Demo beside it.',
+      marks: [ring(636, 418, 146, 46, 11), stroke(760, 32, 928, 29, 12, .01)],
+    },
+  },
+];
+---
+<section id="market" class="chapter market" aria-labelledby="market-title">
+  <div class="page opening">
+    <div>
+      <h2 class="title" id="market-title">How Squirro goes to market</h2>
+      <p class="lead">The website is half of my job. The other half is deciding what it should say, who it is for and what we ask a visitor to do. I sit in the marketing team and work on strategy, messaging, campaigns and product-led growth.</p>
+    </div>
+    <p class="hats hand">I wear many hats. Most weeks I’m in conversations with sales, sales enablement and product, including where the product-led growth product goes next.</p>
+  </div>
+
+  {decisions.map(({ key, title, body, before, after }, i) => (
+    <article class:list={['page', 'decision', { flip: i % 2 === 1 }]} data-decision data-show="after" aria-labelledby={`d-${key}`}>
+      <div class="telling">
+        <h3 id={`d-${key}`}>{title}</h3>
+        {body.map(p => <p>{p}</p>)}
+        <div class="switch" role="group" aria-label={`${title}: choose a capture`} data-need-js>
+          <button type="button" class="word" data-side="before" aria-pressed="false">Before</button>
+          <button type="button" class="word" data-side="after" aria-pressed="true">After</button>
+        </div>
+      </div>
+      <div class="stack">
+        {[['before', before] as const, ['after', after] as const].map(([side, sheet]) => (
+          <figure class:list={['sheet', side]} data-sheet={side}>
+            <div class="capture">
+              <img src={`${dir}${sheet.file}-800.webp`} srcset={`${dir}${sheet.file}-800.webp 800w, ${dir}${sheet.file}-1440.webp 1440w`}
+                sizes="(max-width: 720px) 92vw, 640px" width="1440" height="900" alt={sheet.alt} loading="lazy" decoding="async" />
+              <svg viewBox="0 0 1440 900" aria-hidden="true" fill="none">
+                {sheet.marks.map(d => <path d={d} pathLength="1" />)}
+              </svg>
+            </div>
+            <figcaption><b>{sheet.when}.</b> {sheet.says}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </article>
+  ))}
+
+  <div class="page outcome">
+    <svg class="rise" viewBox="0 0 150 96" aria-hidden="true" fill="none">
+      <path d={stroke(6, 90, 144, 89, 21, .008)} pathLength="1" />
+      <path d={stroke(26, 88, 27, 80, 22, .02)} pathLength="1" />
+      <path d={stroke(74, 88, 75, 54, 23, .01)} pathLength="1" />
+      <path d={stroke(122, 88, 123, 12, 24, .006)} pathLength="1" />
+    </svg>
+    <p>What it added up to: the share of page views that ended in a demo request went from <b>0.6%</b> when I joined to <b>2.4%</b> a year later and <b>5.1%</b> by the third quarter of 2025. About eight times where it started. We tested all the way: layouts, pictures, headlines, buttons and forms.</p>
+    <p class="also">I also wrote the web go-to-market strategy for the Neo launch, and rewrote the 14 agent pages as direct answers, so the AI answer engines buyers now ask can read them.</p>
+  </div>
+</section>
+<style>
+  .opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem 9%; align-items: end; }
+  .lead { margin-top: 1.4rem; }
+  .hats { font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.5; max-width: 23em; padding-left: 1.1rem; border-left: 2px solid var(--pen); }
+  .decision {
+    margin-top: clamp(4rem, 8vw, 7.5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+    gap: 2rem 7%; align-items: center;
+  }
+  .decision .stack { grid-area: 1/1; }
+  .decision .telling { grid-area: 1/2; }
+  .decision.flip { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7fr); }
+  .decision.flip .stack { grid-area: 1/2; }
+  .decision.flip .telling { grid-area: 1/1; }
+  h3 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; margin-bottom: 1rem; }
+  .telling p + p { margin-top: .8em; }
+  .switch { display: flex; gap: 1.6rem; margin-top: 1rem; }
+  .switch .word[aria-pressed='false'] { color: var(--ink); text-decoration-color: transparent; }
+  .switch .word[aria-pressed='false']:hover { text-decoration-color: currentColor; }
+
+  /* Two sheets. The one on top is the one you are reading. */
+  .stack { display: grid; padding: 1.1rem 1.4rem 0 0; }
+  .sheet { grid-area: 1/1; display: grid; gap: .7rem; transform-origin: 50% 60%; }
+  .capture { position: relative; background: white; border-radius: 3px; box-shadow: 0 0 0 1px #10263b2e, 0 14px 30px -18px #10263b73; overflow: hidden; }
+  .capture img { width: 100%; }
+  .capture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* A paper-white edge keeps the pen legible on dark screens. */
+  .capture svg { filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff); }
+  .capture path { stroke: var(--pen); stroke-width: 3.2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  figcaption { font: 400 .9375rem/1.4 var(--head); color: var(--quiet); }
+  figcaption b { font-weight: 560; color: var(--ink); }
+  [data-show='after'] .before, [data-show='before'] .after { transform: translate(1.4rem, -1.1rem) rotate(1.1deg); z-index: 0; }
+  [data-show='after'] .before figcaption, [data-show='before'] .after figcaption { visibility: hidden; }
+  [data-show='after'] .before .capture, [data-show='before'] .after .capture { filter: saturate(.55) brightness(1.04); }
+  :global(html[data-world]) .capture { cursor: pointer; }
+  [data-show='after'] .before svg, [data-show='before'] .after svg { opacity: 0; }
+  [data-show='after'] .after, [data-show='before'] .before { z-index: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet { transition: transform .55s cubic-bezier(.3, .8, .25, 1); }
+    .capture { transition: filter .4s; }
+    /* The sheet coming forward swings out past the other before it lands. */
+    .stack.shuffling .sheet { animation: lift .55s cubic-bezier(.3, .8, .25, 1); }
+    @keyframes lift { 40% { translate: -1.2rem .4rem; } }
+    .capture path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    [data-inked] [data-show] .capture path, [data-inked][data-show] .capture path { transition: stroke-dashoffset .7s cubic-bezier(.4, 0, .2, 1) .35s; stroke-dashoffset: 0; }
+    [data-inked][data-show] .capture path:nth-child(2) { transition-delay: .75s; }
+    [data-inked][data-show] .capture path:nth-child(3) { transition-delay: 1.1s; }
+    [data-show='after'] .before path, [data-show='before'] .after path { transition: none !important; stroke-dashoffset: 1 !important; }
+  }
+  :global(html:not([data-world])) .sheet { grid-area: auto; transform: none !important; margin-bottom: 1.5rem; }
+  :global(html:not([data-world])) .sheet figcaption { visibility: visible !important; }
+  :global(html:not([data-world])) .sheet svg { opacity: 1 !important; }
+
+  .outcome { margin-top: clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: auto minmax(0, 36rem); gap: .5rem 2.6rem; align-items: start; justify-content: start; }
+  .outcome p { font-size: clamp(1.125rem, 1rem + .5vw, 1.3125rem); line-height: 1.5; }
+  .outcome b { font-family: var(--head); font-weight: 560; letter-spacing: -.01em; }
+  .outcome .also { grid-column: 2; color: var(--quiet); font-size: 1em; margin-top: .4rem; }
+  .rise { width: clamp(5.5rem, 10vw, 8.5rem); margin-top: .3rem; }
+  .rise path { stroke: var(--pen); stroke-linecap: round; stroke-width: 3.2px; vector-effect: non-scaling-stroke; }
+  .rise path:nth-child(n+2) { stroke-width: 9px; }
+  @media (max-width: 52rem) {
+    .opening { grid-template-columns: minmax(0, 1fr); }
+    .hats { margin-top: .6rem; }
+    .decision, .decision.flip { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; max-width: 36rem; }
+    .decision .telling, .decision.flip .telling { grid-area: 1/1; }
+    .decision .stack, .decision.flip .stack { grid-area: 2/1; }
+    .stack { padding: .9rem 1rem 0 0; }
+    [data-show='after'] .before, [data-show='before'] .after { transform: translate(1rem, -.9rem) rotate(1.1deg); }
+    .outcome { grid-template-columns: minmax(0, 1fr); }
+    .outcome .also { grid-column: 1; }
+  }
+</style>
+<script>
+  // Sheets: press Before or After, or the sheet behind, to bring it forward.
+  for (const decision of document.querySelectorAll<HTMLElement>('[data-decision]')) {
+    const buttons = [...decision.querySelectorAll<HTMLButtonElement>('[data-side]')];
+    const stack = decision.querySelector<HTMLElement>('.stack')!;
+    const show = (side: string) => {
+      if (decision.dataset.show === side) return;
+      decision.dataset.show = side;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.side === side)));
+      stack.classList.remove('shuffling');
+      void stack.offsetWidth;
+      stack.classList.add('shuffling');
+    };
+    buttons.forEach(button => button.addEventListener('click', () => show(button.dataset.side!)));
+    // The stack itself turns over too: press either sheet to bring the other forward.
+    for (const capture of decision.querySelectorAll<HTMLElement>('.capture')) {
+      capture.addEventListener('click', () => show(decision.dataset.show === 'after' ? 'before' : 'after'));
+    }
+  }
+  // The pen marks a sheet once, the first time it is properly in view.
+  const ink = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      (entry.target as HTMLElement).dataset.inked = '';
+      ink.unobserve(entry.target);
+    }
+  }, { threshold: .45 });
+  document.querySelectorAll('[data-decision], .outcome').forEach(el => ink.observe(el));
+</script>

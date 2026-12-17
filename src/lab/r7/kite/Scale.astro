@@ -1,0 +1,67 @@
+---
+import { language, type Edition } from './site';
+interface Props { home: Edition }
+const { home } = Astro.props;
+const lang = language(home);
+const type = home === 'v1' ? 'fan' : home === 'v3' ? 'tide' : 'voice';
+const copy = {
+  en: {
+    title: 'Explore the scale of my work at Squirro',
+    labels: ['The site', 'Weekly audit', 'Demos'],
+    captions: ['About 590 live pages. One mark for each page.', 'My agents check about 220 pages every week.', 'I put 19 tours on one system. A single fix reaches all 19.'],
+  },
+  fr: {
+    title: 'Découvrir mon travail chez Squirro en chiffres',
+    labels: ['Le site', 'Audit hebdo', 'Démos'],
+    captions: ['Environ 590 pages en ligne. Un repère par page.', 'Mes agents vérifient environ 220 pages par semaine.', 'J’ai réuni 19 démos sur un seul système. Une correction vaut pour les 19.'],
+  },
+  ar: {
+    title: 'حجم عملي في Squirro',
+    labels: ['الموقع', 'الفحص الأسبوعي', 'العروض'],
+    captions: ['نحو 590 صفحة منشورة. كل علامة تمثّل صفحة.', 'يفحص وكلائي نحو 220 صفحة كل أسبوع.', 'جمعت 19 جولة على نظام واحد. يصل كل إصلاح إلى الجولات كلها.'],
+  },
+}[lang];
+---
+<figure class="scale" data-scale={type} aria-label={copy.title}>
+  <canvas width="1000" height="548" aria-hidden="true"></canvas>
+  <figcaption>
+    <div role="group" aria-label={copy.title} class="choices" data-need-js>
+      {copy.labels.map((label, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+    <div class="answer" aria-live="polite">
+      {copy.captions.map((caption, i) => <p hidden={i !== 0}>{caption}</p>)}
+    </div>
+  </figcaption>
+</figure>
+<style>
+  .scale { min-width: 0; width: 100%; text-align: center; align-self: center; }
+  canvas { width: 100%; height: auto; aspect-ratio: 1000 / 548; }
+  :global(html:not([data-world])) canvas { display: none; }
+  .choices {
+    display: flex;
+    justify-content: center;
+    gap: clamp(.875rem, 2.5vw, 2rem);
+    margin-block: .5rem .55rem;
+    font-size: clamp(.925rem, 1.4vw, 1.0625rem);
+    font-weight: 580;
+  }
+  button { display: inline-flex; align-items: center; gap: .42rem; min-height: 44px; }
+  button::before { content: ''; border-radius: 50%; width: .62em; height: .62em; border: 1.4px solid currentColor; }
+  button[aria-pressed=true] { color: var(--accent); }
+  button[aria-pressed=true]::before { background: currentColor; }
+  button:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .answer { color: var(--muted); font-size: 1rem; max-width: 40ch; margin: auto; min-height: 3.2em; }
+  .answer p { text-wrap: balance; }
+  @media (max-width: 30rem) {
+    .choices { gap: .95rem; font-size: .925rem; }
+    .choices:lang(ar) { font-size: .84rem; }
+    button { gap: .32rem; }
+  }
+</style>
+<script>
+  import { mount } from './mount';
+  import { initScale } from './scale';
+  mount(() => {
+    for (const figure of document.querySelectorAll<HTMLElement>('[data-scale]')) initScale(figure);
+  });
+</script>

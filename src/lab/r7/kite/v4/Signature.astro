@@ -1,0 +1,75 @@
+---
+import { strokes } from './ink';
+interface Props { signoff?:boolean }
+const { signoff = false } = Astro.props;
+const Tag = signoff ? 'span' : 'h1';
+---
+<Tag class:list={['letters',{signoff}]} data-signature={signoff ? 'night' : 'day'}>
+  <span class="visually-hidden" data-name>Dawood Kamar</span>
+  <svg viewBox="0 -10 850 214" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" data-script="en">
+    <g transform="rotate(-4 425 102)">
+      {strokes.map(([width,delay,duration,d]) =>
+        <path d={d} stroke-width={width} pathLength="1" style={`--wait:${delay}ms;--draw:${duration}ms`} />)}
+    </g>
+  </svg>
+  <span class="arabic" data-script="ar" aria-hidden="true" dir="rtl" lang="ar" hidden>داوود قمر</span>
+  {!signoff && <button type="button" data-need-js aria-label="Write my name in Arabic">
+    <span class="hint">
+      <span lang="ar" dir="rtl">داوود قمر</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6a5.6 5.6 0 1 1 0 5M3 2v4.2h4.2"/>
+      </svg>
+    </span>
+  </button>}
+</Tag>
+<style>
+  .letters {
+    position:relative; display:block; width:100%; margin-inline:auto; color:var(--pen,#184dc2);
+    container-type:inline-size; padding-bottom:1.92rem; line-height:1; font-weight:500;
+  }
+  [data-script] { width:100%; aspect-ratio:850/214; height:auto; overflow:visible; }
+  .arabic { display:grid; place-items:center; font:520 14.6cqw/1.3 Alexandria,sans-serif; }
+  .signoff { color:#ffe6b3; padding:0; width:clamp(9rem,15vw,13rem); margin:0; }
+  .signoff path { stroke-width:7; }
+  button {
+    position:absolute; inset:0; display:grid; align-items:end; justify-content:center;
+    border-radius:.65rem; min-height:44px; width:100%; -webkit-tap-highlight-color:transparent;
+    transition:background-color .15s;
+  }
+  button:active { background-color:rgb(24 77 194/.085); }
+  .hint {
+    display:inline-flex; align-items:center; gap:.48rem; justify-content:center;
+    color:#375787; padding:.05rem .55rem .25rem; font:480 .925rem/1.48 Alexandria,Switzer,sans-serif;
+    transition:color .2s;
+  }
+  button:hover .hint, button:focus-visible .hint { color:#0c35b9; text-decoration:underline; text-underline-offset:.24em; }
+  button:active .hint svg { transform:rotate(-45deg); }
+  @media(prefers-reduced-motion:no-preference) {
+    .letters:not(.signoff) path { stroke-dasharray:1 1; animation:write var(--draw) linear var(--wait) both; }
+    .letters:not(.signoff) .arabic { animation:reveal 1.1s cubic-bezier(.15,.45,.3,1) both; }
+    button:not(:focus-visible):not(:hover) .hint { animation:clue .38s 1.72s ease-out backwards; }
+    @keyframes write { 0% { stroke-dashoffset:1; opacity:0; } 1% { opacity:1; } 100% { stroke-dashoffset:0; opacity:1; } }
+    @keyframes clue { from {opacity:0} to {opacity:1} }
+    @keyframes reveal { from {clip-path:inset(-10% 0 -10% 100%)} to {clip-path:inset(-10% 0 -10% 0)} }
+  }
+</style>
+<script>
+  const signature = document.querySelector<HTMLElement>('[data-signature="day"]')!;
+  const control = signature.querySelector('button')!;
+  const hint = control.querySelector<HTMLElement>('.hint span')!;
+  control.addEventListener('click', () => {
+    const arabic = signature.querySelector('[data-script="ar"]')!.hasAttribute('hidden');
+    for (const parent of document.querySelectorAll<HTMLElement>('[data-signature]')) {
+      parent.querySelector('[data-script=en]')!.toggleAttribute('hidden', arabic);
+      parent.querySelector('[data-script=ar]')!.toggleAttribute('hidden', !arabic);
+      const name = parent.querySelector<HTMLElement>('[data-name]')!;
+      name.lang = arabic ? 'ar' : 'en';
+      name.textContent = arabic ? 'داوود قمر' : 'Dawood Kamar';
+    }
+    hint.textContent = arabic ? 'Dawood Kamar' : 'داوود قمر';
+    hint.lang = arabic ? 'en' : 'ar';
+    hint.dir = arabic ? 'ltr' : 'rtl';
+    control.setAttribute('aria-label', arabic ? 'Write my name in English' : 'Write my name in Arabic');
+    signature.dispatchEvent(new Event('kite:ink'));
+  });
+</script>

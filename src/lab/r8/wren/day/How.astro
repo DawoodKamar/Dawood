@@ -1,0 +1,77 @@
+---
+// How he works with AI. Plain statements, with the evidence one press away in the margin.
+type Part = string | { say: string; id: string };
+const rows: { text: Part[]; notes: { id: string; body: string }[] }[] = [
+  {
+    text: ['I am a one-person web team. AI agents write most of the code, and I manage them the way I would manage a team.'],
+    notes: [],
+  },
+  {
+    text: ['I write the spec. I decide the architecture. Neither is delegated.'],
+    notes: [],
+  },
+  {
+    text: ['Then I set the gates. ', { say: 'Tests', id: 'tests' }, '. A check that ', { say: 'opens every page', id: 'pages' }, ' before a release. ', { say: 'Evaluation sets', id: 'evals' }, ' for anything a model decides. And one rule above the rest: ', { say: 'the AI proposes, a person applies', id: 'rule' }, '.'],
+    notes: [
+      { id: 'tests', body: 'On the platform I run after hours, passing tests grew from 707 to 1,628 in four weeks.' },
+      { id: 'pages', body: 'For the Neo launch each page was staged, audited and compared with the prototype to within 2px before it went live. Zero broken links at launch.' },
+      { id: 'evals', body: 'My French phone agent passed 52 of 60 test calls. I say 52, and I want to know about the other eight.' },
+      { id: 'rule', body: 'Colleagues file a Jira ticket from a Chrome extension I built. One click writes a fix prompt an agent can work from. A person still applies the fix.' },
+    ],
+  },
+  {
+    text: ['Autonomy is earned, one job at a time. The agents run a ', { say: 'weekly audit', id: 'audit' }, ' of the site without me. They don’t publish. ', { say: 'Deploys stay manual', id: 'deploys' }, '.'],
+    notes: [
+      { id: 'audit', body: 'About 220 pages, every week. The same workflow drafts the weekly progress report and checks changes on the live page.' },
+      { id: 'deploys', body: 'An agent can check a change on the live page. Putting it there is my decision, every time.' },
+    ],
+  },
+  {
+    text: ['The setup is small enough to explain: project instructions, ', { say: 'about 20 skills', id: 'skills' }, ', and connections to the tools the team already uses. When something breaks, ', { say: 'the fix becomes a check', id: 'outage' }, '.'],
+    notes: [
+      { id: 'skills', body: 'Reusable skills, with connections to HubSpot, Figma and Jira. There is also a nine-role “web team” workflow with approval gates.' },
+      { id: 'outage', body: 'After a 37-minute outage on a project of my own, I added the check that would have caught it. I also wrote 106 plain release notes in six weeks, so someone non-technical could follow every change.' },
+    ],
+  },
+  {
+    text: ['The limits, said out loud. I have never measured the time this saves, so I don’t quote a number. I measure what ships: performance scores, page weight, accessibility errors, broken links.'],
+    notes: [],
+  },
+  {
+    text: ['I approve what ships. So the results are mine to answer for.'],
+    notes: [],
+  },
+];
+---
+<section id="how" class="chapter how" aria-labelledby="how-title" data-notes>
+  <div class="page">
+    <h2 class="title" id="how-title">How I work with AI</h2>
+    <div class="noted">
+      {rows.map(({ text, notes }, i) => (
+        <div class="row">
+          <p class:list={{ first: i === 0, last: i === rows.length - 1 }}>
+            {text.map(part => typeof part === 'string'
+              ? part
+              : <button type="button" class="mark" aria-expanded="false" aria-controls={`how-${part.id}`}>{part.say}</button>)}
+          </p>
+          {notes.length > 0 && (
+            <div class="margin">
+              {notes.map(note => <p class="note" id={`how-${note.id}`}>{note.body}</p>)}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+    <button type="button" class="word all" data-notes-all data-need-js aria-pressed="false" data-more="Open every note" data-less="Close the notes">Open every note</button>
+  </div>
+</section>
+<style>
+  .noted { margin-top: clamp(1.6rem, 3vw, 2.6rem); }
+  .row p { font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5rem); line-height: 1.5; }
+  .row p.first, .row p.last { font-family: var(--head); font-weight: 440; letter-spacing: -.014em; line-height: 1.32; font-size: clamp(1.3125rem, 1.1rem + 1vw, 1.75rem); }
+  .all { margin-top: 1.2rem; }
+</style>
+<script>
+  import { initNotes } from './notes';
+  initNotes();
+</script>

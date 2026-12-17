@@ -1,0 +1,107 @@
+---
+import { VERSIONS } from '../../versions';
+import { existsSync } from 'node:fs';
+import { language, type Edition } from './site';
+import Glyph from './Glyph.astro';
+interface Props { home: Edition }
+const { home } = Astro.props;
+const lang = language(home);
+// A newly registered version may still be waiting for its first captures.
+const records = VERSIONS.map(v => [
+  v.route,
+  v.id,
+  [390,1440].every(w => existsSync(`public/lab/versions/shots/${v.id}-${w}.webp`)),
+] as const);
+const count = records.length;
+const current = records.findIndex(([,id]) => id === 'r7-kite-' + home.split('/')[0]) + 1;
+const text = {
+  en: ['Site history', 'Close', 'Earlier version', 'Later version', 'Choose a version', 'Open this version', `You’re reading version ${current} of ${count}.`, 'Phone', 'Desktop'],
+  fr: ['Historique du site', 'Fermer', 'Version précédente', 'Version suivante', 'Choisir une version', 'Ouvrir cette version', `Vous consultez la version ${current} sur ${count}.`, 'Mobile', 'Ordinateur'],
+  ar: ['نسخ الموقع', 'إغلاق', 'النسخة السابقة', 'النسخة التالية', 'اختر نسخة', 'افتح هذه النسخة', `أنت تقرأ النسخة ${current} من ${count}.`, 'الهاتف', 'الحاسوب'],
+}[lang];
+---
+<div class="history" data-history data-current={current} data-records={JSON.stringify(records)}>
+  <button type="button" class="trigger" aria-haspopup="dialog" data-need-js>{text[0]}</button>
+  <dialog aria-labelledby="history-title">
+    <div class="head">
+      <h2 id="history-title">{text[0]}</h2>
+      <button type="button" class="close" autofocus>{text[1]}</button>
+    </div>
+    <p>{text[6]}</p>
+    <div class="shots">
+      <img alt={text[7]} width="390" height="844" />
+      <img alt={text[8]} width="1440" height="900" />
+    </div>
+    <div class="scrub" dir="ltr">
+      <button type="button" data-step="-1" aria-label={text[2]}><Glyph name="back" size={17} /></button>
+      <input type="range" aria-label={text[4]} min="1" max={count} value={Math.max(1, current-1)} />
+      <button type="button" data-step="1" aria-label={text[3]}><Glyph name="next" size={17} /></button>
+    </div>
+    <div class="bottom">
+      <output aria-live="polite" dir="ltr"></output>
+      <a href="/" data-astro-reload>{text[5]}</a>
+    </div>
+  </dialog>
+</div>
+<style>
+  .history { display:flex; align-items:center; }
+  .trigger, .close { text-decoration:underline; text-underline-offset:.24em; }
+  button, a { min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; }
+  dialog {
+    margin:auto; width:min(46rem,96%); max-width:none; max-height:92svh;
+    padding:clamp(.95rem,3vw,2.25rem); border:0; border-radius:.85rem;
+    background:#f3f6f9; color:#152437; --accent:#1746ac;
+    overflow:auto; overscroll-behavior:contain; font-size:1rem;
+  }
+  dialog::backdrop { background:rgb(7 14 32/.5); }
+  .head, .scrub, .bottom { display:flex; align-items:center; justify-content:space-between; gap:.625rem; }
+  .head h2 { font-size:clamp(1.4rem,3vw,2rem); }
+  p { color:#415268; }
+  .shots { margin-block:1.5rem .8rem; display:grid; grid-template-columns:1fr 3.25fr; gap:2%; align-items:start; }
+  .shots img { width:100%; height:auto; background:#fff; border:1px solid #d3d7df; }
+  .scrub input { width:100%; min-width:0; height:44px; accent-color:#1746ac; cursor:pointer; }
+  .bottom a { color:var(--accent); }
+</style>
+<script>
+  import { mount } from './mount';
+  mount(() => {
+    const history = document.querySelector<HTMLElement>('[data-history]')!;
+    const open = history.querySelector<HTMLButtonElement>('.trigger')!;
+    const dialog = history.querySelector('dialog')!;
+    const input = dialog.querySelector('input')!;
+    const link = dialog.querySelector('a')!;
+    const out = dialog.querySelector('output')!;
+    const images = dialog.querySelectorAll('img');
+    const records: [string,string,boolean][] = JSON.parse(history.dataset.records!);
+    const previews = dialog.querySelector<HTMLElement>('.shots')!;
+    const steps = dialog.querySelectorAll<HTMLButtonElement>('[data-step]');
+    function show() {
+      const index = input.valueAsNumber - 1;
+      const [route, id, ready] = records[index];
+      out.value = `${index+1} / ${records.length}`;
+      link.href = route;
+      previews.hidden = !ready;
+      if (ready) {
+        images[0].src = `/lab/versions/shots/${id}-390.webp`;
+        images[1].src = `/lab/versions/shots/${id}-1440.webp`;
+      }
+      steps[0].disabled = index === 0;
+      steps[1].disabled = index === records.length - 1;
+    }
+    input.addEventListener('input', show);
+    for (const button of steps) {
+      button.addEventListener('click', () => {
+        input.valueAsNumber += Number(button.dataset.step);
+        show();
+      });
+    }
+    open.addEventListener('click', () => { show(); dialog.showModal(); });
+    dialog.querySelector('.close')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => open.focus({ preventScroll:true }));
+    dialog.addEventListener('click', event => {
+      const box = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
+    });
+  });
+</script>

@@ -1,0 +1,209 @@
+---
+// juno v1, round 7: "Kamar". His family name is the Arabic word for moon, so the page has a day side (Squirro)
+// and a night side (what he builds after hours). The moon in the first screen is tonight's real phase, and it is the switch.
+import Head from '../../../../../lab/r7/juno/Head.astro';
+import Lines from '../../../../../lab/r7/juno/Lines.astro';
+import Field from '../../../../../lab/r7/juno/Field.astro';
+import Tour from '../../../../../lab/r7/juno/Tour.astro';
+import Moon from '../../../../../lab/r7/juno/Moon.astro';
+import Posts from '../../../../../lab/r7/juno/Posts.astro';
+import Sites from '../../../../../lab/r7/juno/Sites.astro';
+import Calls from '../../../../../lab/r7/juno/Calls.astro';
+import Rooms from '../../../../../lab/r7/juno/Rooms.astro';
+import Contact from '../../../../../lab/r6/juno/Contact.astro';
+import { BASE, TITLE, NAME_AR, LINKS, WORK, NIGHT, BEFORE, ALSO, NIGHT_INTRO, versionNumber } from '../../../../../lab/r7/juno/content';
+import '../../../../../lab/r7/juno/parts.css';
+import '../../../../../lab/r7/juno/v1/v1.css';
+
+const v = versionNumber('r7-juno-v1');
+const night = (ids: string[]) => NIGHT.filter((l) => ids.includes(l.id));
+---
+<!doctype html>
+<html lang="en" data-side="day">
+  <head>
+    <Head
+      title="Dawood Kamar, Website & Product-Led Growth Lead at Squirro"
+      description="I run the web at Squirro: about 590 live pages, the product demos and the design system. After hours I build AI agents, apps and websites of my own."
+      fonts={['alexandria-latin.woff2', 'alexandria-arabic.woff2']}
+    />
+    <script is:inline>
+      // the night side has its own address, so it can be shared and it survives a reload
+      if (new URLSearchParams(location.search).get('side') === 'night') document.documentElement.dataset.side = 'night';
+    </script>
+    <noscript><style>
+      /* without scripts nothing can flip, so the night side simply follows the day side */
+      .hero-moon, .dusk-go, .tour-go, .field-foot, .here-time, .dusk p, .stars-note { display: none !important; }
+      html[data-side='day'] .side[data-night] {
+        display: block !important; padding-bottom: 5rem; background: #081c38; color: #eef4fb;
+        --paper: #081c38; --ink: #eef4fb; --muted: #b3c6da; --line: #213d5c; --line-strong: #6f8cab; --accent: #a9d2ff; --tint: rgba(169, 210, 255, 0.18); --moonlight: #ffe3a6;
+      }
+    </style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <div class="sky" aria-hidden="true"><canvas data-stars></canvas></div>
+
+    <header class="top">
+      <p class="here">Switzerland<span class="here-time">, <time data-clock>--:--</time></span></p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href={LINKS.cv}>CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-art">
+          <img class="hero-ink" data-day src="/lab/r3/front/portrait-graphite.webp" srcset="/lab/r3/front/portrait-graphite-600.webp 600w, /lab/r3/front/portrait-graphite.webp 864w" sizes="(max-width: 48rem) 58vw, 23rem" width="864" height="1152" fetchpriority="high" alt="Ink portrait of Dawood Kamar, smiling" />
+          <button class="hero-moon" type="button" data-side-toggle data-moon-spot>
+            <span class="moon-window"><Moon /></span>
+            <span class="moon-label"><span data-day>Night side</span><span data-night>Back to the day job</span></span>
+          </button>
+        </div>
+        <div class="hero-text">
+          <h1 class="name">Dawood Kamar</h1>
+          <p class="name-ar" lang="ar" dir="rtl">{NAME_AR}</p>
+          <p class="role">{TITLE}</p>
+          <p class="lede" data-day>I run squirro.com, about 590 live pages, since May 2024. After hours I build AI agents, apps and sites of my own.</p>
+          <p class="lede" data-night>{NIGHT_INTRO.name} {NIGHT_INTRO.line}</p>
+          <p class="evening" data-evening hidden>It is <span data-clock></span> in Switzerland. I am probably on the night side.</p>
+          <p class="moon-note" data-night>The moon above is tonight’s: <span data-moon-phase>waxing crescent</span>.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ the day side -->
+      <div class="side" data-day>
+        <section class="block wide" id="work" aria-labelledby="field-h">
+          <h2 id="field-h">This is squirro.com at its real size.</h2>
+          <p class="block-lead">One mark for each live page. I run all of them, and I am leading the relaunch that is rolling out across them.</p>
+          <Field />
+        </section>
+
+        <section class="block wide" aria-labelledby="tour-h">
+          <h2 id="tour-h">One of those pages, up close.</h2>
+          <Tour />
+        </section>
+
+        <section class="block" aria-labelledby="done-h">
+          <h2 id="done-h">What I’ve delivered</h2>
+          <Lines items={WORK} group="work" />
+          <p class="also-line">{ALSO}</p>
+        </section>
+
+        <section class="dusk" aria-labelledby="dusk-h">
+          <div class="dusk-in">
+            <h2 id="dusk-h">After hours I build my own agents, apps and sites.</h2>
+            <p>They are on the night side of this page.</p>
+            <button class="dusk-go" type="button" data-side-toggle>See the night side</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================================================ the night side -->
+      <div class="side" data-night>
+        <section class="block wide" id="after" aria-labelledby="sites-h">
+          <h2 id="sites-h">Three websites launched in 2026.</h2>
+          <p class="block-lead">Freelance work. The designs are by others. The build, the performance work and the process are mine.</p>
+          <Sites />
+        </section>
+
+        <section class="block" aria-labelledby="agents-h">
+          <h2 id="agents-h">Agents, a platform and tools of my own.</h2>
+          <Lines items={NIGHT} group="night">
+            <Calls slot="agents" />
+            <p class="stars-note" slot="platform">Look up. The sky on this side has 217 stars, one for each of those pull requests.</p>
+            <Rooms slot="mac" />
+          </Lines>
+          <p class="back-day"><button class="dusk-go dusk-go-day" type="button" data-side-toggle>Back to the day job</button></p>
+        </section>
+      </div>
+
+      <!-- ============================================================ both sides -->
+      <section class="block" id="writing" aria-labelledby="writing-h">
+        <h2 id="writing-h">Writing</h2>
+        <Posts />
+      </section>
+
+      <section class="block" aria-label="Before the web">
+        <Lines items={[BEFORE]} group="before" />
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Write to me</h2>
+        <p class="block-lead">There is no public email address. This form is the way in.</p>
+        <Contact action={`${BASE}/v1/thanks/`} />
+        <p class="also"><a href={LINKS.cv}>Read the CV</a><a href={LINKS.linkedin}>LinkedIn</a></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Dawood Kamar, <span lang="ar" dir="rtl">{NAME_AR}</span>. {TITLE}. Switzerland.</p>
+      <p><a href={LINKS.versions}>This is version {v.n} of this page. The earlier ones are kept.</a></p>
+    </footer>
+
+    <script>
+      import { initLines, initField, initTour, initMoon, initClock, initStars } from '../../../../../lab/r7/juno/parts';
+
+      const root = document.documentElement;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      initLines();
+      initField();
+      initMoon();
+      initStars(217);
+      const hour = initClock();
+      initTour();
+
+      // an evening visitor is told where I probably am
+      const h = hour();
+      const evening = document.querySelector<HTMLElement>('[data-evening]');
+      if (evening && (h >= 19 || h < 6) && root.dataset.side === 'day') evening.hidden = false;
+
+      const toggles = [...document.querySelectorAll<HTMLElement>('[data-side-toggle]')];
+      const moonBtn = document.querySelector<HTMLElement>('.hero-moon');
+      const paint = () => {
+        const night = root.dataset.side === 'night';
+        moonBtn?.setAttribute('aria-pressed', String(night));
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#040d1f' : '#ffffff');
+      };
+      paint();
+
+      const flip = () => {
+        const night = root.dataset.side !== 'night';
+        const apply = () => {
+          for (const end of document.querySelectorAll<HTMLElement>('.tour.is-on [data-tour-end]')) end.click();
+          root.dataset.side = night ? 'night' : 'day';
+          scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          paint();
+          moonBtn?.focus({ preventScroll: true });
+          if (evening) evening.hidden = true;
+          const url = new URL(location.href);
+          if (night) url.searchParams.set('side', 'night');
+          else url.searchParams.delete('side');
+          history.replaceState(null, '', url);
+        };
+        const start = (document as any).startViewTransition?.bind(document);
+        if (!start || calm.matches) return apply();
+        // the new side opens out of the moon
+        const spot = document.querySelector<HTMLElement>('[data-moon-spot] .moon');
+        const t = start(apply);
+        t.ready.then(() => {
+          const r = spot?.getBoundingClientRect();
+          const x = r ? r.left + r.width / 2 : innerWidth * 0.75;
+          const y = r ? r.top + r.height / 2 : innerHeight * 0.25;
+          const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          root.animate(
+            { clipPath: [`circle(${r ? r.width / 2 : 40}px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+            { duration: 1100, easing: 'cubic-bezier(0.45, 0, 0.15, 1)', pseudoElement: '::view-transition-new(root)' },
+          );
+        });
+      };
+      for (const t of toggles) t.addEventListener('click', flip);
+
+      console.info('You opened the console. No errors in here: a check opens every page before I ship it.');
+    </script>
+  </body>
+</html>

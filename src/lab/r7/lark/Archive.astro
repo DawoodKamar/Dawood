@@ -1,0 +1,80 @@
+---
+import { existsSync } from 'node:fs';
+import { VERSIONS } from '../../versions';
+import Icon from './Icon.astro';
+import { base, type Edition } from './site';
+interface Props { edition: Edition }
+const { edition } = Astro.props;
+const current = VERSIONS.findIndex(v => v.route === base(edition));
+const entries = VERSIONS.flatMap(({route,id},index) => {
+  const shot = '/lab/versions/shots/' + id + '-390.webp';
+  return existsSync('public' + shot) ? [{route,shot,n:index+1}] : [];
+});
+---
+<div class="history">
+  <button class="archive" type="button" aria-haspopup="dialog" aria-controls="history-of-this-page" hidden>
+    <Icon name="archive" size={18} /> Site history
+  </button>
+  <dialog id="history-of-this-page" aria-labelledby="history-title" data-versions={JSON.stringify(entries)}>
+    <div class="history-heading">
+      <h2 id="history-title">Earlier versions</h2>
+      <button type="button" data-close aria-label="Close site history" autofocus><Icon name="cross" size={21} /></button>
+    </div>
+    <p>You’re reading version {current + 1} of {VERSIONS.length}.</p>
+    <div class="viewer">
+      <button type="button" data-prev aria-label="Previous version"><Icon name="left" /></button>
+      <img width="390" height="844" alt="Front page preview" />
+      <button type="button" data-next-version aria-label="Next version"><Icon name="right" /></button>
+    </div>
+    <a class="inline" href="/" data-open aria-live="polite"><span>Open the original</span><Icon name="upRight" /></a>
+  </dialog>
+</div>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#history-of-this-page')!;
+  const trigger = document.querySelector<HTMLButtonElement>('.history .archive')!;
+  const versions: {route:string;shot:string;n:number}[] = JSON.parse(dialog.dataset.versions!);
+  const img = dialog.querySelector('img')!;
+  const link = dialog.querySelector<HTMLAnchorElement>('[data-open]')!;
+  let position = 0;
+  function show(index:number) {
+    position = (versions.length + index) % versions.length;
+    const item = versions[position];
+    img.src = item.shot;
+    img.alt = 'Front page, version ' + item.n;
+    link.href = item.route;
+    link.querySelector('span')!.textContent = item.route==='/' ? 'Open the original' :
+      location.pathname === item.route ? 'Back to this version' : 'Open version ' + item.n;
+  }
+  if(versions.length) trigger.hidden = false;
+  trigger.addEventListener('click',()=>{
+    show(0);
+    dialog.showModal();
+  });
+  dialog.querySelector('[data-prev]')!.addEventListener('click',()=>show(position-1));
+  dialog.querySelector('[data-next-version]')!.addEventListener('click',()=>show(position+1));
+  dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('keydown',e=>{
+    if(e.key === 'ArrowRight') show(position+1);
+    if(e.key === 'ArrowLeft') show(position-1);
+  });
+  dialog.addEventListener('click',event=>{
+    if(event.target !== dialog) return;
+    const b=dialog.getBoundingClientRect();
+    if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom) dialog.close();
+  });
+  dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
+</script>
+<style>
+  .archive,dialog button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:.5rem;}
+  .archive:hover{text-decoration:underline;text-underline-offset:.25em;}
+  dialog{width:min(92%,30rem);border:0;border-radius:var(--radius);padding:clamp(1.1rem,3.5vw,2rem);background:var(--paper);color:var(--ink);box-shadow:0 1rem 3rem #10224544;}
+  dialog::backdrop{background:#1023416b;}
+  .history-heading,.viewer{display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+  h2{font-size:clamp(1.5rem,3vw,1.8rem);}
+  p{color:var(--muted);margin-top:.5rem;font-size:1rem;}
+  .viewer{margin:1.5rem 0 1rem;}
+  .viewer img{width:min(58%,26svh);height:auto;aspect-ratio:390/844;box-shadow:0 5px 18px #0c233524,0 0 0 1px #1734511c;border-radius:4px;object-fit:contain;}
+  dialog button{border:1px solid #778697;border-radius:50%;color:var(--ink);}
+  dialog button:hover{background:var(--wash);}
+  dialog a{min-height:44px;color:var(--accent);font-weight:540;}
+</style>

@@ -1,0 +1,54 @@
+---
+import Frame from '../../../../../lab/r7/kite/v8/Frame.astro';
+import Lake from '../../../../../lab/r7/kite/v8/Lake.astro';
+import Market from '../../../../../lab/r7/kite/v8/Market.astro';
+import Demo from '../../../../../lab/r7/kite/v7/Demo.astro';
+import Scale from '../../../../../lab/r7/kite/v8/Scale.astro';
+import Practice from '../../../../../lab/r7/kite/v7/Practice.astro';
+import After from '../../../../../lab/r7/kite/v7/After.astro';
+import Path from '../../../../../lab/r7/kite/v7/Path.astro';
+import Ending from '../../../../../lab/r7/kite/v8/Ending.astro';
+import { getPosts } from '../../../../../lab/r7/kite/v8/site';
+import Glyph from '../../../../../lab/r7/kite/Glyph.astro';
+import '../../../../../lab/r7/kite/front.css';
+---
+<Frame cover>
+  <main id="main">
+    <Lake />
+    <div data-scene="day">
+      <Market />
+      <Demo />
+      <Scale />
+      <Practice />
+      <aside class="page-width turn" data-return-here>
+        <a class="action" href="#projects" data-go="night"><Glyph name="moon" size={26}/> See my side projects</a>
+        <p>My running app, my home server and the tools I use on my Mac.</p>
+      </aside>
+    </div>
+    <After />
+    <Path />
+    <Ending posts={await getPosts()} />
+  </main>
+</Frame>
+<style is:global>
+  :root[data-edition="v8"] body { letter-spacing:normal; }
+  .chapter { font-size:clamp(2.32rem,4.2vw,3.85rem); line-height:1.025; font-weight:590; letter-spacing:-.01em; }
+  .spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:start; gap:2.5rem 8.2%; margin-top:var(--breath); }
+  .spread .opening { margin-top:1.35rem; font:425 clamp(1.32rem,1.95vw,1.72rem)/1.37 var(--reading); letter-spacing:-.008em; }
+  .spread .prose { margin-top:1.05rem; font-size:clamp(1.09rem,1.41vw,1.235rem); line-height:1.5; }
+  .spread .prose strong { font-weight:620; }
+  .turn { display:flex; gap:.95rem 2.1rem; align-items:center; margin-top:var(--breath); padding-block:2.2rem 1.85rem; background:linear-gradient(120deg,#edf5fb,white); padding-inline:clamp(1.25rem,3.1vw,3.2rem); }
+  .turn .action { font-size:clamp(1.18rem,1.95vw,1.62rem); gap:.75rem; text-decoration:underline; text-underline-offset:.23em; }
+  .turn p { font:420 clamp(1.04rem,1.44vw,1.25rem)/1.45 var(--reading); }
+  @media(max-width:50rem) {
+    .spread { grid-template-columns:1fr; max-width:36rem; }
+    .turn { display:block; padding-block:1.3rem 1.55rem; }
+    .turn p { margin-top:.4rem; max-width:36ch; }
+    .spread .opening { margin-top:1rem; }
+    .spread .prose { margin-top:.85rem; }
+  }
+</style>
+<script>
+  import { observeImages } from '../../../../../lab/r7/kite/v7/defer';
+  observeImages();
+</script>

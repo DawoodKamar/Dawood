@@ -1,0 +1,74 @@
+---
+import Archive from './Archive.astro';
+import Icon from './Icon.astro';
+import Posts from './Posts.astro';
+import { cv, base, linkedIn, type Edition } from './site';
+interface Props { edition: Edition; }
+const { edition } = Astro.props;
+const root = base(edition);
+---
+<div class:list={['closing',edition]}>
+  <section class="writing narrow" id="thoughts" aria-labelledby="writing-title">
+    <div>
+      <h2 id="writing-title"><a href={root + 'thoughts/'}>Thoughts</a></h2>
+      {edition === 'v1' && <svg class="pen" width="175" height="32" viewBox="0 0 175 32" fill="none" aria-hidden="true"><path d="M3 17Q82-5 172 10C136 8 88 16 57 26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>}
+    </div>
+    <Posts edition={edition} />
+  </section>
+  <section class="contact" id="contact" aria-labelledby="say-hello">
+    <div class="narrow">
+      <div class="invitation">
+        <h2 id="say-hello">{edition === 'v1' ? 'Write to me.' : edition === 'v2' ? 'Your turn.' : 'Say hello.'}</h2>
+        <p><a href={linkedIn} class="inline">LinkedIn <Icon name="upRight" /></a><a href={cv}>My CV <Icon name="upRight" size={18} /></a></p>
+      </div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action={root + 'thanks/'}>
+        <input type="hidden" name="form-name" value="contact" />
+        <label hidden>Don’t fill this out <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+  <footer class="wide">
+    <Archive edition={edition} />
+    <span>Dawood Kamar</span>
+    <a href="#top">Back to top <Icon name="up" size={18} /></a>
+  </footer>
+</div>
+<style>
+  .writing, .contact > div { display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.25fr);gap:clamp(2.5rem,6vw,7rem); }
+  .writing { margin-block:var(--gap); }
+  h2 a { text-decoration:none;display:inline-flex;align-items:center;min-height:44px; }
+  h2 a:hover { text-decoration:underline; }
+  .pen { color:var(--accent);margin:.25rem auto 0 .125rem; }
+  .contact { padding-block:clamp(4.25rem,7.5vw,8.5rem);background:var(--wash); }
+  .v2 .contact { background:white; }
+  .v3 .contact { color:white; background:var(--night); --outline:var(--gold); }
+  .invitation p { margin-top:1.5rem;display:flex;align-items:center;gap:1.5rem; }
+  .invitation p a { display:inline-flex;align-items:center;gap:.4rem;min-height:44px;text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.2em; }
+  .invitation p a:hover { text-decoration-thickness:.12em; }
+  form { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.2rem; }
+  form label { display:grid;gap:.5em;font-weight:520;font-size:1rem; }
+  label:last-of-type,button { grid-column:1/-1; }
+  input,textarea { background:white;border:1.5px solid #78869b;border-radius:var(--radius);width:100%;min-width:0;padding:.8rem 1rem;color:var(--ink);font-size:1.0625rem;font-weight:440;box-shadow:0 1px 3px #10234008; }
+  textarea { resize:vertical;min-height:9rem; }
+  .v2 input,.v2 textarea { background:var(--paper); }
+  .v3 input,.v3 textarea { border-color:#d0e4dc; }
+  button { background:var(--accent);color:white;justify-self:start;border-radius:var(--radius);padding:.845em 1.35em;font-size:1.0625rem;font-weight:560; }
+  .v2 button { background:var(--ink);box-shadow:0 4px 0 #acb0b5; }
+  .v3 button { background:var(--wash);color:var(--ink); }
+  button:hover { text-decoration:underline; text-underline-offset:.22em; }
+  footer { display:flex;align-items:center;justify-content:space-between;padding-block:1.5rem;font-size:1rem; }
+  footer a { display:inline-flex;align-items:center;gap:.5em;min-height:44px;text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+  footer span { font-weight:600; }
+  @media(max-width:760px){
+    .writing,.contact > div { grid-template-columns:1fr; }
+    .pen { width:7.5rem;height:1.15rem; }
+    .invitation p { margin-top:1rem;max-width:32ch;}
+    footer span { display:none; }
+  }
+  @media(max-width:560px){form{grid-template-columns:minmax(0,1fr);gap:1.1rem}button{width:100%}}
+</style>

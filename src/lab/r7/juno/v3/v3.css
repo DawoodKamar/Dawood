@@ -1,0 +1,103 @@
+/* juno v3, round 7: "One of 590". Syne for headings (the face his own site uses), Hanken Grotesk for text. */
+@font-face {
+  font-family: 'Syne';
+  src: url('/lab/r7/juno/fonts/syne-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken';
+  src: url('/lab/r7/juno/fonts/hanken-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #ffffff;
+  --ink: #111a2e;
+  --muted: #4d586b;
+  --line: #e0e4ec;
+  --line-strong: #8b95a8;
+  --accent: #2748c9;
+  --tint: #dfe6fb;
+  --field-off: #d9deea;
+  --field-on: #2748c9;
+  --field-bg: #f5f6fa;
+  --field-edge: #7a8497;
+  --send: #111a2e;
+  --send-ink: #ffffff;
+  --gutter: 1.25rem;
+  --display: 'Syne', system-ui, sans-serif;
+  --text: 'Hanken', system-ui, sans-serif;
+}
+body { font: 400 1.0625rem/1.6 var(--text); }
+.top-name { font-family: var(--display); font-weight: 700; }
+
+/* ------------------------------------------------------------ first screen */
+.hero { display: grid; gap: 1.5rem; max-width: calc(70rem + 2 * var(--gutter)); margin: 0 auto; padding: 1rem var(--gutter) 0; min-height: calc(100svh - 3.25rem); align-content: start; }
+.hero-text { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.hero-ink { display: block; width: 6.5rem; height: auto; margin: 0 -0.5rem 0 -0.75rem; }
+.hero h1 { font-family: var(--display); font-size: clamp(1.875rem, 8.4vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+.role { margin-top: 0.6rem; font-size: 1rem; font-weight: 500; color: var(--muted); }
+
+/* the stage: one page, then all of them */
+.stage { position: relative; }
+.stage .field { --cols: 24; --gap: 3px; }
+.stage .field i { aspect-ratio: 16 / 10; transition: background-color 0.45s ease-out, opacity 0.5s ease-out; transition-delay: 0ms, calc(0.5s + var(--i) * 1.6ms); }
+.stage.is-start .field i { opacity: 0; transition-delay: 0ms, 0ms; }
+.stage .field-foot { transition: opacity 0.5s 1.6s; }
+.stage.is-start .field-foot { opacity: 0; visibility: hidden; transition: none; }
+.stage-shot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 1.5px;
+  box-shadow: 0 0 0 1px var(--line);
+  transform-origin: 0 0;
+  transform: scale(var(--s, 0.04));
+  transition: transform 1.7s cubic-bezier(0.65, 0, 0.2, 1), box-shadow 1s;
+  pointer-events: none;
+}
+.stage.is-start .stage-shot { transform: none; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 1.25rem 3rem -1.5rem rgba(10, 30, 60, 0.4); }
+.stage.no-anim .stage-shot, .stage.no-anim .field i, .stage.no-anim .field-foot { transition: none !important; }
+/* at rest the capture is the first mark, so the mark under it gives way */
+.stage .field i:first-child { background: transparent; }
+.stage-say { margin-top: 1rem; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; min-height: 2.8em; }
+.stage-again { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.9375rem; font-weight: 500; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+.stage-wrap { display: flex; flex-direction: column; }
+.say-a, .stage-wrap:has(.stage.is-start) .say-b { display: none; }
+.stage-wrap:has(.stage.is-start) .say-a { display: inline; }
+.stage-wrap .stage-say { order: -1; margin: 0 0 0.9rem; }
+
+/* ------------------------------------------------------------ blocks */
+.block > h2, .night h2 { font-family: var(--display); font-size: clamp(1.625rem, 5vw, 2.5rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.night-sub { font-family: var(--display); font-weight: 700; }
+.lines { --ln-size: 1.1875rem; --ln-weight: 500; }
+.post-title, .site-name { font-weight: 600; }
+.ty h1 { font-family: var(--display); font-size: clamp(2rem, 8vw, 3.25rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+
+@media (min-width: 40rem) { .stage .field { --cols: 32; --gap: 4px; } }
+@media (min-width: 60rem) {
+  :root { --gutter: 2.5rem; --page: 80rem; }
+  body { font-size: 1.125rem; }
+  .hero { max-width: calc(var(--page) + 2 * var(--gutter)); grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 4.5rem; align-items: center; align-content: center; padding-bottom: 3rem; }
+  .hero-text { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-ink { width: 15rem; margin: 0 0 0 -1rem; }
+  .hero h1 { font-size: clamp(3rem, 4.6vw, 4.75rem); }
+  .role { margin-top: 1rem; font-size: 1.1875rem; max-width: 24rem; }
+  .stage .field { --cols: 30; --gap: 4px; }
+  .stage-say { font-size: 1.375rem; min-height: 0; }
+  .stage-wrap .stage-say { margin-bottom: 1.25rem; }
+  .lines { --ln-size: 1.375rem; }
+}
+/* the replay link keeps its place while it waits, so nothing shifts when it arrives */
+.stage-again[hidden] { display: block; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .field i, .stage .field-foot, .stage-shot { transition: none !important; }
+}

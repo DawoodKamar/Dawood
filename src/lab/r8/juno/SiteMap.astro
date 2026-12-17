@@ -1,0 +1,44 @@
+---
+// About 590 live pages: one mark per page, grouped as the public sitemap groups them. Each group is a button.
+// Which pages carry the new design is not on the fact sheet, so the relaunch slider fills marks in map order. The order carries no meaning.
+import { GROUPS, TOTAL, RELAUNCHED, IMG } from './content';
+let n = 0;
+const groups = GROUPS.map((g) => ({ ...g, cols: Math.min(26, Math.ceil(Math.sqrt(g.count * 3.2))), marks: Array.from({ length: g.count }, () => n++) }));
+---
+<section class="sec pages" id="pages" aria-labelledby="pages-h">
+  <h2 class="sec-h" id="pages-h">About {TOTAL} live pages</h2>
+  <div class="prose">
+    <p>The decisions above have to hold on every one of them. Each mark is one live page of squirro.com. Press a part of the site to see it.</p>
+  </div>
+
+  <div class="map" data-map style={`--lit:${RELAUNCHED}`}>
+    <div class="map-groups">
+      {groups.map((g, gi) => (
+        <button type="button" class="map-group" data-group={g.id} aria-pressed={gi === 0 ? 'true' : 'false'} aria-controls="map-panel">
+          <span class="map-marks" aria-hidden="true" style={`--cols:${g.cols}`}>{g.marks.map((i) => <i data-i={i} class={i < RELAUNCHED ? 'new' : undefined}></i>)}</span>
+          <span class="map-name">{g.name} <b>{g.count}</b></span>
+        </button>
+      ))}
+    </div>
+
+    <div class="map-side">
+      <div class="map-panel" id="map-panel" aria-live="polite">
+        {groups.map((g, gi) => (
+          <figure class="map-fig" data-panel={g.id} hidden={gi !== 0}>
+            <img src={`${IMG}/${g.shot}-640.webp`} srcset={`${IMG}/${g.shot}-640.webp 640w, ${IMG}/${g.shot}-1100.webp 1100w`} sizes="(min-width: 60rem) 26rem, 92vw"
+              alt={g.alt} width="1280" height="800" loading="lazy" decoding="async" />
+            <figcaption><b>{g.name}, {g.count} pages.</b> {g.say}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="relaunch">
+        <label for="relaunch-range">The Neo relaunch is going site-wide. Drag to spread the new design.</label>
+        <input id="relaunch-range" type="range" min={RELAUNCHED} max={TOTAL} value={RELAUNCHED} step="1" data-relaunch
+          aria-valuetext={`${RELAUNCHED} of about ${TOTAL} pages`} />
+        <p class="relaunch-ends" aria-hidden="true"><span>The first pages, December 2026</span><span>Every page, by 2027</span></p>
+        <p class="relaunch-say"><output for="relaunch-range" data-relaunch-out>{RELAUNCHED}</output> of about {TOTAL} pages in the new design</p>
+      </div>
+    </div>
+  </div>
+</section>

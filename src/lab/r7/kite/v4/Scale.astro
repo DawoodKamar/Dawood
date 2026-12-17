@@ -1,0 +1,84 @@
+---
+import { examples,pageRings } from './rings';
+const paths=pageRings();
+---
+<figure data-scale="ring" aria-label="The scale of squirro.com">
+  <div class="pages">
+    <svg viewBox="0 0 700 536" aria-hidden="true" data-total={paths.reduce((sum,p)=>sum+p.count,0)}>
+      {paths.map(({count,shape},i)=><path d={shape} data-pages={count} class:list={{audited:i<4}} fill={['#23548b','#4082ba','#1a6aa5','#5f97c4'][i%4]} />)}
+    </svg>
+    {examples.map((site,i)=>
+      <a class="center" href={site.href} aria-label={'Visit '+site.title} hidden={i!==0}>
+        <img width={site.width} height={site.height} loading="eager" fetchpriority="low" src={site.image} alt={site.title}/>
+      </a>)}
+  </div>
+  <figcaption>
+    <div class="audit">
+      <p role="status">One mark for each of about 590 live pages.</p>
+      <button type="button" data-audit aria-pressed="false" data-need-js>Show the weekly audit</button>
+    </div>
+    <div class="strip" role="group" aria-label="Choose a Squirro page" data-need-js>
+      {examples.map((site,i)=>
+        <button type="button" data-example={site.label} aria-pressed={i===0?'true':'false'}>
+          <img width={site.width} height={site.height} loading="lazy" src={site.image} alt="" />
+          <span>{site.label}</span>
+        </button>)}
+    </div>
+    <div class="notes" aria-live="polite">
+      {examples.map((site,i)=><p hidden={i!==0}>{site.caption} <a href={site.href}>Visit {site.label}</a></p>)}
+    </div>
+  </figcaption>
+</figure>
+<style>
+  figure { width:100%; min-width:0; text-align:center; max-width:34rem; margin-inline:auto; }
+  .pages { position:relative; display:grid; place-items:center; max-width:30rem; margin:auto; }
+  svg { width:100%; height:auto; grid-area:1/1; }
+  path { transition:fill .32s; }
+  .weekly path { fill:#cee0ef; }
+  .weekly .audited { fill:#aa4f13; }
+  .center { position:absolute; width:52%; background:white; box-shadow:0 .75rem 1.5rem #082e4f2c,0 0 0 1px #33527722; }
+  .center img { width:100%; height:auto; }
+  .audit { margin:.9rem auto 1rem; font-size:1rem; }
+  .audit button,.strip button { min-height:44px; color:var(--accent); font-weight:595; }
+  .audit button { text-decoration:underline; text-underline-offset:.26em; }
+  .strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.72rem,1.3vw,1.125rem); }
+  .strip button { display:grid; align-items:center; gap:.7rem; color:var(--ink); font-size:1rem; }
+  .strip img { display:block; width:100%; height:auto; aspect-ratio:1.6; object-fit:contain; background:#eef3f8; box-shadow:0 0 0 1px #bac9d8; }
+  .strip button:is(:hover,[aria-pressed=true]) img { outline:2px solid var(--accent); outline-offset:3px; }
+  .strip button[aria-pressed=true] span { color:var(--accent); text-decoration:underline; text-underline-offset:.24rem; }
+  .notes { margin-top:.9rem; font-size:1rem; min-height:4.8em; color:#394d62; }
+  .notes p { max-width:44ch; margin:auto; text-wrap:balance; }
+  .notes a { color:var(--accent); white-space:nowrap; font-weight:540; }
+  :global(html:not([data-world])) .notes p { display:block!important; margin-top:1rem; }
+</style>
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-scale=ring]')) {
+    const audit=figure.querySelector<HTMLButtonElement>('[data-audit]')!;
+    const caption=figure.querySelector<HTMLElement>('[role=status]')!;
+    const buttons=[...figure.querySelectorAll<HTMLButtonElement>('[data-example]')];
+    const photos=figure.querySelectorAll<HTMLElement>('.center');
+    const notes=figure.querySelectorAll<HTMLElement>('.notes p');
+    audit.addEventListener('click',()=>{
+      const weekly=figure.classList.toggle('weekly');
+      audit.setAttribute('aria-pressed',String(weekly));
+      audit.textContent=weekly ? 'Show the whole site' : 'Show the weekly audit';
+      caption.textContent=weekly ? 'My agents check about 220 pages a week.' : 'One mark for each of about 590 live pages.';
+    });
+    for (const [i,button] of buttons.entries()) {
+      button.addEventListener('click',()=>{
+        buttons.forEach((b,j)=>{
+          b.setAttribute('aria-pressed',String(j===i));
+          photos[j].hidden=notes[j].hidden=i!==j;
+        });
+      });
+      button.addEventListener('keydown',event=>{
+        const step=event.key==='ArrowLeft' ? -1 : event.key==='ArrowRight' ? 1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        const next=buttons[(i+step+buttons.length)%buttons.length];
+        next.focus({preventScroll:true});
+        next.click();
+      });
+    }
+  }
+</script>

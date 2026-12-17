@@ -1,0 +1,246 @@
+---
+import Mark from '../v7/Mark.astro';
+import Pen from '../v7/Pen.astro';
+import Margins from '../v7/Margins.astro';
+import excerpt from '../v9/hr.json';
+// Dates identify captures, not launch dates. The agent example compares
+// two readings of the very same page, so it has no "before" state.
+interface Side {
+  date:string; caption:string; image?:string; w:number; h:number;
+  alt?:string; line:string; light?:boolean;
+}
+const studies:{id:string;name:string;lead:string;copy:string;sides?:[Side,Side]}[] = [
+  { id:'try',name:'Let buyers try it',
+    lead:'A buyer can learn a lot by asking the product one question.',
+    copy:'I made the Demo Center the main button on the homepage. Buyers can choose a guided demo as soon as they arrive.',
+    sides:[
+      {date:'December 2024',caption:'The platform overview.',image:'platform',w:242,h:101,
+       alt:'Explore Our Platform.',line:'M13 84Q117 75 226 83L162 87',light:true},
+      {date:'December 2026',caption:'Straight to the Demo Center.',image:'center',w:264,h:107,
+       alt:'Explore the Demo Center.',line:'M174 13C57 0 4 13 4 54C4 105 258 109 258 54C258 20 189 10 146 11'}
+    ]},
+  { id:'answers',name:'Give a direct answer',
+    lead:'What does this agent do? A buyer might ask an AI assistant before they ever visit our site.',
+    copy:'I audited how answer engines read the site. With our SEO consultant, I rewrote 14 agent pages as direct answers and added structured data for each agent.',
+    sides:[
+      {date:'December 2026',caption:'The headline a visitor sees.',image:'agent',w:378,h:228,
+       alt:'Human Resources. Your HR policies are accurate. Your employees just can’t find them.',line:'M89 101Q174 97 255 101Q209 102 182 104'},
+      {date:'Same page',caption:'The code a crawler reads.',w:14,h:100,
+       line:'M11 3Q4 2 4 10Q5 41 2 49Q5 58 4 89Q4 98 12 97'}
+    ]},
+  { id:'length',name:'Keep every claim',
+    lead:'I wanted buyers to get the full story with less scrolling.',
+    copy:'I benchmarked 7 competitor homepages and surveyed about 190 live homepages. I shortened ours by 4,771 pixels without dropping a single claim.'}
+];
+const notes=[
+  {id:'strategy',label:'Squirro Neo strategy',text:'I benchmarked 11 competitors, worked on category positioning and built a register of our claims. I rated the evidence behind each one.'},
+  {id:'seo',label:'Technical SEO',text:'I added structured data to 31 templates. I also started tracking how often Squirro appeared in AI answers. Our visibility rose from 8.2% to 10.8% in a month.'},
+];
+const media='/lab/r7/kite/v9/market/';
+---
+<section id="work" aria-labelledby="market-title" class="page-width market">
+  <h2 class="chapter" id="market-title">How we take Squirro to market</h2>
+  <Margins notes={notes}>
+    <p class="opening">The website is one part of my job. I help decide our marketing strategy, from the message we lead with to the campaigns we run.</p>
+    <p class="prose">I wrote the web <Pen id="strategy">go-to-market strategy</Pen> for Squirro Neo. My sales enablement work helps sellers tailor demos to individual meetings.</p>
+    <p class="prose">I work with our product team on product positioning and demos for the website. I handle <Pen id="seo">technical SEO</Pen> and AI search visibility.</p>
+  </Margins>
+  <div class="studies">
+    {studies.map(({id,name,lead,copy,sides},i)=>{
+      const words=id==='length'?['Pixels','Screens']:id==='answers'?['Page','Source']:['Before','After'];
+      const selected=id==='try'?1:0;
+      return <article class="decision" aria-labelledby={id+'-title'}>
+        <div class="argument">
+          <h3 id={id+'-title'}><span aria-hidden="true">{i+1}.</span> {name}</h3>
+          <p class="reason">{lead}</p>
+          <p class="prose">{copy}</p>
+        </div>
+        <figure class="proof" data-proof={id} aria-label={name}>
+          <div class="choices" data-need-js>
+            <div role="group" aria-label={id==='length'?'Unit for homepage heights':'Compare details for '+name}>
+              {words.map((word,n)=><button class="choice" type="button" data-pick={n} aria-pressed={String(n===selected)} aria-controls={id+'-sheet'}>
+                {word}
+                <svg aria-hidden="true" viewBox="0 0 120 13" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8">
+                  <path pathLength="1" d={n?'M3 9Q51 1 117 4Q101 5 72 10':'M3 8Q55 2 116 6Q94 8 82 10'}/>
+                </svg>
+              </button>)}
+            </div>
+            <span class="source">squirro.com</span>
+          </div>
+          <button type="button" class="leaves" data-turn id={id+'-sheet'} aria-describedby={id+'-caption '+id+'-contents'} aria-label={'Show '+words[1-selected]+' for '+name}>
+            <span id={id+'-contents'}>
+            {sides?sides.map(({w,h,alt,line,light,image},n)=>
+              <span class="leaf" data-leaf={n} hidden={n!==selected}>
+                {image?<span class:list={['mount',image]}><span class="crop">
+                  <img width={w} height={h} alt={alt} loading="lazy" decoding="async" data-deferred={media+image+'.webp'} />
+                  <noscript><img width={w} height={h} alt={alt} loading="lazy" decoding="async" src={media+image+'.webp'} /></noscript>
+                  <Mark view={'0 0 '+w+' '+h} line={line} light={light} />
+                </span></span>:<code class="snippet">
+                  <span>{'{'}</span>
+                  <span class="field">"@type": "{excerpt['@type']}",</span>
+                  <span class="field answer-text"><span class="key">"description"</span>: "{excerpt.description}"<Mark view={'0 0 '+w+' '+h} line={line}/></span>
+                  <span>{'}'}</span>
+                </code>}
+              </span>):<span class="leaf measure">
+                  <span class="extent original">Before <strong data-pixels="13080">13,080</strong><span class="unit">px</span></span>
+                  <span class="lengths">
+                    <img width="178" height="258" alt="" loading="lazy" decoding="async" data-deferred="/lab/r7/kite/v10/pages.svg"/>
+                    <noscript><img width="178" height="258" alt="" src="/lab/r7/kite/v10/pages.svg"/></noscript>
+                  </span>
+                  <span class="extent revised">After <strong data-pixels="8309">8,309</strong><span class="unit">px</span></span>
+                </span>}
+            </span>
+          </button>
+          <figcaption id={id+'-caption'} aria-live="polite">
+            {sides?sides.map(({date,caption},n)=><span data-line={n} hidden={n!==selected}><strong>{date}</strong> {caption}</span>):<span data-explanation>Homepage heights drawn to scale.</span>}
+          </figcaption>
+        </figure>
+      </article>})}
+  </div>
+  <div class="conversion">
+    <div class="interpret">
+      <h3>How conversion grew</h3>
+      <p class="prose">I kept testing and improving the user experience, layout, design and messaging. By Q3 2025, the share of page views that led to a submission was about eight times what it was when I joined.</p>
+    </div>
+    <dl aria-label="Page views that led to a form submission">
+      {[['Q2 2024','0.6%'],['Q1 2025','2.4%'],['Q3 2025','5.1%']].map(([quarter,rate],i)=>
+        <div class="stat" style={'--col:'+(i*2+1)}>
+          <dt>{quarter}</dt><dd>{rate}</dd>
+          {i<2&&<svg class="arrow" viewBox="0 0 68 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d={i?'M3 25Q34 30 63 8M45 8l18-1-7 17':'M3 9Q27 2 63 23m-18 3 18-3-9-16'}/></svg>}
+        </div>)}
+    </dl>
+  </div>
+</section>
+<style>
+  .market { margin-top:var(--breath); }
+  .chapter { max-width:20ch; font-size:clamp(2.42rem,5.1vw,4.5rem); }
+  .opening,.prose,.reason { max-width:54ch; }
+  .opening { margin-top:1.4rem; font:400 clamp(1.35rem,1.92vw,1.73rem)/1.36 var(--reading); }
+  .prose { margin-top:1rem; font-size:clamp(1.075rem,1.4vw,1.22rem); line-height:1.5; }
+  .reason { margin-top:.85rem; font:400 clamp(1.18rem,1.6vw,1.42rem)/1.36 var(--reading); }
+  .studies { margin-top:clamp(2.9rem,5.25vw,5.3rem); display:grid; gap:clamp(3.3rem,6.1vw,5.8rem); }
+  .decision,.conversion { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:1.2rem 9%; align-items:center; }
+  h3 { font-size:clamp(1.9rem,2.82vw,2.62rem); font-weight:570; }
+  h3 span { letter-spacing:normal; font:400 .95em var(--reading); color:var(--pen); margin-right:.22em; }
+  .proof { min-width:0; }
+  .choices { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+  .choices [role=group] { display:inline-flex; gap:clamp(1.3rem,2vw,1.85rem); }
+  .choice { position:relative; display:flex; align-items:center; justify-content:center; min-height:46px; min-width:48px; font-weight:550; font-size:clamp(1.08rem,1.48vw,1.28rem); color:var(--muted); }
+  .choice[aria-pressed=true],.choice:hover { color:var(--pen); }
+  .choice svg { position:absolute; bottom:calc(50% - .99em); left:-.15rem; width:calc(100% + .3rem); max-width:none; height:.45em; overflow:visible; }
+  .choice path { stroke-dasharray:1; stroke-dashoffset:1; opacity:0; transition:stroke-dashoffset .14s ease-in,opacity .13s; }
+  .choice[aria-pressed=true] path { stroke-dashoffset:0; opacity:1; transition:stroke-dashoffset .36s cubic-bezier(.2,.71,.23,1),opacity .08s; }
+  .source { font:400 1rem var(--reading); color:var(--muted); }
+  .leaves { position:relative; isolation:isolate; display:block; width:100%; text-align:left; perspective:48rem; }
+  .leaf,.leaves::before,.leaves::after {
+    background:white; border:1px solid #c6d5df; border-radius:.35rem;
+    box-shadow:0 10px 22px -16px #0e335557,0 3px 8px -6px #0f2e4345;
+  }
+  .leaves::before,.leaves::after { position:absolute; content:''; inset:0 2%; z-index:-1; transform:rotate(-2deg) translateY(-.3rem); }
+  .leaves::after { transform:rotate(1.8deg) translateY(-.28rem); background:#f5f9fc; z-index:-2; }
+  .leaf { display:grid; align-items:center; min-height:clamp(6.7rem,10vw,9rem); width:100%; padding:clamp(.48rem,1vw,.94rem); transform-origin:100% 0; }
+  .crop { position:relative; display:block; }
+  .mount { display:grid; align-items:center; width:100%; justify-items:center; }
+  .crop { width:100%; }
+  .measure { grid-template-columns:1fr 38% 1fr; padding:clamp(.85rem,4cqw,1.35rem) .35rem; text-align:center; }
+  .lengths { display:block; width:100%; }
+  .extent { display:block; font-size:clamp(.98rem,4.2cqw,1.16rem); color:var(--muted); font-weight:530; }
+  .extent strong { display:block; font:400 clamp(1.48rem,7.6cqw,2.3rem)/1.1 var(--reading); color:var(--ink); margin-top:.48rem; white-space:nowrap; font-variant-numeric:lining-nums; }
+  .extent.revised strong { color:var(--pen); }
+  .unit { font-size:clamp(.94rem,4.2cqw,1.12rem); }
+  .platform .crop,.center .crop { width:80%; max-width:20rem; }
+  .platform .crop { width:74%; max-width:18.4rem; }
+  [data-proof=try] .leaf { min-height:clamp(7.5rem,12vw,10.2rem); }
+  .leaves { container-type:inline-size; }
+  [data-proof=answers] .leaf { min-height:calc(60.32cqw + .8rem); }
+  .snippet { display:block; margin:auto; color:var(--ink); font:400 clamp(.825rem,4.13cqw,1.16rem)/1.42 ui-monospace,'SFMono-Regular',Consolas,monospace; width:97%; }
+  .snippet > span { display:block; }
+  .field { padding-left:1.5ch; }
+  .key { color:var(--pen); }
+  .answer-text { position:relative; }
+  .answer-text :global(.mark) { width:1.18ch; left:-.16ch; }
+  img { width:100%; height:auto; border-radius:.15rem; }
+  .leaves:hover .leaf { border-color:#7097bc; }
+  figcaption { margin-top:.95rem; min-height:2.7em; color:var(--muted); font-size:clamp(.97rem,1.18vw,1.08rem); line-height:1.38; }
+  figcaption strong { color:var(--ink); font-weight:590; margin-right:.38rem; }
+  .conversion { margin-top:clamp(3.5rem,6vw,5.8rem); }
+  dl { display:grid; grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr) max-content; min-width:0; align-items:center; row-gap:.3rem; }
+  .stat { display:contents; text-align:center; }
+  dt { grid-area:2/var(--col); color:var(--muted); font-size:clamp(.9rem,1.17vw,1.08rem); }
+  dd { grid-area:1/var(--col); font:400 clamp(2.2rem,3.9vw,3.65rem)/1.05 var(--reading); letter-spacing:-.01em; }
+  .stat:last-child dd,.arrow { color:var(--pen); }
+  .arrow { grid-area:1/calc(var(--col) + 1); width:min(79%,4rem); justify-self:center; }
+  :global(html:not([data-world])) .leaves { pointer-events:none; }
+  :global(html:not([data-world])) .leaf { display:grid!important; margin-top:.6rem; }
+  :global(html:not([data-world])) [data-line] { display:block!important; }
+  @media(max-width:50rem) {
+    .market { max-width:36rem; }
+    .opening { margin-top:1.1rem; }
+    .decision,.conversion { grid-template-columns:1fr; gap:1.45rem; align-items:start; }
+    .decision .prose { margin-top:.7rem; }
+    .choices { margin-bottom:1.1rem; }
+    .leaf { min-height:5.8rem; }
+    figcaption { margin-top:.8rem; min-height:auto; }
+    dd { font-size:clamp(2rem,9.4vw,2.9rem); }
+  }
+</style>
+<script>
+  import { requestImage } from '../v7/defer';
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const observer=new IntersectionObserver(events=>events.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting)return;
+    (target as HTMLElement).dataset.draw='on';
+    observer.unobserve(target);
+  }),{threshold:.32});
+  for(const figure of document.querySelectorAll<HTMLElement>('[data-proof]')){
+    const turn=figure.querySelector<HTMLButtonElement>('[data-turn]')!;
+    const choices=[...figure.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const sides=[...figure.querySelectorAll<HTMLElement>('[data-leaf]')];
+    const captions=[...figure.querySelectorAll<HTMLElement>('[data-line]')];
+    observer.observe(figure);
+    let current=choices.findIndex(button=>button.getAttribute('aria-pressed')==='true');
+    const unitNote=figure.querySelector<HTMLElement>('[data-explanation]');
+    const measures=[...figure.querySelectorAll<HTMLElement>('[data-pixels]')];
+    const units=figure.querySelectorAll<HTMLElement>('.unit');
+    function measure(){
+      const height=document.documentElement.clientHeight;
+      measures.forEach((el,i)=>{
+        const px=Number(el.dataset.pixels);
+        el.textContent=current?(px/height).toFixed(1):px.toLocaleString('en-US');
+        units[i].textContent=current?'screens':'px';
+      });
+      if(unitNote)unitNote.textContent=current?
+        'Your window is '+height+' pixels high.':
+        'Homepage heights drawn to scale.';
+    }
+    if(unitNote)window.addEventListener('resize',()=>{if(current)measure()});
+    const compare=(n:number)=>{
+      if(n===current)return;
+      current=n;
+      if(unitNote)measure();
+      else sides[n].querySelectorAll('img').forEach(requestImage);
+      choices.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+      sides.forEach((side,i)=>{side.hidden=i!==n;captions[i].hidden=i!==n});
+      turn.setAttribute('aria-label','Show '+choices[1-n].innerText.trim()+' for '+figure.getAttribute('aria-label'));
+      if(unitNote){
+        if(!reduced.matches)measures.forEach(el=>el.animate([{opacity:.25},{opacity:1}],{duration:250}));
+      }else if(!reduced.matches) {
+        sides[n].getAnimations().forEach(a=>a.cancel());
+        sides[n].animate([{opacity:.4,transform:'translateY(-7px) rotateX(-13deg) rotate(-1deg)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.24,.8,.25,1)'});
+      }
+    };
+    choices.forEach((control,n)=>control.addEventListener('click',()=>compare(n)));
+    turn.addEventListener('click',()=>compare(1-current));
+    figure.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();compare(e.key==='ArrowLeft'?0:1);
+        if(e.target!==turn)choices[current].focus({preventScroll:true});
+      }
+    });
+  }
+</script>
+
+
+
+
+

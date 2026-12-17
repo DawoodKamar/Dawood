@@ -1,0 +1,42 @@
+---
+interface Props { suffix?: string }
+const { suffix = 'day' } = Astro.props;
+const id = (key: string) => key + suffix;
+const paint = (key: string) => 'url(#' + id(key) + ')';
+---
+<svg viewBox="0 0 400 149" aria-hidden="true">
+  <defs>
+    <linearGradient id={id('hand')} x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fd802e" />
+      <stop offset=".09" stop-color="#fa5320" />
+      <stop offset=".28" stop-color="#ec3010" />
+      <stop offset=".65" stop-color="#b41705" />
+      <stop offset=".9" stop-color="#791108" />
+      <stop offset="1" stop-color="#480704" />
+    </linearGradient>
+    <linearGradient id={id('tip')}>
+      <stop stop-color="#801205" /><stop offset=".12" stop-color="#f43d15" />
+      <stop offset=".3" stop-color="#ff6138" /><stop offset=".46" stop-color="#e92d13" />
+      <stop offset=".68" stop-color="#cb200b" /><stop offset=".93" stop-color="#871407" /><stop offset="1" stop-color="#460904" />
+    </linearGradient>
+    <radialGradient id={id('inside')}>
+      <stop stop-color="#290805" /><stop offset=".77" stop-color="#740e03" /><stop offset="1" stop-color="#b31b07" />
+    </radialGradient>
+    <g id={id('ear')}>
+      <path d="M16 72Q16 38 56 33Q91 32 105 78L110 100 12 103Z" fill={paint('tip')}/>
+      <rect x="9" y="91" width="104" height="36" rx="14" fill={paint('tip')} />
+      <path d="M10 105Q55 87 112 105" fill="none" stroke="#851206" stroke-width="2.6"/>
+      <ellipse cx="61" cy="122" rx="51" ry="16" fill="#741102"/>
+      <ellipse cx="61" cy="120" rx="50" ry="15" fill={paint('inside')} stroke="#d02307" stroke-width="2"/>
+      <ellipse cx="61" cy="121" rx="40" ry="11.5" fill={paint('hand')}/>
+      {Array.from({length:3},(_,j)=>Array.from({length:j===1?8:6},(_,i)=>
+        <ellipse fill="#580b04" cx={(j===1?29.5:38.5)+i*9} cy={116+j*4.6} rx="2.65" ry="1.1"/>))}
+    </g>
+  </defs>
+  <g transform="rotate(12 60 92)"><use href={'#'+id('ear')}/></g>
+  <g transform="translate(400 0) scale(-1 1) rotate(12 60 92)"><use href={'#'+id('ear')}/></g>
+  <path d="M22 77C39 23 109 7 202 7C294 7 360 23 378 77L296 91C277 67 252 67 200 67S122 68 105 91Z" fill={paint('hand')}/>
+  <path d="M30 82C39 27 118 11 200 11S356 28 369 76" stroke="#ffaa65" stroke-opacity=".66" stroke-width="2" fill="none"/>
+  <path d="M67 44C107 17 253 12 314 31C242 21 123 24 67 44Z" fill="#ffb28e" opacity=".64" />
+  <path d="M95 74Q110 48 200 48T305 74Q279 60 201 61T95 74Z" fill="#921102" opacity=".5"/>
+</svg>

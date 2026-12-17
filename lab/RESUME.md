@@ -137,3 +137,37 @@ Outcome: council picked ember (round 2: HM 9, juror 8.4, skeptic 9, story 9.3, N
   - lark (Astra, fresh): three hybrids;
   - juno (Fable, continuing): three hybrids built on its expand and tour ideas.
 - Jury round 6 (AD, UX, Dev, Neon), brief lab/r6/jury/BRIEF.md: taste-calibrated ranking of the ten r6 versions, plus kite v1 vs v2. Next: pass the findings to the studios, jury round 7, one refinement pass, then a morning summary.
+- Round 7 jury (lab/r7/jury/RESULT.md): r7 kite v3 "Lower the sun" was unanimous #1 and beats both r6 favourites. Dev and Neon say "yes", AD and UX say "almost". Kite is building v4 from the 11-fix list. Next: a final jury on kite v4, then the morning summary.
+- 14 Dec, early morning: kite v4, then v5. All four jurors say "yes" (lab/r7/jury/V5-RESULT.md). The organiser fixed the v5 label trap in shore.ts. Waiting on Dawood: his phone review of /lab/r7/kite/v5/, the moon line ("قمر means moon"), whether to keep the language and versions eggs, and the next step (promotion only with his OK).
+- 14 Dec, morning: Dawood reviewed kite v5. He likes the direction and the sunset, but it's "not quite yet". His notes are in lab/r7/kite/BRIEF-v6.md:
+  - remove the Arabic name;
+  - make the lake sharper, or use a recognisable real photo of the lake view;
+  - make the scale view clear;
+  - replace the accordion with a creative reveal;
+  - use the xAI-guide voice for how he works with AI, plus the key results;
+  - turn the tour into a Demo Center section;
+  - make the type and form less generic;
+  - lead the night side with the running app, home server and Mac apps, and put no dates on freelance work;
+  - fix the dictation demo;
+  - optionally add "How I got here".
+  New facts are in lab/BRIEF.md (14 Dec). Kite (Astra) is building v6 at /lab/r7/kite/v6/.
+- 14 Dec: Dawood asked for Fable versions too, for variety ("we can go with the strongest"). Brief: lab/r8/BRIEF.md (built on lab/r7/kite/BRIEF-v6.md).
+  - juno (Fable, continuing): /lab/r8/juno/
+  - wren (Fable, new): /lab/r8/wren/
+  - kite (Astra): v6 at /lab/r7/kite/v6/
+  When all three are back: rebuild the preview, check them myself, run a jury with Dawood's notes as the first gate, and send him the links.
+- 14 Dec, late morning: kite v6, juno r8 v1 and wren r8 v1 are all done. The preview is rebuilt (214 pages). The organiser removed juno's sitemap-split claim. The round 8 jury is running with seats AD, HM (growth hiring manager, new), UX, Dev and Neon; brief at lab/r8/jury/BRIEF.md. Leave wren's raw/ folder (49 MB of crawl scratch) out of any commit.
+- Round 8 jury result (lab/r8/jury/RESULT.md): kite v6 12 points, wren 10, juno 8; every seat said "almost". Kite is building v7 on top of v6, with grafts from wren and juno.
+- v7 re-check: AD 8.5/8, HM 8/8, UX 8.5/8. All rank it above v6, wren and juno; all say "almost"; nothing blocks. Kite is building v8 (v7 plus 9 polish items). v7 is left untouched for Dawood's review.
+- Kite v8 is done (the v7 polish; v7 confirmed unchanged by checksum). Preview rebuilt. Waiting on Dawood: his phone review of v7/v8, the lake photo (licensed photo vs his own clip, or he sends the original), and the "help decide" wording. Nothing is committed or promoted.
+- 15 Dec: Dawood reviewed v8 ("Looks great") and sent corrections, now in the "Dawood, 15 Dec" block of lab/BRIEF.md: hats, no credit for the free trial or the one-goal decision, no demo-page navigation, the AI framing, 50 dictation lines, the platform rethink, no transcriber stats, a CV redesign (refs r3/cv, r2/lima/cv). Kite is building v9.
+- Kite v9 is done; the preview is rebuilt. Waiting on Dawood to confirm three decisions are his: the campaign bar, the 14 agent pages rewritten for answer engines, and the Demo Center as the main homepage button.
+- 15 Dec: Dawood on v9. Demo Center main button: "definitely me". Agent pages: done with the SEO consultant. Campaign bar: not impressive. Phone light: redundant next to the platform. CV: remove the timeline. Kite is building v10 (Demo Center first, consultant credit, a new third decision, truck-mechanic marketplace app replaces Phone, CV without timeline).
+- Kite v10 is done; the preview is rebuilt. Demo Center leads; SEO consultant credited; third decision is 'Keep every claim' (the homepage); role areas restored; Trucks replaces Phone; water toggle moved to the footer; CV has no timeline. Waiting on Dawood.
+- 16 Dec: kite v11 = v10 with the Solutions group taken off the page wall (Dawood: /solutions pages are outdated and will be removed). Agent catalog is now a full-width row; 132 examples. Rule added to BRIEF.md. Build Complete, v11 + cv 200.
+- 16 Dec: kite v12 = v11 without the Trucks light (Dawood: the truck app was his old job, not a side project; five lights is enough). Night: Run, Server, Mac, Platform, Sites. ?project=trucks falls back to Run. Build Complete, lights tested desk + phone, no errors.
+- 16 Dec: kite v13 = v12 with Earlier designs as screenshots only (no Open link, no routes in designs.json). Dawood: lab pages won't be hosted at merge, only screenshots kept. Dialog tested desk + phone, no errors.
+- 16 Dec: kite v14 = v13 + page wall leads with the new Neo pages (Products 12, Teams 8, Industries 8; captured live by lab/r7/kite/pages-v14.mjs, strips by wall-v14.mjs), then Blog and Podcast (148 examples); agent catalog dropped. Dictation: every press (tap or hold) plays the whole line with the typing animation. Tested desk + phone, no errors.
+- 16 Dec: workshop v2 (/lab/r3/workshop/v2/, sources src/lab/r3/workshop-sierra-v2/): removed the closer 'approach' photo from the pinned desktop walk. It was shot from another angle, and its 0.32s crossfade at ~540px of scroll made the van jump (nose ~170px, roof rack, trailer). The hero now zooms smoothly about the van's back until the designed open-doors cut at ~885px. Phone (stacked) was already continuous. Hazmat checked quickly: no photo swaps or jumps, unchanged.
+- 16 Dec: chemistry v2 (/lab/r3/chemistry/v2/, src/lab/r3/chemistry-v2/): the pink flood now follows the scroll (eased each frame, lima-style) and drains back to white on scroll-up; your own endpoint keeps the turn pink until it scrolls out of view; a scroll-only catch-up rewinds quietly once you're back above the turn. Static/reduced-motion wash is scroll-linked too. v1 untouched.
+- 17 Dec: kite v15 = v14 + fix for black water on first load. Cause: the lake layout ran once the photo's size was known but before its pixels arrived (half-loaded copy → black lake), and the load event was skipped because the size key hadn't changed. Now waits for still.complete and re-runs on load. Reproduced on v14 at 150–600 KB/s (black every time), v15 ok on desk and phone. v10–v14 still have the bug.

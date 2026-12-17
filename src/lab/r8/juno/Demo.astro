@@ -1,0 +1,77 @@
+---
+// The Demo Center: a faithful taste of one real guided demo, built from captures of squirro.com/demo-center.
+// The button inside each capture is the real one from the demo; pressing it moves to the next capture.
+import { DEMO, IMG, LINKS, view } from './content';
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+const steps = DEMO.map((s) => ({ ...s, d: view(s, false), m: view(s, true) }));
+const demos = Array.from({ length: 19 }, (_, i) => i);
+---
+<section class="sec demos" id="demos" aria-labelledby="demos-h">
+  <h2 class="sec-h" id="demos-h">Buyers try the product before they talk to sales</h2>
+  <div class="prose">
+    <p>The Demo Center is the product-led growth half of my job. It holds interactive guided demos of Squirro’s products, running on sample data. No sign-up and no sales call. The people who book a demo afterwards are more qualified leads, because they have already used the thing.</p>
+    <p>I built it in React and TypeScript. Below is the opening of one real demo, in six captures. Press the button inside the picture, as you would in the real one.</p>
+  </div>
+
+  <div class="player" data-player aria-roledescription="guided demo">
+    <div class="player-frame">
+      {steps.map((s, i) => (
+        <div class="player-plane" data-step={i} data-on={i === 0 ? '' : undefined}
+          style={`--z:${s.d.z};--fx:${s.d.fx};--fy:${s.d.fy};--zm:${s.m.z};--fxm:${s.m.fx};--fym:${s.m.fy}`}>
+          <img src={`${IMG}/demo-${s.frame}-1120.webp`} srcset={`${IMG}/demo-${s.frame}-1120.webp 1120w, ${IMG}/demo-${s.frame}-2240.webp 2240w`}
+            sizes="(min-width: 60rem) 1400px, 1200px" alt={`Capture of the Squirro Neo guided demo: ${s.title}`} width="1120" height="700" loading={i === 0 ? 'lazy' : 'lazy'} decoding="async" />
+          <button type="button" class="player-go" data-go tabindex={i === 0 ? 0 : -1}
+            style={`left:${pct(s.go[0] + s.go[2] / 2, 1120)};top:${pct(s.go[1] + s.go[3] / 2, 700)};width:${pct(s.go[2], 1120)};height:${pct(s.go[3], 700)}`}>
+            <span class="vh">{s.goLabel}</span>
+          </button>
+        </div>
+      ))}
+      <div class="player-end" data-end hidden>
+        <p class="player-end-h">That was the first of four chapters.</p>
+        <p>The real demo goes on to a whiteboard photo, a guided agent and a scheduled task. It is live, and nothing in it asks who you are.</p>
+        <p class="player-end-go"><a class="btn" href={LINKS.demoCenter} target="_blank" rel="noopener">Open the real Demo Center</a></p>
+      </div>
+    </div>
+    <div class="player-foot">
+      <div class="player-say" aria-live="polite">
+        {steps.map((s, i) => (
+          <div class="player-cap" data-cap={i} hidden={i !== 0}>
+            <p class="player-label">{s.label}</p>
+            <p class="player-title">{s.title}</p>
+            <p class="player-text">{s.text}</p>
+          </div>
+        ))}
+        <div class="player-cap" data-cap="end" hidden>
+          <p class="player-label">End of this taste</p>
+          <p class="player-title">Every step you just pressed is a real capture.</p>
+          <p class="player-text">I wrote none of the words in the pictures for this page. They are the demo’s own.</p>
+        </div>
+      </div>
+      <p class="player-ctl">
+        <button type="button" class="btn btn-quiet" data-back disabled>Back</button>
+        <button type="button" class="btn" data-next>Start the tour</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="fix" data-fix>
+    <div class="fix-text">
+      <h3>19 demos, one tour system</h3>
+      <p>I moved 19 of the demos onto one shared guided-tour system. A fix to the tour is made once and reaches every demo.</p>
+      <p><button type="button" class="btn" data-fix-go>Ship one fix</button> <span class="fix-say" data-fix-say aria-live="polite"></span></p>
+    </div>
+    <div class="fix-grid" role="img" aria-label="19 demos">
+      {demos.map((i) => (
+        <span class="fix-demo" style={`--i:${i}`}>
+          <svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" width="38" height="28" rx="3" /><path class="fix-bar" d="M1 8h38" /><path class="fix-tick" d="M12 17l6 6 11-13" pathLength="1" /></svg>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="prose seller">
+    <h3>A demo for one meeting</h3>
+    <p>Sellers use it too. A seller describes a prospect meeting in a few sentences, and an AI skill I built returns a tailored, clickable demo for that meeting.</p>
+    <p><a href={LINKS.demoCenter} target="_blank" rel="noopener">Open the real Demo Center</a></p>
+  </div>
+</section>

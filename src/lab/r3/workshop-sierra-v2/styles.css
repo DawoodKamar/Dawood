@@ -1,0 +1,485 @@
+/* The truck workshop: one winter service call out of the van.
+   Night ground, cold light, one amber beacon, one warm work lamp, indicator yellow.
+   The pictures are photographs (public/lab/r3/workshop/photo/). This file lays them out, keeps them under one
+   grain, and draws the working parts over them: the wrench, the indicators, the form.
+   Everything is scoped under .ws so nothing leaks into the shared chrome. */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/lab/r3/workshop/fonts/archivo-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ws {
+  --night: #0B0F14;
+  --steel: #1B232C;
+  --rule: #3B4856;
+  --snow: #EEF3F7;
+  --snow-2: #B9C5D0;       /* secondary text: 10.6:1 on --night */
+  --lamp: #FFF1D6;
+  --amber: #FFAE1A;
+  --torque: #FFD60A;
+  --paper: #F1EDE0;
+  --pen: #1D2E6E;
+  --disp: 'Archivo', var(--sans);
+  position: relative;
+  color: var(--snow);
+  background: var(--night);
+  overflow-x: clip;
+}
+.ws :focus-visible { outline: 2px solid var(--torque); outline-offset: 4px; }
+.ws ::selection { background: var(--torque); color: var(--night); }
+.ws .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------------------ snow in the air
+   One fixed layer over the plates and under every word. The script draws it only over the outdoor pictures,
+   the mask keeps it out of the text column altogether (at night you only see snow fall where there is light),
+   and it fades back to the still picture, which has its own snow drawn in, when nobody has touched the
+   page for a while. */
+.ws-air {
+  position: fixed; inset: 0; z-index: 2;
+  pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity 0.7s linear;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 41%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 0, transparent 41%, #000 62%);
+}
+/* the closing line runs wider than the other copy, so the air clears further across */
+.ws.is-closing .ws-air {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 70%, #000 86%);
+  mask-image: linear-gradient(90deg, transparent 0, transparent 70%, #000 86%);
+}
+.ws.is-out .ws-air { opacity: 1; }
+.ws-snow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.9s linear; }
+.ws.has-snow:not(.is-resting) .ws-snow { opacity: 1; }
+
+/* ------------------------------------------------------------ a plate: one photograph that always covers its stage
+   --fx/--fy: the point of the picture to keep in view. --ax/--ay: where on the stage to hold it.
+   The photographs are 1344 wide at source, so each lies under a fine grain and none is enlarged far. */
+.ws .stage { position: relative; overflow: hidden; container-type: size; isolation: isolate; background: var(--night); }
+.ws .stage::before, .ws .wheel::before {
+  content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: url('/lab/r3/workshop/grain.png') 0 0 / 192px 192px; opacity: 0.55;
+}
+.ws .stage::after { z-index: 6; }
+.ws .shot {
+  --w: max(100cqw, 177.78cqh);
+  --fx: 0.5; --fy: 0.5; --ax: var(--fx); --ay: var(--fy);
+  position: absolute; width: var(--w); aspect-ratio: 16 / 9;
+  left: clamp(100cqw - var(--w), var(--ax) * 100cqw - var(--fx) * var(--w), 0px);
+  top: clamp(100cqh - var(--w) * 0.5625, var(--ay) * 100cqh - var(--fy) * var(--w) * 0.5625, 0px);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.ws .shot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ws .shot-base { background-size: cover; }
+/* the beacon is lit in every photograph. This is the turn of it: a soft amber bloom laid on the lamp, which
+   swells and falls back while its scene is on screen and the page is awake. Plain opacity, no blending. */
+.ws .glow {
+  position: absolute; width: 24cqw; aspect-ratio: 1; margin: -12cqw 0 0 -12cqw; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 196, 96, 0.6) 0, rgba(255, 168, 48, 0.3) 20%, rgba(255, 150, 30, 0.1) 48%, rgba(255, 150, 30, 0) 100%);
+  opacity: 0.3;
+}
+.ws .shot--z .glow { width: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; }
+.ws .glow--flasher { width: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; opacity: 0.5; }
+.ws .shot-dim { position: absolute; inset: 0; opacity: var(--dim, 1); }
+.ws.ws-io [data-live].is-live .glow { animation: ws-beacon 1.3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.ws.ws-io [data-live].is-live .glow--flasher { animation: ws-haz 1.16s steps(1, end) infinite; }
+.ws.ws-io.is-resting [data-live].is-live .glow { animation-play-state: paused; }
+@keyframes ws-beacon { 0%, 100% { opacity: 0.1; } 14% { opacity: 1; } 34% { opacity: 0.22; } }
+@keyframes ws-haz { 0% { opacity: 0.9; } 50% { opacity: 0; } }
+
+/* ------------------------------------------------------------ type */
+.ws .beat { position: relative; }
+.ws .beat-copy, .ws .ws-title, .ws .ws-open-foot, .ws .ws-close, .ws .diag-p { position: relative; z-index: 3; }
+.ws .beat-n {
+  display: flex; align-items: center; gap: 12px;
+  font: 600 15px/1 var(--sans); color: var(--snow);
+  margin-bottom: clamp(14px, 2.2vh, 24px);
+}
+.ws .beat-n > span {
+  display: inline-grid; place-items: center; width: 30px; height: 30px;
+  font: 800 17px/1 var(--disp); color: var(--night); background: var(--torque);
+}
+.ws .beat-h {
+  font: 800 clamp(40px, 5.4vw, 92px)/0.92 var(--disp); font-stretch: 70%;
+  letter-spacing: -0.012em; text-wrap: balance;
+  margin-bottom: 0.3em;
+}
+.ws .beat-h--xl { font-size: clamp(64px, 11vw, 190px); line-height: 0.86; }
+.ws .beat-p { max-width: 30em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: #DCE4EB; }
+.ws .beat-p + .beat-p { margin-top: 0.85em; }
+
+/* ------------------------------------------------------------ arrival and beat 1: one camera
+   Stacked by default (phones, and any screen without script): the hero photograph, the words, then the open
+   doors, so the two views of the van are never on screen together. On wide screens with script the section pins
+   and the lens walks in: the hero grows until the back of its van is the size it has in a closer photograph, the
+   two are laid on each other there, and the closer one gives way to the van with its doors open. */
+.ws .beat--walk .stage--a { height: 48svh; min-height: 300px; }
+.ws .beat--walk .stage--b { height: 48svh; min-height: 330px; }
+.ws .beat--walk .stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 15, 20, 0.5) 0, rgba(11, 15, 20, 0) 26%, rgba(11, 15, 20, 0) 76%, var(--night) 100%);
+}
+.ws .beat--walk .stage--b::after { background: linear-gradient(180deg, var(--night) 0, rgba(11, 15, 20, 0) 10%, rgba(11, 15, 20, 0) 90%, var(--night) 100%); }
+.ws .walk-scrim { display: none; }
+.ws .shot--hero { --fx: 0.58; --ax: 0.5; }
+.ws .shot--doors { --fx: 0.522; --ax: 0.5; }
+.ws .shot--k { display: none; }
+/* the picture and these words fill the first screen between them, so beat 1 starts below the fold */
+.ws .ws-head { position: relative; z-index: 3; min-height: 52svh; padding: 6px var(--m) 0; }
+.ws .ws-title {
+  font: 800 clamp(50px, 15vw, 96px)/0.84 var(--disp); font-stretch: 68%;
+  letter-spacing: -0.014em;
+}
+.ws .ws-open-foot { display: grid; grid-template-columns: minmax(0, 30em); gap: 16px; padding-top: 16px; }
+.ws .ws-lede { font-size: 17px; line-height: 1.42; color: var(--snow); max-width: 28em; }
+.ws .ws-what { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; line-height: 1.35; }
+.ws .ws-what dt { font-weight: 600; color: var(--snow-2); margin-bottom: 3px; }
+.ws .ws-what dd { color: var(--snow); }
+.ws .beat--walk .beat-copy { padding: clamp(26px, 4vh, 40px) var(--m) clamp(28px, 5vh, 44px); }
+
+/* pinned only where the window is wide and not much taller than a square: in an upright one the van fills the width */
+@media (min-width: 900px) and (min-aspect-ratio: 5 / 4) {
+  /* --cw: how wide the words about the van run. The doors photograph is kept clear of them */
+  html.js .ws .beat--walk {
+    height: 280vh; --cw: min(27vw, 440px);
+    /* --vl: where the van's nose stands in the hero, so the opening words can stop short of it */
+    --pw: max(100vw, 177.78vh);
+    --vl: calc(clamp(100vw - var(--pw), 78vw - 0.654 * var(--pw), 0px) + 0.346 * var(--pw));
+  }
+  html.js.rm .ws .beat--walk { height: 210vh; }
+  html.js .ws .beat--walk .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  html.js .ws .beat--walk .stage { position: absolute; inset: 0; height: auto; min-height: 0; }
+  html.js .ws .beat--walk .stage::after { content: none; }
+  /* one veil for every view, so nothing shifts when they change: the words stand on the left and along the bottom */
+  html.js .ws .walk-scrim {
+    display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgba(6, 9, 13, 0.6) 0, rgba(6, 9, 13, 0.34) 30%, rgba(6, 9, 13, 0) 50%), linear-gradient(0deg, var(--night) 0, rgba(11, 15, 20, 0.7) 14%, rgba(11, 15, 20, 0) 44%);
+  }
+  /* the two outdoor views lie over the doors photograph and clear off it in a third of a second */
+  html.js .ws .beat--walk .stage--a { z-index: 1; background: none; transition: opacity 0.34s cubic-bezier(0.4, 0, 0.6, 1); }
+  html.js .ws .beat--walk .stage--b { z-index: 0; visibility: hidden; transition: visibility 0s linear 0.36s; }
+  html.js .ws .beat--walk.is-doors .stage--a { opacity: 0; }
+  html.js .ws .beat--walk.is-doors .stage--b { visibility: visible; transition: visibility 0s; }
+  /* every view turns about the middle of the van's back, which is the point the script keeps still */
+  html.js .ws .shot--hero { --fx: 0.654; --ax: 0.78; }
+  html.js .ws .shot--walk { transform-origin: var(--rx) var(--ry); will-change: transform; transition: opacity 0.32s cubic-bezier(0.4, 0, 0.6, 1); }
+  /* the closer view waits under the hero, and the hero clears off it on its own clock */
+  html.js .ws .shot--k { display: block; visibility: hidden; }
+  html.js .ws .shot--k.is-ready { visibility: visible; }
+  html.js .ws .shot--walk.is-gone { opacity: 0; visibility: hidden; transition: opacity 0.32s cubic-bezier(0.4, 0, 0.6, 1), visibility 0s linear 0.32s; }
+  html.js.rm .ws .shot--k { display: none; }
+  /* the doors photograph has the van in its middle. Here it stands to the right, clear of the words, and the
+     picture's left edge is let go into the night. It starts a little large, to meet the view before it, and settles. */
+  html.js .ws .shot--doors {
+    --ax: 0.72;
+    /* the van's middle at --ax, or further right if its open left door (19.7% into the picture) would meet the words */
+    left: max(var(--ax) * 100cqw - var(--fx) * var(--w), var(--m) + var(--cw) + 30px - 0.197 * var(--w));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 17%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 17%);
+    transform-origin: var(--rx) var(--ry);
+    transform: scale(calc(1 + (var(--dz, 1.08) - 1) * (1 - var(--settle, 1))));
+  }
+  html.js .ws .ws-head {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    /* the bottom padding keeps the facts clear of the arrival stamp, which sits in the last 40px of the screen */
+    min-height: 0; padding: calc(var(--bar) + 6px) var(--m) clamp(54px, 7vh, 72px);
+    opacity: var(--head, 1);
+  }
+  /* sized to stand in the sky to the left of the van's roof rack, at any window shape */
+  html.js .ws .ws-title { font-size: clamp(64px, min(8.4vw, 17vh), 200px); }
+  html.js .ws .ws-open-foot { gap: clamp(18px, 2.6vh, 28px); padding-top: 0; max-width: max(270px, var(--vl) - var(--m) - 30px); }
+  /* the opening words stand on a lit, snowy road: a soft patch of night under them, which leaves with them */
+  html.js .ws .ws-open-foot::before {
+    content: ''; position: absolute; inset: -46px -90px -70px -90px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse closest-side, rgba(6, 9, 13, 0.7) 0, rgba(6, 9, 13, 0.56) 52%, rgba(6, 9, 13, 0) 100%);
+  }
+  html.js .ws .ws-lede { font-size: clamp(18px, 1.5vw, 22px); }
+  html.js .ws .ws-what { font-size: 15px; gap: 14px clamp(22px, 3vw, 44px); }
+  html.js .ws .beat--walk .beat-copy {
+    position: absolute; left: var(--m); bottom: clamp(40px, 9vh, 96px); width: var(--cw); padding: 0;
+    opacity: 0; transform: translate3d(0, 10px, 0);
+    transition: opacity 0.3s linear, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  html.js .ws .beat--walk.is-doors .beat-copy { opacity: 1; transform: none; transition-delay: 0.2s; }
+  html.js.rm .ws .beat--walk.is-doors .ws-head { opacity: 0; }
+  html.js.rm .ws .beat--walk .beat-copy { transform: none; }
+}
+
+/* ------------------------------------------------------------ 2. the call, then the diagnosis
+   The heading stands on plain night first: a breath between the van and the highway, and room for the
+   picture to arrive on its own. */
+.ws .call-head { position: relative; z-index: 3; padding: clamp(96px, 24vh, 240px) var(--m) clamp(22px, 5vh, 56px); }
+.ws .call-pic { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 0 var(--m) clamp(36px, 8vh, 84px); }
+.ws .call-pic .stage { position: absolute; inset: 0; }
+.ws .shot--call { --fx: 0.56; --fy: 0.52; }
+.ws .call-pic .stage::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--night) 0, rgba(11, 15, 20, 0) 12%, rgba(11, 15, 20, 0) 54%, rgba(11, 15, 20, 0.74) 78%, var(--night) 100%);
+}
+.ws .call-pic .beat-p { position: relative; z-index: 3; }
+
+.ws .beat--diag { padding: clamp(20px, 5vh, 56px) var(--m) clamp(56px, 12vh, 130px); }
+.ws .beat--diag .stage {
+  width: min(100%, 1500px); aspect-ratio: 16 / 9; margin: 0 auto; background: #05070A;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+/* the photograph was taken by flashlight. This is the dark around the beam, which moves as the page does */
+.ws .torch {
+  position: absolute; left: 0; top: 0; width: 340cqw; aspect-ratio: 1;
+  transform: translate(calc(var(--tx) * 1cqw - 50%), calc(var(--ty) * 0.5625cqw - 50%));
+  background: radial-gradient(circle closest-side, rgba(255, 244, 220, 0.07) 0, rgba(255, 244, 220, 0.02) 8%, rgba(5, 7, 10, 0.24) 14%, rgba(5, 7, 10, 0.68) 21.5%, rgba(5, 7, 10, 0.88) 30%);
+}
+.ws .diag-p {
+  width: min(100%, 1500px); margin: clamp(18px, 3vh, 30px) auto 0;
+  font: 400 clamp(24px, 2.7vw, 42px)/1.16 var(--serif); letter-spacing: -0.014em; color: var(--snow);
+}
+
+/* ------------------------------------------------------------ 3. the fix
+   A photograph of the hub, with the working parts drawn over it as a diagram. */
+.ws .beat--fix {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(20px, 3.4vw, 60px);
+  padding: clamp(40px, 9vh, 110px) var(--m) clamp(56px, 12vh, 140px) 0;
+  min-height: 100svh; overflow: clip;
+}
+.ws .wheel { position: relative; width: min(40vw, 66vh); aspect-ratio: 1; justify-self: center; isolation: isolate; }
+.ws .wheel-plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background-size: cover; }
+.ws .wheel-plate, .ws .wheel::before {
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 84%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 84%, transparent 100%);
+}
+.ws .wheel::before { z-index: 1; }
+.ws .wheel-svg { position: absolute; left: -25%; top: -25%; width: 150%; max-width: none; height: 150%; z-index: 2; display: block; overflow: visible; pointer-events: none; }
+/* the wrench: light line on a dark body, so it reads over rust and salt alike */
+.ws .wrench-art { filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55)); }
+.ws .wr-body { fill: rgba(9, 13, 18, 0.82); stroke: var(--snow); stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ws .wr-line { fill: none; stroke: var(--snow); stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+.ws .wr-fine { fill: none; stroke: var(--snow); stroke-opacity: 0.85; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ws .wr-dot { fill: var(--snow); }
+.ws .wr-set { fill: none; stroke: var(--torque); stroke-width: 2.4px; vector-effect: non-scaling-stroke; }
+.ws .star line { stroke: var(--torque); stroke-width: 3; stroke-opacity: 0.7; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.14s linear; }
+.ws .star line.is-on { stroke-dashoffset: 0; }
+.ws .star.is-done line { stroke-opacity: 0; transition: stroke-opacity 0.7s linear 0.45s; }
+/* wheel-nut indicators: plastic collars with pointers. Each snaps on as the wrench leaves its nut; when the tenth
+   is on, a light runs once round the ring of arrows. */
+.ws .ind { transform-box: fill-box; transform-origin: 50% 50%; }
+.ws .ind-body { fill: var(--torque); stroke: #5E4A00; stroke-width: 1.3; stroke-linejoin: round; }
+.ws .ind-ridge { fill: none; stroke: #FFF3A6; stroke-opacity: 0.85; stroke-width: 1.8; stroke-linecap: round; }
+.ws .ind-hi { fill: none; stroke: #FFF8C9; stroke-opacity: 0.9; stroke-width: 2.2; stroke-linecap: round; }
+.ws .ind-flash { fill: #fff; opacity: 0; }
+html.js .ws .ind { opacity: 0; transform: scale(1.55) rotate(-14deg); }
+html.js .ws .ind.is-on { opacity: 1; transform: none; transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.35) 0.09s, opacity 0.07s linear 0.09s; }
+.ws .wheel.is-ringed .ind-flash { animation: ind-ring 0.42s ease-out calc(0.5s + var(--i) * 0.055s) both; }
+@keyframes ind-ring { 0% { opacity: 0; } 30% { opacity: 0.85; } 100% { opacity: 0; } }
+html.js.fine .ws .wheel { cursor: pointer; }
+
+.ws .tq { margin-top: clamp(22px, 3.6vh, 38px); max-width: 30em; }
+/* the gauge: a bar that climbs to one mark and stops there */
+.tq-gauge { position: relative; height: 46px; }
+.tq-track { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--steel); box-shadow: inset 0 0 0 1px var(--rule); overflow: hidden; }
+.tq-fill { position: absolute; inset: 0; background: var(--snow-2); transform-origin: 0 50%; transform: scaleX(var(--g, 0)); }
+.tq.is-spec .tq-fill { background: var(--torque); }
+.tq-mark { position: absolute; left: 82%; bottom: 0; height: 100%; border-left: 2px solid var(--snow); padding-left: 8px; }
+.tq-mark b { display: block; font: 800 20px/1 var(--disp); font-stretch: 78%; letter-spacing: 0.01em; color: var(--snow); transition: color 0.1s linear; }
+.tq.is-spec .tq-mark { border-color: var(--torque); }
+.tq.is-spec .tq-mark b { color: var(--torque); }
+.tq-tally { display: flex; gap: 6px; margin: 14px 0 20px; }
+.tq-tally li { width: 24px; height: 8px; border-radius: 1px; background: var(--rule); transform: skewX(-18deg); transition: background-color 0.12s linear; }
+.tq-tally li.is-on { background: var(--torque); }
+.tq-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; }
+.ws .tq-btn {
+  position: relative; overflow: hidden;
+  min-height: 56px; min-width: 232px; padding: 0 26px;
+  font: 800 20px/1 var(--disp); font-stretch: 84%; letter-spacing: 0.01em;
+  color: var(--night); background: var(--torque);
+  border-radius: 3px; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform 0.12s ease-out, background-color 0.15s linear;
+}
+@media (hover: hover) { .ws .tq-btn:hover { background: #FFE14A; } .ws .tq-reset:hover { color: var(--torque); } }
+.ws .tq-btn.is-held { transform: scale(0.97); }
+.ws .tq-btn[aria-disabled='true'] { background: var(--steel); color: var(--snow); box-shadow: inset 0 0 0 1.5px var(--rule); cursor: default; }
+.tq-btn-fill { position: absolute; inset: 0; background: rgba(11, 15, 20, 0.2); transform-origin: 0 50%; transform: scaleX(var(--t, 0)); }
+.ws .tq-btn[aria-disabled='true'] .tq-btn-fill { display: none; }
+.tq-btn-label { position: relative; }
+.ws .tq-reset { min-height: 44px; font-size: 16px; font-weight: 500; color: var(--snow); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
+.tq-status { margin-top: 14px; min-height: 3em; font-size: 15px; line-height: 1.45; color: var(--snow-2); max-width: 30em; }
+.ws .beat-p--mark { margin-top: clamp(14px, 2.4vh, 26px); }
+html:not(.js) .tq-row, html:not(.js) .tq-status, html:not(.js) .tq-gauge, html:not(.js) .tq-tally, html:not(.js) .ws .wrench, html:not(.js) .ws .star { display: none; }
+
+/* ------------------------------------------------------------ 4. the work order: paper, then the app, then other mechanics
+   --m runs 0 (paper on a clipboard) to 1 (the app). --v runs 0 to 1 as the other screens arrive.
+   With no script both sit at 1: the finished state. */
+.ws .beat--order { height: 205vh; background: linear-gradient(180deg, var(--night) 0, #0E141B 22%, #0E141B 78%, var(--night) 100%); }
+.ws .beat--order .pin {
+  position: sticky; top: 0; height: 100vh;
+  display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding: calc(var(--bar) + 8px) var(--m) 28px;
+}
+.ws .wo-stage { position: relative; z-index: 3; display: flex; align-items: center; justify-content: flex-start; gap: clamp(16px, 2vw, 34px); min-width: 0; }
+/* the photograph of the clipboard comes first; the form rises off it filled in (--f), then turns into the app (--m) */
+.ws .wo-wrap { --f: 1; --m: 1; position: relative; flex: 0 0 auto; width: min(100%, 340px); }
+/* the photograph stays behind the filled-in sheet, dimmed, and goes as the sheet turns into the app */
+.ws .wo-photo {
+  --pw: min(470px, 60vh);
+  position: absolute; left: -26px; top: 50%; width: var(--pw); max-width: none; height: auto; aspect-ratio: 3 / 4;
+  margin: calc(var(--pw) * -0.6667) 0 0;
+  border-radius: 4px; background-size: cover;
+  opacity: calc((1 - var(--f) * 0.56) * (1 - var(--m) * 1.5));
+  transform: scale(calc(1 + var(--f) * 0.04));
+  transform-origin: 40% 50%;
+}
+.ws .wo {
+  --pm: calc(var(--m) * 100%);
+  position: relative; width: 100%;
+  opacity: calc(var(--f) * 1.6 - 0.3);
+  padding: 22px 20px 18px;
+  color: color-mix(in srgb, var(--snow) var(--pm), #1B1D20);
+  background: color-mix(in srgb, #121A23 var(--pm), var(--paper));
+  border: 9px solid color-mix(in srgb, #020304 var(--pm), var(--paper));
+  border-radius: calc(4px + var(--m) * 30px);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px color-mix(in srgb, #2A3642 var(--pm), #BDB6A2);
+  transform: rotate(calc((1 - var(--m)) * 3deg)) scale(calc(0.93 + var(--f) * 0.07));
+  transform-origin: 50% 60%;
+}
+/* with no script the photograph stands beside the finished form */
+html:not(.js) .ws .wo-wrap { display: flex; align-items: center; gap: 20px; width: auto; }
+html:not(.js) .ws .wo-photo { position: static; margin: 0; width: min(300px, 40vw); flex: 0 0 auto; opacity: 1; transform: none; }
+html:not(.js) .ws .wo { width: min(100%, 340px); flex: 0 0 auto; }
+.ws .wo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid color-mix(in srgb, var(--rule) var(--pm), #1B1D20); }
+.ws .wo-title { font: 800 26px/1 var(--disp); font-stretch: 74%; }
+.ws .wo-co { font: 600 14px/1 var(--sans); color: color-mix(in srgb, var(--snow-2) var(--pm), #55524B); }
+.ws .wo-rows { display: grid; grid-template-columns: 1fr 1fr; gap: calc(4px + var(--m) * 4px) 14px; margin-top: 10px; }
+.ws .wo-row { grid-column: 1 / -1; min-width: 0; }
+.ws .wo-row--half { grid-column: auto; }
+.ws .wo-k { font: 600 13px/1.2 var(--sans); color: color-mix(in srgb, var(--snow-2) var(--pm), #55524B); margin-bottom: calc(var(--m) * 3px); }
+.ws .wo-v, .ws .wo-done {
+  position: relative; display: grid; align-items: center; min-height: 27px;
+  padding: 2px calc(var(--m) * 9px);
+  border: 1px solid color-mix(in srgb, var(--rule) var(--pm), transparent);
+  border-bottom-color: color-mix(in srgb, var(--rule) var(--pm), #A39C8A);
+  border-radius: calc(var(--m) * 7px);
+  background: color-mix(in srgb, #0A1017 var(--pm), transparent);
+}
+.ws .wo-row--two .wo-v { min-height: 44px; }
+.ws .wo .pen, .ws .wo .typed { grid-area: 1 / 1; min-width: 0; }
+.ws .wo .pen { font: italic 500 17px/1.2 var(--serif); color: var(--pen); opacity: calc(1 - var(--m) * 2.2); }
+.ws .wo .typed { font-size: 15px; line-height: 1.25; color: var(--snow); opacity: calc(var(--m) * 2.2 - 1.2); }
+/* handwriting that says nothing, and the same thing typed: marks of the right length */
+.ws .wo .scr { display: block; width: 100%; height: auto; overflow: visible; }
+.ws .wo .scr path, .ws .wo-sig path { fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.ws .bars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; }
+.ws .bars i { display: block; height: 7px; border-radius: 4px; background: currentColor; opacity: 0.5; }
+.ws .wo-sign { display: flex; align-items: flex-end; gap: 12px; margin-top: calc(6px + var(--m) * 4px); border-bottom: 1px solid color-mix(in srgb, var(--rule) var(--pm), #A39C8A); }
+.ws .wo-sign .wo-k { padding-bottom: 6px; }
+.ws .wo-sig { display: block; width: 132px; height: 44px; overflow: visible; color: color-mix(in srgb, var(--snow) var(--pm), var(--pen)); }
+.ws .wo-sig path { stroke-width: 1.9; }
+.ws .wo-done { margin-top: calc(12px + var(--m) * 2px); border-color: color-mix(in srgb, var(--torque) var(--pm), transparent); background: color-mix(in srgb, var(--torque) var(--pm), transparent); min-height: 38px; }
+.ws .wo-done .typed { color: var(--night); font-weight: 700; }
+
+/* the same form on other mechanics' screens: the row runs off the edge of the page, so there is no number to count */
+.ws .ovs {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.1vw, 18px);
+  margin-right: calc(var(--m) * -1); padding: 24px 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 58%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 58%, transparent 100%);
+}
+.ws .ov {
+  --on: clamp(0, var(--v, 1) * 5.4 - var(--i) * 0.6 + 0.3, 1);
+  flex: 0 0 136px; padding: 13px 10px 12px;
+  background: #121A23; border: 1px solid #2A3642; border-radius: 16px;
+  opacity: var(--on);
+  transform: translate3d(calc((1 - var(--on)) * 40px), 0, 0);
+}
+.ws .ov-t { font: 800 17px/1 var(--disp); font-stretch: 74%; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.ws .ov-row { margin-top: 7px; }
+.ws .ov-row span { display: block; font: 600 12px/1.2 var(--sans); color: var(--snow-2); margin-bottom: 3px; }
+.ws .ov-row b { min-height: 24px; padding: 4px 7px; color: var(--snow); border: 1px solid var(--rule); border-radius: 5px; background: #0A1017; }
+.ws .ov-row b i { height: 6px; }
+.ws .ov-done { margin-top: 9px; padding: 6px 7px; font: 700 13px/1.15 var(--sans); color: var(--night); background: var(--torque); border-radius: 5px; }
+/* a short, wide screen has no room to pin the whole form: let it scroll */
+@media (min-width: 900px) and (max-height: 700px) {
+  .ws .beat--order { height: auto; }
+  .ws .beat--order .pin { position: relative; height: auto; padding-bottom: 60px; }
+}
+
+/* ------------------------------------------------------------ the way out */
+.ws-end { min-height: 100svh; display: flex; flex-direction: column; }
+.ws .beat--close { flex: 1; min-height: 72svh; display: flex; align-items: flex-start; padding: calc(var(--bar) + clamp(28px, 7vh, 80px)) var(--m) clamp(40px, 8vh, 90px); }
+.ws .beat--close .stage { position: absolute; inset: 0; }
+.ws .beat--close .stage::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6, 9, 13, 0.7) 0, rgba(6, 9, 13, 0.4) 38%, rgba(6, 9, 13, 0) 58%), linear-gradient(180deg, var(--night) 0, rgba(11, 15, 20, 0) 14%, rgba(11, 15, 20, 0) 70%, var(--night) 100%);
+}
+.ws .shot--z { --fx: 0.66; --fy: 0.56; }
+.ws-close { max-width: min(17em, 54vw - var(--m)); font: 400 clamp(26px, 3.3vw, 52px)/1.14 var(--serif); letter-spacing: -0.018em; text-wrap: balance; }
+.ws .ws-note { position: relative; z-index: 3; padding: 14px var(--m) 6px; font-size: 13px; line-height: 1.45; color: var(--snow-2); background: var(--night); }
+.ws-exit { position: relative; z-index: 3; color: var(--snow); background: var(--night); }
+
+/* ------------------------------------------------------------ narrower screens: nothing pinned, pictures first */
+@media (max-width: 899px) {
+  .ws-air { -webkit-mask-image: none; mask-image: none; }
+
+  .ws .call-head { padding: clamp(56px, 10vh, 88px) var(--m) 6px; }
+  .ws .call-pic { display: block; min-height: 0; padding: 0; }
+  /* most of the picture: the road in the headlights and the truck up ahead both have to be in it */
+  .ws .call-pic .stage { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+  .ws .call-pic .stage::after { background: linear-gradient(180deg, var(--night) 0, rgba(11, 15, 20, 0) 14%, rgba(11, 15, 20, 0) 84%, var(--night) 100%); }
+  .ws .call-pic .beat-p { padding: 14px var(--m) 0; }
+  .ws .beat-h--xl { font-size: clamp(56px, 16vw, 110px); }
+
+  .ws .beat--diag { padding: 24px 0 clamp(40px, 6.5vh, 58px); }
+  .ws .beat--diag .stage { aspect-ratio: 5 / 5.2; }
+  .ws .diag-p { padding: 0 var(--m); font-size: clamp(24px, 6.4vw, 34px); }
+
+  .ws .beat--fix { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-height: 0; padding: clamp(24px, 5vh, 48px) 0 clamp(36px, 6vh, 54px); }
+  .ws .beat--fix .beat-copy { display: contents; }
+  .ws .beat--fix .beat-n, .ws .beat--fix .beat-h, .ws .beat--fix .beat-p, .ws .beat--fix .tq { margin-left: var(--m); margin-right: var(--m); }
+  .ws .beat--fix .beat-n, .ws .beat--fix .beat-h, .ws .beat--fix .beat-p { order: 1; }
+  /* room above and below for the wrench, which stands off the photograph */
+  .ws .wheel { --ww: min(71vw, 40svh); order: 2; width: var(--ww); align-self: center; margin: calc(var(--ww) * 0.22) 0 calc(var(--ww) * 0.2); }
+  .ws .beat--fix .tq { order: 3; margin-top: 4px; max-width: none; }
+  .ws .beat--fix .beat-p--mark { order: 4; margin-top: 18px; }
+  .ws .tq-btn { min-width: 0; flex: 1 1 auto; }
+  .tq-status { min-height: 2.9em; }
+
+  .ws .beat--order { height: auto; }
+  .ws .beat--order .pin { position: relative; height: auto; display: block; padding: clamp(28px, 5vh, 48px) var(--m) clamp(16px, 3vh, 30px); }
+  .ws .wo-stage { display: block; margin-top: 36px; }
+  .ws .wo-wrap { margin: 0 auto; }
+  .ws .wo-photo { --pw: min(92vw, 62vh); left: 50%; margin-left: calc(var(--pw) * -0.5); transform-origin: 50% 50%; }
+  .ws .ovs { margin-top: 8px; gap: 10px; padding: 20px 0 8px; }
+  .ws .ov { flex-basis: 138px; padding: 11px 9px 10px; border-radius: 13px; transform: translate3d(calc((1 - var(--on)) * 24px), 0, 0); }
+  .ws .ov-t { font-size: 16px; }
+  /* small screens: label and marks on one line, so the row of cards stays short */
+  .ws .ov-row { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+  .ws .ov-row span { flex: 0 0 auto; font-size: 13px; margin: 0; }
+  .ws .ov-row b { flex: 1 1 0; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; flex-wrap: nowrap; overflow: hidden; }
+
+  .ws .beat--close { min-height: 0; display: block; padding: 0; }
+  .ws .beat--close .stage { position: relative; inset: auto; height: 36svh; min-height: 250px; }
+  .ws .beat--close .stage::after { background: linear-gradient(180deg, var(--night) 0, rgba(11, 15, 20, 0) 16%, rgba(11, 15, 20, 0) 80%, var(--night) 100%); }
+  .ws .shot--z { --ax: 0.5; --fy: 0.5; }
+  .ws-close { max-width: 17em; padding: 8px var(--m) 36px; }
+  .ws-end { padding-top: 34px; }
+}
+
+/* ------------------------------------------------------------ reduced motion: the finished pictures, no travel */
+@media (prefers-reduced-motion: reduce) {
+  .ws .glow { animation: none !important; }
+  /* no snow is drawn, so its layer is not there to fade */
+  .ws-air { display: none; }
+  .ws .beat--walk .stage--a { transition: opacity 0.3s linear !important; }
+  .ws .ind, .ws .star line, .ws .tq-btn, .tq-tally li { transition: none !important; }
+  .ws .wheel.is-ringed .ind-flash { animation: none; }
+  .ws .star.is-done line { transition: none !important; }
+}

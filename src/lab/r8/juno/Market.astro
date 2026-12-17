@@ -1,0 +1,180 @@
+---
+// How Squirro goes to market: three decisions, each shown on a real capture that the pen marks up.
+// Captures: lab/r3/research/squirro-wayback (Internet Archive and the live site, 1440×900). Mark coordinates are in capture pixels.
+import Noted from './Noted.astro';
+import { HATS, IMG } from './content';
+
+const loop = (x: number, y: number, w: number, h: number, pad = 9) => {
+  const cx = x + w / 2, cy = y + h / 2, rx = w / 2 + pad, ry = h / 2 + pad;
+  const p = (a: number, b: number) => `${(cx + rx * a).toFixed(1)} ${(cy + ry * b).toFixed(1)}`;
+  return `M${p(-0.9, -0.55)}C${p(-0.4, -1.25)} ${p(0.9, -1.2)} ${p(1.02, -0.1)}C${p(1.1, 1.1)} ${p(-0.2, 1.25)} ${p(-0.98, 0.55)}C${p(-1.25, -0.2)} ${p(-0.75, -1.0)} ${p(-0.05, -1.14)}`;
+};
+const under = (x1: number, y: number, x2: number) => {
+  const d = x2 - x1;
+  return `M${x1} ${y}C${x1 + d * 0.3} ${y - 5} ${x1 + d * 0.62} ${y + 6} ${x2} ${y - 2}`;
+};
+
+type Plane = {
+  key: string; label: string; when: string; src: string; alt: string; tone: 'light' | 'dark';
+  d: [number, number, number]; m: [number, number, number]; // zoom, focus x, focus y for desktop and phone
+  marks: string[]; scrawls: { x: number; y: number; text: string; xm?: number; ym?: number }[];
+};
+type Call = { id: string; title: string; planes: Plane[] };
+
+const calls: Call[] = [
+  {
+    id: 'one-goal',
+    title: 'One goal instead of four',
+    planes: [
+      { key: 'before', label: 'Before', when: 'March 2024, before I joined', src: 'wb-home-2024-03', alt: 'The squirro.com header in March 2024, with a Pricing link and two buttons: Start for Free and Get a Demo', tone: 'light',
+        d: [1.9, 0.74, 0.27], m: [3.3, 0.807, 0.18],
+        marks: [loop(1005, 18, 155, 48), loop(1176, 18, 142, 48), under(566, 60, 626)],
+        scrawls: [{ x: 1085, y: 196, text: 'which one?' }] },
+      { key: 'after', label: 'After', when: 'December 2024', src: 'wb-home-2024-12', alt: 'The squirro.com header in December 2024, with one button: Book a Demo', tone: 'dark',
+        d: [1.9, 0.74, 0.27], m: [3.3, 0.807, 0.18],
+        marks: [loop(1160, 62, 155, 48)],
+        scrawls: [{ x: 1120, y: 176, text: 'one ask' }] },
+    ],
+  },
+  {
+    id: 'proof',
+    title: 'Proof instead of claims',
+    planes: [
+      { key: 'before', label: 'Before', when: 'December 2024', src: 'wb-home-2024-12', alt: 'The squirro.com hero in December 2024: a headline and a sentence of claims', tone: 'dark',
+        d: [1.5, 0.5, 0.5], m: [1.95, 0.5, 0.56],
+        marks: [under(350, 594, 1092)],
+        scrawls: [{ x: 930, y: 628, xm: 470, ym: 735, text: 'says who?' }] },
+      { key: 'after', label: 'After', when: 'December 2026', src: 'wb-democenter-2026-12-live', alt: 'The Demo Center in December 2026. Its first demo asks one question with the knowledge graph and without it', tone: 'dark',
+        d: [1.6, 0.42, 0.32], m: [2.9, 0.41, 0.27],
+        marks: [loop(392, 240, 384, 44, 7)],
+        scrawls: [{ x: 585, y: 300, text: 'check it yourself' }] },
+    ],
+  },
+];
+
+const bars = [
+  { when: 'December 2024', text: 'Explore 24 Ways Squirro Can Transform Your Organization with Enterprise-Grade GenAI Solutions', link: 'Open Today’s Insight!' },
+  { when: 'September 2025', text: 'Squirro named a Representative Vendor in the Gartner® Market Guide for GenAI Platforms in Banking & Investment Services', link: 'Read the Guide' },
+  { when: 'December 2026', text: 'Hands-on demos of Squirro Neo, GraphRAG, and our agents.', mark: 'No sign-up, no sales call.', link: 'Explore the Demo Center' },
+];
+const hero: Plane = {
+  key: 'now', label: 'Now', when: 'December 2026', src: 'wb-home-2026-12-live', alt: 'The squirro.com hero in December 2026. The main button is Explore the Demo Center and Book a Demo is the second button', tone: 'light',
+  d: [1.7, 0.5, 0.42], m: [2.9, 0.5, 0.44],
+  marks: [loop(517, 394, 239, 48, 8)],
+  scrawls: [{ x: 425, y: 462, xm: 482, text: 'the main button' }, { x: 792, y: 462, text: 'second' }],
+};
+
+const at = (s: { x: number; y: number; xm?: number; ym?: number }) => `--x:${(s.x / 14.4).toFixed(2)}%;--y:${(s.y / 9).toFixed(2)}%;--xm:${((s.xm ?? s.x) / 14.4).toFixed(2)}%;--ym:${((s.ym ?? s.y) / 9).toFixed(2)}%`;
+const planeStyle = (p: Plane) => `--z:${p.d[0]};--fx:${p.d[1]};--fy:${p.d[2]};--zm:${p.m[0]};--fxm:${p.m[1]};--fym:${p.m[2]}`;
+---
+<section class="sec market" id="market" aria-labelledby="market-h">
+  <h2 class="sec-h" id="market-h">Three calls on how Squirro sells</h2>
+
+  <Noted notes={HATS} open="hat-marketing" class="lead">
+    <p>
+      I work in Squirro’s marketing team and I wear many hats:
+      <span class="pen" role="button" tabindex="0" data-note="hat-marketing">marketing</span>,
+      <span class="pen" role="button" tabindex="0" data-note="hat-sales">sales</span>,
+      <span class="pen" role="button" tabindex="0" data-note="hat-enablement">sales enablement</span> and
+      <span class="pen" role="button" tabindex="0" data-note="hat-product">product</span>.
+    </p>
+    <p>
+      I take part in how Squirro is positioned, what the messaging says, which campaigns run and where the product-led growth product goes next.
+      The website is where those decisions show. Here are three of them, marked up.
+    </p>
+  </Noted>
+
+  <div class="calls">
+    <article class="call">
+      <div class="call-text">
+        <h3>One goal instead of four</h3>
+        <p>In spring 2024 the site asked a visitor for four things: start a trial, get a demo, check pricing, join the newsletter. By the end of June it asked for one. Book a Demo.</p>
+        <p>Four doors is a way of not deciding. On the demo page itself I took out the navigation and put the form above the fold, next to customer logos and testimonials.</p>
+      </div>
+      <figure class="shot" data-shot>
+        <div class="shot-frame">
+          {calls[0].planes.map((p, i) => (
+            <div class="shot-plane" data-plane={p.key} data-tone={p.tone} data-on={i === 0 ? '' : undefined} style={planeStyle(p)}>
+              <img src={`${IMG}/${p.src}.webp`} alt={p.alt} width="1440" height="900" loading="lazy" decoding="async" />
+              <svg viewBox="0 0 1440 900" aria-hidden="true">{p.marks.map((d, k) => <path d={d} pathLength="1" style={`--i:${k}`} />)}</svg>
+              {p.scrawls.map((s) => <span class="scrawl" style={at(s)}>{s.text}</span>)}
+            </div>
+          ))}
+        </div>
+        <figcaption class="shot-switch">
+          {calls[0].planes.map((p, i) => (
+            <button type="button" data-show={p.key} aria-pressed={i === 0 ? 'true' : 'false'}><b>{p.label}</b> <span>{p.when}</span></button>
+          ))}
+        </figcaption>
+      </figure>
+    </article>
+
+    <article class="call">
+      <div class="call-text">
+        <h3>Proof instead of claims</h3>
+        <p>Our 2024 hero told buyers what the product would do for them. Nothing on the screen let them check.</p>
+        <p>So the site moved toward proof: testimonials, interactive tours, use-case cards that lead to a demo, then demos on the homepage itself. Today the first demo a visitor meets asks one question twice, with the knowledge graph and without it, and lets them check the record.</p>
+      </div>
+      <figure class="shot" data-shot>
+        <div class="shot-frame">
+          {calls[1].planes.map((p, i) => (
+            <div class="shot-plane" data-plane={p.key} data-tone={p.tone} data-on={i === 0 ? '' : undefined} style={planeStyle(p)}>
+              <img src={`${IMG}/${p.src}.webp`} alt={p.alt} width="1440" height="900" loading="lazy" decoding="async" />
+              <svg viewBox="0 0 1440 900" aria-hidden="true">{p.marks.map((d, k) => <path d={d} pathLength="1" style={`--i:${k}`} />)}</svg>
+              {p.scrawls.map((s) => <span class="scrawl" style={at(s)}>{s.text}</span>)}
+            </div>
+          ))}
+        </div>
+        <figcaption class="shot-switch">
+          {calls[1].planes.map((p, i) => (
+            <button type="button" data-show={p.key} aria-pressed={i === 0 ? 'true' : 'false'}><b>{p.label}</b> <span>{p.when}</span></button>
+          ))}
+        </figcaption>
+      </figure>
+    </article>
+
+    <article class="call">
+      <div class="call-text">
+        <h3>Try it first, then talk</h3>
+        <p>A bar above the navigation carried the campaign of the month: 22 messages from May 2024. Now it says one thing, and the main button on the homepage says the same. Try the product. Book a Demo is still there, as the second button.</p>
+        <p>Buyers who have tried the product before they talk to sales arrive as more qualified leads.</p>
+      </div>
+      <figure class="shot shot-bars" data-shot>
+        <ol class="bars" aria-label="Three of the 22 campaign bar messages">
+          {bars.map((b) => (
+            <li>
+              <span class="bars-when">{b.when}</span>
+              <span class="bars-strip">{b.text} {b.mark && <mark>{b.mark}</mark>} <u>{b.link}</u></span>
+            </li>
+          ))}
+        </ol>
+        <div class="shot-frame">
+          <div class="shot-plane" data-plane="now" data-tone={hero.tone} data-on style={planeStyle(hero)}>
+            <img src={`${IMG}/${hero.src}.webp`} alt={hero.alt} width="1440" height="900" loading="lazy" decoding="async" />
+            <svg viewBox="0 0 1440 900" aria-hidden="true">{hero.marks.map((d, k) => <path d={d} pathLength="1" style={`--i:${k}`} />)}</svg>
+            {hero.scrawls.map((s) => <span class="scrawl" style={at(s)}>{s.text}</span>)}
+          </div>
+        </div>
+        <figcaption class="shot-cap">Three of the bar’s messages as they ran, and the homepage buttons in December 2026.</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <div class="sums">
+    <h3 class="sums-h">What it added up to</h3>
+    <ul class="sums-list">
+      <li>
+        <span class="sum-fig" aria-hidden="true">0.6% → 5.1%</span>
+        <p>From the second quarter of 2024 to the third quarter of 2025, the share of page views that ended in a form submission went from 0.6% to 5.1%. About eight times. Layout, pictures, headlines, buttons and forms were all tested along the way.</p>
+      </li>
+      <li>
+        <span class="sum-fig" aria-hidden="true">8 fields → 1</span>
+        <p>The demo form went from one step with eight required fields to two steps. The first asks only for an email.</p>
+      </li>
+      <li>
+        <span class="sum-fig" aria-hidden="true">8.2% → 10.8%</span>
+        <p>Messaging has a new reader. I ran the site’s first audit of how AI answer engines read squirro.com and rewrote the 14 agent pages as direct answers. Tracked visibility in those engines went from 8.2% to 10.8% in a month.</p>
+      </li>
+    </ul>
+  </div>
+</section>

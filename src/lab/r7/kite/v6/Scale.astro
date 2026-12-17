@@ -1,0 +1,97 @@
+---
+import Note from './Note.astro';
+const views = [
+  { key:'one',label:'One page',amount:1,src:'graphite',name:'Graphite',href:'https://www.squirro.com/graphite',caption:'One sheet represents one live page. Each new page starts with the style guide I built.' },
+  { key:'launch',label:'33 launched',amount:33,src:'neo',name:'Squirro Neo',href:'https://www.squirro.com/neo',caption:'The first 33 Neo pages went live in December 2026. No broken links at launch.' },
+  { key:'whole',label:'About 590',amount:590,src:'home',name:'Squirro',href:'https://www.squirro.com/',caption:'One sheet per page. I run about 590 live pages on squirro.com.' },
+];
+---
+<section class="page-width spread scale" aria-labelledby="scale-title">
+  <div class="lead">
+    <h2 id="scale-title" class="chapter">About 590 live pages</h2>
+    <p class="opening">I run squirro.com, the demos and the design system behind them.</p>
+    <p class="prose">I led the web launch of Neo. Now I’m taking that design system across the entire site. We expect the full relaunch by 2027.</p>
+    <Note id="release" label="How I checked the launch">
+      <p>I built a clickable prototype first. Over five weeks I led the rebuild of 33 pages. I staged and audited each page and compared it with the prototype to within two pixels.</p>
+    </Note>
+  </div>
+  <figure data-scale data-action="whole" aria-label="Compare the size of the Neo release with the whole site">
+    <a class="pile" href={views[2].href} aria-label="Visit Squirro">
+      <span class="block"></span><span class="edge"></span><span class="end"></span>
+      {views.map(({name,key,href,src})=>
+        <span class="cover" data-cover={key} data-url={href} data-label={'Visit '+name} hidden={key!=='whole'}>
+          <img src={'/lab/r7/kite/v6/demo/'+src+'.webp'} width="1350" height="750" loading="eager" fetchpriority="low" alt={name+' website'} />
+          <span aria-hidden="true">↗</span>
+        </span>)}
+    </a>
+    <div class="compare" role="group" aria-label="Choose a stack of pages" data-need-js>
+      {views.map(({key,label,amount})=><button type="button" data-extent={amount} data-size={key} aria-pressed={String(key==='whole')}>{label}</button>)}
+    </div>
+    <figcaption aria-live="polite">
+      {views.map(({key,caption,href,name})=><p data-size-note={key} hidden={key!=='whole'}>{caption} <a href={href}>Visit {name} ↗</a></p>)}
+    </figcaption>
+  </figure>
+</section>
+<style>
+  .scale { margin-top:var(--breath); }
+  figure { min-width:0; width:100%; text-align:center; }
+  .pile { display:block; width:min(100%,31rem); height:auto; aspect-ratio:1.30; margin:0 auto 1.15rem; position:relative; isolation:isolate; }
+  .pile { --depth:27%; --top:9%; --ease:cubic-bezier(.22,.72,.2,1); }
+  [data-action=one] .pile { --depth:.35%; }
+  [data-action=launch] .pile { --depth:1.51%; }
+  .cover,.block { position:absolute; left:7.7%; width:83%; height:60%; transform:matrix(1,-.135,.25,.745,0,0); }
+  .cover {
+    display:block; overflow:hidden; border:1px solid #819bb4; border-radius:3px;
+    top:calc(var(--top) + 27% - var(--depth)); background:white;
+    box-shadow:0 3px 8px #12304b17;
+  }
+  .cover img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .cover span {
+    position:absolute; bottom:10%; right:4%; background:var(--pen); color:white; border-radius:50%;
+    width:clamp(2rem,3vw,2.5rem); transform:matrix(.957,.174,-.321,1.284,0,0); aspect-ratio:1; font-size:1.35rem; display:grid; place-items:center;
+  }
+  .pile:hover .cover span { background:#092b69; }
+  .block {
+    top:calc(var(--top) + 27%); background:#ced9e4; box-shadow:0 12px 30px #10344a28,0 3px 6px #10344a23;
+  }
+  /* Three faces of one sheet stack. Both side edges land on the four
+     corners of the top sheet as the depth changes. */
+  .edge,.end {
+    --grain:repeating-linear-gradient(to bottom,#c8d6e1 0 1px,#edf3f7 1px 3px,#c2d3e1 3px 4px,#f0f5f9 4px 6px);
+    position:absolute; height:var(--depth); transform-origin:0 100%;
+    transition:height .62s var(--ease); border-bottom:1px solid #8ea9c1;
+  }
+  .edge { width:83.12%; left:13.45%; bottom:4.38%; transform:skewY(-7.689deg); background:linear-gradient(90deg,#7095b440,transparent 16%,#fff6 54%,transparent 90%,#7799ae33),var(--grain); }
+  .end { width:11.65%; left:1.93%; bottom:49.07%; transform:matrix(1,2.98,0,1,0,0); background:linear-gradient(#8aa3b5a1,#698ba998),var(--grain); }
+  .compare { display:flex; justify-content:center; gap:clamp(.8rem,2.1vw,2rem); }
+  button { position:relative; font-size:clamp(.94rem,1.35vw,1.15rem); font-weight:550; min-height:46px; color:var(--muted); }
+  button::after { content:''; position:absolute; bottom:.26rem; left:0; width:100%; height:3px; background:var(--pen); transform:scaleX(0); transition:transform .22s; }
+  button:hover,button[aria-pressed=true] { color:var(--accent); }
+  button[aria-pressed=true]::after { transform:scaleX(1) rotate(-1deg); }
+  figcaption { margin:.8rem auto 0; color:var(--muted); font-size:1rem; line-height:1.45; min-height:4.45em; max-width:35ch; }
+  figcaption a { color:var(--pen); font-weight:550; white-space:nowrap; }
+</style>
+<script>
+  for(const figure of document.querySelectorAll<HTMLElement>('[data-scale]')) {
+    const link=figure.querySelector<HTMLAnchorElement>('.pile')!;
+    const buttons=figure.querySelectorAll<HTMLButtonElement>('[data-size]');
+    const pages=figure.querySelectorAll<HTMLElement>('[data-cover]');
+    const notes=figure.querySelectorAll<HTMLElement>('[data-size-note]');
+    for(const button of buttons) button.addEventListener('click',()=>{
+      const key=button.dataset.size!;
+      if(key===figure.dataset.action)return;
+      const before=figure.querySelector<HTMLElement>('[data-cover]:not([hidden])')!.getBoundingClientRect();
+      figure.dataset.action=key;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      notes.forEach(n=>n.hidden=n.dataset.sizeNote!==key);
+      pages.forEach(el=>{
+        el.hidden=el.dataset.cover!==key;
+        if(!el.hidden){link.href=el.dataset.url!;link.setAttribute('aria-label',el.dataset.label!)}
+        if(!el.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+          const previous=before.top-el.getBoundingClientRect().top;
+          el.animate([{translate:'0 '+previous+'px'},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.22,.72,.2,1)'});
+        }
+      });
+    });
+  }
+</script>

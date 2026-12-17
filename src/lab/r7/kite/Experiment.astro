@@ -1,0 +1,122 @@
+---
+import { language, person, type Edition } from './site';
+import { copy, type Key } from './projects';
+import Glyph from './Glyph.astro';
+interface Props { home: Edition; project: Key }
+const { home, project } = Astro.props;
+const lang = language(home);
+const t = copy[lang];
+const steps = project === 'agents' ? t.flow : t.steps;
+const sample = {
+  en: ['Try the key', 'A dictation animation. No recording.', 'Replay'],
+  fr: ['Essayer la touche', 'Animation de dictée sans enregistrement.', 'Rejouer'],
+  ar: ['جرّب المفتاح', 'محاكاة للإملاء دون تسجيل.', 'إعادة'],
+}[lang];
+---
+{(project === 'agents' || project === 'phone') && (
+  <div class="sequence" data-sequence>
+    {project === 'agents' ? (
+      <div class="flow" aria-hidden="true">
+        {(['pen','agents','sites','check'] as const).map((name,i) =>
+          <span class:list={{ current: !i }}><Glyph name={name} size={34} /></span>)}
+      </div>
+    ) : (
+      <div class="record">
+        <div class="tests" aria-hidden="true">
+          {Array.from({length:60}, (_,i) => <i class:list={{ passed: i < 52 }} style={`--amp:${(11 + 58 * Math.sin(Math.PI*i/60) ** 2 * (.33 + .67 * Math.cos(i * 1.72) ** 2)).toFixed(1)}px`} />)}
+        </div>
+        <p>{t.results}</p>
+      </div>
+    )}
+    <div class="step">
+      <div aria-live="polite">
+        {steps.map((value,i) => <p hidden={i !== 0}><span dir="ltr">{i+1} / {steps.length}</span> {value}</p>)}
+      </div>
+      <button type="button" aria-label={t.demo} title={t.demo} data-need-js><Glyph name="next" size={20}/></button>
+    </div>
+  </div>
+)}
+{project === 'apps' && (
+  <div class="dictation" data-dictation data-need-js>
+    <button type="button" aria-label={sample[0]} title={sample[0]}><Glyph name="apps" size={38} /></button>
+    <div>
+      <p class="sample"><span>{sample[0]}</span><span hidden>{person(home)}</span></p>
+      <p>{sample[1]}</p>
+    </div>
+  </div>
+)}
+{project === 'platform' && (
+  <figure class="builds">
+    <div dir="ltr">
+      <div class="before"><span>707</span></div>
+      <div><span>1,628</span></div>
+    </div>
+    <figcaption>{t.keep}</figcaption>
+  </figure>
+)}
+<style>
+  .flow, .tests { display: flex; align-items: center; justify-content: space-between; position: relative; }
+  .flow { padding-block: .4rem; }
+  .flow::before { content:''; position:absolute; inset-inline: 8%; height: 1px; background: currentColor; opacity: .5; }
+  .flow span {
+    display:grid; place-items:center;
+    width: clamp(2.9rem, 7vw, 4.25rem); aspect-ratio: 1;
+    color: var(--muted); border:1px solid currentColor; background: var(--night);
+    border-radius: 50%; position: relative;
+    transition: box-shadow .28s, color .28s;
+  }
+  .flow span.current { color: var(--accent); box-shadow: 0 0 20px color-mix(in srgb, currentColor 26%, transparent); }
+  .flow span :global(svg) { width: 54%; height: auto; }
+  .tests { height: 5rem; gap: .32%; }
+  .tests i { height: var(--amp); width: 1%; background: var(--muted); opacity: .38; border-radius: 3px; }
+  .tests .passed { opacity: 1; background: var(--accent); }
+  .record p, figcaption, .dictation p:last-child { font-size: 1rem; color: var(--muted); }
+  .step { display:flex; align-items:center; justify-content:space-between; gap:.8rem; min-height:3.5rem; margin-top:.55rem; }
+  .step p { font-weight:570; font-size:1.0625rem; }
+  .step span { font-size:.9rem; color:var(--muted); padding-inline-end:.4rem; display:inline-block; }
+  .step button { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid currentColor; flex-shrink:0; color:var(--accent); }
+  .step button:lang(ar) { transform:rotate(180deg); }
+  .step button:hover { background:var(--accent); color:var(--night); }
+  .dictation { display:flex; align-items:center; gap:1.5rem; padding-block:.3rem 1rem; }
+  .dictation button {
+    display:grid; place-items:center; color:#252737;
+    flex-shrink:0; width:5rem; height:4.65rem; border-radius:1rem;
+    background:linear-gradient(#fff,#dddfe4);
+    border:2px solid #f8f7f6;
+    box-shadow:inset 0 -5px 12px #8f98a335,0 5px #b0b4c2,0 8px #767c8b,0 14px 18px #0007;
+    transition:transform .13s, box-shadow .13s;
+  }
+  .dictation button:active { transform:translateY(5px); box-shadow:0 3px #767c8b,0 7px 11px #0007; }
+  .sample { font-size:1.35rem; font-weight:600; color:var(--accent); }
+  .sample span:last-child { display:inline-block; animation:type-in .6s steps(11,end) backwards; }
+  @keyframes type-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+  .builds > div { display:grid; gap:.45rem; margin-bottom:.625rem; }
+  .builds > div > div { width:100%; background:var(--accent); color:var(--night); font-size:1.125rem; font-weight:720; padding:.3em .65em; text-align:end; transform-origin:left; animation:measure .65s ease-out; }
+  .builds div.before { width:43.43%; background:var(--muted); }
+  @keyframes measure { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+</style>
+<script>
+  import { mount } from './mount';
+  mount(() => {
+    document.querySelectorAll<HTMLElement>('[data-sequence]').forEach(element => {
+      const steps = element.querySelectorAll<HTMLElement>('.step p');
+      const icons = element.querySelectorAll('.flow span');
+      let index = 0;
+      element.querySelector('button')?.addEventListener('click', () => {
+        steps[index].hidden = true;
+        icons[index]?.classList.remove('current');
+        index = (index + 1) % steps.length;
+        steps[index].hidden = false;
+        icons[index]?.classList.add('current');
+      });
+    });
+    document.querySelectorAll<HTMLElement>('[data-dictation]').forEach(element => {
+      const words = element.querySelectorAll<HTMLElement>('.sample span');
+      element.querySelector('button')?.addEventListener('click', () => {
+        words[0].hidden = true;
+        words[1].hidden = false;
+        words[1].getAnimations().forEach(animation => { animation.currentTime = 0; animation.play(); });
+      });
+    });
+  });
+</script>

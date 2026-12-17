@@ -1,0 +1,58 @@
+---
+import Contact from './Contact.astro';
+import History from './History.astro';
+import PostList from './PostList.astro';
+import { text as t, linkedin, base } from './site';
+---
+<section id="thoughts" class="page-width closing" aria-labelledby="writing">
+  <div>
+    <h2 id="writing" class="inner-title"><a href={base + 'thoughts/'}>{t.thoughts}</a></h2>
+    <p>Things I’ve learned from the tools I build for myself.</p>
+  </div>
+  <PostList />
+</section>
+<section id="contact" class="page-width closing" aria-labelledby="write">
+  <div>
+    <h2 id="write" class="inner-title">Write to me</h2>
+    <p>Or find me on <a href={linkedin} lang="en">LinkedIn</a>.</p>
+  </div>
+  <Contact />
+</section>
+<footer class="page-width">
+  <span>Dawood Kamar</span>
+  <History />
+  <a href="#top">{t.top}</a>
+</footer>
+<style>
+  .closing {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 10%;
+    row-gap: 1.8rem;
+    margin-block-start: var(--breath);
+    scroll-margin-block: 4rem;
+    max-width: var(--end-size, 64rem);
+  }
+  .closing p { color: var(--muted); max-width: 32ch; margin-top: 1rem; }
+  h2 a, footer a { text-decoration: none; }
+  h2 a { display:inline-flex; align-items:center; min-height:44px; }
+  h2 a:hover, footer a:hover { text-decoration: underline; }
+  footer {
+    display: flex;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: var(--breath) 2rem;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 565;
+  }
+  footer a { padding-block: .7rem; min-height:44px; }
+  @media (max-width: 46rem) {
+    footer { font-size: .94rem; gap:.25rem .75rem; }
+    footer span { flex-basis:100%; }
+    .closing { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
+    .closing p { margin-top: .625rem; }
+  }
+</style>

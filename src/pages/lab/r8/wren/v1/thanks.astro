@@ -1,0 +1,18 @@
+---
+import Frame from '../../../../../lab/r8/wren/Frame.astro';
+import Signature from '../../../../../lab/r8/wren/lake/Signature.astro';
+import { base } from '../../../../../lab/r8/wren/site';
+---
+<Frame title="Message sent. Dawood Kamar" description="Your message is on its way to Dawood Kamar.">
+  <main id="main" class="page thanks">
+    <h1>Message sent.</h1>
+    <p class="lead">Thank you for writing. It has reached me, and I’ll reply to the address you gave.</p>
+    <p class="signed" aria-hidden="true"><Signature small /></p>
+    <p><a class="word" href={base}>Back to the lake</a></p>
+  </main>
+</Frame>
+<style>
+  .thanks { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.1rem; padding-block: 4rem; }
+  h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 4.75rem); }
+  .signed { width: min(16rem, 60vw); color: var(--pen); margin-top: .5rem; }
+</style>

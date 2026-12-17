@@ -1,0 +1,256 @@
+---
+import { sites } from '../site';
+import { freelance, type Exhibit } from './gallery';
+import { plan, call, gate } from './sketch-data';
+import Shoe from './Shoe.astro';
+import Backups from './Backups.astro';
+interface Props { project: Exhibit }
+const { project }=Astro.props;
+---
+{project==='run' && <div class="workpiece run" data-sketch="run">
+  <div class="illustration" data-rest>
+    <div class="drawing"><Shoe/></div>
+    <button type="button" data-open data-need-js aria-controls="plan" aria-expanded="false">
+      <span class="mini" aria-hidden="true">{[9,13,19,10,16,21,17,24].map(h=><i style={'height:'+h+'px'} />)}</span>
+      Try the 28-week plan <span aria-hidden="true">→</span>
+    </button>
+  </div>
+  <div class="sample training" id="plan" data-use hidden>
+    <div class="controls">
+      <span class="tag">Example plan · 28 weeks</span>
+      <button type="button" data-return>Back</button>
+    </div>
+    <div class="weeks" aria-hidden="true">
+      {plan.map((v,i)=><i style={'--v:'+v} class:list={{done:i<11,now:i===11}}/>)}
+    </div>
+    <p class="status" role="status" data-status>It’s week 12. Try changing this week’s run.</p>
+    <div class="controls">
+      <button type="button" data-run="miss" aria-pressed="false">Miss this week</button>
+      <button type="button" data-run="more" aria-pressed="false">Run farther</button>
+      <button type="button" data-run="reset">Reset</button>
+    </div>
+  </div>
+</div>}
+{project==='server' && <div class="workpiece backup" data-sketch="server">
+  <div class="illustration" data-rest>
+    <div class="drawing"><Backups/></div>
+    <p class="status">Three encrypted backups. Two other machines pull their copies. I’ve tested restoring all three.</p>
+    <button type="button" data-open data-need-js aria-controls="server-speed" aria-expanded="false">Write at 53 tokens a second <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="sample streaming" id="server-speed" data-use hidden>
+    <div class="controls">
+      <span class="tag">Speed replay · sample text</span>
+      <button type="button" data-return>Back</button>
+    </div>
+    <div class="typed" data-stream aria-live="off"></div>
+    <div class="controls">
+      <span role="status" class="tag" data-meter></span>
+      <button type="button" data-replay-text>Write again</button>
+    </div>
+  </div>
+</div>}
+{project==='mac' && <div class="workpiece dictation" data-dictation data-need-js>
+  <div class="message">
+    <span class="demo-label">Dictation demo <span>Microphone off</span></span>
+    <p aria-live="polite" aria-atomic="true" data-transcript>Tap the key or hold it down.</p>
+  </div>
+  <button type="button" data-speak aria-label="Hold the key to dictate or tap to play a sample" aria-describedby="speak-tip">
+    <kbd>⌥</kbd><span data-key-text>Hold to dictate</span>
+    <span class="sound" aria-hidden="true">{[5,15,24,10,30,16,7,20,28,16,6,13,4].map((h,i)=><i style={'height:'+h+'px;animation-delay:-'+i*.12+'s'}/>)}</span>
+  </button>
+  <span class="tip" id="speak-tip" role="status" data-feedback></span>
+</div>}
+{project==='platform' && <div class="workpiece builds" data-sketch="platform">
+  <div data-rest>
+    <figure>
+      <div class="bar before" style={'--extent:'+707/1628*100+'%'}>707</div>
+      <div class="bar">1,628</div>
+      <figcaption>Passing tests, four weeks apart</figcaption>
+    </figure>
+    <button type="button" data-open data-need-js aria-expanded="false" aria-controls="gate">Try a release check <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="sample checks" id="gate" data-use hidden>
+    <div class="controls">
+      <span class="tag">Example pull request</span>
+      <button type="button" data-return>Back</button>
+    </div>
+    <ol>{gate.map(text=><li><span aria-hidden="true">✓</span> {text}</li>)}</ol>
+    <div class="controls">
+      <span class="tag" role="status" data-gate></span>
+      <button type="button" data-rerun>Run again</button>
+    </div>
+  </div>
+</div>}
+{project==='phone' && <div class="workpiece calls" data-sketch="phone">
+  <div data-rest>
+    <figure>
+      <div class="waveform" aria-hidden="true">
+        {Array.from({length:60},(_,i)=><i class:list={{passed:i<52}} style={'height:'+(12+83*Math.sin(i/60*Math.PI)**2*(.26+.74*Math.cos(i*1.8)**2))+'%'}/>)}
+      </div>
+      <figcaption><strong>52 of 60</strong> test calls passed.<br/>The median turn took 1.3 seconds.</figcaption>
+    </figure>
+    <button type="button" data-open data-need-js aria-expanded="false" aria-controls="sample-call">Read a sample call <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="sample call" id="sample-call" data-use hidden>
+    <div class="controls">
+      <span class="tag">Sample call · <span data-number></span></span>
+      <button type="button" data-return>Back</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {call.map(([who,fr,en],i)=><div data-transcript-line hidden={i!==0}>
+        <span class="tag actor">{who}</span>
+        <p lang="fr" class="spoken">{fr}</p>
+        <p class="translation">{en}</p>
+      </div>)}
+    </div>
+    <div class="controls">
+      <button type="button" data-last>Previous</button>
+      <button type="button" data-line-next>Next line</button>
+    </div>
+  </div>
+</div>}
+{project==='sites' && <div class="workpiece websites" data-websites>
+  <div role="group" aria-label="Choose a website" data-need-js>
+    {freelance.map(({id,label},i)=><button type="button" aria-pressed={String(i===0)} data-site={id}>{label}</button>)}
+  </div>
+  <div class="samples" aria-live="polite">
+    {freelance.map(({id,label,story},i)=>
+      <div data-site-image={id} hidden={i!==0}>
+        <p>{story}</p>
+        <a href={sites[id].href}>
+          <img data-deferred={sites[id].image+'-1100.webp'} alt={label} width="1100" height={sites[id].height} loading="lazy" decoding="async" fetchpriority="low" />
+          <noscript><img src={sites[id].image+'-1100.webp'} alt={label} width="1100" height={sites[id].height}/></noscript>
+          <span>Visit {new URL(sites[id].href).hostname} ↗</span>
+        </a>
+      </div>)}
+  </div>
+</div>}
+<script>
+  import { initSketches } from './sketches';
+  initSketches();
+</script>
+
+<style>
+  .dictation { margin:auto; width:min(100%,30rem); }
+  .message { color:#102d40; background:#edf5fb; border-radius:.6rem; padding:1rem 1.25rem 1.3rem; min-height:8.5rem; }
+  .demo-label { color:#37536b; font:550 .95rem/1.3 var(--font); display:flex; justify-content:space-between; margin-bottom:.6rem; }
+  [data-transcript] { font:400 clamp(1.25rem,2vw,1.55rem)/1.3 var(--reading); }
+  [data-transcript]::after { content:''; display:inline-block; width:2px; height:1em; vertical-align:-.13em; background:#184dc2; margin-left:.16em; }
+  [data-speak] { display:flex; gap:1rem; align-items:center; padding-block:1.2rem .65rem; min-height:54px; width:100%; touch-action:none; user-select:none; -webkit-user-select:none; font-size:1.06rem; font-weight:580; }
+  kbd { display:grid; place-items:center; width:4rem; height:3rem; background:#fff; color:#0b253d; border-radius:.5rem; box-shadow:0 5px #97a9c2,0 9px #07172c; font:500 1.65rem/1 var(--font); }
+  .playing kbd { background:var(--accent); transform:translateY(4px); box-shadow:0 2px #946834; }
+  .sound { margin-left:auto; display:flex; gap:4px; align-items:center; height:32px; }
+  .sound i { background:var(--muted); }
+  .playing .sound i { background:var(--accent); animation:sound .34s ease-in-out infinite alternate; }
+  @keyframes sound { from {transform:scaleY(.3)} to {transform:scaleY(1.1)} }
+  .bar { width:var(--extent,100%); background:var(--accent); color:#081e38; text-align:end; font-weight:660; font-size:1.18rem; padding:.6rem .85rem; }
+  .bar.before { background:#a1bedb; margin-bottom:.58rem; }
+  .builds figcaption { text-align:left; margin-top:.95rem; }
+  .waveform { height:clamp(4rem,11vw,8rem); display:flex; align-items:center; justify-content:space-between; margin-bottom:1.1rem; }
+  .waveform i { width:1%; background:#7893ae; border-radius:1rem; }
+  .waveform i.passed { background:var(--accent); }
+  .calls strong { font-size:1.4em; color:var(--accent); }
+  .websites { display:grid; grid-template-rows:auto minmax(0,1fr); height:100%; }
+  .websites [role=group] { display:flex; justify-content:flex-start; gap:1.65rem; }
+  .websites button { min-height:44px; font-weight:570; font-size:1.06rem; min-width:44px; color:#e3f0ff; }
+  .websites button[aria-pressed=true] { color:var(--accent); text-decoration:underline; text-underline-offset:.3em; }
+  .samples { min-height:0; }
+  .samples > div { display:grid; grid-template-rows:auto minmax(0,1fr); gap:1rem; height:100%; }
+  .samples p { font-size:clamp(1rem,1.24vw,1.18rem); line-height:1.3; color:var(--muted); }
+  .samples a { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; min-height:0; text-decoration:none; }
+  .samples span { display:flex; align-items:center; min-height:36px; font-size:1rem; text-decoration:underline; }
+  .samples img { width:100%; height:calc(100% - 2.25rem); object-fit:contain; flex:none; }
+  @media (max-width:45rem) {
+    .workpiece { font-size:1rem; }
+          .message { padding:.8rem 1rem; min-height:6.8rem; }
+    [data-transcript] { font-size:1.2rem; }
+    [data-speak] { gap:.75rem; padding-block:1rem .6rem; font-size:1rem; }
+    .sound { gap:3px; }
+    [data-speak] kbd { width:3.2rem; height:2.8rem; }
+    .websites button { font-size:1rem; }
+    .websites [role=group] { gap:1.25rem; }
+    .samples > div { gap:.725rem; }
+    .samples span { font-size:.93rem; }
+  }
+  @media (max-width:45rem) and (max-height:48rem) {
+    .message { min-height:5.9rem; padding:.65rem .85rem; }
+    .demo-label { font-size:.85rem; margin-bottom:.4rem; }
+    [data-transcript] { font-size:1.1rem; }
+    [data-speak] { padding-block:.7rem .4rem; }
+  }
+  :global(html:not([data-world])) .workpiece { height:auto; }
+  :global(html:not([data-world])) .samples > div { display:block!important; margin:1rem 0 2rem; }
+  :global(html:not([data-world])) .samples img { margin-top:1.25rem; }
+  .workpiece { width:100%; min-height:0; max-height:100%; color:var(--accent); }
+  [data-sketch] { height:100%; display:grid; grid-template-rows:minmax(0,1fr); }
+  .illustration { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.65rem; }
+  .drawing { width:100%; flex:1; min-height:0; }
+  .controls { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+  [data-sketch] button {
+    min-height:44px; min-width:44px; font:545 clamp(1rem,1.45vw,1.2rem)/1.2 var(--font); gap:.62rem;
+    color:var(--accent); text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  [data-sketch] button:hover { text-decoration-thickness:2px; }
+  [data-sketch] button[aria-pressed=true] { text-decoration-thickness:3px; color:white; }
+  [data-sketch] button[disabled] { color:var(--muted); cursor:default; text-decoration:none; }
+  .mini,.sound { display:flex; align-items:center; }
+  .mini { align-items:end; gap:3px; margin-right:.15rem; }
+  .mini i,.sound i { width:3px; border-radius:3px; background:currentColor; }
+  .sample { display:flex; flex-direction:column; justify-content:center; gap:.85rem; width:min(100%,33rem); margin:auto; min-height:0; max-height:100%; }
+  .training { height:100%; max-height:22rem; }
+  .weeks { flex:1; min-height:2.5rem; display:flex; align-items:flex-end; gap:clamp(3px,.6vw,7px); }
+  .weeks i { flex:1; min-width:0; height:calc(var(--v)*1%); background:#7093af; border-radius:4px; transition:height .5s cubic-bezier(.24,.75,.2,1), background .38s; }
+  .weeks .done { background:var(--accent); }
+  .weeks .now { background:white; }
+  .weeks .changed { background:#a4eaea; }
+  .weeks .miss { background:transparent; border:1px dashed var(--accent); }
+  .tag,.tip { font-size:clamp(.94rem,1.3vw,1.12rem); line-height:1.3; color:var(--muted); }
+  .status,figcaption { color:var(--muted); font-size:clamp(1rem,1.25vw,1.2rem); text-align:center; line-height:1.3; text-wrap:balance; }
+  .training .status { min-height:2.6em; text-align:start; text-wrap:pretty; }
+  .typed,.spoken { font:400 clamp(1.16rem,1.7vw,1.6rem)/1.38 var(--reading); color:white; }
+  .typed { min-height:5.52em; text-wrap:wrap; }
+  [aria-busy=true].typed::after { content:''; display:inline-block; height:1em; width:2px; background:var(--accent); vertical-align:-.1em; margin-left:.12rem; }
+  .tip { display:block; min-height:1.45em; margin-top:.35rem; }
+  [data-speak] { -webkit-touch-callout:none; }
+  .builds [data-rest],.calls [data-rest] { align-self:center; }
+  .calls [data-rest],.builds [data-rest] { text-align:center; }
+  .builds [data-open],.calls [data-open] { margin-top:.75rem; }
+  .builds figcaption { text-align:center; }
+  .checks ol { list-style:none; display:grid; gap:.5rem; padding:0; margin:0; }
+  .checks li { color:var(--muted); display:flex; align-items:center; font:480 clamp(1rem,1.4vw,1.2rem)/1.3 var(--font); }
+  .checks li span { opacity:0; width:1.6em; }
+  .checks li.ok span { opacity:1; color:var(--accent); }
+  .checks li.ok { color:#fff; }
+  .spoken { margin:.25em 0; }
+  .translation { color:var(--muted); font-size:clamp(1rem,1.4vw,1.2rem); line-height:1.35; }
+  .actor { color:var(--accent); }
+  @media(max-width:45rem) {
+    .sample { gap:.55rem; }
+    .checks ol { gap:.35rem; }
+    .weeks { gap:4px; }
+    .tag,.tip { font-size:.945rem; }
+    .illustration { gap:.5rem; }
+    .backup .status { font-size:1rem; }
+    .spoken,.typed { font-size:1.125rem; line-height:1.27; }
+    .typed { min-height:5.08em; }
+    .controls { gap:.4rem; }
+    .workpiece .sound { gap:3px; }
+  }
+  @media(max-width:45rem) and (max-height:48.5rem) {
+    .sample { gap:.2rem; }
+    .illustration { gap:.28rem; }
+    .backup .status { line-height:1.24; }
+    .training .status { min-height:2.5em; line-height:1.25; }
+    .calls .waveform { height:2.75rem; margin-bottom:.6rem; }
+    .builds .bar { padding-block:.35rem; }
+    .builds figcaption { margin-top:.55rem; }
+    .calls [data-open], .builds [data-open] { margin-top:.2rem; }
+    .checks ol { gap:.15rem; }
+    .checks li { line-height:1.2; }
+    .tip { margin-top:.2rem; }
+    .call .translation { line-height:1.23; }
+  }
+  :global(html:not([data-world])) [data-sketch] { display:block; height:auto; }
+  :global(html:not([data-world])) .drawing { width:100%; height:12rem; flex:auto; }
+</style>

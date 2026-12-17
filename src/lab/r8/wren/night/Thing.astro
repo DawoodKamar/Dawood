@@ -1,0 +1,197 @@
+---
+// One thing you can try for each lamp. Every control here does something visible.
+import type { Exhibit } from './exhibits';
+interface Props { project: Exhibit }
+const { project } = Astro.props;
+// A 28-week shape: build for three weeks, ease for one, taper at the end. A sketch, not his data.
+const plan = [30, 34, 38, 28, 40, 45, 50, 36, 52, 58, 63, 46, 66, 72, 78, 56, 80, 86, 92, 66, 88, 96, 100, 72, 90, 70, 48, 30];
+const checks = ['Types', 'Lint', 'Tests', 'Build', 'Every page opens'];
+const call = [
+  ['agent', 'Bonjour, je suis l’assistant IA du restaurant. Je peux prendre votre réservation.', 'Hello, I’m the restaurant’s AI assistant. I can take your booking.'],
+  ['caller', 'Une table pour quatre, vendredi à 19 h 30.', 'A table for four, Friday at 7:30 pm.'],
+  ['agent', 'Je récapitule : quatre personnes, vendredi à 19 h 30. C’est bien ça ?', 'To confirm: four people, Friday at 7:30 pm. Is that right?'],
+  ['caller', 'Oui, merci.', 'Yes, thank you.'],
+  ['staff', 'Text to staff: 4 people, Friday 19:30. Reply YES to approve.', ''],
+];
+const sites = [
+  { key: 'musubi', name: 'Musubi', host: 'musubirestaurant.com', href: 'https://musubirestaurant.com/', h: 611,
+    line: 'A French and English site for a two-location Montréal restaurant, with reservation and catering forms. Photos and illustrations are by others.' },
+  { key: 'sky', name: 'Sky Group', host: 'skygroupofcompanies.ca', href: 'https://skygroupofcompanies.ca/', h: 565,
+    line: 'Seven company websites merged into one site of about 50 pages. I worked with an outside designer.' },
+  { key: 'scg', name: 'SCG', host: 'scggroupllc.com', href: 'https://scggroupllc.com/', h: 611,
+    line: 'Built from an outside designer’s Figma file. I cut the first visit from 11.6 MB to 0.8 MB and rebuilt a water effect as a 2 KB shader.' },
+];
+---
+{project === 'run' && <div class="thing plan" data-thing="run">
+  <div class="bars" role="img" aria-label="A 28-week training plan drawn as 28 bars. Week 12 is this week.">
+    {plan.map((v, i) => <i style={`--v:${v}`} data-week={i} class:list={{ done: i < 11, now: i === 11 }}></i>)}
+  </div>
+  <p class="status" aria-live="polite" data-status>Week 12 of 28. The lit bars are done.</p>
+  <div class="row">
+    <button type="button" class="word" data-run="miss">Miss this week</button>
+    <button type="button" class="word" data-run="more">Run further than planned</button>
+    <button type="button" class="word" data-run="reset" hidden>Start again</button>
+  </div>
+  <p class="label">A sketch of how the plan adapts. Not my data.</p>
+</div>}
+
+{project === 'server' && <div class="thing stream" data-thing="server">
+  <p class="out" data-out aria-live="off"><span class="idle">Press the button to see how fast a 35B model writes on a 12 GB laptop graphics card.</span></p>
+  <div class="row">
+    <button type="button" class="press" data-stream>Write at 53 tokens a second</button>
+    <span class="meter" data-meter aria-live="polite"></span>
+  </div>
+  <p class="label">Replayed at the real speed. No model runs on this page.</p>
+</div>}
+
+{project === 'mac' && <div class="thing dictate" data-thing="mac">
+  <p class="out" data-out><span class="idle">Your words would land here.</span><span class="caret" aria-hidden="true"></span></p>
+  <div class="row">
+    <button type="button" class="key" data-hold aria-describedby="hold-help">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span data-hold-text>Hold to dictate</span>
+    </button>
+    <span class="meter" id="hold-help" data-meter aria-live="polite">Press and hold, like the real key.</span>
+  </div>
+  <p class="label">A demo. It types a prepared sentence and can’t hear you.</p>
+</div>}
+
+{project === 'platform' && <div class="thing gate" data-thing="platform">
+  <ol class="checks" aria-label="The five checks every change passes">
+    {checks.map(name => <li data-check><span class="bulb" aria-hidden="true"></span>{name}</li>)}
+  </ol>
+  <p class="status" aria-live="polite" data-status>Every change has to pass all five before it can merge.</p>
+  <div class="row">
+    <button type="button" class="press" data-gate="good">Send a good change</button>
+    <button type="button" class="word" data-gate="bad">Send a broken one</button>
+  </div>
+  <p class="label">A sketch of the gate, at a readable speed.</p>
+</div>}
+
+{project === 'phone' && <div class="thing call" data-thing="phone">
+  <ol class="lines" data-lines aria-live="polite">
+    {call.map(([who, fr, en]) => <li class={who} hidden>
+      <span lang={who === 'staff' ? 'en' : 'fr'}>{fr}</span>
+      {en && <small>{en}</small>}
+    </li>)}
+    <li class="idle" data-idle>Press play to read a booking, line by line.</li>
+  </ol>
+  <div class="row">
+    <button type="button" class="press" data-call>Play the call</button>
+  </div>
+  <p class="label">A scripted example. No call is placed.</p>
+</div>}
+
+{project === 'sites' && <div class="thing sites" data-thing="sites">
+  <div class="shots">
+    {sites.map((s, i) => <a href={s.href} data-shot={s.key} hidden={i !== 0} aria-label={`Visit ${s.host}`}>
+      <img alt={`The ${s.name} homepage`} src={`/lab/r2/oscar/shots/${s.key}-1100.webp`} width="1100" height={s.h} loading="lazy" decoding="async" />
+    </a>)}
+  </div>
+  <div class="row tabs" role="group" aria-label="Choose a site">
+    {sites.map((s, i) => <button type="button" class="word" data-site={s.key} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
+  </div>
+  {sites.map((s, i) => <p class="status" data-line={s.key} hidden={i !== 0}>{s.line} <a href={s.href}>Visit {s.host}</a></p>)}
+</div>}
+
+<style>
+  .thing {
+    --line: #cfe2ff3d;
+    width: 100%; max-width: 36rem; margin-inline: auto; display: grid; gap: clamp(.5rem, 1.4svh, .9rem);
+    padding: clamp(.8rem, 2svh, 1.35rem) clamp(.9rem, 2vw, 1.4rem);
+    border: 1px solid var(--line); border-radius: .6rem; background: #0a214199;
+    font: 400 1rem/1.4 var(--head); color: white;
+  }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
+  .label { font-size: .875rem; color: #b9cde2; line-height: 1.35; }
+  .status { font-size: .9375rem; line-height: 1.4; color: #e7f0fb; min-height: 2.8em; }
+  .status a { color: var(--lamp); white-space: nowrap; }
+  .word { min-height: 44px; font-size: .9375rem; }
+  .press { min-height: 44px; padding: .55rem 1.1rem; font-size: .9375rem; }
+  .meter { font-size: .875rem; color: var(--lamp); }
+
+  /* Running: 28 bars. */
+  .bars { display: flex; align-items: end; gap: clamp(2px, .6vw, 5px); height: clamp(3.4rem, 13svh, 7.5rem); }
+  .bars i {
+    flex: 1; height: calc(var(--v) * 1%); border-radius: 2px 2px 0 0; background: transparent;
+    box-shadow: inset 0 0 0 1px #cfe2ff7a; transition: height .5s cubic-bezier(.3, .7, .2, 1), background-color .3s, opacity .3s;
+  }
+  .bars .done { background: #ffd58a; box-shadow: none; }
+  .bars .now { background: white; box-shadow: 0 0 12px #ffd58acc; }
+  .bars .missed { background: transparent; box-shadow: inset 0 0 0 1px #ffd58a; opacity: .7; height: 8%; }
+  .bars .moved { box-shadow: inset 0 0 0 1px #ffd58a; }
+
+  /* Server and Mac: a line of writing. */
+  .out {
+    font: 400 clamp(1rem, 1.2vw, 1.125rem)/1.45 var(--read); min-height: 5.8em; color: white;
+    padding: .7rem .85rem; border-radius: .35rem; background: #05132899; box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .dictate .out { min-height: 4.35em; }
+  .idle { color: #b9cde2; font-style: italic; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--lamp); }
+  .key {
+    display: inline-flex; align-items: center; gap: .7rem; min-height: 52px; padding: .6rem 1.2rem .6rem .9rem;
+    border-radius: .6rem; background: #f4f8ff; color: #07182f; font: 560 1rem/1.1 var(--head);
+    box-shadow: 0 4px 0 #8ea6c4, 0 0 0 1px #cfe2ff; transition: transform .08s, box-shadow .08s, background-color .15s;
+    user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none;
+  }
+  .key.down { transform: translateY(4px); box-shadow: 0 0 0 #8ea6c4, 0 0 0 1px #ffd58a, 0 0 22px #ffd58a99; background: #ffd58a; }
+  .wave { display: inline-flex; align-items: center; gap: 3px; height: 22px; }
+  .wave i { width: 3px; height: 5px; border-radius: 2px; background: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    .caret { animation: blink 1.1s steps(2) infinite; }
+    .key.down .wave i { animation: talk .5s ease-in-out infinite alternate; }
+    .key.down .wave i:nth-child(2) { animation-delay: -.2s; }
+    .key.down .wave i:nth-child(3) { animation-delay: -.35s; }
+    .key.down .wave i:nth-child(4) { animation-delay: -.1s; }
+    .key.down .wave i:nth-child(5) { animation-delay: -.28s; }
+    @keyframes blink { to { opacity: 0; } }
+    @keyframes talk { from { height: 4px; } to { height: 20px; } }
+  }
+  .key.down .wave i { height: 14px; }
+
+  /* Platform: five checks. */
+  .checks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+  .checks li { display: grid; justify-items: center; gap: .45rem; text-align: center; font-size: .8125rem; line-height: 1.2; color: #b9cde2; }
+  .bulb { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #cfe2ff8c; transition: background-color .2s, box-shadow .2s; }
+  .checks .pass { color: white; }
+  .checks .pass .bulb { background: #fffadc; box-shadow: 0 0 4px 2px #ffde8e, 0 0 18px 6px #ffaf3f8f; }
+  .checks .fail { color: white; text-decoration: line-through; text-decoration-thickness: 2px; }
+  .checks .fail .bulb { background: transparent; box-shadow: inset 0 0 0 2px white; position: relative; }
+  .checks .fail .bulb::after { content: ''; position: absolute; inset: 6px -3px auto; height: 2px; background: white; transform: rotate(-45deg); }
+
+  /* Phone: a call, line by line. */
+  .lines { list-style: none; padding: 0; display: grid; gap: .4rem; min-height: 7.5rem; align-content: start; max-height: min(34svh, 17rem); overflow-y: auto; }
+  .lines li { max-width: 88%; padding: .4rem .7rem; border-radius: .7rem; font: 400 .9375rem/1.35 var(--read); }
+  .lines small { display: block; font: 400 .8125rem/1.3 var(--head); color: #b9cde2; margin-top: .1rem; }
+  .lines .agent { background: #12305a; border-bottom-left-radius: .15rem; }
+  .lines .caller { background: #f4f8ff; color: #07182f; justify-self: end; border-bottom-right-radius: .15rem; }
+  .lines .caller small { color: #3d566e; }
+  .lines .staff { max-width: 100%; background: transparent; box-shadow: inset 0 0 0 1px var(--lamp); color: var(--lamp); font-family: var(--head); font-size: .875rem; }
+  .lines .idle { max-width: 100%; padding-inline: 0; font-family: var(--read); }
+
+  /* Sites: three real captures. */
+  .shots { display: grid; }
+  .shots a { grid-area: 1/1; display: block; border-radius: .3rem; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .shots img { width: 100%; height: clamp(6.5rem, 24svh, 15rem); object-fit: cover; object-position: top; }
+  .tabs .word[aria-pressed='false'] { color: white; text-decoration-color: transparent; }
+  .tabs .word[aria-pressed='false']:hover { text-decoration-color: currentColor; }
+  .sites .status { min-height: 4.2em; }
+  @media (max-width: 45rem) {
+    .thing { font-size: .9375rem; }
+    .checks li { font-size: .8125rem; }
+    .out { min-height: 6.6em; }
+    .dictate .out { min-height: 4.4em; }
+  }
+  @media (max-width: 45rem) and (max-height: 45rem) {
+    .thing { gap: .4rem; padding: .6rem .75rem; }
+    .label { font-size: .8125rem; }
+    .status { min-height: 0; }
+    .out { min-height: 5.2em; font-size: .9375rem; padding: .5rem .65rem; }
+    .dictate .out { min-height: 3.9em; }
+    .lines { min-height: 5.6rem; max-height: 9.2rem; }
+    .lines li { font-size: .875rem; padding: .3rem .6rem; }
+    .shots img { height: 5.6rem; }
+    .sites .status { min-height: 0; font-size: .875rem; }
+  }
+</style>

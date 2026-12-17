@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 258" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke="#466680" stroke-width="2.05">
+  <!-- Length diagram. Each strip has the same width and the same marks. -->
+  <defs>
+    <g id="lead">
+      <path d="M10 9h3m4 0h2m4 0h2M8 15q24-.7 44 0" stroke-width="1.9"/>
+      <path d="M10 24h37m-37 6h26" stroke-width="3"/>
+    </g>
+    <g id="line">
+      <path d="M10 0q17-.6 40 0M10 6h38M10 12h27"/>
+    </g>
+    <g id="illustration">
+      <path d="M10 0q14-.45 40 0l-.5 24q-18-.3-39.5.7Z" stroke-width="1.65"/>
+      <path d="m10 19 10-8 7 6L38 7l12 10M18 7h.4" stroke-width="2"/>
+    </g>
+  </defs>
+  <g transform="translate(13 12)">
+    <rect width="60" height="232" rx="3.2" fill="#f7fafc"/>
+    <use href="#lead"/>
+    <use href="#illustration" y="46"/>
+    <use href="#line" y="86"/>
+    <use href="#line" y="118"/>
+    <use href="#line" y="150"/>
+    <use href="#line" y="182"/>
+    <path d="M10 214l41-.6v9.2l-41-.3Z" fill="#b1c6d5" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(104 12)" stroke="#184dc2">
+    <rect width="60" height="147.37676" rx="3.2" fill="#f0f6ff"/>
+    <use href="#lead"/>
+    <use href="#illustration" y="37"/>
+    <use href="#line" y="68"/>
+    <use href="#line" y="86"/>
+    <use href="#line" y="104"/>
+    <use href="#line" y="122"/>
+    <path d="M10 138l41-.4v5.2l-41-.2Z" fill="#184dc2" stroke-width="1.35"/>
+  </g>
+  <g stroke="#184dc2">
+    <path d="M78 159.37676H99M78 244q36-2 86 0" stroke-width="1.75" stroke-dasharray="3 6"/>
+    <path d="M135 171q-4 28-1 62m-9-53 10-11 8 12m-18 41 9 12 9-13" stroke-width="3"/>
+    <path d="M139 171l-4-3-3 3M129 232l6 4 4-5" opacity=".65"/>
+  </g>
+</svg>

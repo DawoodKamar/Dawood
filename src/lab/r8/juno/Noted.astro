@@ -1,0 +1,19 @@
+---
+// A passage whose pen-underlined phrases open notes. Desktop: notes sit in the right margin. Phone: under the passage.
+// The passage goes in the default slot and uses <button class="pen" data-note="id">. Notes come from content.ts.
+import type { Note } from './content';
+interface Props { notes: Note[]; open?: string; class?: string; }
+const { notes, open, class: cls } = Astro.props;
+---
+<div class:list={['noted', cls]}>
+  <div class="noted-text"><slot /></div>
+  <div class="noted-margin">
+    {notes.map((n) => (
+      <aside class="note" id={n.id} data-open={n.id === open ? '' : undefined} hidden={n.id !== open}>
+        <p class="note-fig">{n.fig}</p>
+        <p class="note-text">{n.text}</p>
+        {n.link && <p class="note-link"><a href={n.link.href}>{n.link.label}</a></p>}
+      </aside>
+    ))}
+  </div>
+</div>

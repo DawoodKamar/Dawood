@@ -1,0 +1,104 @@
+---
+import Frame from '../../../../../lab/r7/kite/v8/Frame.astro';
+import { base, linkedin, role } from '../../../../../lab/r7/kite/v8/site';
+---
+<Frame title="Dawood Kamar · CV">
+  <nav aria-label="CV navigation">
+    <a href={base}>Dawood Kamar</a>
+    <a href={base+'#contact'}>Contact</a>
+    <button type="button" data-print>Print CV</button>
+  </nav>
+  <main id="main">
+    <header>
+      <h1>Dawood Kamar</h1>
+      <p class="role">{role}</p>
+      <p class="lead">I help decide how Squirro goes to market. I work across marketing, sales, sales enablement and product, then build the pages and demos that put those decisions in front of buyers.</p>
+      <p class="identity">Switzerland <a href={linkedin}>LinkedIn</a></p>
+    </header>
+    <section>
+      <h2>Experience</h2>
+      <article>
+        <div class="line"><h3>Squirro</h3><p>May 2024 to present</p></div>
+        <p class="sub">Website &amp; Product-Led Growth Lead since November 2026. Previously Website Manager and Developer. I joined as Creative Website Developer.</p>
+        <ul>
+          <li>I help decide what we say about Squirro, which campaigns we run and how we approach product-led growth. I wrote the web go-to-market strategy for Squirro Neo.</li>
+          <li>I focused the homepage on one goal and kept testing the copy, layout and forms. Conversion from page views to form submissions rose from 0.6% in Q2 2024 to 5.1% in Q3 2025.</li>
+          <li>I built the <a href="https://www.squirro.com/demo-center">Demo Center</a>. Buyers can try Squirro on sample data before speaking to sales, bringing in more qualified leads. I also built an AI skill that turns a seller’s meeting description into a tailored, clickable demo.</li>
+          <li>I run about 590 live pages. I led the first 33 pages of the <a href="https://www.squirro.com/neo">Neo relaunch</a> in December 2026. We expect the rollout to reach the whole site by 2027.</li>
+          <li>I direct AI agents and approve what ships. My workflow includes a weekly audit of about 220 pages. I still deploy by hand.</li>
+          <li>With lighter blog templates, I cut mobile Largest Contentful Paint from 6.0 seconds to 2.7.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="line"><h3>DK Services</h3><p>September 2018 to January 2024</p></div>
+        <p>I ran a mobile truck repair business in Canada. I focused on repairs from 2018 to 2020, then on software from 2020 to 2024. I built a work-order app for my own business and rolled it out to other mechanics.</p>
+      </article>
+      <article>
+        <div class="line"><h3>Aevitas</h3><p>September 2016 to September 2018</p></div>
+        <p>As a field service technician, I packed, transported and documented hazardous waste for recycling across Ontario.</p>
+      </article>
+    </section>
+    <section>
+      <h2>Education and languages</h2>
+      <p>B.Sc. in Chemistry, Toronto Metropolitan University, 2014. I’m studying Computer Science part-time at IU International University of Applied Sciences.</p>
+      <p>English and Arabic are my native languages. I also work in French.</p>
+    </section>
+    <section>
+      <h2>Tools and methods</h2>
+      <p>Product messaging, conversion testing, interactive demos, AI agent workflows, HubSpot CMS, React, TypeScript, Astro, Playwright and accessibility testing.</p>
+    </section>
+  </main>
+  <footer><a href={base}>Back to the site</a><a href={base+'#contact'}>Write to me</a></footer>
+</Frame>
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click',()=>window.print());
+</script>
+<style>
+  nav,main,footer { width:min(100% - 2 * var(--gutter),48rem); margin-inline:auto; }
+  nav,footer,.identity,.line { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1.35rem; }
+  nav,footer { align-items:center; padding-block:1rem; font-size:1rem; }
+  nav a:first-child, footer a:first-child { margin-right:auto; }
+  a,button { color:var(--pen); }
+  nav a,footer a,button,.identity a { display:inline-flex; min-height:44px; min-width:44px; align-items:center; justify-content:center; font-weight:560; }
+  button { text-decoration:underline; text-underline-offset:.2em; }
+  main { margin-block:3rem 4rem; line-height:1.5; }
+  header { padding-bottom:1.65rem; border-bottom:1px solid #b1c8d8; }
+  h1 { font-size:clamp(2.6rem,6.1vw,4rem); font-weight:575; color:var(--pen); }
+  .role { margin-block:.6em; font-size:clamp(1.1rem,2vw,1.45rem); font-weight:580; }
+  .lead { font:400 clamp(1.26rem,2.1vw,1.56rem)/1.42 var(--reading); margin-block:1.25rem .75rem; }
+  .identity { align-items:center; font-size:1rem; }
+  article,section { margin-top:2.5rem; }
+  section h2 { font-size:clamp(1.62rem,3.3vw,2.1rem); margin-bottom:.7rem; }
+  h2 + article { margin-top:1.25rem; }
+  h3 { font-size:1.24rem; }
+  .line { justify-content:space-between; margin-bottom:.35rem; }
+  .line p { color:var(--muted); font-size:1rem; }
+  article p + p,section p + p { margin-top:.6rem; }
+  ul { padding-left:1.1em; margin-top:.85rem; }
+  li + li { margin-top:.72rem; }
+  li::marker { color:var(--pen); }
+  @media screen { li a { display:inline-flex; align-items:center; min-height:44px; margin-block:calc((1lh - 44px) / 2); } }
+  @media(max-width:34rem){ nav,footer { gap:.85rem; } main { margin-top:1.25rem; } }
+  @media print {
+    @page { size:A4; margin:12mm 15mm; }
+    :global(html),:global(body),main { background:white!important; color:black!important; }
+    :global(.skip-link),nav,footer { display:none!important; }
+    * { animation:none!important; color:black!important; }
+    main { margin:0; width:100%; font:400 11pt/1.4 var(--font); }
+    h1 { font-size:27pt; }
+    .role { font-size:12pt; margin-block:2pt 5pt; }
+    .lead { font-size:12pt; line-height:1.4; margin:6pt 0; }
+    .identity,.line p { font-size:9.5pt; }
+    header { border-color:black; padding-bottom:5pt; }
+    article,section,h2+article { margin-top:11pt; }
+    section h2 { font-size:13pt; margin-bottom:4pt; }
+    h3 { font-size:11pt; }
+    .line { margin-bottom:2pt; }
+    ul,li + li,section p + p { margin-top:4pt; }
+    li::marker { color:black; }
+    h1,h2,h3,.line { break-after:avoid; }
+    article,li { break-inside:avoid; }
+    a,.identity a { text-decoration:none; min-height:auto; display:inline; }
+    a[href^="https://"]::after { content:' (' attr(href) ')'; font-weight:400; font-size:9pt; }
+  }
+</style>

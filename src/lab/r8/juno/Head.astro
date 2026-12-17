@@ -1,0 +1,23 @@
+---
+// Shared <head>: metadata and font preloads. Each page brings its own CSS.
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://dawoodkamar.com');
+const canonical = new URL(Astro.url.pathname, site);
+const image = new URL('/og-default.png', site).toString();
+const fonts = ['instrument-sans-latin.woff2', 'newsreader-latin.woff2', 'mynerve-latin.woff2'];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{fonts.map((f) => <link rel="preload" href={`/lab/r8/juno/fonts/${f}`} as="font" type="font/woff2" crossorigin />)}
+<link rel="canonical" href={canonical} />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />

@@ -1,0 +1,12 @@
+---
+// The phone agent's evaluation set at its real size: 60 calls, 52 passed.
+const calls = Array.from({ length: 60 }, (_, i) => i);
+// the eight that failed, spread through the set (which calls failed is not recorded, so the positions carry no meaning)
+const failed = new Set([6, 13, 21, 28, 37, 44, 51, 57]);
+---
+<figure class="calls">
+  <div class="calls-dots" role="img" aria-label="60 test calls: 52 passed, 8 did not">
+    {calls.map((i) => <i class={failed.has(i) ? 'no' : 'ok'}></i>)}
+  </div>
+  <figcaption>60 test calls in French. 52 passed.</figcaption>
+</figure>

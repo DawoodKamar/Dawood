@@ -1,0 +1,43 @@
+---
+// A short tour of one real capture: the Squirro Neo page. It is off until asked for.
+// The capture stays where it is, the caption sits beside it (below it on a phone) and never on top of it,
+// the rest of the page stays readable, and "End the tour" is always in the caption.
+import { TOUR, IMG } from './content';
+interface Props {
+  /** where the last stop hands over to */
+  hand?: string;
+  handLabel?: string;
+}
+const { hand = '#cf-name', handLabel = 'Write to me' } = Astro.props;
+---
+<figure class="tour" data-tour data-hand={hand} data-hand-label={handLabel} data-stops={JSON.stringify(TOUR)}>
+  <div class="tour-frame" data-tour-frame>
+    <div class="tour-zoom" data-tour-zoom>
+      <img
+        src={`${IMG}/neo-1100.webp`}
+        srcset={`${IMG}/neo-640.webp 640w, ${IMG}/neo-1100.webp 1100w, /lab/r3/front/shots/neo-2000.webp 2000w`}
+        sizes="(max-width: 60rem) 92vw, 44rem"
+        width="1100" height="565" loading="lazy"
+        alt="The Squirro Neo page on squirro.com: a strip with one campaign message, the navigation with a Book a Demo button, a headline, and a main button that opens the Demo Center"
+      />
+    </div>
+    <div class="tour-ring" data-tour-ring aria-hidden="true"></div>
+  </div>
+  <figcaption class="tour-side">
+    <div class="tour-off" data-tour-off>
+      <p class="tour-cap">The Squirro Neo page, live at <a href="https://www.squirro.com/neo">squirro.com/neo</a>.</p>
+      <button class="tour-go" type="button" data-tour-start>Tour this page in {TOUR.length} stops</button>
+    </div>
+    <div class="tour-on" data-tour-on hidden>
+      <div class="tour-head">
+        <p class="tour-where"><span data-tour-count></span> <strong data-tour-name></strong></p>
+        <button class="tour-end" type="button" data-tour-end>End the tour</button>
+      </div>
+      <p class="tour-say" data-tour-say aria-live="polite"></p>
+      <div class="tour-nav">
+        <button type="button" class="tour-back" data-tour-back>Back</button>
+        <button type="button" class="tour-next" data-tour-next>Next</button>
+      </div>
+    </div>
+  </figcaption>
+</figure>

@@ -1,0 +1,29 @@
+---
+import { base, title as role, fonts, type Edition } from './site';
+import './base.css';
+interface Props { edition: Edition; title?: string; description?: string; article?: boolean; }
+const { edition, title = 'Dawood Kamar', description = `${role}. I live in Switzerland. I run squirro.com and build tools for myself.`, article } = Astro.props;
+const og = new URL(edition === 'v1' ? '/lab/r3/shared/og.jpg' : '/lab/c/img/og.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="en" data-edition={edition} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og.href} />
+    <meta property="og:url" content={new URL(Astro.url.pathname || base(edition), Astro.site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fonts[edition]} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <slot />
+  </body>
+</html>

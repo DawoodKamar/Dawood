@@ -1,0 +1,10 @@
+---
+import { sites, type Capture } from './site';
+interface Props { id: Capture; eager?: boolean; size?: string }
+const { id, eager = false, size = '(max-width: 720px) 92vw, 660px' } = Astro.props;
+const site = sites[id];
+---
+<img alt={site.name} src={site.image+'-1100.webp'}
+  srcset={site.image+'-1100.webp 1100w, '+site.image+'-2000.webp 2000w'}
+  sizes={size} width="1100" height={site.height}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" />

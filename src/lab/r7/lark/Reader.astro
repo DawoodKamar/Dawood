@@ -1,0 +1,39 @@
+---
+import Shell from './Shell.astro';
+import Icon from './Icon.astro';
+import { base, cv, type Edition } from './site';
+interface Props{edition:Edition;title:string;description:string;article?:boolean}
+const {edition,article} = Astro.props;
+const root = base(edition);
+---
+<Shell {...Astro.props}>
+  <header class="topbar">
+    <a href={root}>Dawood Kamar</a>
+    <nav aria-label="Main">
+      <a href={root + '#contact'}>Contact</a>
+      <a class="cv" href={cv}>CV <Icon name="upRight" /></a>
+    </nav>
+  </header>
+  <main id="main">
+    <slot />
+    <a class="return inline" href={article ? root + 'thoughts/' : root}>
+      <Icon name="left" /> {article ? 'All thoughts' : 'Back to the front page'}
+    </a>
+  </main>
+</Shell>
+<style>
+  .topbar{width:min(var(--wide),60rem)}
+  main {width:min(var(--wide),42rem);margin:clamp(3.5rem,8vw,8rem) auto 6rem;}
+  main :global(h1){font-size:clamp(2.5rem,5.75vw,4.65rem); margin-bottom:2.5rem;}
+  .return {margin-top:3.25rem;color:var(--accent);min-height:44px;}
+  main :global(.prose){line-height:1.7;overflow-wrap:anywhere;}
+  main :global(.prose h2){font-size:clamp(1.8rem,3.5vw,2.6rem);margin-block:1.7em .66em;}
+  main :global(.prose p + p){margin-top:1.15em;}
+  main :global(.prose a){color:var(--accent);display:inline-flex;min-height:44px;min-width:44px;align-items:center;justify-content:center;}
+  main :global(.prose table){font-size:1rem;width:100%;text-align:left;border-collapse:collapse;margin-block:2rem;line-height:1.4;}
+  main :global(.prose :is(th,td)){padding:.65em .3em;border-bottom:1px solid #b5c6c8;}
+  main :global(.prose img){height:auto}
+  main :global(.prose pre){white-space:pre-wrap;word-wrap:break-word;}
+  main :global(.meta){display:flex;gap:.5em 1em;flex-wrap:wrap;font-size:1rem;margin:0 0 1.4rem;color:var(--muted)}
+  main :global(.meta strong){color:var(--accent)}
+</style>

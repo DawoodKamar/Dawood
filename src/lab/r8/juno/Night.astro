@@ -1,0 +1,141 @@
+---
+// The night side: six side projects in the order Dawood gave, led by what interests him.
+import { IMG, SITES } from './content';
+const prs = Array.from({ length: 217 }, (_, i) => i);
+const calls = Array.from({ length: 60 }, (_, i) => i);
+// which eight calls failed is not recorded, so the hollow positions carry no meaning
+const failed = new Set([6, 13, 21, 28, 37, 44, 51, 57]);
+const rooms = [
+  { name: 'Normal rooms', a: 90, b: 95 },
+  { name: 'A glass-walled room', a: 64, b: 90 },
+];
+const flow = [
+  { k: 'ask', name: 'My question', say: 'I ask in plain words.' },
+  { k: 'model', name: 'Local model', say: 'The model picks a tool to call.' },
+  { k: 'tool', name: 'Tool', say: 'The tool reads the database and hands back a few rows.' },
+  { k: 'db', name: 'Database', say: 'The model answers from those rows. It never saw the database.' },
+];
+---
+<div class="stops" id="stops">
+  <section class="stop" id="running" aria-labelledby="running-h">
+    <div class="stop-text">
+      <h2 class="stop-h" id="running-h">A running coach that reads my watch</h2>
+      <p>I wanted a marathon plan that reacts to how the last run went. So I built one. It reads my Apple Watch data and adapts a 28-week plan as I go.</p>
+      <p>It changed my life. I got fitter and I lost weight.</p>
+      <p>I can ask it questions. A local model answers through tool calls and never sees the database. 8,100 lines of Python, 170 tests.</p>
+    </div>
+    <div class="flow" data-flow>
+      <ol class="flow-row">
+        {flow.map((f, i) => <li data-k={f.k} data-on={i === 0 ? '' : undefined}><span>{f.name}</span></li>)}
+      </ol>
+      <p class="flow-say" data-flow-say aria-live="polite">{flow[0].say}</p>
+      <ol class="flow-lines" hidden>{flow.map((f) => <li>{f.say}</li>)}</ol>
+      <p><button type="button" class="btn" data-flow-go>Follow one question</button> <span class="hint">A diagram of the flow, not the app.</span></p>
+    </div>
+  </section>
+
+  <section class="stop" id="server" aria-labelledby="server-h">
+    <div class="stop-text">
+      <h2 class="stop-h" id="server-h">A server at home, and a model that stays there</h2>
+      <p>My only development machine is a server at home, reached over a private network. A few years ago I would not have imagined running one.</p>
+      <p>Backups run every night, encrypted. Three copies. Two of them are pulled by other machines, so the server cannot alter them. All of them are restore-tested.</p>
+      <p>For the private things I run my own model: 35B, on a 12 GB laptop GPU, at about 53 tokens a second.</p>
+    </div>
+    <div class="stop-art">
+      <div class="copies" role="img" aria-label="Three backup copies: one on the server, two pulled by other machines">
+        <div class="copy"><b>Another machine</b><span>copy 2</span><em>pulls</em></div>
+        <div class="copy copy-home"><b>The server</b><span>copy 1</span></div>
+        <div class="copy"><b>Another machine</b><span>copy 3</span><em>pulls</em></div>
+      </div>
+      <div class="speed" data-speed>
+        <p class="speed-out" data-speed-out aria-live="off"><span class="speed-full">This paragraph arrives at about 53 tokens a second, the pace my laptop GPU reaches on a 35B model. I wrote the words in advance. Only the speed is real. It is fast enough that I stopped noticing I was waiting, which is the point of keeping a model at home.</span></p>
+        <p><button type="button" class="btn" data-speed-go>Play 53 tokens a second</button> <span class="hint">A speed demo. No model runs on this page.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" id="mac" aria-labelledby="mac-h">
+    <div class="stop-text">
+      <h2 class="stop-h" id="mac-h">Mac apps that run on the laptop and nowhere else</h2>
+      <p>Push-to-talk dictation, which I have used every day since July 2026. A meeting transcriber that separates speakers. Read-aloud, a clipboard manager in native Swift, an image converter.</p>
+      <p>The speech models are other people’s work. Mine is the apps around them.</p>
+    </div>
+    <div class="stop-art">
+      <div class="dictate" data-dictate>
+        <p class="dictate-out" data-dictate-out aria-live="polite"><span class="dictate-ph">Hold the button and the words arrive.</span></p>
+        <p class="dictate-row">
+          <button type="button" class="hold" data-dictate-go aria-describedby="dictate-hint">
+            <span class="hold-dot" aria-hidden="true"></span><span data-dictate-label>Hold to dictate</span>
+          </button>
+          <span class="hint" id="dictate-hint">A demo. It plays a sentence I wrote and does not use your microphone.</span>
+        </p>
+      </div>
+      <figure class="rooms">
+        <div class="rooms-rows" role="img" aria-label="Transcriber accuracy: 90 to 95% in normal rooms, 64 to 90% in a glass-walled room">
+          {rooms.map((r) => (
+            <div class="room">
+              <span>{r.name}</span>
+              <span class="room-n">{r.a} to {r.b}%</span>
+              <div class="room-bar"><i style={`--a:${r.a};--b:${r.b}`}></i></div>
+            </div>
+          ))}
+        </div>
+        <figcaption>How accurate the transcriber is, by room. Glass walls are the hard case.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stop" id="platform" aria-labelledby="platform-h">
+    <div class="stop-text">
+      <h2 class="stop-h" id="platform-h">A platform with a gate on every change</h2>
+      <p>A multi-tenant web platform I built and run, hosted in the EU. It includes an AI voice receptionist that takes table bookings.</p>
+      <p>217 pull requests merged in ten weeks. Each one went through the same gate: typecheck, lint, tests, build, and a check that opens every page.</p>
+    </div>
+    <div class="stop-art">
+      <figure class="prs">
+        <div class="prs-marks" role="img" aria-label="217 pull requests, each one checked">{prs.map(() => <i></i>)}</div>
+        <figcaption>217 pull requests. One mark each.</figcaption>
+      </figure>
+      <figure class="tests">
+        <div class="tests-rows" role="img" aria-label="Passing tests grew from 707 to 1,628 in four weeks">
+          <div class="test"><span>Passing tests at the start</span><b>707</b><div class="test-bar"><i style="--v:707"></i></div></div>
+          <div class="test"><span>Four weeks later</span><b>1,628</b><div class="test-bar"><i style="--v:1628"></i></div></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stop" id="phone" aria-labelledby="phone-h">
+    <div class="stop-text">
+      <h2 class="stop-h" id="phone-h">A phone agent that takes bookings in French</h2>
+      <p>It says it is an AI in its first sentence. It reads the booking back. Staff approve by text.</p>
+      <p>On a set of 60 test calls the live models passed 52, at a median of 1.3 seconds a turn. A live demo took ten real calls in French. It has no customers.</p>
+    </div>
+    <div class="stop-art">
+      <figure class="calls">
+        <div class="calls-dots" role="img" aria-label="60 test calls: 52 passed, 8 did not">{calls.map((i) => <i class={failed.has(i) ? 'no' : 'ok'}></i>)}</div>
+        <figcaption>60 test calls in French. 52 passed, 8 did not.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stop stop-sites" id="sites" aria-labelledby="sites-h">
+    <div class="stop-text">
+      <h2 class="stop-h" id="sites-h">Websites for other people</h2>
+      <p>Freelance work, built with outside designers. I also build AI agents and automations for these projects, including the work for Musubi and for the SCG and Sky group.</p>
+    </div>
+    <ul class="sites">
+      {SITES.map((s) => (
+        <li class="site">
+          <a class="site-shot" href={s.url} target="_blank" rel="noopener" aria-label={`Visit ${s.host}`}>
+            <img src={`${IMG}/${s.id}-640.webp`} srcset={`${IMG}/${s.id}-640.webp 640w, ${IMG}/${s.id}-1100.webp 1100w`} sizes="(min-width: 60rem) 22rem, 92vw" alt={s.alt} width="1100" height="688" loading="lazy" decoding="async" />
+          </a>
+          <h3>{s.name}</h3>
+          <p>{s.say}</p>
+          <p><a href={s.url} target="_blank" rel="noopener">{s.host}</a></p>
+        </li>
+      ))}
+    </ul>
+    <p class="also">Also on the shelf: a marketplace app that sent licensed mobile truck mechanics to drivers and dispatchers around Toronto (it launched and was used for a while), a meal planner and a French phrase trainer for my family.</p>
+  </section>
+</div>

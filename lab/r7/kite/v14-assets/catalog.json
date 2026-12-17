@@ -1,0 +1,148 @@
+{
+ "products": [
+  {
+   "i": 1001,
+   "path": "/squirro-enterprise-genai-platform",
+   "title": "Platform overview"
+  },
+  {
+   "i": 1002,
+   "path": "/neo",
+   "title": "Squirro Neo"
+  },
+  {
+   "i": 1003,
+   "path": "/connectors",
+   "title": "Connectors"
+  },
+  {
+   "i": 1004,
+   "path": "/generative-ai-security",
+   "title": "Security and Trust Center"
+  },
+  {
+   "i": 1005,
+   "path": "/on-premises-enterprise-ai",
+   "title": "Deployment options"
+  },
+  {
+   "i": 1006,
+   "path": "/privacy-layer",
+   "title": "Privacy Layer and AI Guardrails"
+  },
+  {
+   "i": 1007,
+   "path": "/enterprise-search",
+   "title": "Enterprise AI Search"
+  },
+  {
+   "i": 1008,
+   "path": "/insight-engine",
+   "title": "Insight Engine"
+  },
+  {
+   "i": 1009,
+   "path": "/agentic-ai",
+   "title": "Agents"
+  },
+  {
+   "i": 1010,
+   "path": "/agent-builder",
+   "title": "Agent Builder"
+  },
+  {
+   "i": 1011,
+   "path": "/graphite",
+   "title": "Graphite"
+  },
+  {
+   "i": 1012,
+   "path": "/knowledge-graphs",
+   "title": "Knowledge Graphs"
+  }
+ ],
+ "teams": [
+  {
+   "i": 1013,
+   "path": "/risk-insights",
+   "title": "Risk and Compliance"
+  },
+  {
+   "i": 1014,
+   "path": "/solutions/legal",
+   "title": "Legal"
+  },
+  {
+   "i": 1015,
+   "path": "/solutions/finance",
+   "title": "Finance"
+  },
+  {
+   "i": 1016,
+   "path": "/solutions/hr",
+   "title": "HR"
+  },
+  {
+   "i": 1017,
+   "path": "/solutions/sales-and-bids",
+   "title": "Sales and Bids"
+  },
+  {
+   "i": 1018,
+   "path": "/service-management",
+   "title": "Customer Service"
+  },
+  {
+   "i": 1019,
+   "path": "/solutions/it",
+   "title": "IT and Service Desk"
+  },
+  {
+   "i": 1020,
+   "path": "/solutions/research",
+   "title": "R&D and Research"
+  }
+ ],
+ "industries": [
+  {
+   "i": 1021,
+   "path": "/industries/banking",
+   "title": "Banking and Financial Services"
+  },
+  {
+   "i": 1022,
+   "path": "/industries/insurance",
+   "title": "Insurance"
+  },
+  {
+   "i": 1023,
+   "path": "/investment-banking-and-portfolio-companies",
+   "title": "Private Equity"
+  },
+  {
+   "i": 1024,
+   "path": "/industries/central-banks-and-supervisors",
+   "title": "Central Banks and Supervisors"
+  },
+  {
+   "i": 1025,
+   "path": "/industries/manufacturing",
+   "title": "Industrials and Manufacturing"
+  },
+  {
+   "i": 1026,
+   "path": "/industries/telecom-and-utilities",
+   "title": "Telecom, Energy, and Utilities"
+  },
+  {
+   "i": 1027,
+   "path": "/industries/healthcare-and-life-sciences",
+   "title": "Life Sciences"
+  },
+  {
+   "i": 1028,
+   "path": "/industries/government",
+   "title": "Public Sector"
+  }
+ ]
+}

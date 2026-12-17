@@ -1,0 +1,36 @@
+---
+// The night side as a band in the page: tonight's real moon, 217 stars, and what he builds after hours, with pictures.
+import Lines from './Lines.astro';
+import Moon from './Moon.astro';
+import Sites from './Sites.astro';
+import Calls from './Calls.astro';
+import Rooms from './Rooms.astro';
+import { NIGHT, NIGHT_INTRO } from './content';
+interface Props {
+  heading: string;
+}
+const { heading } = Astro.props;
+---
+<section class="night" id="after" aria-labelledby="night-h">
+  <canvas class="night-stars" data-stars aria-hidden="true"></canvas>
+  <div class="night-in">
+    <div class="night-head">
+      <div class="night-moon"><Moon /></div>
+      <div class="night-intro">
+        <h2 id="night-h">{heading}</h2>
+        <p class="night-name">{NIGHT_INTRO.name} So the things I build after hours live under it.</p>
+        <p class="night-phase">The moon here is tonight’s: <span data-moon-phase>waxing crescent</span>.</p>
+      </div>
+    </div>
+
+    <h3 class="night-sub">Three websites launched in 2026, as freelance work</h3>
+    <Sites />
+
+    <h3 class="night-sub">Agents, a platform and tools of my own</h3>
+    <Lines items={NIGHT} group="night">
+      <Calls slot="agents" />
+      <p class="stars-note" slot="platform">Look up. This sky has 217 stars, one for each of those pull requests.</p>
+      <Rooms slot="mac" />
+    </Lines>
+  </div>
+</section>
