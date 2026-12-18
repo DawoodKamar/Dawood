@@ -11,7 +11,8 @@
 //   contact_started                        first focus in the contact form
 //   contact_submitted                      the contact form was sent (no field values)
 
-const KEY = import.meta.env.PUBLIC_POSTHOG_KEY || '';
+// The project key is public by design: it can only send events, not read them.
+const KEY = import.meta.env.PUBLIC_POSTHOG_KEY || 'phc_tZzUqNqVhMqzCp8hbHaiNcK4FjAX7zqXkV48syrNB9qs';
 const HOSTS = /^(www\.)?dawoodkamar\.com$/;
 const OPT_OUT = 'analytics-off';
 
