@@ -3,6 +3,7 @@
 // It loads only on the real domain, after the page is idle, so it never competes with the first screen.
 //
 // Opt your own browser out: open any page with ?ph=off (undo with ?ph=on). That flag is the only thing stored.
+// PostHog's heatmap toolbar still works in an opted-out browser; it loads PostHog without recording.
 //
 // Events, besides $pageview, $pageleave (with scroll depth), autocaptured clicks, web vitals and errors:
 //   world_switched  {to: 'night'|'day'}    the sun / moon switch on the front page
@@ -81,7 +82,7 @@ function bindPage() {
   watchContact();
 }
 
-async function load() {
+async function load(silent = false) {
   const { default: posthog } = await import('posthog-js');
   posthog.init(KEY, {
     api_host: 'https://eu.i.posthog.com',
@@ -99,13 +100,28 @@ async function load() {
     disable_surveys: true,
     disable_web_experiments: true,
     request_batching: false, // send each event at once: a short visit still counts if it ends before a batch would
+    opt_out_capturing_by_default: silent,
   });
+  if (silent) return;
   client = posthog;
   for (const [event, props] of queue.splice(0)) posthog.capture(event, props);
 }
 
+function whenLoaded(run: () => void) {
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 800));
+  if (document.readyState === 'complete') go();
+  else addEventListener('load', go, { once: true });
+}
+
 export function startAnalytics() {
-  if (!KEY || !HOSTS.test(location.hostname) || optedOut()) return;
+  if (!KEY || !HOSTS.test(location.hostname)) return;
+  // PostHog's heatmap viewer opens the site with #__posthog=… (the toolbar) or shows it in a frame.
+  // Load PostHog for it even in an opted-out browser, but record nothing: that visitor is the site owner.
+  const viewer = location.hash.includes('__posthog') || window.top !== window;
+  if (optedOut() || viewer) {
+    if (viewer) whenLoaded(() => load(true));
+    return;
+  }
   bindPage();
   // The rooms navigate without reloading (Astro's ClientRouter)
   document.addEventListener('astro:page-load', bindPage);
@@ -116,7 +132,5 @@ export function startAnalytics() {
     const project = (e as CustomEvent<{ key?: string }>).detail?.key;
     if (project) track('project_viewed', { project });
   });
-  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(() => load(), { timeout: 1500 }) : setTimeout(load, 800));
-  if (document.readyState === 'complete') go();
-  else addEventListener('load', go, { once: true });
+  whenLoaded(() => load());
 }

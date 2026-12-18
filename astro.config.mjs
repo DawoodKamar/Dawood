@@ -47,6 +47,9 @@ export default defineConfig({
   outDir: process.env.OUT_DIR || "./dist",
   site: "https://dawoodkamar.com",
   trailingSlash: "ignore",
+  // Put each page's CSS inside its HTML. On a phone connection the separate stylesheet had to share
+  // the line with the font, lake and portrait downloads, and first paint waited for it.
+  build: { inlineStylesheets: "always" },
   integrations: [
     sitemap({ filter: (page) => !hidden.some((path) => new URL(page).pathname.startsWith(path)) }),
     dropLab,
