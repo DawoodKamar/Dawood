@@ -36,7 +36,7 @@ Use only these facts and numbers. Don't invent hobbies, quotes, testimonials, cl
   - Freelance web developer in Toronto (January 2023 to May 2024): a business website for Sharp Truck and Trailer Repair (React, TypeScript, Tailwind, technical SEO), and a WordPress content site for the Call of Duty community that he built and ran (later moved to a static site, codscope.com).
   - Squirro since May 2024.
   - Earlier, while studying: customer care at Tim Hortons (2009 to 2014, sometimes as acting supervisor) and a year co-running a small independent delivery business (2013 to 2014). Optional colour, use sparingly if at all.
-- Studying Computer Science part-time (IU International University of Applied Sciences, started January 2022). Don't call it a finished degree.
+- Not studying anything now. Never mention IU International University or Computer Science studies (Dawood, 18 Dec 2026: "this is not true").
 - Few web leads have handled hazardous waste or run a workshop floor. That background explains a lot of how he works.
 
 ### How he works
