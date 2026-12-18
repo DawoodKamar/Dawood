@@ -358,7 +358,9 @@ export function initShore(root: HTMLElement) {
     sun.setPointerCapture(event.pointerId);
   });
   sun.addEventListener('pointermove',event=>{
-    if (!drag) return;
+    // On a touch screen the sun sits where a thumb lands to scroll. A swipe that starts
+    // on it scrolls the page (touch-action:pan-y); only a tap sets the sun.
+    if (!drag || event.pointerType==='touch') return;
     const distance = (event.clientY-startY)/timeline.descent;
     if (distance > .035) moved=true;
     if (moved) {

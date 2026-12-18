@@ -182,14 +182,8 @@ const stars = [
       --horizon:calc(100% - clamp(4.75rem,12svh,8rem));
       --lift:clamp(1.95rem,calc(35svh - 12.5rem),8rem);
     }
-    @supports(height:100dvh) {
-      .scene {
-        --height:max(40rem,100dvh);
-        --lake-height:clamp(9.7rem,calc(var(--height) - 30.95rem),min(35dvh,23rem));
-        --horizon:calc(100% - clamp(4.75rem,12dvh,8rem));
-        --lift:clamp(1.95rem,calc(35dvh - 12.5rem),8rem);
-      }
-    }
+    /* svh, not dvh: the first screen keeps its height when the phone's toolbar slides away on scroll,
+       so the lake never resizes mid-scroll. */
     .nocturne { --extra:clamp(1.4rem,calc(var(--height) * .18 - 6.1rem),3rem); }
     .kite-nav { padding-block:clamp(.3rem,.8svh,.9rem); }
     .home { gap:.32rem; }
