@@ -5,3 +5,7 @@
 /success/   /thanks/    301
 # The design lab is never published
 /lab/*      /           301
+# Short links for job applications: dawoodkamar.com/for/acme lands on the front page
+# tagged for the PostHog "Application links" charts. 302 so a link can be reused or changed later.
+/for/:company    /?utm_source=application&utm_campaign=:company   302
+/for/:company/   /?utm_source=application&utm_campaign=:company   302
